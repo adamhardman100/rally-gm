@@ -209,5 +209,12 @@ summary { cursor: pointer; color: var(--link); font-size: 0.875rem; }
   .panel-body { order: 3; background: var(--brand); scroll-margin-top: 0.5rem; }
   .map-legend { bottom: 0.5rem; left: 0.5rem; font-size: 0.75rem; padding: 0.375rem 0.5rem; }
   .map-filters button { padding: 0.375rem 0.625rem; }
+  /* Details slide up as a sheet over the map; the overview stays underneath. */
+  #welcome[hidden] { display: block; }
+  .area-result:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; max-height: 46vh; overflow-y: auto; overscroll-behavior: contain; padding: 1rem 1.25rem 1.25rem; background: var(--brand); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 16px rgba(12, 43, 38, 0.3); animation: sheet-up 0.2s ease-out; }
+  .area-result .back { position: sticky; top: -1rem; float: right; margin: -0.25rem 0 0 0.75rem; padding: 0.375rem 0.75rem; background: #fff; border-radius: 6px; text-decoration: none; box-shadow: var(--shadow); font-size: 0; }
+  .area-result .back::after { content: "Close"; font-size: 0.875rem; }
   h1 { font-size: 1.75rem; }
 }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .area-result:not([hidden]) { animation: none; } }

@@ -164,9 +164,16 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     result.hidden = false;
     welcome.hidden = true;
     status.textContent = '';
-    if (isPhone()) result.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    else result.closest('.panel')?.scrollTo({ top: 0 });
+    // On a phone the details slide up as a sheet over the map, so bring the map back into view.
+    if (isPhone()) {
+      result.scrollTop = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else result.closest('.panel')?.scrollTo({ top: 0 });
   }
+
+  /** Height of map the phone sheet covers, so a selection can be kept clear of it. */
+  const sheetPad = () => (isPhone() ? Math.round(map.getSize().y * 0.45) : 0);
+  const fitOptions = () => ({ paddingTopLeft: [12, 12] as [number, number], paddingBottomRight: [12, 12 + sheetPad()] as [number, number] });
 
   function deselect() {
     if (selectedBorough) boroughLayers.get(selectedBorough)?.setStyle(BOROUGH_STYLE);
@@ -253,10 +260,10 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     if (at) {
       L.circleMarker([at.lat, at.lon], { radius: 8, color: MAP_INK, weight: 3, fillColor: '#ffffff', fillOpacity: 1, interactive: false }).addTo(pin);
       L.circle([at.lat, at.lon], { radius: NEARBY_KM * 1000, color: MAP_INK, weight: 1.5, dashArray: '4 4', fill: false, interactive: false }).addTo(pin);
-      map.fitBounds(L.latLng(at.lat, at.lon).toBounds(NEARBY_KM * 2400));
+      map.fitBounds(L.latLng(at.lat, at.lon).toBounds(NEARBY_KM * 2400), fitOptions());
     } else {
       const layer = boroughLayers.get(code) as (L.Path & { getBounds?: () => L.LatLngBounds }) | undefined;
-      if (layer?.getBounds) map.fitBounds(layer.getBounds(), { padding: [12, 12] });
+      if (layer?.getBounds) map.fitBounds(layer.getBounds(), fitOptions());
     }
   }
 
@@ -282,7 +289,11 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     }
     content.push(actions);
     open(...content);
-    if (!map.getBounds().pad(-0.1).contains([lat, lon])) map.panTo([lat, lon]);
+    if (isPhone()) {
+      const p = map.project([lat, lon]);
+      p.y += sheetPad() / 2;
+      map.panTo(map.unproject(p));
+    } else if (!map.getBounds().pad(-0.1).contains([lat, lon])) map.panTo([lat, lon]);
   }
 
   // ---- Postcode search ------------------------------------------------------
