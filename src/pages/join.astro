@@ -1,0 +1,90 @@
+---
+// Join Rally: an email address, then a six-digit code or a link from the email. No password.
+import Layout from '../layouts/Layout.astro';
+import { loadConfig } from '../../pipeline/lib/io.ts';
+const config = loadConfig();
+---
+<Layout title="Join" description={`Join ${config.site.name}: keep your area on all your devices and hear what is happening near you.`}>
+  <h1>Join {config.site.name}</h1>
+
+  <section id="off" class="setup" hidden>
+    <p class="notice">Accounts are not switched on yet. Everything else on the site works without one.</p>
+  </section>
+
+  <section id="step-email" class="setup" hidden>
+    <p>Keep your area on all your devices and hear what is happening near you. It is free. You sign in with a code we email you, so there is no password to remember.</p>
+    <form id="email-form" novalidate>
+      <label for="email">Your email address</label>
+      <input id="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required />
+      <label class="tick"><input id="privacy" type="checkbox" required /> <span>I have read the <a href="/privacy/" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+      <label class="tick"><input id="news" type="checkbox" /> <span>Email me about {config.site.name} in my area. Optional; you can change this at any time.</span></label>
+      <button class="btn" type="submit">Email me a code</button>
+    </form>
+    <p class="muted small">Already joined? Enter your email here to sign in the same way.</p>
+  </section>
+
+  <section id="step-code" class="setup" hidden>
+    <p>We have sent an email to <strong id="sent-to"></strong>. Enter the six-digit code from it, or open the link in the email on this device.</p>
+    <form id="code-form" novalidate>
+      <label for="code">Six-digit code</label>
+      <div class="row">
+        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" />
+        <button class="btn" type="submit">Sign in</button>
+      </div>
+    </form>
+    <p class="muted small">Nothing arrived after a few minutes? Check your junk folder, or <button type="button" id="again" class="linklike">use a different email address</button>.</p>
+  </section>
+
+  <p id="join-status" class="search-status" role="status" aria-live="polite"></p>
+  <noscript><p class="notice">Joining needs JavaScript. Everything else on the site works without an account.</p></noscript>
+</Layout>
+
+<script>
+  import { accountsOn, accounts, rememberJoinChoices, signedIn } from '../lib/account.ts';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const status = $('join-status');
+  const show = (id: string) => {
+    for (const s of ['off', 'step-email', 'step-code']) $(s).hidden = s !== id;
+  };
+  let email = '';
+
+  async function start() {
+    if (!accountsOn) return show('off');
+    // Arriving from the link in the email, or already signed in: go straight to the account.
+    if (await signedIn()) return location.replace('/account/');
+    show('step-email');
+  }
+
+  $('email-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    email = $<HTMLInputElement>('email').value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return void (status.textContent = 'Enter your email address, like name@example.com.');
+    if (!$<HTMLInputElement>('privacy').checked) return void (status.textContent = 'Tick the box to say you have read the privacy notice.');
+    status.textContent = 'Sending…';
+    rememberJoinChoices($<HTMLInputElement>('news').checked);
+    const { error } = await accounts().auth.signInWithOtp({ email, options: { emailRedirectTo: `${location.origin}/account/`, shouldCreateUser: true } });
+    if (error) return void (status.textContent = /rate|limit|seconds/i.test(error.message) ? 'Too many emails requested. Wait a minute and try again.' : 'The email could not be sent. Try again in a moment.');
+    status.textContent = '';
+    $('sent-to').textContent = email;
+    show('step-code');
+    $<HTMLInputElement>('code').focus();
+  });
+
+  $('code-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const token = $<HTMLInputElement>('code').value.replace(/\D/g, '');
+    if (token.length !== 6) return void (status.textContent = 'Enter the six digits from the email.');
+    status.textContent = 'Checking…';
+    const { error } = await accounts().auth.verifyOtp({ email, token, type: 'email' });
+    if (error) return void (status.textContent = 'That code is wrong or has run out. Check it, or ask for a new one.');
+    location.replace('/account/');
+  });
+
+  $('again').addEventListener('click', () => {
+    status.textContent = '';
+    show('step-email');
+  });
+
+  start();
+</script>

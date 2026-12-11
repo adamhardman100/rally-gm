@@ -1,0 +1,63 @@
+// Browser side: member accounts. The site stays static; sign-in and the member record live
+// in Supabase. If the two public settings are missing, accounts are simply switched off.
+import { createClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
+
+const url = import.meta.env.PUBLIC_SUPABASE_URL as string | undefined;
+const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY as string | undefined;
+
+export const accountsOn = Boolean(url && key);
+/** Version labels stored with each choice, so we can always show the exact words someone agreed to. */
+export const PRIVACY_VERSION = 'draft-2026-12';
+export const NEWS_WORDING = 'news-v1: Email me about Rally in my area.';
+
+let client: SupabaseClient | null = null;
+export function accounts(): SupabaseClient {
+  if (!accountsOn) throw new Error('Accounts are not switched on');
+  return (client ??= createClient(url!, key!, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' } }));
+}
+
+export interface MyData {
+  person: {
+    id: string;
+    email: string;
+    status: string;
+    council_code: string | null;
+    ward: string | null;
+    constituency: string | null;
+    stations: string[];
+    privacy_version: string | null;
+    joined_at: string;
+  };
+  branch: { id: string; name: string } | null;
+  consents: { channel: string; purpose: string; state: 'in' | 'out'; at: string; wording_version: string }[];
+  follows: { kind: string; ref: string }[];
+}
+
+export async function signedIn(): Promise<boolean> {
+  if (!accountsOn) return false;
+  const { data } = await accounts().auth.getSession();
+  return Boolean(data.session);
+}
+
+/** What someone ticked on the Join form, kept on the device until they have signed in. */
+const PENDING = 'rally.join';
+export const rememberJoinChoices = (news: boolean) => localStorage.setItem(PENDING, JSON.stringify({ news, privacy: PRIVACY_VERSION }));
+/** Returns true when this was the person's first sign-in after filling in the Join form. */
+export async function applyJoinChoices(): Promise<boolean> {
+  const raw = localStorage.getItem(PENDING);
+  if (!raw) return false;
+  const { news, privacy } = JSON.parse(raw) as { news: boolean; privacy: string };
+  const { error } = await accounts().rpc('complete_join', { p_privacy_version: privacy, p_news: news, p_wording_version: NEWS_WORDING });
+  if (!error) localStorage.removeItem(PENDING);
+  return !error;
+}
+
+export async function myData(): Promise<MyData | null> {
+  const { data, error } = await accounts().rpc('my_data');
+  if (error) throw new Error(error.message);
+  return (data as MyData | null) ?? null;
+}
+
+/** The newest email choice wins. */
+export const wantsNews = (d: MyData) => d.consents.filter((c) => c.channel === 'email' && c.purpose === 'news').at(-1)?.state === 'in';

@@ -1,0 +1,168 @@
+---
+// A signed-in person's own page: their branch, the area they chose to save, their email
+// choice, and everything we hold about them, with a way to download or delete it.
+import Layout from '../layouts/Layout.astro';
+import { loadConfig } from '../../pipeline/lib/io.ts';
+import { loadCouncils } from '../../pipeline/lib/councils.ts';
+const config = loadConfig();
+// Council names by code, so the page can say "Stockport" and not "E08000007".
+const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.name]));
+---
+<Layout title="Your account" description={`Your ${config.site.name} account.`}>
+  <h1>Your account</h1>
+  <p id="account-status" class="search-status" role="status" aria-live="polite">Loading…</p>
+  <div id="account" class="mine-grid" hidden></div>
+  <noscript><p class="notice">Your account needs JavaScript.</p></noscript>
+  <script type="application/json" id="council-names" set:html={JSON.stringify(councilNames)} />
+</Layout>
+
+<script>
+  import { h, loadArea } from '../lib/dom.ts';
+  import { accountsOn, accounts, signedIn, applyJoinChoices, myData, wantsNews, NEWS_WORDING } from '../lib/account.ts';
+  import type { MyData } from '../lib/account.ts';
+
+  const councilNames: Record<string, string> = JSON.parse(document.getElementById('council-names')!.textContent!);
+  const status = document.getElementById('account-status')!;
+  const grid = document.getElementById('account')!;
+  const card = (kicker: string, title: string, ...content: (Node | string)[]) =>
+    h('section', { class: 'card' }, h('p', { class: 'kicker' }, kicker), h('h3', {}, title), ...content);
+  const action = (label: string, run: () => Promise<void> | void, secondary = true) => {
+    const b = h('button', { type: 'button', class: secondary ? 'btn secondary' : 'btn' }, label) as HTMLButtonElement;
+    b.addEventListener('click', async () => {
+      b.disabled = true;
+      try {
+        await run();
+      } catch {
+        status.textContent = 'That did not work. Try again in a moment.';
+      }
+      b.disabled = false;
+    });
+    return b;
+  };
+  const stationName = (id: string) => id.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  const rpc = async (name: string, args?: Record<string, unknown>) => {
+    const { error } = await accounts().rpc(name, args);
+    if (error) throw new Error(error.message);
+  };
+
+  function branchCard(d: MyData) {
+    if (d.branch) return card('Your branch', d.branch.name, h('p', {}, `You are part of the ${d.branch.name} branch.`));
+    if (d.person.council_code) {
+      const council = councilNames[d.person.council_code] ?? 'your area';
+      return card('Your branch', 'No local branch yet', h('p', {}, `There is no branch covering ${council} yet. Greater Manchester is the first. You still have a full account, and we will know there is interest in ${council}.`));
+    }
+    return card('Your branch', 'Not set yet', h('p', {}, 'Save your area below and we will tell you which branch you are in.'));
+  }
+
+  function areaCard(d: MyData) {
+    const local = loadArea();
+    const p = d.person;
+    const rows = (council: string, ward: string | null | undefined, constituency: string | null | undefined, stations: string[]) => {
+      const ul = h('ul', { class: 'plain people' });
+      const row = (label: string, value: string) => ul.append(h('li', {}, h('b', {}, `${label}:`), h('span', {}, value)));
+      row('Council', councilNames[council] ?? council);
+      if (ward) row('Ward', ward);
+      if (constituency) row('Constituency', constituency);
+      if (stations.length) row('Stations', stations.map(stationName).join(', '));
+      return ul;
+    };
+    const c = card('Your area', p.council_code ? 'Saved to your account' : 'Not saved to your account');
+    if (p.council_code) c.append(rows(p.council_code, p.ward, p.constituency, p.stations));
+    const same = local && p.council_code === local.code && (p.ward ?? '') === (local.ward ?? '') && p.stations.join() === local.stations.join();
+    if (local && !same) {
+      c.append(
+        h('p', {}, h('strong', {}, p.council_code ? 'This device has a different area. Replace the saved one with it?' : 'Save the area on this device to your account?')),
+        rows(local.code, local.ward, local.constituency, local.stations),
+        h('p', { class: 'source' }, 'Only what is listed here is saved. Your postcode and exact location stay on this device.'),
+        h('div', { class: 'btn-stack' }, action('Save this to my account', async () => {
+          await rpc('save_my_area', { p_council_code: local.code, p_ward: local.ward ?? '', p_constituency: local.constituency ?? '', p_stations: local.stations.slice(0, 2) });
+          await render();
+        }, false)),
+      );
+    } else if (!local) {
+      c.append(h('p', {}, p.council_code ? 'To see your stations, overflows and council on this device, set up My area here too. Your postcode stays on the device.' : 'Set up My area on this device first, then come back here to save it.'), h('div', { class: 'btn-stack' }, h('a', { class: 'btn secondary', href: '/my-area/' }, 'Set up My area')));
+    } else c.append(h('div', { class: 'btn-stack' }, h('a', { class: 'btn secondary', href: '/my-area/' }, 'Open My area')));
+    if (p.council_code) {
+      c.append(h('div', { class: 'btn-stack' }, action('Remove my area from my account', async () => {
+        await rpc('clear_my_area');
+        await render();
+      })));
+    }
+    return c;
+  }
+
+  function emailCard(d: MyData) {
+    const on = wantsNews(d);
+    return card(
+      'Email',
+      on ? 'You get emails about Rally in your area' : 'You do not get emails from Rally',
+      h('p', {}, `Signed in as ${d.person.email}. We always email sign-in codes when you ask for one.`),
+      h('div', { class: 'btn-stack' }, action(on ? 'Stop these emails' : 'Email me about Rally in my area', async () => {
+        await rpc('set_email_news', { p_in: !on, p_wording_version: NEWS_WORDING });
+        await render();
+      })),
+    );
+  }
+
+  function dataCard(d: MyData) {
+    const download = () => {
+      const blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
+      const a = h('a', { href: URL.createObjectURL(blob), download: 'my-rally-data.json' }) as HTMLAnchorElement;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+    const confirmBox = h('div', { hidden: '' },
+      h('p', {}, h('strong', {}, 'Delete your account and everything we hold about you? This cannot be undone.')),
+      h('div', { class: 'btn-stack' }, action('Yes, delete everything', async () => {
+        await rpc('delete_my_account');
+        await accounts().auth.signOut({ scope: 'local' });
+        location.replace('/join/');
+      }, false)),
+    );
+    return card(
+      'Your data',
+      'See, download or delete it',
+      h('p', {}, `Joined ${new Date(d.person.joined_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. The download holds every piece of information we have about you.`),
+      h('div', { class: 'btn-stack' },
+        action('Download my data', download),
+        action('Sign out', async () => {
+          await accounts().auth.signOut({ scope: 'local' });
+          location.replace('/');
+        }),
+        action('Delete my account', () => void (confirmBox.hidden = false)),
+      ),
+      confirmBox,
+    );
+  }
+
+  async function render() {
+    const d = await myData();
+    if (!d) {
+      status.textContent = 'Your account could not be found. Sign out and join again.';
+      return;
+    }
+    status.textContent = '';
+    grid.replaceChildren(branchCard(d), areaCard(d), emailCard(d), dataCard(d));
+    grid.hidden = false;
+  }
+
+  async function start() {
+    if (!accountsOn) return void (status.textContent = 'Accounts are not switched on yet.');
+    // Opening the link from the sign-in email lands here; give the sign-in a moment to complete.
+    for (let i = 0; i < 20 && !(await signedIn()); i++) {
+      if (!new URLSearchParams(location.search).has('code')) break;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    if (!(await signedIn())) return location.replace('/join/');
+    if (location.search) history.replaceState(null, '', location.pathname);
+    try {
+      const justJoined = await applyJoinChoices();
+      // Straight after joining, the next step is to say where you are.
+      if (justJoined && !(await myData())?.person.council_code) return location.replace('/my-area/?join=1');
+      await render();
+    } catch {
+      status.textContent = 'Your account could not be loaded. Reload the page to try again.';
+    }
+  }
+  start();
+</script>

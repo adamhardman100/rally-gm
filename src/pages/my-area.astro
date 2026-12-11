@@ -11,6 +11,7 @@ const { config, data } = buildHomeData(Date.now());
   description={`Your station, the sewage overflows near you and your council's record, on one page. Set up in seconds, saved on your device only.`}
 >
   <h1>My area</h1>
+  <p id="join-step" class="notice" hidden><strong>You're in. One more step:</strong> tell us where you are, so we can show what is happening near you and put you in the right branch.</p>
 
   <section id="setup" class="setup" hidden>
     <p>
@@ -30,6 +31,7 @@ const { config, data } = buildHomeData(Date.now());
       <select id="home-station"></select>
       <label for="other-station">A second station, such as work (optional)</label>
       <select id="other-station"></select>
+      <label class="tick" id="to-account-row" hidden><input id="to-account" type="checkbox" /> <span>Also save my council, ward, constituency and stations to my {config.site.name} account. My postcode stays on this device.</span></label>
       <button class="btn" type="submit">Save my area</button>
     </form>
     <p class="muted small">
@@ -58,6 +60,17 @@ const { config, data } = buildHomeData(Date.now());
   import { loadAreaData, overflowsNear, findMp } from '../lib/area-data.ts';
   import { loadSafety } from '../lib/safety.ts';
   import { hospitalBlock, housingBlock, schoolsBlock } from '../lib/local-blocks.ts';
+  import { accounts, signedIn } from '../lib/account.ts';
+
+  // Arriving straight from joining: the area is saved to the account too, unless they untick it.
+  const joining = new URLSearchParams(location.search).has('join');
+  const toAccount = document.getElementById('to-account') as HTMLInputElement;
+  signedIn().then((yes) => {
+    if (!yes) return;
+    document.getElementById('to-account-row')!.hidden = false;
+    toAccount.checked = joining;
+    document.getElementById('join-step')!.hidden = !joining;
+  });
   import type { StationInfo, BoroughInfo } from '../lib/area-data.ts';
   import type { HomeData } from '../components/HomeMap.astro';
 
@@ -127,10 +140,16 @@ const { config, data } = buildHomeData(Date.now());
     finish([homeSel.value, otherSel.value].filter((id, i, all) => id && all.indexOf(id) === i));
   });
 
-  function finish(stations: string[]) {
+  async function finish(stations: string[]) {
     if (!found) return;
     const area: SavedArea = { ...found, stations };
     if (!saveArea(area)) status.textContent = 'This browser would not save your area, so it will only last until you close the page.';
+    if (toAccount.checked && (await signedIn())) {
+      const { error } = await accounts().rpc('save_my_area', { p_council_code: area.code, p_ward: area.ward ?? '', p_constituency: area.constituency ?? '', p_stations: stations.slice(0, 2) });
+      if (error) status.textContent = 'Saved on this device, but it could not be saved to your account. Try again from your account page.';
+      else if (joining) return location.replace('/account/');
+    }
+    document.getElementById('join-step')!.hidden = true;
     show(area);
   }
 
@@ -339,7 +358,9 @@ const { config, data } = buildHomeData(Date.now());
     stationList = area.stations;
     councils = area.boroughs;
     const saved = loadArea();
-    if (saved) show(saved);
+    // Someone who has just joined confirms their area first, even if this device already has one.
+    if (joining) showSetup(saved);
+    else if (saved) show(saved);
     else showSetup(null);
   });
 </script>

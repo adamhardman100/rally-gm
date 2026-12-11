@@ -1,0 +1,34 @@
+---
+// Draft privacy notice for the test stage. It must be reviewed before any real person joins.
+import Layout from '../layouts/Layout.astro';
+import { loadConfig } from '../../pipeline/lib/io.ts';
+const { site } = loadConfig();
+---
+<Layout title="Privacy notice" description={`What ${site.name} holds about you, why, and how to see or delete it.`}>
+  <h1>Privacy notice</h1>
+  <p class="notice"><strong>Draft for testing.</strong> Accounts are being tested with made-up people only. This notice will be reviewed and completed before anyone real is asked to join.</p>
+
+  <h2>If you do not have an account</h2>
+  <p>We hold nothing about you. My area keeps your postcode and choices in your own browser. Postcodes are looked up with postcodes.io, and a rough location (to about 100 metres) is sent to Police.uk to find crime reported nearby.</p>
+
+  <h2>If you join</h2>
+  <p>We hold:</p>
+  <ul>
+    <li><strong>Your email address</strong>, to sign you in and, only if you ask, to email you about {site.name} in your area.</li>
+    <li><strong>Your area, if you choose to save it:</strong> council, ward, constituency and up to two stations. We use it to tell you which branch you are in. Your postcode and exact location are not saved.</li>
+    <li><strong>Your choices:</strong> that you read this notice, and each time you turn emails on or off.</li>
+  </ul>
+  <p>Your account page shows all of it. You can download it or delete your account there at any time, and deleting removes everything.</p>
+
+  <h2>Who can see it</h2>
+  <p>You, and the people who run {site.name}'s systems. It is never published, sold or shared, and it is never put in the site's public code or data.</p>
+
+  <h2>Where it is kept</h2>
+  <p>In a database hosted in London by Supabase, which also sends the sign-in emails.</p>
+
+  <h2>Still to be completed before launch</h2>
+  <ul>
+    <li>Who is legally responsible for your data, and how to contact them.</li>
+    <li>The legal basis for holding it, how long it is kept, and your right to complain to the Information Commissioner's Office.</li>
+  </ul>
+</Layout>
