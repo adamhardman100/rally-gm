@@ -3,14 +3,19 @@ import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import HomeMap from '../components/HomeMap.astro';
 import { yearName } from '../lib/streets.ts';
-import { buildHomeData, n, longDate, note } from '../lib/home-data.ts';
+import { buildHomeData, n, note } from '../lib/home-data.ts';
+import { buildHospitalFile, buildHousingFile } from '../lib/local.ts';
+import { longMonth } from '../lib/area-data.ts';
 
-const { config, data, overflows, liveNote, streets, cap, capSource, trains, trainSource } = buildHomeData(Date.now());
+const now = Date.now();
+const { config, data, overflows, liveNote, streets, trains, trainSource } = buildHomeData(now);
+const health = buildHospitalFile(now);
+const housing = buildHousingFile(now);
 ---
 <Layout
   map
-  title="How your trains, rivers and streets are doing"
-  description="A live map of sewage spills, train cancellations, fly-tipping and bills across England, built from open data, with what you can do about each."
+  title="What is happening where you live"
+  description="A live map of sewage spills, train cancellations, hospitals, schools, crime and fly-tipping across England, built from open data, with what you can do about each."
 >
   <div class="home">
     <div class="panel">
@@ -45,6 +50,8 @@ const { config, data, overflows, liveNote, streets, cap, capSource, trains, trai
         <section id="area-result" class="area-result" aria-live="polite" hidden></section>
 
         <div id="welcome">
+          <div id="glance" hidden></div>
+          <div id="intro">
           <h1>Welcome to {config.site.name}</h1>
           <p class="branch-line">First branch: {config.site.branch}</p>
           <p>
@@ -52,6 +59,8 @@ const { config, data, overflows, liveNote, streets, cap, capSource, trains, trai
             the evidence in one place, next to what you can do about it.
           </p>
           <p>Search your postcode, or tap a pin, a station or a council area.</p>
+          </div>
+          <h2 id="england-title" class="england-title" hidden>Across England</h2>
 
           <section class="theme">
             <h2>Rivers</h2>
@@ -106,27 +115,50 @@ const { config, data, overflows, liveNote, streets, cap, capSource, trains, trai
           </section>
 
           <section class="theme">
-            <h2>Bills</h2>
-            {cap ? (
+            <h2>Health</h2>
+            {health.ae || health.waits ? (
               <>
-                {cap.headline && cap.next ? (
+                {health.ae && (
                   <p>
-                    <span class="big">{cap.headline.direction === 'up' ? '+' : '−'}{cap.headline.changePct}%</span>
-                    on the energy price cap from {longDate(cap.next.start)}: £{n(cap.headline.typicalAnnualBill)} a year for a
-                    typical household.
-                  </p>
-                ) : (
-                  <p>
-                    <span class="big">{cap.current.electricity.unitRate.toFixed(1)}p</span>
-                    is the most you can be charged for a unit of electricity in the North West until {longDate(cap.current.end)}.
+                    <span class="big">{health.ae.england[1].toFixed(0)}%</span>
+                    of people at A&amp;E in England were seen within 4 hours in {longMonth(health.ae.month)}. The target is 95%.
                   </p>
                 )}
-                <p class="source">{note(capSource)}</p>
+                {health.waits && (
+                  <p>
+                    {n(health.waits.england[0])} waits for planned treatment, {health.waits.england[1].toFixed(0)}% of them 18 weeks or
+                    less. The target is 92%.
+                  </p>
+                )}
+                <p class="source">Source: NHS England.</p>
               </>
             ) : (
-              <p class="unavailable">Price cap figures unavailable.</p>
+              <p class="unavailable">Hospital figures unavailable.</p>
             )}
-            <a class="btn secondary" href="/bills/">What you can do</a>
+          </section>
+
+          <section class="theme">
+            <h2>Housing</h2>
+            {housing.rents || housing.prices ? (
+              <>
+                {housing.rents && (
+                  <p>
+                    <span class="big">£{n(housing.rents.england[0])}</span>
+                    is the average private rent a month in England
+                    {housing.rents.england[1] ? `, ${housing.rents.england[1] > 0 ? 'up' : 'down'} ${Math.abs(housing.rents.england[1]).toFixed(1)}% in a year` : ''}.
+                  </p>
+                )}
+                {housing.prices && <p>The average house price is £{n(housing.prices.england[0])}.</p>}
+                <p class="source">Sources: Office for National Statistics, HM Land Registry.</p>
+              </>
+            ) : (
+              <p class="unavailable">Rent and house price figures unavailable.</p>
+            )}
+          </section>
+
+          <section class="theme">
+            <h2>Safety and schools</h2>
+            <p>Search your postcode to see crime reported within a mile and the latest Ofsted result for every state school near you.</p>
           </section>
 
           <section class="theme">
@@ -148,3 +180,22 @@ const { config, data, overflows, liveNote, streets, cap, capSource, trains, trai
     <HomeMap data={data} />
   </div>
 </Layout>
+
+<script>
+  // Someone who has saved their area sees it at a glance first, with England below.
+  import { loadArea } from '../lib/dom.ts';
+  import { showGlance } from '../lib/glance.ts';
+  import type { HomeData } from '../components/HomeMap.astro';
+
+  const area = loadArea();
+  if (area) {
+    const data: HomeData = JSON.parse(document.getElementById('home-data')!.textContent!);
+    const box = document.getElementById('glance')!;
+    showGlance(box, area, { trains: data.trains, overflowTiles: data.overflows?.tiles ?? null, forcesWithoutCrimeData: data.forcesWithoutCrimeData }).then((shown) => {
+      if (!shown) return;
+      box.hidden = false;
+      document.getElementById('intro')!.hidden = true;
+      document.getElementById('england-title')!.hidden = false;
+    });
+  }
+</script>

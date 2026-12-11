@@ -208,6 +208,16 @@ summary { cursor: pointer; color: var(--link); font-size: 0.875rem; }
 .theme .source { margin: 0.25rem 0 0.5rem; color: var(--ink-2); }
 .panel-foot { margin-top: 1.25rem; }
 
+/* Home: the saved area at a glance. One line per subject; the whole line is a link. */
+.glance { border-top: 1px solid var(--line); margin-bottom: 0.875rem; }
+.glance-row { display: grid; grid-template-columns: 5.25rem 1fr; column-gap: 0.75rem; align-items: baseline; padding: 0.625rem 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.glance-row:hover { background: var(--plane); }
+.glance-row .subject { grid-row: span 2; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.75rem; color: var(--ink-2); }
+.glance-row b { font-family: var(--display); font-size: 1.75rem; line-height: 1; color: var(--brand); }
+.glance-row b.name { font-size: 1.25rem; }
+.glance-row .text, .panel a.glance-row .text { font-size: 0.875rem; color: var(--ink); }
+.england-title { margin-top: 1.5rem; }
+
 /* My area */
 .my-area-link { margin-top: 0.75rem; }
 .mine-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin-bottom: 0.5rem; }
