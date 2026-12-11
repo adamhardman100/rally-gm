@@ -37,13 +37,16 @@ const riverTotals = {
 };
 // Overflow rows for the map, each tagged with the river it belongs to.
 const overflowRiver: number[] = [];
+const overflowIds: string[] = [];
 const overflows = rivers.flatMap((r, i) => {
   const rows = r.live ? markerRows(r.live.markers) : [];
   rows.forEach(() => overflowRiver.push(i));
+  if (r.live) overflowIds.push(...r.live.markers.map((m) => m.id));
   return rows;
 });
 const data: HomeData = {
   stations: (trains?.stations ?? []).map((s) => ({
+    id: s.id,
     name: s.name,
     lat: s.lat,
     lon: s.lon,
@@ -55,6 +58,7 @@ const data: HomeData = {
   })),
   trains: trains ? { periodName: trains.periodName, note: note(trainSource), delayRepayUrl: config.trains.delayRepayUrl } : null,
   overflows,
+  overflowIds,
   overflowRiver,
   riverLines: config.catchments.map((c) => `/geo/${c.id}-rivers.json`),
   rivers: config.catchments.map((c) => ({ name: c.name, href: `/rivers/${c.id}/`, company: c.company, companyContact: c.companyContactUrl })),

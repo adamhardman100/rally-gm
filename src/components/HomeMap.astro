@@ -17,6 +17,7 @@ export interface BoroughInfo {
   fixMyStreet: string;
 }
 export interface StationInfo {
+  id: string;
   name: string;
   lat: number;
   lon: number;
@@ -31,6 +32,7 @@ export interface HomeData {
   trains: { periodName: string; note: string; delayRepayUrl: string } | null;
   overflows: MarkerRow[];
   riverLines: string[]; // URLs of river line files
+  overflowIds: string[]; // for each overflow, its id, used in shareable links
   overflowRiver: number[]; // for each overflow, its index in `rivers`
   rivers: { name: string; href: string; company: string; companyContact: string }[];
   liveNote: string; // source and freshness of the live spill data
@@ -72,6 +74,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     ) : (
       <li data-theme="rivers">Live spill data unavailable</li>
     )}
+    {data.overflows.length > 0 && <li data-theme="rivers"><span class="dot cluster-key"></span> A number is a group: zoom in</li>}
     {data.stations.length > 0 && <li data-theme="trains"><span class="dot station"></span> Railway station ({data.stations.length})</li>}
   </ul>
 </div>
@@ -79,15 +82,17 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
 
 <script>
   import L from 'leaflet';
+  import { MarkerClusterGroup } from 'leaflet.markercluster';
   import {
     TILES, PINNED, DRAW_ORDER, DOT_STYLE, RIVER_STYLE, BOROUGH_STYLE, BOROUGH_HOVER, BOROUGH_SELECTED,
     STATE_LABEL, MAP_INK, pinSvg, stationSvg,
   } from '../lib/map-style.ts';
   import type { HomeData, BoroughInfo, StationInfo } from './HomeMap.astro';
-  import type { MarkerRow } from '../lib/rivers.ts';
+  import type { MarkerRow, MarkerState } from '../lib/rivers.ts';
 
   const data: HomeData = JSON.parse(document.getElementById('home-data')!.textContent!);
   const NEARBY_KM = 2;
+  const UNCLUSTER_ZOOM = 13; // from this zoom in, every overflow is shown on its own
   const n = (v: number) => v.toLocaleString('en-GB');
   const isPhone = () => matchMedia('(max-width: 800px)').matches;
 
@@ -99,14 +104,39 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
   const riverLines = L.layerGroup().addTo(map);
   const boroughs = L.layerGroup().addTo(map);
   const stations = L.layerGroup().addTo(map);
-  const overflows = L.layerGroup().addTo(map);
+  // Nearby overflows merge into one numbered bubble until you zoom in. The bubble takes the
+  // colour of the worst overflow inside it.
+  const stateOf = (m: L.Layer) => (m.options as { state?: MarkerState }).state ?? 'quiet';
+  const overflows = new MarkerClusterGroup<L.Marker>({
+    maxClusterRadius: 46,
+    disableClusteringAtZoom: UNCLUSTER_ZOOM,
+    showCoverageOnHover: false,
+    spiderfyOnMaxZoom: false,
+    chunkedLoading: true,
+    iconCreateFunction(cluster) {
+      const kids = cluster.getAllChildMarkers();
+      const count = (s: MarkerState) => kids.filter((k) => stateOf(k) === s).length;
+      const [now, recent] = [count('spilling'), count('recent')];
+      const worst = now ? 'spilling' : recent ? 'recent' : 'quiet';
+      const size = kids.length >= 100 ? 46 : kids.length >= 20 ? 40 : 34;
+      return L.divIcon({ className: `cluster ${worst}`, html: `<span>${kids.length}</span>`, iconSize: [size, size] });
+    },
+    clusterLabel(cluster) {
+      const kids = cluster.getAllChildMarkers();
+      const count = (s: MarkerState) => kids.filter((k) => stateOf(k) === s).length;
+      return `${kids.length} overflows: ${count('spilling')} spilling now, ${count('recent')} spilled in the last 7 days. Zoom in to see them.`;
+    },
+  }).addTo(map);
   const stationLayers = new Map<StationInfo, L.Marker>();
   const pin = L.layerGroup().addTo(map);
   const boroughLayers = new Map<string, L.Path>(); // ONS code -> outline
   const overflowLayers = new Map<MarkerRow, L.Layer>();
   let selectedBorough: string | null = null;
-  let selectedPin: HTMLElement | null = null;
+  let selectedMarker: L.Marker | null = null;
+  const markSelected = () => selectedMarker?.getElement()?.classList.add('is-selected');
+  map.on('zoomend moveend', markSelected); // clustering redraws pins, so re-apply the highlight
 
+  const idOf = new Map(data.overflows.map((row, i) => [row, data.overflowIds[i]]));
   const riverOf = new Map(data.overflows.map((row, i) => [row, data.rivers[data.overflowRiver[i]]]));
   const sorted = [...data.overflows].sort((a, b) => DRAW_ORDER.indexOf(a[2]) - DRAW_ORDER.indexOf(b[2]));
   for (const row of sorted) {
@@ -116,8 +146,9 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
           icon: L.divIcon({ className: 'pin', html: pinSvg(state), iconSize: [22, 30], iconAnchor: [11, 30] }),
           title: row[3],
           zIndexOffset: state === 'spilling' ? 500 : 0,
-        })
-      : L.circleMarker([row[0], row[1]], DOT_STYLE[state as 'quiet' | 'offline']);
+          state,
+        } as L.MarkerOptions)
+      : L.circleMarker([row[0], row[1]], { ...DOT_STYLE[state as 'quiet' | 'offline'], state } as L.CircleMarkerOptions);
     layer.on('click', () => showOverflow(row)).addTo(overflows);
     overflowLayers.set(row, layer);
   }
@@ -152,6 +183,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     }).addTo(boroughs);
     map.fitBounds(layer.getBounds(), { padding: [12, 12] });
     dotsToFront();
+    openFromLink();
   });
   const dotsToFront = () => overflows.eachLayer((m) => m instanceof L.CircleMarker && m.bringToFront());
 
@@ -194,9 +226,36 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
   const chip = (label: string, solid = false) => h('span', { class: solid ? 'chip solid' : 'chip' }, label);
   const figure = (value: string, label: string) => h('div', { class: 'figure' }, h('b', {}, value), h('span', {}, label));
 
-  function open(...content: Node[]) {
+  /** Puts the selection in the address bar, so the page can be shared or reloaded as it is. */
+  function setLink(link: string | null) {
+    const url = link ? `#${link}` : location.pathname + location.search;
+    if (location.hash.slice(1) !== (link ?? '')) history.replaceState(null, '', url);
+  }
+
+  function shareButton(title: string) {
+    const b = h('button', { type: 'button', class: 'btn secondary' }, 'Share this');
+    b.addEventListener('click', async () => {
+      const url = location.href;
+      try {
+        if (navigator.share && isPhone()) await navigator.share({ title, url });
+        else {
+          await navigator.clipboard.writeText(url);
+          b.textContent = 'Link copied';
+          setTimeout(() => (b.textContent = 'Share this'), 2500);
+        }
+      } catch {
+        /* the user closed the share sheet, or copying is blocked: the link is still in the address bar */
+      }
+    });
+    return b;
+  }
+
+  /** Shows details in the panel. `link` is the shareable address for this selection, or null for none. */
+  function open(link: string | null, title: string, ...content: Node[]) {
     const back = h('button', { type: 'button', class: 'back' }, '← Back to overview');
     back.addEventListener('click', clearSelection);
+    setLink(link);
+    if (link) (content.findLast((c) => c instanceof HTMLElement && c.classList.contains('btn-stack')) as HTMLElement | undefined)?.append(shareButton(title));
     result.replaceChildren(back, ...content);
     result.hidden = false;
     welcome.hidden = true;
@@ -215,13 +274,14 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
   function deselect() {
     if (selectedBorough) boroughLayers.get(selectedBorough)?.setStyle(BOROUGH_STYLE);
     selectedBorough = null;
-    selectedPin?.classList.remove('is-selected');
-    selectedPin = null;
+    selectedMarker?.getElement()?.classList.remove('is-selected');
+    selectedMarker = null;
     pin.clearLayers();
   }
 
   function clearSelection() {
     deselect();
+    setLink(null);
     result.hidden = true;
     result.replaceChildren();
     welcome.hidden = false;
@@ -300,7 +360,8 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     if (data.billsLine) {
       content.push(h('h3', {}, 'Bills'), h('p', {}, data.billsLine), h('div', { class: 'btn-stack' }, button('What you can do', '/bills/', true)));
     }
-    open(...content);
+    open(at ? null : `borough/${b.id}`, b.name, ...content);
+    if (!map.hasLayer(boroughs)) setFilter('all');
 
     if (at) {
       L.circleMarker([at.lat, at.lon], { radius: 8, color: MAP_INK, weight: 3, fillColor: '#ffffff', fillOpacity: 1, interactive: false }).addTo(pin);
@@ -325,8 +386,8 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
 
   function showStation(s: StationInfo) {
     deselect();
-    selectedPin = stationLayers.get(s)?.getElement() ?? null;
-    selectedPin?.classList.add('is-selected');
+    selectedMarker = stationLayers.get(s) ?? null;
+    markSelected();
     const content: Node[] = [h('h2', {}, s.name), h('div', { class: 'chips' }, chip('Railway station', true), chip(s.borough))];
     if (!data.trains) content.push(h('p', { class: 'unavailable' }, 'Train performance figures unavailable.'));
     else {
@@ -345,7 +406,8 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
         h('div', { class: 'btn-stack' }, button('Claim Delay Repay', data.trains.delayRepayUrl), button('Compare every station', '/trains/', true)),
       );
     }
-    open(...content);
+    open(`station/${s.id}`, `${s.name} station`, ...content);
+    if (!map.hasLayer(stations)) setFilter('all');
     if (isPhone()) {
       const p = map.project([s.lat, s.lon]);
       p.y += sheetPad() / 2;
@@ -358,10 +420,9 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     const river = riverOf.get(row);
     deselect();
     const layer = overflowLayers.get(row);
-    if (layer instanceof L.Marker) {
-      selectedPin = layer.getElement() ?? null;
-      selectedPin?.classList.add('is-selected');
-    } else {
+    if (!map.hasLayer(overflows)) setFilter('all');
+    if (layer instanceof L.Marker) selectedMarker = layer;
+    else {
       L.circleMarker([lat, lon], { radius: 10, color: MAP_INK, weight: 3, fill: false, interactive: false }).addTo(pin);
     }
     const content: Node[] = [
@@ -375,13 +436,35 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
       actions.append(button(`Complain to ${river.company}`, river.companyContact, true), button(`${river.name}: the full picture`, river.href, true));
     }
     content.push(actions);
-    open(...content);
+    open(`overflow/${idOf.get(row)}`, name, ...content);
+    // If the overflow is inside a bubble, jump in to where bubbles split apart.
+    const hidden = overflows.getVisibleParent(layer as L.Marker) !== layer;
+    if (hidden) map.setView([lat, lon], Math.max(map.getZoom(), UNCLUSTER_ZOOM + 1), { animate: false });
+    markSelected();
     if (isPhone()) {
       const p = map.project([lat, lon]);
       p.y += sheetPad() / 2;
-      map.panTo(map.unproject(p));
+      map.panTo(map.unproject(p), { animate: !hidden });
     } else if (!map.getBounds().pad(-0.1).contains([lat, lon])) map.panTo([lat, lon]);
   }
+
+  // ---- Shareable links ------------------------------------------------------
+  // /#overflow/<id>, /#station/<id> and /#borough/<id> open straight to that selection.
+  function openFromLink() {
+    const [kind, id] = decodeURIComponent(location.hash.slice(1)).split('/');
+    if (!kind || !id) return;
+    if (kind === 'overflow') {
+      const i = data.overflowIds.indexOf(id);
+      if (i >= 0) showOverflow(data.overflows[i]);
+    } else if (kind === 'station') {
+      const s = data.stations.find((x) => x.id === id);
+      if (s) showStation(s);
+    } else if (kind === 'borough') {
+      const code = Object.keys(data.boroughs).find((c) => data.boroughs[c].id === id);
+      if (code) showArea(code, null);
+    }
+  }
+  addEventListener('hashchange', openFromLink);
 
   // ---- Postcode search ------------------------------------------------------
   // The postcode goes to postcodes.io to be turned into a location. We don't store it.
