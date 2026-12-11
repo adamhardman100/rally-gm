@@ -213,6 +213,8 @@ summary { cursor: pointer; color: var(--link); font-size: 0.875rem; }
 .mine-grid .figure span { font-size: 0.875rem; color: var(--ink-2); }
 .mine-grid ul.plain { list-style: none; padding: 0; margin: 0.5rem 0; font-size: 0.9375rem; }
 .mine-grid ul.plain li { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.3125rem 0; border-bottom: 1px solid var(--line); }
+.nearby.tally li small, .mine-grid ul.plain li small { color: var(--ink-2); }
+.nearby.tally li .dot { flex: none; margin-top: 0.35rem; }
 .nearby.tally li { display: flex; gap: 0.5rem; padding: 0.25rem 0; }
 .nearby.tally b { flex: none; min-width: 2.5rem; }
 .mine-grid ul.plain .dot { align-self: center; }

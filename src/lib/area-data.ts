@@ -117,6 +117,96 @@ export async function findOverflow(id: string): Promise<OverflowRow | null> {
   return (await loadOverflowTile(tile)).find((row) => row[0] === id) ?? null;
 }
 
+// ---- Hospitals, schools and housing --------------------------------------------
+import type { AeFigures, WaitFigures } from '../../pipeline/import-hospitals.ts';
+import type { SchoolRow } from '../../pipeline/import-schools.ts';
+import type { Cost } from '../../pipeline/import-housing.ts';
+export type { AeFigures, WaitFigures, SchoolRow, Cost };
+
+export type TrustRow = [code: string, name: string, lat: number, lon: number, ae: AeFigures | null, waits: WaitFigures | null];
+export interface HospitalFile {
+  ae: { month: string; england: AeFigures } | null;
+  waits: { month: string; england: WaitFigures } | null;
+  trusts: TrustRow[];
+}
+export interface HousingFile {
+  rents: { month: string; england: Cost; councils: Record<string, Cost> } | null;
+  prices: { month: string; england: Cost; councils: Record<string, Cost> } | null;
+}
+export interface SchoolIndex {
+  asAt: string;
+  tiles: string[];
+}
+
+const kmApart = (lat1: number, lon1: number, lat2: number, lon2: number) => {
+  const rad = Math.PI / 180;
+  const x = (lon2 - lon1) * rad * Math.cos(((lat1 + lat2) / 2) * rad);
+  const y = (lat2 - lat1) * rad;
+  return Math.sqrt(x * x + y * y) * 6371;
+};
+
+let hospitals: Promise<HospitalFile | null> | undefined;
+export const loadHospitals = () => (hospitals ??= getJson<HospitalFile>('/data/hospitals.json'));
+/** The hospital trusts with an A&E nearest to a point, nearest first. */
+export async function trustsNear(lat: number, lon: number, count: number) {
+  const file = await loadHospitals();
+  if (!file) return null;
+  const near = file.trusts.map((row) => ({ row, km: kmApart(lat, lon, row[2], row[3]) })).sort((a, b) => a.km - b.km).slice(0, count);
+  return { file, near };
+}
+
+let housing: Promise<HousingFile | null> | undefined;
+export const loadHousing = () => (housing ??= getJson<HousingFile>('/data/housing.json'));
+
+let schoolIndex: Promise<SchoolIndex | null> | undefined;
+const schoolTiles = new Map<string, Promise<SchoolRow[]>>();
+/** State schools within `km` of a point, nearest first, or null if the data is unavailable. */
+export async function schoolsNear(lat: number, lon: number, km: number) {
+  const index = await (schoolIndex ??= getJson<SchoolIndex>('/data/school-index.json'));
+  if (!index) return null;
+  const dLat = km / 111;
+  const dLon = km / (111 * Math.cos((lat * Math.PI) / 180));
+  const keys = tilesIn(lat - dLat, lon - dLon, lat + dLat, lon + dLon, new Set(index.tiles));
+  const rows = await Promise.all(
+    keys.map((k) => {
+      if (!schoolTiles.has(k)) schoolTiles.set(k, getJson<SchoolRow[]>(`/data/schools/${k}.json`).then((r) => r ?? []));
+      return schoolTiles.get(k)!;
+    }),
+  );
+  const schools = rows.flat().map((row) => ({ row, km: kmApart(lat, lon, row[3], row[4]) })).filter((x) => x.km <= km).sort((a, b) => a.km - b.km);
+  return { asAt: index.asAt, schools };
+}
+
+const OLD_GRADES = ['', 'Outstanding', 'Good', 'Requires improvement', 'Inadequate'];
+const CARD_WORDS = ['exceptional', 'strong', 'expected standard', 'needs attention', 'urgent improvement'];
+const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** "2026-03" -> "Mar 2026" */
+export const shortMonth = (month: string) => (month ? `${SHORT_MONTHS[+month.slice(5, 7) - 1]} ${month.slice(0, 4)}` : '');
+/** "2026-03" -> "March 2026" */
+export const longMonth = (month: string) =>
+  month ? new Date(`${month}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+
+/** A school's latest Ofsted result in plain words, and whether it is a cause for concern. */
+export function schoolResult(row: SchoolRow): { text: string; level: 'good' | 'mixed' | 'poor' | 'none' } {
+  const [, , , , , kind, value, month, concern] = row;
+  const when = month ? `, ${shortMonth(month)}` : '';
+  if (kind === 'c') {
+    const counts = value.split('|').map(Number);
+    const parts = CARD_WORDS.map((w, i) => (counts[i] ? `${counts[i]} ${w}` : '')).filter(Boolean);
+    const safe = counts[5] ? '' : '; safeguarding not met';
+    const level = concern || !counts[5] || counts[4] ? 'poor' : counts[3] ? 'mixed' : 'good';
+    return { text: `${concern ? concern + ': ' : ''}${parts.join(', ')}${safe}${when}`, level };
+  }
+  if (kind === 'o' || kind === 'q') {
+    const grade = OLD_GRADES[+value];
+    const level = +value <= 2 ? 'good' : +value === 3 ? 'mixed' : 'poor';
+    return { text: `${concern ? concern + ': ' : ''}${kind === 'q' ? 'Quality of education: ' : ''}${grade}${when}`, level };
+  }
+  if (kind === 'u') return { text: `${value.replace(/^School remains /, 'Remains ')}${when}`, level: /concerns|not as strong/i.test(value) ? 'mixed' : 'good' };
+  return { text: 'No inspection on record', level: 'none' };
+}
+export const PHASES: Record<string, string> = { P: 'Primary', S: 'Secondary', X: 'Special', N: 'Nursery', A: 'Alternative provision' };
+
 // ---- MPs ----------------------------------------------------------------------
 /** Makes two spellings of a place name compare equal: "Weston-super-Mare" and "Weston-Super-Mare". */
 export const placeKey = (name: string) => name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '');

@@ -35,6 +35,9 @@ To refresh the data yourself:
 | --- | --- | --- |
 | `npm run fetch:overflows` | Snapshots which storm overflows are spilling and updates the spill history | Hourly |
 | `npm run fetch:overflows-all` | Snapshots every English water company's storm overflows for the map | Hourly |
+| `npm run import:hospitals` | A&E and waiting list figures for each hospital trust | Weekly check, monthly data |
+| `npm run import:schools` | Latest Ofsted result and location for each state school | Weekly check, monthly data |
+| `npm run import:housing` | Average rent and house price for each council | Weekly check, monthly data |
 | `npm run import:mps` | Lists every MP with their party and constituency | Weekly |
 | `npm run import:overflow-names` | Reads each overflow's name from the Environment Agency's annual return | Yearly |
 | `npm run fetch:rainfall` | Daily rainfall across the catchment's gauges | Daily |

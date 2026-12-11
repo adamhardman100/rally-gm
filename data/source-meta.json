@@ -158,5 +158,30 @@
   "lastAttempt": "2026-12-11T22:09:55.239Z",
   "lastSuccess": "2026-12-11T22:09:55.239Z",
   "error": null
+ },
+ "nhs-ae/all": {
+  "lastAttempt": "2026-12-11T22:34:30.751Z",
+  "lastSuccess": "2026-12-11T22:34:30.751Z",
+  "error": null
+ },
+ "nhs-rtt/all": {
+  "lastAttempt": "2026-12-11T22:34:33.916Z",
+  "lastSuccess": "2026-12-11T22:34:33.916Z",
+  "error": null
+ },
+ "ons-rents/all": {
+  "lastAttempt": "2026-12-11T22:35:34.975Z",
+  "lastSuccess": "2026-12-11T22:35:34.975Z",
+  "error": null
+ },
+ "land-registry-hpi/all": {
+  "lastAttempt": "2026-12-11T22:35:37.021Z",
+  "lastSuccess": "2026-12-11T22:35:37.021Z",
+  "error": null
+ },
+ "ofsted-schools/all": {
+  "lastAttempt": "2026-12-11T22:37:38.293Z",
+  "lastSuccess": "2026-12-11T22:37:38.293Z",
+  "error": null
  }
 }

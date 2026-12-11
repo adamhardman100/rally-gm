@@ -21,6 +21,9 @@
     "import:flytipping": "node pipeline/import-flytipping.ts",
     "import:trains": "node pipeline/import-trains.ts",
     "import:mps": "node pipeline/import-mps.ts",
+    "import:hospitals": "node pipeline/import-hospitals.ts",
+    "import:schools": "node pipeline/import-schools.ts",
+    "import:housing": "node pipeline/import-housing.ts",
     "import:pricecap": "node pipeline/import-pricecap.ts"
   },
   "dependencies": {

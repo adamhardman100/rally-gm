@@ -71,6 +71,7 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
   import type { BoroughInfo, StationInfo, OverflowRow } from '../lib/area-data.ts';
   import type { HomeData } from './HomeMap.astro';
   import { loadSafety } from '../lib/safety.ts';
+  import { hospitalBlock, housingBlock, schoolsBlock } from '../lib/local-blocks.ts';
 
   const data: HomeData = JSON.parse(document.getElementById('home-data')!.textContent!);
   const NEARBY_KM = 2;
@@ -438,7 +439,10 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
       }
       content.push(nearbyBlock(at.lat, at.lon));
       content.push(safetyBlock(at.lat, at.lon));
+      content.push(h('h3', {}, 'Nearest hospital trust'), hospitalBlock(at.lat, at.lon));
+      content.push(h('h3', {}, 'Schools near here'), schoolsBlock(at.lat, at.lon, 'nearby tally', 4));
     }
+    content.push(h('h3', {}, `Renting and buying in ${b.name}`), housingBlock(code, b.name));
     if (data.billsLine) {
       content.push(h('h3', {}, 'Bills'), h('p', {}, data.billsLine), h('div', { class: 'btn-stack' }, button('What you can do', '/bills/', true)));
     }

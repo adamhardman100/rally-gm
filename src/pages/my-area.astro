@@ -15,7 +15,7 @@ const { config, data } = buildHomeData(Date.now());
   <section id="setup" class="setup" hidden>
     <p>
       Enter your postcode once to get your own page: your station, the sewage overflows and crime reported near you,
-      your council's record and who represents you. It is saved on this device only. {config.site.name} never receives it.
+      your hospital, schools and housing costs, your council's record and who represents you. It is saved on this device only. {config.site.name} never receives it.
     </p>
     <form id="find-form" novalidate>
       <label for="mine-postcode">Your postcode</label>
@@ -57,6 +57,7 @@ const { config, data } = buildHomeData(Date.now());
   import type { SavedArea } from '../lib/dom.ts';
   import { loadAreaData, overflowsNear, findMp } from '../lib/area-data.ts';
   import { loadSafety } from '../lib/safety.ts';
+  import { hospitalBlock, housingBlock, schoolsBlock } from '../lib/local-blocks.ts';
   import type { StationInfo, BoroughInfo } from '../lib/area-data.ts';
   import type { HomeData } from '../components/HomeMap.astro';
 
@@ -308,7 +309,15 @@ const { config, data } = buildHomeData(Date.now());
         if (s) cards.push(trainCard(s, i === 0 ? 'Your home station' : 'Your second station'));
       });
     } else cards.push(card('Trains', 'Your station', h('p', { class: 'unavailable' }, 'Train performance figures unavailable.')));
-    cards.push(riverCard(area), safetyCard(area), streetCard(area), peopleCard(area));
+    cards.push(
+      riverCard(area),
+      safetyCard(area),
+      card('Health', 'Your nearest hospital trust', hospitalBlock(area.lat, area.lon)),
+      card('Schools', 'Schools near you', schoolsBlock(area.lat, area.lon, 'plain', 6)),
+      card('Housing', `Renting and buying in ${councils[area.code].name}`, housingBlock(area.code, councils[area.code].name)),
+      streetCard(area),
+      peopleCard(area),
+    );
     if (data.billsLine) cards.push(card('Bills', 'Energy price cap', h('p', {}, data.billsLine), h('div', { class: 'btn-stack' }, button('What you can do', '/bills/', true))));
     $('mine-grid').replaceChildren(...cards);
   }
