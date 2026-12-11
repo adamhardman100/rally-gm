@@ -22,7 +22,7 @@ const AE_TARGET = 95;
 const WAIT_TARGET = 92;
 
 /** A&E and waiting list figures for the nearest hospital trust with an A&E. */
-export function hospitalBlock(lat: number, lon: number): HTMLElement {
+export function hospitalBlock(lat: number, lon: number, own = false): HTMLElement {
   return filled(async () => {
     const found = await trustsNear(lat, lon, 2);
     if (!found || (!found.file.ae && !found.file.waits) || found.near.length === 0) return [unavailable('Hospital figures unavailable.')];
@@ -32,7 +32,8 @@ export function hospitalBlock(lat: number, lon: number): HTMLElement {
     const figures = h('div', { class: 'figures' });
     if (ae) figures.append(figure(`${ae[1].toFixed(1)}%`, `seen within 4 hours in A&E. Target: ${AE_TARGET}%`));
     if (waits) figures.append(figure(`${waits[1].toFixed(1)}%`, `on the waiting list 18 weeks or less. Target: ${WAIT_TARGET}%`));
-    const out: Node[] = [h('p', {}, h('strong', {}, name), ` · ${first.km.toFixed(0)} km away`), figures];
+    // `own` is for a trust's own panel, which already shows its name.
+    const out: Node[] = own ? [figures] : [h('p', {}, h('strong', {}, name), ` · ${first.km.toFixed(0)} km away`), figures];
     const england: string[] = [];
     if (file.ae) england.push(`${file.ae.england[1].toFixed(1)}% in A&E`);
     if (file.waits) england.push(`${file.waits.england[1].toFixed(1)}% on waiting lists`);
@@ -42,7 +43,7 @@ export function hospitalBlock(lat: number, lon: number): HTMLElement {
     if (ae && ae[2] > 0) detail.push(`${n(ae[2])} people waited 12 hours or more in A&E for a bed.`);
     if (detail.length) out.push(h('p', {}, detail.join(' ')));
     const other = (row: TrustRow) => [row[4] ? `${row[4][1].toFixed(1)}% in A&E` : '', row[5] ? `${row[5][1].toFixed(1)}% on waiting lists` : ''].filter(Boolean).join(', ');
-    if (second && second.km < 40) out.push(h('p', {}, `Next nearest: ${second.row[1]} (${second.km.toFixed(0)} km): ${other(second.row)}.`));
+    if (!own && second && second.km < 40) out.push(h('p', {}, `Next nearest: ${second.row[1]} (${second.km.toFixed(0)} km): ${other(second.row)}.`));
     const months = [file.ae ? `A&E: ${longMonth(file.ae.month)}` : '', file.waits ? `waiting lists: ${longMonth(file.waits.month)}` : ''].filter(Boolean).join('; ');
     out.push(source(`Whole-trust figures; a trust can run several hospitals. ${months}. Source: NHS England.`));
     return out;

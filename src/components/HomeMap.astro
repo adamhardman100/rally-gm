@@ -40,6 +40,14 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3h4l1.2 5H8.8L10 3zM8.3 10h7.400l1.2 5H7.1l1.2-5zM4 17h16a1 1 0 0 1 1 1v2H3v-2a1 1 0 0 1 1-1z"/></svg>
       Streets
     </button>
+    <button type="button" data-filter="health" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.500 3h5v6.500H21v5h-6.500V21h-5v-6.500H3v-5h6.500z"/></svg>
+      Health
+    </button>
+    <button type="button" data-filter="schools" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.900V17h2V9L12 3zM5 13.200V17c0 1.700 3.100 3 7 3s7-1.300 7-3v-3.800l-7 3.800-7-3.800z"/></svg>
+      Schools
+    </button>
   </div>
   <div id="home-map" aria-label="Map of England"></div>
   <ul class="legend map-legend">
@@ -54,6 +62,13 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
       <li data-theme="rivers">Live spill data unavailable</li>
     )}
     {data.overflows && <li data-theme="rivers"><span class="dot cluster-key"></span> A number is a group: zoom in</li>}
+    <li data-theme="health"><span class="dot hospital good"></span> Hospital trust: 75% or more seen in A&E in 4 hours</li>
+    <li data-theme="health"><span class="dot hospital mixed"></span> 65% to 75%</li>
+    <li data-theme="health"><span class="dot hospital poor"></span> Under 65%</li>
+    <li data-theme="schools" hidden><span class="dot school good"></span> School: latest Ofsted result good or better</li>
+    <li data-theme="schools" hidden><span class="dot school mixed"></span> Some areas need attention</li>
+    <li data-theme="schools" hidden><span class="dot school poor"></span> Serious concerns</li>
+    <li data-theme="schools" hidden><span class="dot school none"></span> No inspection on record</li>
     {data.trains && <li data-theme="trains"><span class="dot station"></span> Railway station<span id="station-count"></span></li>}
   </ul>
 </div>
@@ -67,8 +82,9 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
     STATE_LABEL, MAP_INK, pinSvg, stationSvg,
   } from '../lib/map-style.ts';
   import { h, kmBetween, cleanPostcode, loadArea } from '../lib/dom.ts';
-  import { loadAreaData, loadOperators, tilesIn, loadOverflowTile, overflowsNear, findOverflow } from '../lib/area-data.ts';
-  import type { BoroughInfo, StationInfo, OverflowRow } from '../lib/area-data.ts';
+  import { loadAreaData, loadOperators, tilesIn, tileKey, loadOverflowTile, overflowsNear, findOverflow, loadHospitals, aeLevel, loadSchoolIndex, loadSchoolTile, schoolResult, PHASES } from '../lib/area-data.ts';
+  import type { BoroughInfo, StationInfo, OverflowRow, TrustRow, SchoolRow } from '../lib/area-data.ts';
+  import { hospitalSvg, schoolSvg } from '../lib/map-style.ts';
   import type { HomeData } from './HomeMap.astro';
   import { loadSafety } from '../lib/safety.ts';
   import { hospitalBlock, housingBlock, schoolsBlock } from '../lib/local-blocks.ts';
@@ -201,6 +217,100 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
   map.on('zoomend moveend', syncOverflows);
   syncOverflows();
 
+  // ---- Hospital trusts: about 120 pins, always loaded ------------------------
+  const hospitals = L.layerGroup();
+  const HOSPITAL_ZOOM = 9; // in the All view hospitals wait until this zoom, so England isn't buried in pins
+  let healthFilter: 'all' | 'only' | 'off' = 'all';
+  function syncHospitals() {
+    if (healthFilter === 'only' || (healthFilter === 'all' && map.getZoom() >= HOSPITAL_ZOOM)) hospitals.addTo(map);
+    else hospitals.remove();
+  }
+  map.on('zoomend', syncHospitals);
+  syncHospitals();
+  const trustLayers = new Map<string, { row: TrustRow; marker: L.Marker }>();
+  const trustsReady = loadHospitals().then((file) => {
+    for (const row of file?.trusts ?? []) {
+      const marker = L.marker([row[2], row[3]], {
+        icon: L.divIcon({ className: 'pin hospital', html: hospitalSvg(aeLevel(row[4])), iconSize: [22, 22], iconAnchor: [11, 11] }),
+        title: row[1],
+        zIndexOffset: 200,
+      }).on('click', () => showTrust(row));
+      trustLayers.set(row[0], { row, marker });
+      marker.addTo(hospitals);
+    }
+  });
+
+  // ---- Schools: only with the Schools filter, bubbles until zoomed in --------
+  const SCHOOL_UNCLUSTER_ZOOM = 14;
+  const schoolBubble = (count: number) => {
+    const size = count >= 1000 ? 54 : count >= 100 ? 46 : count >= 20 ? 40 : 34;
+    return L.divIcon({ className: 'cluster school-group', html: `<span>${n(count)}</span>`, iconSize: [size, size] });
+  };
+  const schoolCount = (kids: L.Layer[]) => kids.reduce((t, k) => t + ((k.options as { schools?: number }).schools ?? 1), 0);
+  const schoolBubbles = {
+    showCoverageOnHover: false,
+    spiderfyOnMaxZoom: false,
+    chunkedLoading: true,
+    iconCreateFunction: (cluster: { getAllChildMarkers(): L.Layer[] }) => schoolBubble(schoolCount(cluster.getAllChildMarkers())),
+    clusterLabel: (cluster: { getAllChildMarkers(): L.Layer[] }) => `${n(schoolCount(cluster.getAllChildMarkers()))} schools. Zoom in to see them.`,
+  };
+  const schoolOverview = new MarkerClusterGroup<L.Marker>({ ...schoolBubbles, maxClusterRadius: 58 });
+  const schools = new MarkerClusterGroup<L.Marker>({ ...schoolBubbles, maxClusterRadius: 46, disableClusteringAtZoom: SCHOOL_UNCLUSTER_ZOOM });
+  const schoolLayers = new Map<number, L.Marker>();
+  const schoolTilesShown = new Set<string>();
+  let schoolTileSet: Set<string> | null = null;
+  let schoolsOn = false;
+
+  function addSchools(rows: SchoolRow[]) {
+    const fresh = rows.filter((row) => !schoolLayers.has(row[0]));
+    const markers = fresh.map((row) => {
+      const marker = L.marker([row[3], row[4]], {
+        icon: L.divIcon({ className: 'pin school', html: schoolSvg(schoolResult(row).level), iconSize: [20, 20], iconAnchor: [10, 10] }),
+        title: row[1],
+      }).on('click', () => showSchool(row));
+      schoolLayers.set(row[0], marker);
+      return marker;
+    });
+    schools.addLayers(markers);
+    setTimeout(markSelected, 400);
+  }
+
+  async function syncSchools() {
+    if (!schoolsOn) {
+      schoolOverview.remove();
+      schools.remove();
+      return;
+    }
+    if (!schoolTileSet) {
+      const index = await loadSchoolIndex();
+      schoolTileSet = new Set(index?.tiles ?? []);
+      schoolOverview.addLayers(
+        (index?.cells ?? []).map(([lat, lon, count]) =>
+          L.marker([lat, lon], { icon: schoolBubble(count), title: `${n(count)} schools. Zoom in to see them.`, schools: count } as L.MarkerOptions).on('click', () =>
+            map.setView([lat, lon], DETAIL_ZOOM + 2),
+          ),
+        ),
+      );
+      if (!index) status.textContent = 'School inspection results unavailable.';
+    }
+    if (!schoolsOn) return;
+    const detail = map.getZoom() >= DETAIL_ZOOM + 1;
+    if (detail) {
+      schoolOverview.remove();
+      schools.addTo(map);
+      const b = map.getBounds().pad(0.15);
+      for (const key of tilesIn(b.getSouth(), b.getWest(), b.getNorth(), b.getEast(), schoolTileSet)) {
+        if (schoolTilesShown.has(key)) continue;
+        schoolTilesShown.add(key);
+        loadSchoolTile(key).then(addSchools);
+      }
+    } else {
+      schools.remove();
+      schoolOverview.addTo(map);
+    }
+  }
+  map.on('zoomend moveend', syncSchools);
+
   function addStations() {
     const markers = stationList.map((s) => {
       const marker = L.marker([s.lat, s.lon], {
@@ -251,15 +361,22 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
     const rivers = filter === 'all' || filter === 'rivers';
     const streets = filter === 'all' || filter === 'streets';
     const trains = filter === 'all' || filter === 'trains';
+    const health = filter === 'all' || filter === 'health';
+    // Schools only show on their own: there are too many to share the map with everything else.
+    schoolsOn = filter === 'schools';
     riversOn = rivers;
     syncOverflows();
+    syncSchools();
+    const themes: Record<string, boolean> = { rivers, trains, health, schools: schoolsOn };
+    healthFilter = filter === 'health' ? 'only' : health ? 'all' : 'off';
+    syncHospitals();
     for (const [layer, on] of [[riverLines, rivers], [boroughs, streets], [stations, trains]] as const) {
       if (on) layer.addTo(map);
       else layer.remove();
     }
     let shown = 0;
     for (const li of legend.querySelectorAll<HTMLElement>('li')) {
-      li.hidden = !(li.dataset.theme === 'trains' ? trains : rivers);
+      li.hidden = !themes[li.dataset.theme ?? ''];
       if (!li.hidden) shown++;
     }
     legend.hidden = shown === 0;
@@ -545,8 +662,53 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
 
   // ---- Shareable links ------------------------------------------------------
   // /#overflow/<id>, /#station/<id> and /#borough/<id> open straight to that selection.
+  function showTrust(row: TrustRow) {
+    const [code, name, lat, lon, ae] = row;
+    deselect();
+    const level = aeLevel(ae);
+    open(
+      `trust/${code}`,
+      name,
+      h('h2', {}, name),
+      h('div', { class: 'chips' }, chip('Hospital trust', true), chip(level === 'none' ? 'No A&E figures' : level === 'good' ? '75% or more seen in 4 hours' : level === 'mixed' ? '65% to 75% seen in 4 hours' : 'Under 65% seen in 4 hours')),
+      hospitalBlock(lat, lon, true),
+      h('p', { class: 'source' }, 'The pin is at the trust\'s registered address, usually its main hospital.'),
+      h('div', { class: 'btn-stack' }, button('How to give feedback or complain', 'https://www.nhs.uk/contact-us/how-to-complain-to-the-nhs/')),
+    );
+    if (healthFilter === 'off') setFilter('all');
+    if (!map.hasLayer(hospitals) || !map.getBounds().pad(-0.1).contains([lat, lon])) map.setView([lat, lon], Math.max(map.getZoom(), 11), { animate: false });
+    selectedMarker = trustLayers.get(code)?.marker ?? null;
+    markSelected();
+  }
+
+  function showSchool(row: SchoolRow) {
+    const [urn, name, phase, lat, lon] = row;
+    const result = schoolResult(row);
+    deselect();
+    open(
+      `school/${urn}/${tileKey(lat, lon)}`,
+      name,
+      h('h2', {}, name),
+      h('div', { class: 'chips' }, chip('School', true), chip(PHASES[phase] ?? 'School')),
+      h('p', {}, h('strong', {}, 'Latest Ofsted result: '), result.text, '.'),
+      h('p', { class: 'source' }, 'Ofsted changed its grading in 2024 and 2025, so results from different dates are not like for like. Source: Ofsted.'),
+      h('div', { class: 'btn-stack' }, button('Read the Ofsted report', `https://reports.ofsted.gov.uk/provider/ELS/${urn}`)),
+    );
+    if (!schoolsOn) setFilter('schools');
+    addSchools([row]);
+    selectedMarker = schoolLayers.get(urn) ?? null;
+    map.setView([lat, lon], Math.max(map.getZoom(), SCHOOL_UNCLUSTER_ZOOM), { animate: false });
+    markSelected();
+    setTimeout(markSelected, 600);
+  }
+
   function openFromLink() {
-    const [kind, id] = decodeURIComponent(location.hash.slice(1)).split('/');
+    const [kind, id, extra] = decodeURIComponent(location.hash.slice(1)).split('/');
+    if (kind === 'trust' && id) trustsReady.then(() => trustLayers.has(id) && showTrust(trustLayers.get(id)!.row));
+    if (kind === 'school' && id && extra) loadSchoolTile(extra).then((rows) => {
+      const row = rows.find((r) => String(r[0]) === id);
+      if (row) showSchool(row);
+    });
     if (!kind || !id) return;
     if (kind === 'overflow') {
       findOverflow(id).then((row) => row && showOverflow(row));

@@ -38,6 +38,17 @@ export const pinSvg = (state: MarkerState) =>
 export const stationSvg = () =>
   `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="${INK}" stroke="#fff" stroke-width="1.5"/><path d="M8 5.5h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2l1.5 2h-1.9l-1.5-2H9.9l-1.5 2H6.5l1.5-2a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zm0 2.5v3h8v-3H8zm1 5.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" fill="#fff"/></svg>`;
 
+export type Level = 'good' | 'mixed' | 'poor' | 'none';
+export const LEVEL_COLOR: Record<Level, string> = { good: INK, mixed: STATE_COLOR.recent, poor: STATE_COLOR.spilling, none: '#ffffff' };
+
+/** A rounded square with a medical cross, for a hospital trust. */
+export const hospitalSvg = (level: Level) =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="11" fill="${LEVEL_COLOR[level]}" stroke="#fff" stroke-width="1.5"/><path d="M10 5.500h4V10h4.500v4H14v4.500h-4V14H5.500v-4H10z" fill="${level === 'none' ? INK : '#fff'}"/></svg>`;
+
+/** A diamond, for a school. */
+export const schoolSvg = (level: Level) =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500 22.500 12 12 22.500 1.500 12z" fill="${LEVEL_COLOR[level]}" stroke="${level === 'none' ? INK : '#fff'}" stroke-width="1.800"/></svg>`;
+
 export const DOT_STYLE: Record<'quiet' | 'offline', Record<string, string | number>> = {
   quiet: { radius: 4, color: '#ffffff', weight: 1, fillColor: STATE_COLOR.quiet, fillOpacity: 0.9 },
   offline: { radius: 5, color: INK, weight: 1.5, dashArray: '2 3', fillColor: '#ffffff', fillOpacity: 0.8 },

@@ -136,6 +136,7 @@ export interface HousingFile {
 export interface SchoolIndex {
   asAt: string;
   tiles: string[];
+  cells: [lat: number, lon: number, count: number][]; // coarse counts for the zoomed-out map
 }
 
 const kmApart = (lat1: number, lon1: number, lat2: number, lon2: number) => {
@@ -160,19 +161,21 @@ export const loadHousing = () => (housing ??= getJson<HousingFile>('/data/housin
 
 let schoolIndex: Promise<SchoolIndex | null> | undefined;
 const schoolTiles = new Map<string, Promise<SchoolRow[]>>();
+export const loadSchoolIndex = () => (schoolIndex ??= getJson<SchoolIndex>('/data/school-index.json'));
+export function loadSchoolTile(key: string): Promise<SchoolRow[]> {
+  if (!schoolTiles.has(key)) schoolTiles.set(key, getJson<SchoolRow[]>(`/data/schools/${key}.json`).then((r) => r ?? []));
+  return schoolTiles.get(key)!;
+}
+/** How a trust's A&E is doing, for the pin colour. */
+export const aeLevel = (ae: AeFigures | null): 'good' | 'mixed' | 'poor' | 'none' => (!ae ? 'none' : ae[1] < 65 ? 'poor' : ae[1] < 75 ? 'mixed' : 'good');
 /** State schools within `km` of a point, nearest first, or null if the data is unavailable. */
 export async function schoolsNear(lat: number, lon: number, km: number) {
-  const index = await (schoolIndex ??= getJson<SchoolIndex>('/data/school-index.json'));
+  const index = await loadSchoolIndex();
   if (!index) return null;
   const dLat = km / 111;
   const dLon = km / (111 * Math.cos((lat * Math.PI) / 180));
   const keys = tilesIn(lat - dLat, lon - dLon, lat + dLat, lon + dLon, new Set(index.tiles));
-  const rows = await Promise.all(
-    keys.map((k) => {
-      if (!schoolTiles.has(k)) schoolTiles.set(k, getJson<SchoolRow[]>(`/data/schools/${k}.json`).then((r) => r ?? []));
-      return schoolTiles.get(k)!;
-    }),
-  );
+  const rows = await Promise.all(keys.map(loadSchoolTile));
   const schools = rows.flat().map((row) => ({ row, km: kmApart(lat, lon, row[3], row[4]) })).filter((x) => x.km <= km).sort((a, b) => a.km - b.km);
   return { asAt: index.asAt, schools };
 }

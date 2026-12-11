@@ -29,7 +29,7 @@ export function buildHousingFile(now: number): HousingFile {
   };
 }
 
-let schools: { asAt: string; tiles: Map<string, SchoolRow[]> } | undefined;
+let schools: { asAt: string; tiles: Map<string, SchoolRow[]>; cells: [number, number, number][] } | undefined;
 export function schoolTiles(now = Date.now()) {
   if (schools) return schools;
   const file = fresh<SchoolFile>('ofsted-schools', 'data/schools/schools.json', now);
@@ -39,5 +39,13 @@ export function schoolTiles(now = Date.now()) {
     if (!tiles.has(key)) tiles.set(key, []);
     tiles.get(key)!.push(row);
   }
-  return (schools = { asAt: file?.asAt ?? '', tiles });
+  // Coarse cells, about 11 km by 13 km, so the zoomed-out map can show counts without every school.
+  const cells = new Map<string, [number, number, number]>();
+  for (const row of file?.schools ?? []) {
+    const key = `${Math.floor(row[3] * 10)}_${Math.floor(row[4] * 5)}`;
+    const c = cells.get(key) ?? [0, 0, 0];
+    cells.set(key, [c[0] + row[3], c[1] + row[4], c[2] + 1]);
+  }
+  const centres = [...cells.values()].map(([lat, lon, count]): [number, number, number] => [+(lat / count).toFixed(3), +(lon / count).toFixed(3), count]);
+  return (schools = { asAt: file?.asAt ?? '', tiles, cells: centres });
 }

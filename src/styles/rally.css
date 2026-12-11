@@ -147,6 +147,14 @@ summary { cursor: pointer; color: var(--link); font-size: 0.875rem; }
 .leaflet-marker-icon.cluster.station-group { border-radius: 7px; background: var(--ink); color: #fff; border-color: #fff; box-shadow: var(--shadow); }
 .cluster.spilling { background: var(--critical); color: #fff; }
 .cluster:hover { transform-origin: center; filter: brightness(1.08); }
+.dot.hospital { width: 14px; height: 14px; border-color: #fff; outline: 1px solid var(--ink); }
+.dot.school { width: 11px; height: 11px; border-radius: 0; transform: rotate(45deg); margin: 0 2px; border-color: #fff; outline: 1px solid var(--ink); }
+.dot.good { background: var(--ink); }
+.dot.mixed { background: var(--serious); }
+.dot.poor { background: var(--critical); }
+.dot.none { background: #fff; }
+.pin.hospital svg, .pin.school svg { transform-origin: 50% 50%; }
+.leaflet-marker-icon.cluster.school-group { background: #fff; color: var(--ink); border-color: var(--ink); box-shadow: var(--shadow); }
 .dot.cluster-key { width: 14px; height: 14px; background: #c9d1cf; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8); }
 
 /* Map pins */
@@ -265,6 +273,7 @@ summary { cursor: pointer; color: var(--link); font-size: 0.875rem; }
   .panel-body { order: 3; background: var(--surface); scroll-margin-top: 0.5rem; }
   .map-legend { bottom: 0.5rem; left: 0.5rem; font-size: 0.75rem; padding: 0.375rem 0.5rem; }
   .map-filters button { padding: 0.375rem 0.625rem; }
+  .map-filters { max-width: calc(100% - 1rem); overflow-x: auto; scrollbar-width: none; }
   /* Details slide up as a sheet over the map; the overview stays underneath. */
   #welcome[hidden] { display: block; }
   .area-result:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; max-height: 46vh; overflow-y: auto; overscroll-behavior: contain; padding: 1rem 1.25rem 1.25rem; background: var(--surface); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 16px rgba(28, 25, 23, 0.3); animation: sheet-up 0.2s ease-out; }
