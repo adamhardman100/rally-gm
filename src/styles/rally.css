@@ -119,10 +119,14 @@ summary { cursor: pointer; color: var(--link); font-size: 0.875rem; }
 .leaflet-container .leaflet-interactive:focus { outline: none; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; padding: 0; margin: 0.75rem 0 0; font-size: 0.875rem; }
 .legend li { display: flex; align-items: center; gap: 0.4rem; }
+.legend li[hidden] { display: none; }
 .dot { display: inline-block; border-radius: 50%; border: 1.5px solid var(--ink); flex: none; }
 .dot.spilling { width: 14px; height: 14px; background: var(--critical); }
 .dot.recent { width: 14px; height: 14px; background: var(--serious); }
 .dot.quiet { width: 8px; height: 8px; background: #7d8c89; border-color: #fff; outline: 1px solid #7d8c89; }
+.dot.station { width: 12px; height: 12px; border-radius: 3px; background: var(--ink); border-color: #fff; outline: 1px solid var(--ink); }
+.pin.station svg { transform-origin: 50% 50%; }
+.area-result ul:not(.nearby) { padding-left: 1.125rem; font-size: 0.9375rem; }
 .dot.offline { width: 10px; height: 10px; background: #fff; border-style: dashed; }
 .leaflet-popup-content { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0.75rem 1rem; }
 .leaflet-popup-content strong { display: block; }

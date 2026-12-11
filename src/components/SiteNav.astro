@@ -5,6 +5,7 @@ const here = Astro.url.pathname;
 const nav = [
   { href: '/', label: 'Map' },
   ...loadConfig().catchments.map((c) => ({ href: `/rivers/${c.id}/`, label: c.name })),
+  { href: '/trains/', label: 'Trains' },
   { href: '/streets/', label: 'Streets' },
   { href: '/bills/', label: 'Bills' },
   { href: '/sources/', label: 'Sources' },

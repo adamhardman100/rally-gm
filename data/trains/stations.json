@@ -1,0 +1,8149 @@
+{
+ "period": {
+  "label": "Apr 2026 to Mar 2027 (Period 08)",
+  "year": "2026-27",
+  "number": 8
+ },
+ "periods": [
+  {
+   "label": "Apr 2025 to Mar 2026 (Period 09)",
+   "year": "2025-26",
+   "number": 9
+  },
+  {
+   "label": "Apr 2025 to Mar 2026 (Period 10)",
+   "year": "2025-26",
+   "number": 10
+  },
+  {
+   "label": "Apr 2025 to Mar 2026 (Period 11)",
+   "year": "2025-26",
+   "number": 11
+  },
+  {
+   "label": "Apr 2025 to Mar 2026 (Period 12)",
+   "year": "2025-26",
+   "number": 12
+  },
+  {
+   "label": "Apr 2025 to Mar 2026 (Period 13)",
+   "year": "2025-26",
+   "number": 13
+  },
+  {
+   "label": "Apr 2026 to Mar 2027 (Period 01)",
+   "year": "2026-27",
+   "number": 1
+  },
+  {
+   "label": "Apr 2026 to Mar 2027 (Period 02)",
+   "year": "2026-27",
+   "number": 2
+  },
+  {
+   "label": "Apr 2026 to Mar 2027 (Period 03)",
+   "year": "2026-27",
+   "number": 3
+  },
+  {
+   "label": "Apr 2026 to Mar 2027 (Period 04)",
+   "year": "2026-27",
+   "number": 4
+  },
+  {
+   "label": "Apr 2026 to Mar 2027 (Period 05)",
+   "year": "2026-27",
+   "number": 5
+  },
+  {
+   "label": "Apr 2026 to Mar 2027 (Period 06)",
+   "year": "2026-27",
+   "number": 6
+  },
+  {
+   "label": "Apr 2026 to Mar 2027 (Period 07)",
+   "year": "2026-27",
+   "number": 7
+  },
+  {
+   "label": "Apr 2026 to Mar 2027 (Period 08)",
+   "year": "2026-27",
+   "number": 8
+  }
+ ],
+ "stations": [
+  {
+   "id": "altrincham",
+   "name": "Altrincham",
+   "lat": 53.38772,
+   "lon": -2.34689,
+   "borough": "trafford",
+   "latest": {
+    "scheduled": 687,
+    "onTime": 68.1,
+    "cancelled": 3.8
+   },
+   "history": [
+    {
+     "scheduled": 990,
+     "onTime": 77.1,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 908,
+     "onTime": 70.2,
+     "cancelled": 6.3
+    },
+    {
+     "scheduled": 992,
+     "onTime": 78.7,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 848,
+     "onTime": 90.5,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 1086,
+     "onTime": 88.9,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 1143,
+     "onTime": 85.7,
+     "cancelled": 3.5
+    },
+    {
+     "scheduled": 988,
+     "onTime": 82.1,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 996,
+     "onTime": 82.9,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 992,
+     "onTime": 80.4,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 992,
+     "onTime": 82,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 1000,
+     "onTime": 84.2,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 992,
+     "onTime": 82.4,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 687,
+     "onTime": 68.1,
+     "cancelled": 3.8
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 687,
+     "onTime": 68.1,
+     "cancelled": 3.8
+    }
+   ]
+  },
+  {
+   "id": "ardwick",
+   "name": "Ardwick",
+   "lat": 53.47155,
+   "lon": -2.21432,
+   "borough": "manchester",
+   "latest": {
+    "scheduled": 37,
+    "onTime": null,
+    "cancelled": null
+   },
+   "history": [
+    {
+     "scheduled": 43,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 40,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 43,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 32,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 48,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 50,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 44,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 40,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 43,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 42,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 44,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 44,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 37,
+     "onTime": null,
+     "cancelled": null
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 37,
+     "onTime": null,
+     "cancelled": null
+    }
+   ]
+  },
+  {
+   "id": "ashburys",
+   "name": "Ashburys",
+   "lat": 53.47164,
+   "lon": -2.19444,
+   "borough": "manchester",
+   "latest": {
+    "scheduled": 2873,
+    "onTime": 81.3,
+    "cancelled": 2.4
+   },
+   "history": [
+    {
+     "scheduled": 3226,
+     "onTime": 81.1,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 2950,
+     "onTime": 90.5,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 3167,
+     "onTime": 93.6,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 2271,
+     "onTime": 93.9,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 3541,
+     "onTime": 92.7,
+     "cancelled": 0.7
+    },
+    {
+     "scheduled": 3758,
+     "onTime": 92.4,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 3239,
+     "onTime": 90.9,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 2939,
+     "onTime": 92.2,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 3187,
+     "onTime": 88.9,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 2930,
+     "onTime": 90.1,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 3248,
+     "onTime": 91.7,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 3264,
+     "onTime": 91.2,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 2873,
+     "onTime": 81.3,
+     "cancelled": 2.4
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 2873,
+     "onTime": 81.3,
+     "cancelled": 2.4
+    }
+   ]
+  },
+  {
+   "id": "ashton-under-lyne",
+   "name": "Ashton-under-Lyne",
+   "lat": 53.49127,
+   "lon": -2.09431,
+   "borough": "tameside",
+   "latest": {
+    "scheduled": 907,
+    "onTime": 76.5,
+    "cancelled": 4
+   },
+   "history": [
+    {
+     "scheduled": 908,
+     "onTime": 73.3,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 826,
+     "onTime": 81,
+     "cancelled": 9.6
+    },
+    {
+     "scheduled": 908,
+     "onTime": 81.8,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 908,
+     "onTime": 84.5,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 950,
+     "onTime": 84.5,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 1060,
+     "onTime": 81.5,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 908,
+     "onTime": 80,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 906,
+     "onTime": 82.9,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 720,
+     "onTime": 80.8,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 722,
+     "onTime": 85.9,
+     "cancelled": 6.9
+    },
+    {
+     "scheduled": 912,
+     "onTime": 83.4,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 908,
+     "onTime": 80.9,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 907,
+     "onTime": 76.5,
+     "cancelled": 4
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 907,
+     "onTime": 76.5,
+     "cancelled": 4
+    }
+   ]
+  },
+  {
+   "id": "atherton",
+   "name": "Atherton",
+   "lat": 53.52914,
+   "lon": -2.47897,
+   "borough": "wigan",
+   "latest": {
+    "scheduled": 1592,
+    "onTime": 76.4,
+    "cancelled": 5.5
+   },
+   "history": [
+    {
+     "scheduled": 1742,
+     "onTime": 76.3,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 1567,
+     "onTime": 83.1,
+     "cancelled": 5.6
+    },
+    {
+     "scheduled": 1726,
+     "onTime": 84,
+     "cancelled": 6.9
+    },
+    {
+     "scheduled": 1720,
+     "onTime": 86.1,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 1883,
+     "onTime": 89.1,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 2001,
+     "onTime": 87.3,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 1721,
+     "onTime": 80.5,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 1486,
+     "onTime": 84.4,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 1690,
+     "onTime": 83.1,
+     "cancelled": 5.1
+    },
+    {
+     "scheduled": 1720,
+     "onTime": 88.8,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 1718,
+     "onTime": 85.8,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 1722,
+     "onTime": 81.6,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 1592,
+     "onTime": 76.4,
+     "cancelled": 5.5
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1592,
+     "onTime": 76.4,
+     "cancelled": 5.5
+    }
+   ]
+  },
+  {
+   "id": "belle-vue",
+   "name": "Belle Vue",
+   "lat": 53.46237,
+   "lon": -2.18051,
+   "borough": "manchester",
+   "latest": {
+    "scheduled": 667,
+    "onTime": 82.7,
+    "cancelled": 2.5
+   },
+   "history": [
+    {
+     "scheduled": 964,
+     "onTime": 86.8,
+     "cancelled": 3.4
+    },
+    {
+     "scheduled": 879,
+     "onTime": 90.9,
+     "cancelled": 6.4
+    },
+    {
+     "scheduled": 986,
+     "onTime": 94.2,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 692,
+     "onTime": 92.6,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 1060,
+     "onTime": 95.9,
+     "cancelled": 0.4
+    },
+    {
+     "scheduled": 1145,
+     "onTime": 90.3,
+     "cancelled": 3.1
+    },
+    {
+     "scheduled": 976,
+     "onTime": 89.4,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 804,
+     "onTime": 92.3,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 987,
+     "onTime": 89.8,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 976,
+     "onTime": 89.4,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 976,
+     "onTime": 91.8,
+     "cancelled": 0.5
+    },
+    {
+     "scheduled": 988,
+     "onTime": 90.6,
+     "cancelled": 3.5
+    },
+    {
+     "scheduled": 667,
+     "onTime": 82.7,
+     "cancelled": 2.5
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 667,
+     "onTime": 82.7,
+     "cancelled": 2.5
+    }
+   ]
+  },
+  {
+   "id": "blackrod",
+   "name": "Blackrod",
+   "lat": 53.59152,
+   "lon": -2.56952,
+   "borough": "bolton",
+   "latest": {
+    "scheduled": 1227,
+    "onTime": 47.9,
+    "cancelled": 8.1
+   },
+   "history": [
+    {
+     "scheduled": 1248,
+     "onTime": 41.5,
+     "cancelled": 5.4
+    },
+    {
+     "scheduled": 1125,
+     "onTime": 54.1,
+     "cancelled": 8.4
+    },
+    {
+     "scheduled": 1230,
+     "onTime": 59.9,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 1247,
+     "onTime": 60.1,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 1368,
+     "onTime": 57.5,
+     "cancelled": 8.8
+    },
+    {
+     "scheduled": 1431,
+     "onTime": 57.4,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 1244,
+     "onTime": 62.2,
+     "cancelled": 3.9
+    },
+    {
+     "scheduled": 1237,
+     "onTime": 56.1,
+     "cancelled": 6.4
+    },
+    {
+     "scheduled": 1243,
+     "onTime": 57.2,
+     "cancelled": 5.2
+    },
+    {
+     "scheduled": 1244,
+     "onTime": 59.1,
+     "cancelled": 6.2
+    },
+    {
+     "scheduled": 1240,
+     "onTime": 59,
+     "cancelled": 3.7
+    },
+    {
+     "scheduled": 1240,
+     "onTime": 57.5,
+     "cancelled": 4.6
+    },
+    {
+     "scheduled": 1227,
+     "onTime": 47.9,
+     "cancelled": 8.1
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1227,
+     "onTime": 47.9,
+     "cancelled": 8.1
+    }
+   ]
+  },
+  {
+   "id": "bolton",
+   "name": "Bolton",
+   "lat": 53.57414,
+   "lon": -2.42582,
+   "borough": "bolton",
+   "latest": {
+    "scheduled": 6293,
+    "onTime": 51.8,
+    "cancelled": 5.8
+   },
+   "history": [
+    {
+     "scheduled": 6493,
+     "onTime": 45.8,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 5867,
+     "onTime": 61.1,
+     "cancelled": 6.2
+    },
+    {
+     "scheduled": 6496,
+     "onTime": 64.3,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 6312,
+     "onTime": 64.6,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 7086,
+     "onTime": 63.9,
+     "cancelled": 6.6
+    },
+    {
+     "scheduled": 7319,
+     "onTime": 62.8,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 6532,
+     "onTime": 61.5,
+     "cancelled": 3.2
+    },
+    {
+     "scheduled": 6211,
+     "onTime": 59.1,
+     "cancelled": 3.8
+    },
+    {
+     "scheduled": 6352,
+     "onTime": 60.6,
+     "cancelled": 4.6
+    },
+    {
+     "scheduled": 6491,
+     "onTime": 64.1,
+     "cancelled": 5
+    },
+    {
+     "scheduled": 6521,
+     "onTime": 63.5,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 6520,
+     "onTime": 59.3,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 6293,
+     "onTime": 51.8,
+     "cancelled": 5.8
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 5656,
+     "onTime": 52,
+     "cancelled": 5.7
+    },
+    {
+     "name": "TransPennine Express",
+     "scheduled": 637,
+     "onTime": 50.3,
+     "cancelled": 6.8
+    }
+   ]
+  },
+  {
+   "id": "bramhall",
+   "name": "Bramhall",
+   "lat": 53.36061,
+   "lon": -2.16359,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 920,
+    "onTime": 71.5,
+    "cancelled": 1.5
+   },
+   "history": [
+    {
+     "scheduled": 919,
+     "onTime": 72.1,
+     "cancelled": 5.2
+    },
+    {
+     "scheduled": 840,
+     "onTime": 79.8,
+     "cancelled": 4.2
+    },
+    {
+     "scheduled": 920,
+     "onTime": 84.5,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 908,
+     "onTime": 85.5,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1006,
+     "onTime": 86.1,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 1071,
+     "onTime": 82.6,
+     "cancelled": 5.1
+    },
+    {
+     "scheduled": 920,
+     "onTime": 81.6,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 927,
+     "onTime": 82.1,
+     "cancelled": 0.6
+    },
+    {
+     "scheduled": 920,
+     "onTime": 80.5,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 920,
+     "onTime": 83.7,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 928,
+     "onTime": 82.3,
+     "cancelled": 0.4
+    },
+    {
+     "scheduled": 920,
+     "onTime": 82.9,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 920,
+     "onTime": 71.5,
+     "cancelled": 1.5
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 920,
+     "onTime": 71.5,
+     "cancelled": 1.5
+    }
+   ]
+  },
+  {
+   "id": "bredbury",
+   "name": "Bredbury",
+   "lat": 53.42315,
+   "lon": -2.11049,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 1501,
+    "onTime": 72.5,
+    "cancelled": 4.3
+   },
+   "history": [
+    {
+     "scheduled": 1832,
+     "onTime": 81.2,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 1673,
+     "onTime": 87.3,
+     "cancelled": 6.2
+    },
+    {
+     "scheduled": 1815,
+     "onTime": 91.9,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 1291,
+     "onTime": 89,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 1996,
+     "onTime": 92.3,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 2137,
+     "onTime": 88.4,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 1838,
+     "onTime": 85.6,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 1664,
+     "onTime": 83,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 1855,
+     "onTime": 83.9,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1844,
+     "onTime": 82,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 1844,
+     "onTime": 87.1,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 1856,
+     "onTime": 84.9,
+     "cancelled": 4.4
+    },
+    {
+     "scheduled": 1501,
+     "onTime": 72.5,
+     "cancelled": 4.3
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1501,
+     "onTime": 72.5,
+     "cancelled": 4.3
+    }
+   ]
+  },
+  {
+   "id": "brinnington",
+   "name": "Brinnington",
+   "lat": 53.43212,
+   "lon": -2.13512,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 1501,
+    "onTime": 73.6,
+    "cancelled": 4.3
+   },
+   "history": [
+    {
+     "scheduled": 1832,
+     "onTime": 82.3,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 1673,
+     "onTime": 87.9,
+     "cancelled": 6.2
+    },
+    {
+     "scheduled": 1815,
+     "onTime": 92.4,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 1291,
+     "onTime": 89.5,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 1996,
+     "onTime": 92.8,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 2137,
+     "onTime": 88.8,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 1838,
+     "onTime": 86.3,
+     "cancelled": 4.4
+    },
+    {
+     "scheduled": 1664,
+     "onTime": 83.6,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 1855,
+     "onTime": 84.1,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1844,
+     "onTime": 82.8,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 1844,
+     "onTime": 87.3,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 1856,
+     "onTime": 85.9,
+     "cancelled": 4.4
+    },
+    {
+     "scheduled": 1501,
+     "onTime": 73.6,
+     "cancelled": 4.3
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1501,
+     "onTime": 73.6,
+     "cancelled": 4.3
+    }
+   ]
+  },
+  {
+   "id": "broadbottom",
+   "name": "Broadbottom",
+   "lat": 53.44097,
+   "lon": -2.01652,
+   "borough": "tameside",
+   "latest": {
+    "scheduled": 1808,
+    "onTime": 75.3,
+    "cancelled": 2.7
+   },
+   "history": [
+    {
+     "scheduled": 1801,
+     "onTime": 74.2,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 1645,
+     "onTime": 85.2,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 1718,
+     "onTime": 90.2,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 1488,
+     "onTime": 90.5,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1978,
+     "onTime": 86.1,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 2076,
+     "onTime": 87.8,
+     "cancelled": 5
+    },
+    {
+     "scheduled": 1799,
+     "onTime": 86.2,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 1716,
+     "onTime": 84.7,
+     "cancelled": 0.8
+    },
+    {
+     "scheduled": 1789,
+     "onTime": 83.4,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 1580,
+     "onTime": 86.4,
+     "cancelled": 0.6
+    },
+    {
+     "scheduled": 1808,
+     "onTime": 88.3,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1812,
+     "onTime": 88.9,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 1808,
+     "onTime": 75.3,
+     "cancelled": 2.7
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1808,
+     "onTime": 75.3,
+     "cancelled": 2.7
+    }
+   ]
+  },
+  {
+   "id": "bromley-cross",
+   "name": "Bromley Cross",
+   "lat": 53.61404,
+   "lon": -2.4109,
+   "borough": "bolton",
+   "latest": {
+    "scheduled": 1425,
+    "onTime": 58.4,
+    "cancelled": 6
+   },
+   "history": [
+    {
+     "scheduled": 1549,
+     "onTime": 56.8,
+     "cancelled": 4.2
+    },
+    {
+     "scheduled": 1482,
+     "onTime": 72.8,
+     "cancelled": 4.9
+    },
+    {
+     "scheduled": 1624,
+     "onTime": 68.4,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 1624,
+     "onTime": 71.4,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 1769,
+     "onTime": 72.5,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 1884,
+     "onTime": 75.2,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 1624,
+     "onTime": 69.3,
+     "cancelled": 4.4
+    },
+    {
+     "scheduled": 1484,
+     "onTime": 70.2,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 1516,
+     "onTime": 68.8,
+     "cancelled": 5.4
+    },
+    {
+     "scheduled": 1596,
+     "onTime": 74.3,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 1624,
+     "onTime": 72.5,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1624,
+     "onTime": 64.4,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 1425,
+     "onTime": 58.4,
+     "cancelled": 6
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1425,
+     "onTime": 58.4,
+     "cancelled": 6
+    }
+   ]
+  },
+  {
+   "id": "bryn",
+   "name": "Bryn",
+   "lat": 53.49987,
+   "lon": -2.64721,
+   "borough": "wigan",
+   "latest": {
+    "scheduled": 1737,
+    "onTime": 86.8,
+    "cancelled": 5
+   },
+   "history": [
+    {
+     "scheduled": 1721,
+     "onTime": 80.2,
+     "cancelled": 3.7
+    },
+    {
+     "scheduled": 1582,
+     "onTime": 84.5,
+     "cancelled": 7.1
+    },
+    {
+     "scheduled": 1740,
+     "onTime": 90.7,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 1744,
+     "onTime": 90.8,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 1898,
+     "onTime": 90.8,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 2022,
+     "onTime": 93.1,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 1738,
+     "onTime": 91.1,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 1560,
+     "onTime": 91.7,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 1743,
+     "onTime": 91.1,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1736,
+     "onTime": 89.8,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 1735,
+     "onTime": 92.3,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 1744,
+     "onTime": 91.5,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 1737,
+     "onTime": 86.8,
+     "cancelled": 5
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1737,
+     "onTime": 86.8,
+     "cancelled": 5
+    }
+   ]
+  },
+  {
+   "id": "burnage",
+   "name": "Burnage",
+   "lat": 53.42117,
+   "lon": -2.21568,
+   "borough": "manchester",
+   "latest": {
+    "scheduled": 1806,
+    "onTime": 57.8,
+    "cancelled": 13.4
+   },
+   "history": [
+    {
+     "scheduled": 1815,
+     "onTime": 54,
+     "cancelled": 12.8
+    },
+    {
+     "scheduled": 1631,
+     "onTime": 65.2,
+     "cancelled": 7.5
+    },
+    {
+     "scheduled": 1797,
+     "onTime": 69.5,
+     "cancelled": 4.6
+    },
+    {
+     "scheduled": 1273,
+     "onTime": 71.3,
+     "cancelled": 6
+    },
+    {
+     "scheduled": 1939,
+     "onTime": 71.3,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 2080,
+     "onTime": 72.6,
+     "cancelled": 6
+    },
+    {
+     "scheduled": 1807,
+     "onTime": 71.5,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 1700,
+     "onTime": 66.3,
+     "cancelled": 7.4
+    },
+    {
+     "scheduled": 1803,
+     "onTime": 68.6,
+     "cancelled": 7.1
+    },
+    {
+     "scheduled": 1804,
+     "onTime": 67.2,
+     "cancelled": 6.4
+    },
+    {
+     "scheduled": 1818,
+     "onTime": 68,
+     "cancelled": 5.1
+    },
+    {
+     "scheduled": 1809,
+     "onTime": 65.9,
+     "cancelled": 5.9
+    },
+    {
+     "scheduled": 1806,
+     "onTime": 57.8,
+     "cancelled": 13.4
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1806,
+     "onTime": 57.8,
+     "cancelled": 13.4
+    }
+   ]
+  },
+  {
+   "id": "castleton-manchester",
+   "name": "Castleton (Manchester)",
+   "lat": 53.59185,
+   "lon": -2.17823,
+   "borough": "rochdale",
+   "latest": {
+    "scheduled": 1439,
+    "onTime": 68.9,
+    "cancelled": 8.1
+   },
+   "history": [
+    {
+     "scheduled": 1647,
+     "onTime": 66.5,
+     "cancelled": 5.6
+    },
+    {
+     "scheduled": 1511,
+     "onTime": 77.2,
+     "cancelled": 6.4
+    },
+    {
+     "scheduled": 1654,
+     "onTime": 73.9,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 1655,
+     "onTime": 74.8,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 1714,
+     "onTime": 79.3,
+     "cancelled": 3
+    },
+    {
+     "scheduled": 1937,
+     "onTime": 77.6,
+     "cancelled": 4.9
+    },
+    {
+     "scheduled": 1683,
+     "onTime": 67.3,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 1528,
+     "onTime": 75.9,
+     "cancelled": 4.9
+    },
+    {
+     "scheduled": 1304,
+     "onTime": 75.7,
+     "cancelled": 6.1
+    },
+    {
+     "scheduled": 1325,
+     "onTime": 77.9,
+     "cancelled": 6.5
+    },
+    {
+     "scheduled": 1666,
+     "onTime": 79.1,
+     "cancelled": 3.1
+    },
+    {
+     "scheduled": 1855,
+     "onTime": 67.7,
+     "cancelled": 4.6
+    },
+    {
+     "scheduled": 1439,
+     "onTime": 68.9,
+     "cancelled": 8.1
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1439,
+     "onTime": 68.9,
+     "cancelled": 8.1
+    }
+   ]
+  },
+  {
+   "id": "chassen-road",
+   "name": "Chassen Road",
+   "lat": 53.44616,
+   "lon": -2.36823,
+   "borough": "trafford",
+   "latest": {
+    "scheduled": 648,
+    "onTime": 51.4,
+    "cancelled": 3.1
+   },
+   "history": [
+    {
+     "scheduled": 648,
+     "onTime": 56.8,
+     "cancelled": 6.6
+    },
+    {
+     "scheduled": 572,
+     "onTime": 67.5,
+     "cancelled": 7.9
+    },
+    {
+     "scheduled": 636,
+     "onTime": 67.8,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 648,
+     "onTime": 73,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 698,
+     "onTime": 72.5,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 740,
+     "onTime": null,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 648,
+     "onTime": 72.5,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 628,
+     "onTime": 62.5,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 635,
+     "onTime": 67.8,
+     "cancelled": 3
+    },
+    {
+     "scheduled": 648,
+     "onTime": 68.5,
+     "cancelled": 4.2
+    },
+    {
+     "scheduled": 636,
+     "onTime": 70.2,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 644,
+     "onTime": 65.3,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 648,
+     "onTime": 51.4,
+     "cancelled": 3.1
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 648,
+     "onTime": 51.4,
+     "cancelled": 3.1
+    }
+   ]
+  },
+  {
+   "id": "cheadle-hulme",
+   "name": "Cheadle Hulme",
+   "lat": 53.37593,
+   "lon": -2.1883,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 2496,
+    "onTime": 71,
+    "cancelled": 2
+   },
+   "history": [
+    {
+     "scheduled": 2556,
+     "onTime": 73.1,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 2355,
+     "onTime": 82.6,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 2584,
+     "onTime": 83.9,
+     "cancelled": 3.7
+    },
+    {
+     "scheduled": 2343,
+     "onTime": 84.7,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 2818,
+     "onTime": 86,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 2920,
+     "onTime": 84.4,
+     "cancelled": 5.6
+    },
+    {
+     "scheduled": 2584,
+     "onTime": 82.2,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 2406,
+     "onTime": 82.8,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 2544,
+     "onTime": 80.3,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 2556,
+     "onTime": 81.1,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 2588,
+     "onTime": 81.8,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 2572,
+     "onTime": 81.4,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 2496,
+     "onTime": 71,
+     "cancelled": 2
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 2496,
+     "onTime": 71,
+     "cancelled": 2
+    }
+   ]
+  },
+  {
+   "id": "clifton-manchester",
+   "name": "Clifton (Manchester)",
+   "lat": 53.52249,
+   "lon": -2.31475,
+   "borough": "salford",
+   "latest": {
+    "scheduled": 48,
+    "onTime": null,
+    "cancelled": null
+   },
+   "history": [
+    {
+     "scheduled": 48,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 44,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 48,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 48,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 52,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 56,
+     "onTime": 41.1,
+     "cancelled": 0
+    },
+    {
+     "scheduled": 48,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 48,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 48,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 48,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 48,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 48,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 48,
+     "onTime": null,
+     "cancelled": null
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 48,
+     "onTime": null,
+     "cancelled": null
+    }
+   ]
+  },
+  {
+   "id": "daisy-hill",
+   "name": "Daisy Hill",
+   "lat": 53.53945,
+   "lon": -2.51586,
+   "borough": "bolton",
+   "latest": {
+    "scheduled": 1592,
+    "onTime": 78.2,
+    "cancelled": 5.5
+   },
+   "history": [
+    {
+     "scheduled": 1742,
+     "onTime": 79.5,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 1567,
+     "onTime": 85.2,
+     "cancelled": 5.6
+    },
+    {
+     "scheduled": 1726,
+     "onTime": 86.3,
+     "cancelled": 6.9
+    },
+    {
+     "scheduled": 1720,
+     "onTime": 87.2,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 1883,
+     "onTime": 89.8,
+     "cancelled": 4.4
+    },
+    {
+     "scheduled": 2001,
+     "onTime": 92.1,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 1721,
+     "onTime": 82.1,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 1486,
+     "onTime": 86.3,
+     "cancelled": 3.8
+    },
+    {
+     "scheduled": 1690,
+     "onTime": 85.8,
+     "cancelled": 5.1
+    },
+    {
+     "scheduled": 1720,
+     "onTime": 90.1,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 1718,
+     "onTime": 87.3,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 1722,
+     "onTime": 81.2,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 1592,
+     "onTime": 78.2,
+     "cancelled": 5.5
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1592,
+     "onTime": 78.2,
+     "cancelled": 5.5
+    }
+   ]
+  },
+  {
+   "id": "davenport",
+   "name": "Davenport",
+   "lat": 53.3909,
+   "lon": -2.15296,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 1670,
+    "onTime": 74.5,
+    "cancelled": 2.9
+   },
+   "history": [
+    {
+     "scheduled": 1822,
+     "onTime": 79,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 1674,
+     "onTime": 83.7,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 1765,
+     "onTime": 83.6,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 1544,
+     "onTime": 88.2,
+     "cancelled": 0.7
+    },
+    {
+     "scheduled": 1972,
+     "onTime": 87.1,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 2050,
+     "onTime": 86,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 1816,
+     "onTime": 81.7,
+     "cancelled": 3.9
+    },
+    {
+     "scheduled": 1642,
+     "onTime": 81,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 1783,
+     "onTime": 80.6,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 1783,
+     "onTime": 78.7,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 1808,
+     "onTime": 83.4,
+     "cancelled": 0.7
+    },
+    {
+     "scheduled": 1769,
+     "onTime": 80.6,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 1670,
+     "onTime": 74.5,
+     "cancelled": 2.9
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1670,
+     "onTime": 74.5,
+     "cancelled": 2.9
+    }
+   ]
+  },
+  {
+   "id": "deansgate",
+   "name": "Deansgate",
+   "lat": 53.47418,
+   "lon": -2.25105,
+   "borough": "manchester",
+   "latest": {
+    "scheduled": 4344,
+    "onTime": 48.2,
+    "cancelled": 5.3
+   },
+   "history": [
+    {
+     "scheduled": 4092,
+     "onTime": 44.7,
+     "cancelled": 3.5
+    },
+    {
+     "scheduled": 3832,
+     "onTime": 57.3,
+     "cancelled": 6.2
+    },
+    {
+     "scheduled": 4508,
+     "onTime": 60.6,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 4567,
+     "onTime": 65.8,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 4929,
+     "onTime": 63.2,
+     "cancelled": 5.8
+    },
+    {
+     "scheduled": 5010,
+     "onTime": 62.8,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 4524,
+     "onTime": 64.1,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 4244,
+     "onTime": 57,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 4496,
+     "onTime": 60.4,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 4500,
+     "onTime": 62.1,
+     "cancelled": 5.5
+    },
+    {
+     "scheduled": 4522,
+     "onTime": 60.7,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 4479,
+     "onTime": 59.5,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 4344,
+     "onTime": 48.2,
+     "cancelled": 5.3
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 4344,
+     "onTime": 48.2,
+     "cancelled": 5.3
+    }
+   ]
+  },
+  {
+   "id": "denton",
+   "name": "Denton",
+   "lat": 53.45687,
+   "lon": -2.13166,
+   "borough": "tameside",
+   "latest": {
+    "scheduled": 8,
+    "onTime": null,
+    "cancelled": null
+   },
+   "history": [
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 4,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 6,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 10,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 4,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    }
+   ]
+  },
+  {
+   "id": "east-didsbury",
+   "name": "East Didsbury",
+   "lat": 53.40931,
+   "lon": -2.222,
+   "borough": "manchester",
+   "latest": {
+    "scheduled": 2731,
+    "onTime": 55.7,
+    "cancelled": 15
+   },
+   "history": [
+    {
+     "scheduled": 2717,
+     "onTime": 53.6,
+     "cancelled": 11.6
+    },
+    {
+     "scheduled": 2509,
+     "onTime": 64.3,
+     "cancelled": 6.1
+    },
+    {
+     "scheduled": 2705,
+     "onTime": 69.1,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 1930,
+     "onTime": 70.1,
+     "cancelled": 5.4
+    },
+    {
+     "scheduled": 2897,
+     "onTime": 70,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 3117,
+     "onTime": 70.4,
+     "cancelled": 5.7
+    },
+    {
+     "scheduled": 2697,
+     "onTime": 69.6,
+     "cancelled": 5.7
+    },
+    {
+     "scheduled": 2657,
+     "onTime": 63.5,
+     "cancelled": 8.8
+    },
+    {
+     "scheduled": 2737,
+     "onTime": 66.4,
+     "cancelled": 8.5
+    },
+    {
+     "scheduled": 2730,
+     "onTime": 65.7,
+     "cancelled": 7.1
+    },
+    {
+     "scheduled": 2781,
+     "onTime": 65,
+     "cancelled": 7.5
+    },
+    {
+     "scheduled": 2742,
+     "onTime": 65.8,
+     "cancelled": 6.9
+    },
+    {
+     "scheduled": 2731,
+     "onTime": 55.7,
+     "cancelled": 15
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1878,
+     "onTime": 59.6,
+     "cancelled": 14
+    },
+    {
+     "name": "TfW Rail",
+     "scheduled": 853,
+     "onTime": 46.9,
+     "cancelled": 17.5
+    }
+   ]
+  },
+  {
+   "id": "eccles",
+   "name": "Eccles",
+   "lat": 53.48536,
+   "lon": -2.33451,
+   "borough": "salford",
+   "latest": {
+    "scheduled": 1128,
+    "onTime": 48.5,
+    "cancelled": 5.9
+   },
+   "history": [
+    {
+     "scheduled": 1117,
+     "onTime": 39.8,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 1024,
+     "onTime": 54.3,
+     "cancelled": 5.7
+    },
+    {
+     "scheduled": 1129,
+     "onTime": 63,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 1140,
+     "onTime": 69.4,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 1208,
+     "onTime": 64.8,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 1309,
+     "onTime": 66.6,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 1123,
+     "onTime": 65.4,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 985,
+     "onTime": 61.7,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 1133,
+     "onTime": 63.2,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 1120,
+     "onTime": 60.1,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 1126,
+     "onTime": 61.7,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 1140,
+     "onTime": 59.4,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 1128,
+     "onTime": 48.5,
+     "cancelled": 5.9
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1128,
+     "onTime": 48.5,
+     "cancelled": 5.9
+    }
+   ]
+  },
+  {
+   "id": "fairfield",
+   "name": "Fairfield",
+   "lat": 53.47129,
+   "lon": -2.14577,
+   "borough": "tameside",
+   "latest": {
+    "scheduled": 766,
+    "onTime": 74.3,
+    "cancelled": 1.6
+   },
+   "history": [
+    {
+     "scheduled": 878,
+     "onTime": 77.3,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 808,
+     "onTime": 89.8,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 884,
+     "onTime": 92.8,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 627,
+     "onTime": 92.1,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 958,
+     "onTime": 92,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 1026,
+     "onTime": 89.1,
+     "cancelled": 3.5
+    },
+    {
+     "scheduled": 884,
+     "onTime": 94.1,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 794,
+     "onTime": 93.4,
+     "cancelled": 0.6
+    },
+    {
+     "scheduled": 860,
+     "onTime": 86.3,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 790,
+     "onTime": 87.8,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 884,
+     "onTime": 90.4,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 884,
+     "onTime": 89.9,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 766,
+     "onTime": 74.3,
+     "cancelled": 1.6
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 766,
+     "onTime": 74.3,
+     "cancelled": 1.6
+    }
+   ]
+  },
+  {
+   "id": "farnworth",
+   "name": "Farnworth",
+   "lat": 53.55,
+   "lon": -2.38785,
+   "borough": "bolton",
+   "latest": {
+    "scheduled": 899,
+    "onTime": 41.9,
+    "cancelled": 3.8
+   },
+   "history": [
+    {
+     "scheduled": 906,
+     "onTime": null,
+     "cancelled": 5.1
+    },
+    {
+     "scheduled": 828,
+     "onTime": null,
+     "cancelled": 7.6
+    },
+    {
+     "scheduled": 909,
+     "onTime": null,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 908,
+     "onTime": null,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 988,
+     "onTime": null,
+     "cancelled": 6.8
+    },
+    {
+     "scheduled": 1061,
+     "onTime": null,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 911,
+     "onTime": null,
+     "cancelled": 3
+    },
+    {
+     "scheduled": 890,
+     "onTime": null,
+     "cancelled": 3.4
+    },
+    {
+     "scheduled": 898,
+     "onTime": null,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 907,
+     "onTime": null,
+     "cancelled": 5.5
+    },
+    {
+     "scheduled": 912,
+     "onTime": 53.9,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 912,
+     "onTime": null,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 899,
+     "onTime": 41.9,
+     "cancelled": 3.8
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 899,
+     "onTime": 41.9,
+     "cancelled": 3.8
+    }
+   ]
+  },
+  {
+   "id": "flixton",
+   "name": "Flixton",
+   "lat": 53.44381,
+   "lon": -2.38425,
+   "borough": "trafford",
+   "latest": {
+    "scheduled": 1207,
+    "onTime": 64.5,
+    "cancelled": 4.6
+   },
+   "history": [
+    {
+     "scheduled": 1204,
+     "onTime": 66.3,
+     "cancelled": 6.4
+    },
+    {
+     "scheduled": 1086,
+     "onTime": 74,
+     "cancelled": 8.7
+    },
+    {
+     "scheduled": 1194,
+     "onTime": 76.7,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 1206,
+     "onTime": 80.3,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1316,
+     "onTime": 77.8,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 1384,
+     "onTime": 82.7,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 1207,
+     "onTime": 75.8,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 1188,
+     "onTime": 67.2,
+     "cancelled": 3.7
+    },
+    {
+     "scheduled": 1198,
+     "onTime": 73.2,
+     "cancelled": 3.2
+    },
+    {
+     "scheduled": 1212,
+     "onTime": 74,
+     "cancelled": 4.2
+    },
+    {
+     "scheduled": 1200,
+     "onTime": 77.1,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 1208,
+     "onTime": 72.3,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 1207,
+     "onTime": 64.5,
+     "cancelled": 4.6
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1207,
+     "onTime": 64.5,
+     "cancelled": 4.6
+    }
+   ]
+  },
+  {
+   "id": "flowery-field",
+   "name": "Flowery Field",
+   "lat": 53.46185,
+   "lon": -2.08105,
+   "borough": "tameside",
+   "latest": {
+    "scheduled": 1808,
+    "onTime": 78.5,
+    "cancelled": 2.7
+   },
+   "history": [
+    {
+     "scheduled": 1801,
+     "onTime": 77.6,
+     "cancelled": 3.4
+    },
+    {
+     "scheduled": 1645,
+     "onTime": 87.6,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 1718,
+     "onTime": 91.8,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 1488,
+     "onTime": 91.7,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1978,
+     "onTime": 89.3,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 2076,
+     "onTime": 91,
+     "cancelled": 5.1
+    },
+    {
+     "scheduled": 1799,
+     "onTime": 88.2,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 1716,
+     "onTime": 88.8,
+     "cancelled": 0.8
+    },
+    {
+     "scheduled": 1789,
+     "onTime": 86.1,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 1580,
+     "onTime": 88.4,
+     "cancelled": 0.6
+    },
+    {
+     "scheduled": 1808,
+     "onTime": 90.3,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1812,
+     "onTime": 90.1,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 1808,
+     "onTime": 78.5,
+     "cancelled": 2.7
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1808,
+     "onTime": 78.5,
+     "cancelled": 2.7
+    }
+   ]
+  },
+  {
+   "id": "gathurst",
+   "name": "Gathurst",
+   "lat": 53.5594,
+   "lon": -2.69439,
+   "borough": "wigan",
+   "latest": {
+    "scheduled": 1596,
+    "onTime": 66.1,
+    "cancelled": 4.3
+   },
+   "history": [
+    {
+     "scheduled": 1577,
+     "onTime": null,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 1457,
+     "onTime": null,
+     "cancelled": 6.3
+    },
+    {
+     "scheduled": 1596,
+     "onTime": null,
+     "cancelled": 3.4
+    },
+    {
+     "scheduled": 1596,
+     "onTime": null,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 1739,
+     "onTime": null,
+     "cancelled": 5.5
+    },
+    {
+     "scheduled": 1852,
+     "onTime": null,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 1596,
+     "onTime": null,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 1437,
+     "onTime": null,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 1588,
+     "onTime": null,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 1243,
+     "onTime": null,
+     "cancelled": 7.6
+    },
+    {
+     "scheduled": 1580,
+     "onTime": 66.1,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 1596,
+     "onTime": null,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 1596,
+     "onTime": 66.1,
+     "cancelled": 4.3
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1596,
+     "onTime": 66.1,
+     "cancelled": 4.3
+    }
+   ]
+  },
+  {
+   "id": "gatley",
+   "name": "Gatley",
+   "lat": 53.3929,
+   "lon": -2.23123,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 2592,
+    "onTime": 56.5,
+    "cancelled": 12.7
+   },
+   "history": [
+    {
+     "scheduled": 2615,
+     "onTime": 54.3,
+     "cancelled": 11.7
+    },
+    {
+     "scheduled": 2296,
+     "onTime": 62.3,
+     "cancelled": 7.8
+    },
+    {
+     "scheduled": 2586,
+     "onTime": 66.2,
+     "cancelled": 4.6
+    },
+    {
+     "scheduled": 1831,
+     "onTime": 68.1,
+     "cancelled": 5.9
+    },
+    {
+     "scheduled": 2804,
+     "onTime": 68.3,
+     "cancelled": 6.2
+    },
+    {
+     "scheduled": 2785,
+     "onTime": 69,
+     "cancelled": 5.8
+    },
+    {
+     "scheduled": 2609,
+     "onTime": 69.9,
+     "cancelled": 5
+    },
+    {
+     "scheduled": 2520,
+     "onTime": 64.6,
+     "cancelled": 7.7
+    },
+    {
+     "scheduled": 2620,
+     "onTime": 65.8,
+     "cancelled": 7.2
+    },
+    {
+     "scheduled": 2569,
+     "onTime": 66.3,
+     "cancelled": 6.9
+    },
+    {
+     "scheduled": 2562,
+     "onTime": 67.6,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 2623,
+     "onTime": 65.9,
+     "cancelled": 5.8
+    },
+    {
+     "scheduled": 2592,
+     "onTime": 56.5,
+     "cancelled": 12.7
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 2496,
+     "onTime": 55.9,
+     "cancelled": 13
+    },
+    {
+     "name": "TransPennine Express",
+     "scheduled": 96,
+     "onTime": 70.3,
+     "cancelled": 5.2
+    }
+   ]
+  },
+  {
+   "id": "godley",
+   "name": "Godley",
+   "lat": 53.4517,
+   "lon": -2.05477,
+   "borough": "tameside",
+   "latest": {
+    "scheduled": 1808,
+    "onTime": 78,
+    "cancelled": 2.7
+   },
+   "history": [
+    {
+     "scheduled": 1801,
+     "onTime": 76.1,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 1645,
+     "onTime": 86.9,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 1718,
+     "onTime": 92.4,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 1488,
+     "onTime": 91.4,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1978,
+     "onTime": 88.4,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 2076,
+     "onTime": null,
+     "cancelled": 5
+    },
+    {
+     "scheduled": 1799,
+     "onTime": 87.6,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 1716,
+     "onTime": 88.3,
+     "cancelled": 0.8
+    },
+    {
+     "scheduled": 1789,
+     "onTime": 85.9,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 1580,
+     "onTime": 89.2,
+     "cancelled": 0.6
+    },
+    {
+     "scheduled": 1808,
+     "onTime": 89.7,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1812,
+     "onTime": 91.1,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 1808,
+     "onTime": 78,
+     "cancelled": 2.7
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1808,
+     "onTime": 78,
+     "cancelled": 2.7
+    }
+   ]
+  },
+  {
+   "id": "gorton",
+   "name": "Gorton",
+   "lat": 53.46907,
+   "lon": -2.16621,
+   "borough": "manchester",
+   "latest": {
+    "scheduled": 1168,
+    "onTime": 71.9,
+    "cancelled": 2.8
+   },
+   "history": [
+    {
+     "scheduled": 1296,
+     "onTime": 75.2,
+     "cancelled": 3.7
+    },
+    {
+     "scheduled": 1193,
+     "onTime": 86.9,
+     "cancelled": 5.5
+    },
+    {
+     "scheduled": 1293,
+     "onTime": 91.6,
+     "cancelled": 0.8
+    },
+    {
+     "scheduled": 895,
+     "onTime": 92.7,
+     "cancelled": 3
+    },
+    {
+     "scheduled": 1432,
+     "onTime": 89.8,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 1489,
+     "onTime": 89,
+     "cancelled": 3.7
+    },
+    {
+     "scheduled": 1295,
+     "onTime": 90,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 1197,
+     "onTime": 92,
+     "cancelled": 0.6
+    },
+    {
+     "scheduled": 1276,
+     "onTime": 85.8,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1112,
+     "onTime": 86.4,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 1304,
+     "onTime": 88.3,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 1308,
+     "onTime": 89.6,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 1168,
+     "onTime": 71.9,
+     "cancelled": 2.8
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1168,
+     "onTime": 71.9,
+     "cancelled": 2.8
+    }
+   ]
+  },
+  {
+   "id": "greenfield",
+   "name": "Greenfield",
+   "lat": 53.53886,
+   "lon": -2.01384,
+   "borough": "oldham",
+   "latest": {
+    "scheduled": 1289,
+    "onTime": 48.2,
+    "cancelled": 1.7
+   },
+   "history": [
+    {
+     "scheduled": 1329,
+     "onTime": 47.1,
+     "cancelled": 3.2
+    },
+    {
+     "scheduled": 1238,
+     "onTime": 66.6,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1204,
+     "onTime": 70.1,
+     "cancelled": 8.7
+    },
+    {
+     "scheduled": 1143,
+     "onTime": 66.7,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 1437,
+     "onTime": 68,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 1459,
+     "onTime": 69.5,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 1250,
+     "onTime": 86.1,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 1250,
+     "onTime": 78.8,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 1003,
+     "onTime": 53.1,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 1187,
+     "onTime": 55,
+     "cancelled": 5.5
+    },
+    {
+     "scheduled": 1267,
+     "onTime": 59.2,
+     "cancelled": 3.1
+    },
+    {
+     "scheduled": 1116,
+     "onTime": 75,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1289,
+     "onTime": 48.2,
+     "cancelled": 1.7
+    }
+   ],
+   "operators": [
+    {
+     "name": "TransPennine Express",
+     "scheduled": 1289,
+     "onTime": 48.2,
+     "cancelled": 1.7
+    }
+   ]
+  },
+  {
+   "id": "guide-bridge",
+   "name": "Guide Bridge",
+   "lat": 53.47463,
+   "lon": -2.11371,
+   "borough": "tameside",
+   "latest": {
+    "scheduled": 2684,
+    "onTime": 75.6,
+    "cancelled": 2.4
+   },
+   "history": [
+    {
+     "scheduled": 2806,
+     "onTime": 77.8,
+     "cancelled": 3.7
+    },
+    {
+     "scheduled": 2569,
+     "onTime": 87.4,
+     "cancelled": 4.2
+    },
+    {
+     "scheduled": 2729,
+     "onTime": 90.4,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 2484,
+     "onTime": 90.2,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 3072,
+     "onTime": 89.8,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 3251,
+     "onTime": 89.8,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 2811,
+     "onTime": 89.3,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 2625,
+     "onTime": 89.4,
+     "cancelled": 0.7
+    },
+    {
+     "scheduled": 2780,
+     "onTime": 85.2,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 2486,
+     "onTime": 87.2,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 2820,
+     "onTime": 89.7,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 2824,
+     "onTime": 89.6,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 2684,
+     "onTime": 75.6,
+     "cancelled": 2.4
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 2684,
+     "onTime": 75.6,
+     "cancelled": 2.4
+    }
+   ]
+  },
+  {
+   "id": "hag-fold",
+   "name": "Hag Fold",
+   "lat": 53.53385,
+   "lon": -2.49482,
+   "borough": "wigan",
+   "latest": {
+    "scheduled": 1526,
+    "onTime": 75.3,
+    "cancelled": 5.7
+   },
+   "history": [
+    {
+     "scheduled": 1694,
+     "onTime": 77,
+     "cancelled": 5.4
+    },
+    {
+     "scheduled": 1509,
+     "onTime": 83.9,
+     "cancelled": 5.7
+    },
+    {
+     "scheduled": 1654,
+     "onTime": 84.8,
+     "cancelled": 6.8
+    },
+    {
+     "scheduled": 1648,
+     "onTime": 86.6,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 1806,
+     "onTime": 88.8,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 1917,
+     "onTime": 86.3,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 1649,
+     "onTime": 79.3,
+     "cancelled": 5.5
+    },
+    {
+     "scheduled": 1418,
+     "onTime": 86.3,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 1618,
+     "onTime": 83.8,
+     "cancelled": 5.1
+    },
+    {
+     "scheduled": 1648,
+     "onTime": 90.2,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 1646,
+     "onTime": 87.4,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 1650,
+     "onTime": 78.4,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 1526,
+     "onTime": 75.3,
+     "cancelled": 5.7
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1526,
+     "onTime": 75.3,
+     "cancelled": 5.7
+    }
+   ]
+  },
+  {
+   "id": "hale",
+   "name": "Hale",
+   "lat": 53.37872,
+   "lon": -2.34736,
+   "borough": "trafford",
+   "latest": {
+    "scheduled": 685,
+    "onTime": 63,
+    "cancelled": 4.1
+   },
+   "history": [
+    {
+     "scheduled": 990,
+     "onTime": 77.9,
+     "cancelled": 3.8
+    },
+    {
+     "scheduled": 908,
+     "onTime": 68.9,
+     "cancelled": 6.4
+    },
+    {
+     "scheduled": 989,
+     "onTime": 78.4,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 848,
+     "onTime": 90.2,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 1086,
+     "onTime": 89.6,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 1143,
+     "onTime": null,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 988,
+     "onTime": 81.2,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 996,
+     "onTime": 83.3,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 992,
+     "onTime": 78.5,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 992,
+     "onTime": 80.4,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 1000,
+     "onTime": 83.2,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 992,
+     "onTime": 83.2,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 685,
+     "onTime": 63,
+     "cancelled": 4.1
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 685,
+     "onTime": 63,
+     "cancelled": 4.1
+    }
+   ]
+  },
+  {
+   "id": "hall-i-th-wood",
+   "name": "Hall i' th' Wood",
+   "lat": 53.59742,
+   "lon": -2.41311,
+   "borough": "bolton",
+   "latest": {
+    "scheduled": 1425,
+    "onTime": 55.4,
+    "cancelled": 6
+   },
+   "history": [
+    {
+     "scheduled": 1549,
+     "onTime": 54.2,
+     "cancelled": 4.2
+    },
+    {
+     "scheduled": 1482,
+     "onTime": 71.6,
+     "cancelled": 4.9
+    },
+    {
+     "scheduled": 1624,
+     "onTime": 68.4,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 1624,
+     "onTime": 68.4,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 1769,
+     "onTime": 70,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 1884,
+     "onTime": 70.9,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 1624,
+     "onTime": 66.7,
+     "cancelled": 4.4
+    },
+    {
+     "scheduled": 1484,
+     "onTime": 69.5,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 1516,
+     "onTime": 69,
+     "cancelled": 5.4
+    },
+    {
+     "scheduled": 1596,
+     "onTime": 72.5,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 1624,
+     "onTime": 71.2,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1624,
+     "onTime": 61.2,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 1425,
+     "onTime": 55.4,
+     "cancelled": 6
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1425,
+     "onTime": 55.4,
+     "cancelled": 6
+    }
+   ]
+  },
+  {
+   "id": "hattersley",
+   "name": "Hattersley",
+   "lat": 53.44528,
+   "lon": -2.04031,
+   "borough": "tameside",
+   "latest": {
+    "scheduled": 1808,
+    "onTime": 75.4,
+    "cancelled": 2.7
+   },
+   "history": [
+    {
+     "scheduled": 1801,
+     "onTime": 74.9,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 1645,
+     "onTime": 85.3,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 1718,
+     "onTime": 91,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 1488,
+     "onTime": 90.2,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1978,
+     "onTime": 86.6,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 2076,
+     "onTime": 89.9,
+     "cancelled": 5
+    },
+    {
+     "scheduled": 1799,
+     "onTime": 86.8,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 1716,
+     "onTime": 86.4,
+     "cancelled": 0.8
+    },
+    {
+     "scheduled": 1789,
+     "onTime": 84.2,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 1580,
+     "onTime": 87,
+     "cancelled": 0.6
+    },
+    {
+     "scheduled": 1808,
+     "onTime": 88.4,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1812,
+     "onTime": 89.4,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 1808,
+     "onTime": 75.4,
+     "cancelled": 2.7
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1808,
+     "onTime": 75.4,
+     "cancelled": 2.7
+    }
+   ]
+  },
+  {
+   "id": "hazel-grove",
+   "name": "Hazel Grove",
+   "lat": 53.37754,
+   "lon": -2.12202,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 1721,
+    "onTime": 78.4,
+    "cancelled": 2.7
+   },
+   "history": [
+    {
+     "scheduled": 1871,
+     "onTime": 81.3,
+     "cancelled": 3.7
+    },
+    {
+     "scheduled": 1718,
+     "onTime": 85.4,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 1811,
+     "onTime": 85.8,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 1601,
+     "onTime": 89.7,
+     "cancelled": 0.6
+    },
+    {
+     "scheduled": 2023,
+     "onTime": 88.8,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 2107,
+     "onTime": 87,
+     "cancelled": 5
+    },
+    {
+     "scheduled": 1868,
+     "onTime": 84.1,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 1694,
+     "onTime": 83.3,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1828,
+     "onTime": 83.4,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 1833,
+     "onTime": 81.5,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 1860,
+     "onTime": 86,
+     "cancelled": 0.6
+    },
+    {
+     "scheduled": 1817,
+     "onTime": 83.2,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 1721,
+     "onTime": 78.4,
+     "cancelled": 2.7
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1698,
+     "onTime": 78.7,
+     "cancelled": 2.7
+    },
+    {
+     "name": "East Midlands Railway",
+     "scheduled": 23,
+     "onTime": null,
+     "cancelled": null
+    }
+   ]
+  },
+  {
+   "id": "heald-green",
+   "name": "Heald Green",
+   "lat": 53.36942,
+   "lon": -2.23667,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 2783,
+    "onTime": 59.1,
+    "cancelled": 12.6
+   },
+   "history": [
+    {
+     "scheduled": 2813,
+     "onTime": 55.6,
+     "cancelled": 12.1
+    },
+    {
+     "scheduled": 2530,
+     "onTime": 65,
+     "cancelled": 7.9
+    },
+    {
+     "scheduled": 2750,
+     "onTime": 69.3,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 1951,
+     "onTime": 71,
+     "cancelled": 5.5
+    },
+    {
+     "scheduled": 3023,
+     "onTime": 71.5,
+     "cancelled": 6.6
+    },
+    {
+     "scheduled": 3163,
+     "onTime": 71,
+     "cancelled": 5.9
+    },
+    {
+     "scheduled": 2780,
+     "onTime": 70.5,
+     "cancelled": 5.6
+    },
+    {
+     "scheduled": 2692,
+     "onTime": 67.4,
+     "cancelled": 7.9
+    },
+    {
+     "scheduled": 2776,
+     "onTime": 68.6,
+     "cancelled": 7.1
+    },
+    {
+     "scheduled": 2792,
+     "onTime": 69.1,
+     "cancelled": 6.4
+    },
+    {
+     "scheduled": 2809,
+     "onTime": 70.1,
+     "cancelled": 4.6
+    },
+    {
+     "scheduled": 2790,
+     "onTime": 67.7,
+     "cancelled": 6.2
+    },
+    {
+     "scheduled": 2783,
+     "onTime": 59.1,
+     "cancelled": 12.6
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 2782,
+     "onTime": 59.2,
+     "cancelled": 12.6
+    },
+    {
+     "name": "TransPennine Express",
+     "scheduled": 1,
+     "onTime": null,
+     "cancelled": null
+    }
+   ]
+  },
+  {
+   "id": "heaton-chapel",
+   "name": "Heaton Chapel",
+   "lat": 53.42556,
+   "lon": -2.17904,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 3114,
+    "onTime": 75.8,
+    "cancelled": 2.8
+   },
+   "history": [
+    {
+     "scheduled": 3329,
+     "onTime": 75.9,
+     "cancelled": 3.8
+    },
+    {
+     "scheduled": 3064,
+     "onTime": 84.7,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 3289,
+     "onTime": 82.6,
+     "cancelled": 3.8
+    },
+    {
+     "scheduled": 2346,
+     "onTime": 84.7,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 3633,
+     "onTime": 87.2,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 3765,
+     "onTime": 86.2,
+     "cancelled": 6
+    },
+    {
+     "scheduled": 3333,
+     "onTime": 84.6,
+     "cancelled": 3.2
+    },
+    {
+     "scheduled": 3013,
+     "onTime": 84.6,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 3279,
+     "onTime": 82.8,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 3272,
+     "onTime": 83.1,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 3348,
+     "onTime": 85.9,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 3299,
+     "onTime": 83.8,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 3114,
+     "onTime": 75.8,
+     "cancelled": 2.8
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 3114,
+     "onTime": 75.8,
+     "cancelled": 2.8
+    }
+   ]
+  },
+  {
+   "id": "hindley",
+   "name": "Hindley",
+   "lat": 53.54224,
+   "lon": -2.5755,
+   "borough": "wigan",
+   "latest": {
+    "scheduled": 3179,
+    "onTime": 72,
+    "cancelled": 4.6
+   },
+   "history": [
+    {
+     "scheduled": 3330,
+     "onTime": 71.5,
+     "cancelled": 4.6
+    },
+    {
+     "scheduled": 3011,
+     "onTime": 80.2,
+     "cancelled": 5.2
+    },
+    {
+     "scheduled": 3307,
+     "onTime": 83.6,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 3292,
+     "onTime": 83.3,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 3600,
+     "onTime": 84,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 3840,
+     "onTime": 84.4,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 3301,
+     "onTime": 79.5,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 2907,
+     "onTime": 81.9,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 3249,
+     "onTime": 80.1,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 3281,
+     "onTime": 83.5,
+     "cancelled": 5.2
+    },
+    {
+     "scheduled": 3300,
+     "onTime": 80.6,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 3303,
+     "onTime": 78.2,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 3179,
+     "onTime": 72,
+     "cancelled": 4.6
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 3179,
+     "onTime": 72,
+     "cancelled": 4.6
+    }
+   ]
+  },
+  {
+   "id": "horwich-parkway",
+   "name": "Horwich Parkway",
+   "lat": 53.57811,
+   "lon": -2.53967,
+   "borough": "bolton",
+   "latest": {
+    "scheduled": 1915,
+    "onTime": 51.6,
+    "cancelled": 7.7
+   },
+   "history": [
+    {
+     "scheduled": 1939,
+     "onTime": 45.7,
+     "cancelled": 4.9
+    },
+    {
+     "scheduled": 1725,
+     "onTime": 58.5,
+     "cancelled": 7.7
+    },
+    {
+     "scheduled": 1910,
+     "onTime": 62.7,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 1941,
+     "onTime": 64.7,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 2114,
+     "onTime": 62.3,
+     "cancelled": 9.5
+    },
+    {
+     "scheduled": 2454,
+     "onTime": 64.3,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 1940,
+     "onTime": 64.6,
+     "cancelled": 3.7
+    },
+    {
+     "scheduled": 1916,
+     "onTime": 58.3,
+     "cancelled": 6.1
+    },
+    {
+     "scheduled": 1923,
+     "onTime": 59.6,
+     "cancelled": 4.9
+    },
+    {
+     "scheduled": 1938,
+     "onTime": 62.3,
+     "cancelled": 5.7
+    },
+    {
+     "scheduled": 1920,
+     "onTime": 63.6,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 1925,
+     "onTime": 60.6,
+     "cancelled": 4.8
+    },
+    {
+     "scheduled": 1915,
+     "onTime": 51.6,
+     "cancelled": 7.7
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1915,
+     "onTime": 51.6,
+     "cancelled": 7.7
+    }
+   ]
+  },
+  {
+   "id": "humphrey-park",
+   "name": "Humphrey Park",
+   "lat": 53.45223,
+   "lon": -2.32754,
+   "borough": "trafford",
+   "latest": {
+    "scheduled": 620,
+    "onTime": 58.4,
+    "cancelled": 2.6
+   },
+   "history": [
+    {
+     "scheduled": 620,
+     "onTime": 59,
+     "cancelled": 6
+    },
+    {
+     "scheduled": 546,
+     "onTime": 70.5,
+     "cancelled": 8.8
+    },
+    {
+     "scheduled": 612,
+     "onTime": 74.2,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 620,
+     "onTime": 77.9,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 668,
+     "onTime": 74.2,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 711,
+     "onTime": null,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 620,
+     "onTime": null,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 608,
+     "onTime": 63.4,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 611,
+     "onTime": 69.9,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 620,
+     "onTime": 73.4,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 612,
+     "onTime": 74.6,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 616,
+     "onTime": 70.5,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 620,
+     "onTime": 58.4,
+     "cancelled": 2.6
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 620,
+     "onTime": 58.4,
+     "cancelled": 2.6
+    }
+   ]
+  },
+  {
+   "id": "hyde-central",
+   "name": "Hyde Central",
+   "lat": 53.45188,
+   "lon": -2.08525,
+   "borough": "tameside",
+   "latest": {
+    "scheduled": 844,
+    "onTime": 75.2,
+    "cancelled": 1.4
+   },
+   "history": [
+    {
+     "scheduled": 973,
+     "onTime": 77.5,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 894,
+     "onTime": 90.9,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 980,
+     "onTime": 92.9,
+     "cancelled": 0.8
+    },
+    {
+     "scheduled": 931,
+     "onTime": 90.8,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1062,
+     "onTime": 95.9,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 1138,
+     "onTime": 92.2,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 980,
+     "onTime": 93.5,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 877,
+     "onTime": 92.5,
+     "cancelled": 0.6
+    },
+    {
+     "scheduled": 960,
+     "onTime": 90.7,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 880,
+     "onTime": 91.3,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 980,
+     "onTime": 92.2,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 980,
+     "onTime": 91.8,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 844,
+     "onTime": 75.2,
+     "cancelled": 1.4
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 844,
+     "onTime": 75.2,
+     "cancelled": 1.4
+    }
+   ]
+  },
+  {
+   "id": "hyde-north",
+   "name": "Hyde North",
+   "lat": 53.4648,
+   "lon": -2.08546,
+   "borough": "tameside",
+   "latest": {
+    "scheduled": 844,
+    "onTime": 77.5,
+    "cancelled": 1.4
+   },
+   "history": [
+    {
+     "scheduled": 949,
+     "onTime": 82.4,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 888,
+     "onTime": 91.8,
+     "cancelled": 4.4
+    },
+    {
+     "scheduled": 980,
+     "onTime": 93,
+     "cancelled": 0.8
+    },
+    {
+     "scheduled": 929,
+     "onTime": 93.1,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1062,
+     "onTime": 95.9,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 1138,
+     "onTime": 91.9,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 980,
+     "onTime": 94.1,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 877,
+     "onTime": 92.9,
+     "cancelled": 0.6
+    },
+    {
+     "scheduled": 960,
+     "onTime": 90.7,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 880,
+     "onTime": 91.5,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 980,
+     "onTime": 92.8,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 980,
+     "onTime": 91.8,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 844,
+     "onTime": 77.5,
+     "cancelled": 1.4
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 844,
+     "onTime": 77.5,
+     "cancelled": 1.4
+    }
+   ]
+  },
+  {
+   "id": "ince-manchester",
+   "name": "Ince (Manchester)",
+   "lat": 53.53891,
+   "lon": -2.61152,
+   "borough": "wigan",
+   "latest": {
+    "scheduled": 2408,
+    "onTime": 68.9,
+    "cancelled": 4.5
+   },
+   "history": [
+    {
+     "scheduled": 2422,
+     "onTime": 67.9,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 2185,
+     "onTime": 76,
+     "cancelled": 5.4
+    },
+    {
+     "scheduled": 2409,
+     "onTime": 80.4,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 2400,
+     "onTime": 79.8,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 2620,
+     "onTime": 80.1,
+     "cancelled": 3.1
+    },
+    {
+     "scheduled": 2795,
+     "onTime": 81.2,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 2407,
+     "onTime": 76.3,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 2136,
+     "onTime": 78,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 2346,
+     "onTime": 76.9,
+     "cancelled": 3.1
+    },
+    {
+     "scheduled": 2379,
+     "onTime": 78.6,
+     "cancelled": 5.5
+    },
+    {
+     "scheduled": 2397,
+     "onTime": 76.6,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 2407,
+     "onTime": 76.9,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 2408,
+     "onTime": 68.9,
+     "cancelled": 4.5
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 2408,
+     "onTime": 68.9,
+     "cancelled": 4.5
+    }
+   ]
+  },
+  {
+   "id": "irlam",
+   "name": "Irlam",
+   "lat": 53.43431,
+   "lon": -2.43323,
+   "borough": "salford",
+   "latest": {
+    "scheduled": 1894,
+    "onTime": 52.9,
+    "cancelled": 6.2
+   },
+   "history": [
+    {
+     "scheduled": 1885,
+     "onTime": 55.7,
+     "cancelled": 6.7
+    },
+    {
+     "scheduled": 1698,
+     "onTime": 62.1,
+     "cancelled": 9.2
+    },
+    {
+     "scheduled": 1843,
+     "onTime": 67.1,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 1898,
+     "onTime": 70.5,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 2066,
+     "onTime": 69.6,
+     "cancelled": 3
+    },
+    {
+     "scheduled": 2174,
+     "onTime": 69.5,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 1895,
+     "onTime": 67.9,
+     "cancelled": 5.9
+    },
+    {
+     "scheduled": 1876,
+     "onTime": 58.3,
+     "cancelled": 4.4
+    },
+    {
+     "scheduled": 1880,
+     "onTime": 65.3,
+     "cancelled": 5.6
+    },
+    {
+     "scheduled": 1895,
+     "onTime": 64.4,
+     "cancelled": 6.5
+    },
+    {
+     "scheduled": 1884,
+     "onTime": 65.8,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 1882,
+     "onTime": 65.8,
+     "cancelled": 3.5
+    },
+    {
+     "scheduled": 1894,
+     "onTime": 52.9,
+     "cancelled": 6.2
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1207,
+     "onTime": 59.7,
+     "cancelled": 4.3
+    },
+    {
+     "name": "TransPennine Express",
+     "scheduled": 687,
+     "onTime": 40.3,
+     "cancelled": 9.5
+    }
+   ]
+  },
+  {
+   "id": "kearsley",
+   "name": "Kearsley",
+   "lat": 53.54414,
+   "lon": -2.37512,
+   "borough": "bolton",
+   "latest": {
+    "scheduled": 860,
+    "onTime": 46.2,
+    "cancelled": 3.8
+   },
+   "history": [
+    {
+     "scheduled": 859,
+     "onTime": 39.3,
+     "cancelled": 5
+    },
+    {
+     "scheduled": 784,
+     "onTime": 54.1,
+     "cancelled": 7.5
+    },
+    {
+     "scheduled": 861,
+     "onTime": 57.2,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 860,
+     "onTime": 57.2,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 936,
+     "onTime": 59.6,
+     "cancelled": 7.3
+    },
+    {
+     "scheduled": 1005,
+     "onTime": 56.4,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 859,
+     "onTime": 56,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 853,
+     "onTime": 57,
+     "cancelled": 3.4
+    },
+    {
+     "scheduled": 861,
+     "onTime": 53.9,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 860,
+     "onTime": 56.8,
+     "cancelled": 5.8
+    },
+    {
+     "scheduled": 864,
+     "onTime": 54,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 860,
+     "onTime": 53.6,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 860,
+     "onTime": 46.2,
+     "cancelled": 3.8
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 860,
+     "onTime": 46.2,
+     "cancelled": 3.8
+    }
+   ]
+  },
+  {
+   "id": "levenshulme",
+   "name": "Levenshulme",
+   "lat": 53.44416,
+   "lon": -2.19267,
+   "borough": "manchester",
+   "latest": {
+    "scheduled": 3094,
+    "onTime": 71.7,
+    "cancelled": 2.7
+   },
+   "history": [
+    {
+     "scheduled": 3309,
+     "onTime": 75.3,
+     "cancelled": 3.9
+    },
+    {
+     "scheduled": 3046,
+     "onTime": 83.5,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 3269,
+     "onTime": 80.3,
+     "cancelled": 3.8
+    },
+    {
+     "scheduled": 2331,
+     "onTime": 82.5,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 3611,
+     "onTime": 85.3,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 3743,
+     "onTime": 83.8,
+     "cancelled": 6
+    },
+    {
+     "scheduled": 3313,
+     "onTime": 82.7,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 2993,
+     "onTime": 82.1,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 3259,
+     "onTime": 81.8,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 3252,
+     "onTime": 81,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 3328,
+     "onTime": 83.3,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 3278,
+     "onTime": 81.3,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 3094,
+     "onTime": 71.7,
+     "cancelled": 2.7
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 3094,
+     "onTime": 71.7,
+     "cancelled": 2.7
+    }
+   ]
+  },
+  {
+   "id": "littleborough",
+   "name": "Littleborough",
+   "lat": 53.643,
+   "lon": -2.09465,
+   "borough": "rochdale",
+   "latest": {
+    "scheduled": 1819,
+    "onTime": 62.7,
+    "cancelled": 6.5
+   },
+   "history": [
+    {
+     "scheduled": 2056,
+     "onTime": 63.7,
+     "cancelled": 4.9
+    },
+    {
+     "scheduled": 1893,
+     "onTime": 72.3,
+     "cancelled": 4.2
+    },
+    {
+     "scheduled": 2077,
+     "onTime": 67.4,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 2076,
+     "onTime": 66.4,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 2269,
+     "onTime": 73.9,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 2394,
+     "onTime": 74.9,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 2080,
+     "onTime": 62.7,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 1775,
+     "onTime": 72,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 1793,
+     "onTime": 71.7,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 1894,
+     "onTime": 75.9,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 2065,
+     "onTime": 76.1,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 2079,
+     "onTime": 66.7,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 1819,
+     "onTime": 62.7,
+     "cancelled": 6.5
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1819,
+     "onTime": 62.7,
+     "cancelled": 6.5
+    }
+   ]
+  },
+  {
+   "id": "lostock",
+   "name": "Lostock",
+   "lat": 53.57293,
+   "lon": -2.49427,
+   "borough": "bolton",
+   "latest": {
+    "scheduled": 1774,
+    "onTime": 50.5,
+    "cancelled": 7.8
+   },
+   "history": [
+    {
+     "scheduled": 1792,
+     "onTime": 43.8,
+     "cancelled": 5
+    },
+    {
+     "scheduled": 1608,
+     "onTime": 57.2,
+     "cancelled": 7.8
+    },
+    {
+     "scheduled": 1770,
+     "onTime": 61.7,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 1795,
+     "onTime": 63.7,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 1958,
+     "onTime": 60.5,
+     "cancelled": 9.7
+    },
+    {
+     "scheduled": 2060,
+     "onTime": 60.3,
+     "cancelled": 3.5
+    },
+    {
+     "scheduled": 1792,
+     "onTime": 62.4,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 1776,
+     "onTime": 56.8,
+     "cancelled": 6
+    },
+    {
+     "scheduled": 1783,
+     "onTime": 56.9,
+     "cancelled": 4.9
+    },
+    {
+     "scheduled": 1792,
+     "onTime": 60.7,
+     "cancelled": 5.9
+    },
+    {
+     "scheduled": 1780,
+     "onTime": 62.6,
+     "cancelled": 3.8
+    },
+    {
+     "scheduled": 1780,
+     "onTime": 59.3,
+     "cancelled": 5
+    },
+    {
+     "scheduled": 1774,
+     "onTime": 50.5,
+     "cancelled": 7.8
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1774,
+     "onTime": 50.5,
+     "cancelled": 7.8
+    }
+   ]
+  },
+  {
+   "id": "manchester-airport",
+   "name": "Manchester Airport",
+   "lat": 53.36504,
+   "lon": -2.27298,
+   "borough": "manchester",
+   "latest": {
+    "scheduled": 7404,
+    "onTime": 62.8,
+    "cancelled": 10
+   },
+   "history": [
+    {
+     "scheduled": 7271,
+     "onTime": 61.9,
+     "cancelled": 9.2
+    },
+    {
+     "scheduled": 6578,
+     "onTime": 70.2,
+     "cancelled": 6
+    },
+    {
+     "scheduled": 7194,
+     "onTime": 73.8,
+     "cancelled": 3.8
+    },
+    {
+     "scheduled": 5410,
+     "onTime": 77.7,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 7831,
+     "onTime": 76.5,
+     "cancelled": 6.2
+    },
+    {
+     "scheduled": 8186,
+     "onTime": 75.6,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 6783,
+     "onTime": 74.5,
+     "cancelled": 5.1
+    },
+    {
+     "scheduled": 7471,
+     "onTime": 70.5,
+     "cancelled": 7.2
+    },
+    {
+     "scheduled": 7303,
+     "onTime": 72.6,
+     "cancelled": 6.3
+    },
+    {
+     "scheduled": 7270,
+     "onTime": 73.6,
+     "cancelled": 6.2
+    },
+    {
+     "scheduled": 7616,
+     "onTime": 73.3,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 7142,
+     "onTime": 72.5,
+     "cancelled": 5.4
+    },
+    {
+     "scheduled": 7404,
+     "onTime": 62.8,
+     "cancelled": 10
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 4346,
+     "onTime": 58.9,
+     "cancelled": 9.4
+    },
+    {
+     "name": "TransPennine Express",
+     "scheduled": 2142,
+     "onTime": 69.9,
+     "cancelled": 8.5
+    },
+    {
+     "name": "TfW Rail",
+     "scheduled": 916,
+     "onTime": 64.1,
+     "cancelled": 16.5
+    }
+   ]
+  },
+  {
+   "id": "manchester-oxford-road",
+   "name": "Manchester Oxford Road",
+   "lat": 53.47403,
+   "lon": -2.242,
+   "borough": "manchester",
+   "latest": {
+    "scheduled": 9945,
+    "onTime": 43.1,
+    "cancelled": 4.8
+   },
+   "history": [
+    {
+     "scheduled": 9898,
+     "onTime": 42,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 9105,
+     "onTime": 53,
+     "cancelled": 5.1
+    },
+    {
+     "scheduled": 9875,
+     "onTime": 57.6,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 9548,
+     "onTime": 62.3,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 10771,
+     "onTime": 60.4,
+     "cancelled": 3.8
+    },
+    {
+     "scheduled": 11324,
+     "onTime": 59.9,
+     "cancelled": 3
+    },
+    {
+     "scheduled": 9487,
+     "onTime": 59.6,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 9809,
+     "onTime": 52.1,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 9804,
+     "onTime": 55.3,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 9809,
+     "onTime": 56.4,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 10110,
+     "onTime": 56.1,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 9747,
+     "onTime": 55.2,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 9945,
+     "onTime": 43.1,
+     "cancelled": 4.8
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 5487,
+     "onTime": 44.4,
+     "cancelled": 4.8
+    },
+    {
+     "name": "TransPennine Express",
+     "scheduled": 2742,
+     "onTime": 40.9,
+     "cancelled": 5.2
+    },
+    {
+     "name": "TfW Rail",
+     "scheduled": 970,
+     "onTime": 49,
+     "cancelled": 4
+    },
+    {
+     "name": "East Midlands Railway",
+     "scheduled": 746,
+     "onTime": 34,
+     "cancelled": 4.6
+    }
+   ]
+  },
+  {
+   "id": "manchester-piccadilly",
+   "name": "Manchester Piccadilly",
+   "lat": 53.47736,
+   "lon": -2.23091,
+   "borough": "manchester",
+   "latest": {
+    "scheduled": 25221,
+    "onTime": 59.1,
+    "cancelled": 4.1
+   },
+   "history": [
+    {
+     "scheduled": 25749,
+     "onTime": 60,
+     "cancelled": 5
+    },
+    {
+     "scheduled": 23133,
+     "onTime": 70.2,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 25276,
+     "onTime": 71.9,
+     "cancelled": 3.4
+    },
+    {
+     "scheduled": 19101,
+     "onTime": 73.4,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 27960,
+     "onTime": 74.9,
+     "cancelled": 3.2
+    },
+    {
+     "scheduled": 28839,
+     "onTime": 73.8,
+     "cancelled": 4.8
+    },
+    {
+     "scheduled": 25121,
+     "onTime": 72.2,
+     "cancelled": 3.4
+    },
+    {
+     "scheduled": 24791,
+     "onTime": 68.3,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 25777,
+     "onTime": 67.1,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 25317,
+     "onTime": 68.1,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 25810,
+     "onTime": 69.2,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 25343,
+     "onTime": 69.4,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 25221,
+     "onTime": 59.1,
+     "cancelled": 4.1
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 14038,
+     "onTime": 65.6,
+     "cancelled": 3.5
+    },
+    {
+     "name": "TransPennine Express",
+     "scheduled": 4390,
+     "onTime": 54.3,
+     "cancelled": 4
+    },
+    {
+     "name": "Avanti West Coast",
+     "scheduled": 2497,
+     "onTime": 48.3,
+     "cancelled": 3.7
+    },
+    {
+     "name": "TfW Rail",
+     "scheduled": 1906,
+     "onTime": 51.6,
+     "cancelled": 8.8
+    },
+    {
+     "name": "CrossCountry",
+     "scheduled": 1575,
+     "onTime": 51.7,
+     "cancelled": 5.1
+    },
+    {
+     "name": "East Midlands Railway",
+     "scheduled": 815,
+     "onTime": 35.3,
+     "cancelled": 4.8
+    }
+   ]
+  },
+  {
+   "id": "manchester-victoria",
+   "name": "Manchester Victoria",
+   "lat": 53.48747,
+   "lon": -2.2426,
+   "borough": "manchester",
+   "latest": {
+    "scheduled": 9358,
+    "onTime": 61.4,
+    "cancelled": 4.7
+   },
+   "history": [
+    {
+     "scheduled": 10422,
+     "onTime": 58.9,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 9562,
+     "onTime": 72.3,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 10158,
+     "onTime": 72.6,
+     "cancelled": 3.2
+    },
+    {
+     "scheduled": 11045,
+     "onTime": 75.2,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 11504,
+     "onTime": 77.7,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 12371,
+     "onTime": 76.3,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 10344,
+     "onTime": 70.4,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 9581,
+     "onTime": 74.4,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 9533,
+     "onTime": 73.8,
+     "cancelled": 3.4
+    },
+    {
+     "scheduled": 9624,
+     "onTime": 75.8,
+     "cancelled": 5.1
+    },
+    {
+     "scheduled": 10635,
+     "onTime": 75.1,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 10449,
+     "onTime": 70.7,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 9358,
+     "onTime": 61.4,
+     "cancelled": 4.7
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 5937,
+     "onTime": 65.4,
+     "cancelled": 5.7
+    },
+    {
+     "name": "TransPennine Express",
+     "scheduled": 3421,
+     "onTime": 54.6,
+     "cancelled": 3
+    }
+   ]
+  },
+  {
+   "id": "marple",
+   "name": "Marple",
+   "lat": 53.40069,
+   "lon": -2.05726,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 1501,
+    "onTime": 68.7,
+    "cancelled": 4.1
+   },
+   "history": [
+    {
+     "scheduled": 1832,
+     "onTime": 77.7,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 1673,
+     "onTime": 85.1,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 1816,
+     "onTime": 90.3,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 1568,
+     "onTime": 85.5,
+     "cancelled": 0.7
+    },
+    {
+     "scheduled": 1996,
+     "onTime": 89.8,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 2138,
+     "onTime": 84.8,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 1838,
+     "onTime": 82.7,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 1664,
+     "onTime": 80.7,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1855,
+     "onTime": 80.9,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 1844,
+     "onTime": 78.8,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 1844,
+     "onTime": 84.5,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 1856,
+     "onTime": 82.1,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 1501,
+     "onTime": 68.7,
+     "cancelled": 4.1
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1501,
+     "onTime": 68.7,
+     "cancelled": 4.1
+    }
+   ]
+  },
+  {
+   "id": "mauldeth-road",
+   "name": "Mauldeth Road",
+   "lat": 53.43306,
+   "lon": -2.20925,
+   "borough": "manchester",
+   "latest": {
+    "scheduled": 1806,
+    "onTime": 57.8,
+    "cancelled": 13.3
+   },
+   "history": [
+    {
+     "scheduled": 1815,
+     "onTime": 54.2,
+     "cancelled": 12.8
+    },
+    {
+     "scheduled": 1631,
+     "onTime": 65.4,
+     "cancelled": 7.5
+    },
+    {
+     "scheduled": 1797,
+     "onTime": 69,
+     "cancelled": 4.6
+    },
+    {
+     "scheduled": 1273,
+     "onTime": 71.1,
+     "cancelled": 6
+    },
+    {
+     "scheduled": 1939,
+     "onTime": 71.2,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 2080,
+     "onTime": 72.5,
+     "cancelled": 6
+    },
+    {
+     "scheduled": 1807,
+     "onTime": 71.4,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 1700,
+     "onTime": 65.9,
+     "cancelled": 7.4
+    },
+    {
+     "scheduled": 1803,
+     "onTime": 68,
+     "cancelled": 7
+    },
+    {
+     "scheduled": 1804,
+     "onTime": 66.4,
+     "cancelled": 6.4
+    },
+    {
+     "scheduled": 1818,
+     "onTime": 68.8,
+     "cancelled": 5.1
+    },
+    {
+     "scheduled": 1809,
+     "onTime": 65.6,
+     "cancelled": 5.9
+    },
+    {
+     "scheduled": 1806,
+     "onTime": 57.8,
+     "cancelled": 13.3
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1806,
+     "onTime": 57.8,
+     "cancelled": 13.3
+    }
+   ]
+  },
+  {
+   "id": "middlewood",
+   "name": "Middlewood",
+   "lat": 53.35996,
+   "lon": -2.08335,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 688,
+    "onTime": 83.4,
+    "cancelled": 2.8
+   },
+   "history": [
+    {
+     "scheduled": 680,
+     "onTime": 80.5,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 622,
+     "onTime": 87.1,
+     "cancelled": 5
+    },
+    {
+     "scheduled": 651,
+     "onTime": 88.4,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 746,
+     "onTime": 94,
+     "cancelled": 0.5
+    },
+    {
+     "scheduled": 748,
+     "onTime": 93.7,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 782,
+     "onTime": null,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 688,
+     "onTime": 89.7,
+     "cancelled": 6.1
+    },
+    {
+     "scheduled": 668,
+     "onTime": 86.1,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 679,
+     "onTime": 88.4,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 685,
+     "onTime": 86.7,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 680,
+     "onTime": 88.6,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 678,
+     "onTime": 85.2,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 688,
+     "onTime": 83.4,
+     "cancelled": 2.8
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 688,
+     "onTime": 83.4,
+     "cancelled": 2.8
+    }
+   ]
+  },
+  {
+   "id": "mills-hill-manchester",
+   "name": "Mills Hill (Manchester)",
+   "lat": 53.55131,
+   "lon": -2.17151,
+   "borough": "rochdale",
+   "latest": {
+    "scheduled": 1439,
+    "onTime": 63.9,
+    "cancelled": 8.1
+   },
+   "history": [
+    {
+     "scheduled": 1647,
+     "onTime": 61.5,
+     "cancelled": 5.6
+    },
+    {
+     "scheduled": 1511,
+     "onTime": 73.5,
+     "cancelled": 6.3
+    },
+    {
+     "scheduled": 1648,
+     "onTime": 69.5,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 1648,
+     "onTime": 71.5,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 1714,
+     "onTime": 75.5,
+     "cancelled": 3
+    },
+    {
+     "scheduled": 1912,
+     "onTime": 74.3,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 1648,
+     "onTime": 63.6,
+     "cancelled": 4.8
+    },
+    {
+     "scheduled": 1495,
+     "onTime": 73,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 1199,
+     "onTime": 73.1,
+     "cancelled": 6.5
+    },
+    {
+     "scheduled": 1318,
+     "onTime": 73.6,
+     "cancelled": 6.6
+    },
+    {
+     "scheduled": 1633,
+     "onTime": 74.2,
+     "cancelled": 3.2
+    },
+    {
+     "scheduled": 1648,
+     "onTime": 61.1,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 1439,
+     "onTime": 63.9,
+     "cancelled": 8.1
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1439,
+     "onTime": 63.9,
+     "cancelled": 8.1
+    }
+   ]
+  },
+  {
+   "id": "moorside",
+   "name": "Moorside",
+   "lat": 53.51627,
+   "lon": -2.3518,
+   "borough": "salford",
+   "latest": {
+    "scheduled": 955,
+    "onTime": 82.2,
+    "cancelled": 6.5
+   },
+   "history": [
+    {
+     "scheduled": 1010,
+     "onTime": 81.4,
+     "cancelled": 5.7
+    },
+    {
+     "scheduled": 874,
+     "onTime": 86.3,
+     "cancelled": 5.9
+    },
+    {
+     "scheduled": 958,
+     "onTime": 88.4,
+     "cancelled": 6.4
+    },
+    {
+     "scheduled": 952,
+     "onTime": 89,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 1052,
+     "onTime": 91,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 1105,
+     "onTime": 91.6,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 953,
+     "onTime": 82.1,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 836,
+     "onTime": 87.8,
+     "cancelled": 4.4
+    },
+    {
+     "scheduled": 922,
+     "onTime": 87.3,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 952,
+     "onTime": 91.3,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 950,
+     "onTime": 89,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 954,
+     "onTime": 85.3,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 955,
+     "onTime": 82.2,
+     "cancelled": 6.5
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 955,
+     "onTime": 82.2,
+     "cancelled": 6.5
+    }
+   ]
+  },
+  {
+   "id": "moses-gate",
+   "name": "Moses Gate",
+   "lat": 53.55598,
+   "lon": -2.40119,
+   "borough": "bolton",
+   "latest": {
+    "scheduled": 860,
+    "onTime": 43.8,
+    "cancelled": 4.1
+   },
+   "history": [
+    {
+     "scheduled": 859,
+     "onTime": 36,
+     "cancelled": 4.9
+    },
+    {
+     "scheduled": 784,
+     "onTime": 52.9,
+     "cancelled": 7.1
+    },
+    {
+     "scheduled": 861,
+     "onTime": 55.3,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 860,
+     "onTime": 56.4,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 936,
+     "onTime": 56.3,
+     "cancelled": 7.1
+    },
+    {
+     "scheduled": 1005,
+     "onTime": 55.3,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 859,
+     "onTime": 54.4,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 851,
+     "onTime": 55.9,
+     "cancelled": 3.4
+    },
+    {
+     "scheduled": 855,
+     "onTime": 52.1,
+     "cancelled": 4.4
+    },
+    {
+     "scheduled": 860,
+     "onTime": 54.9,
+     "cancelled": 5.7
+    },
+    {
+     "scheduled": 864,
+     "onTime": 54.8,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 860,
+     "onTime": 51.4,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 860,
+     "onTime": 43.8,
+     "cancelled": 4.1
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 860,
+     "onTime": 43.8,
+     "cancelled": 4.1
+    }
+   ]
+  },
+  {
+   "id": "mossley-manchester",
+   "name": "Mossley (Manchester)",
+   "lat": 53.51498,
+   "lon": -2.04128,
+   "borough": "tameside",
+   "latest": {
+    "scheduled": 1281,
+    "onTime": 47.2,
+    "cancelled": 1.6
+   },
+   "history": [
+    {
+     "scheduled": 1328,
+     "onTime": 44.1,
+     "cancelled": 3.1
+    },
+    {
+     "scheduled": 1238,
+     "onTime": 63.5,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1204,
+     "onTime": 68.2,
+     "cancelled": 8.7
+    },
+    {
+     "scheduled": 1143,
+     "onTime": 63.7,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 1437,
+     "onTime": 64.6,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 1459,
+     "onTime": 66.5,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 1250,
+     "onTime": 84.8,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 1249,
+     "onTime": 78,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 1003,
+     "onTime": 49.2,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 1187,
+     "onTime": 53.6,
+     "cancelled": 5.5
+    },
+    {
+     "scheduled": 1266,
+     "onTime": 56.8,
+     "cancelled": 3
+    },
+    {
+     "scheduled": 1116,
+     "onTime": 74.2,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1281,
+     "onTime": 47.2,
+     "cancelled": 1.6
+    }
+   ],
+   "operators": [
+    {
+     "name": "TransPennine Express",
+     "scheduled": 1281,
+     "onTime": 47.2,
+     "cancelled": 1.6
+    }
+   ]
+  },
+  {
+   "id": "moston",
+   "name": "Moston",
+   "lat": 53.52342,
+   "lon": -2.17102,
+   "borough": "manchester",
+   "latest": {
+    "scheduled": 1439,
+    "onTime": 63,
+    "cancelled": 8.1
+   },
+   "history": [
+    {
+     "scheduled": 1647,
+     "onTime": 60.8,
+     "cancelled": 5.6
+    },
+    {
+     "scheduled": 1511,
+     "onTime": 74,
+     "cancelled": 6.3
+    },
+    {
+     "scheduled": 1648,
+     "onTime": 69.6,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 1648,
+     "onTime": 71.2,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 1714,
+     "onTime": 76,
+     "cancelled": 3
+    },
+    {
+     "scheduled": 1912,
+     "onTime": 74.6,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 1648,
+     "onTime": 65.4,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 1495,
+     "onTime": 73.2,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 1199,
+     "onTime": 74.1,
+     "cancelled": 6.5
+    },
+    {
+     "scheduled": 1318,
+     "onTime": 74.2,
+     "cancelled": 6.7
+    },
+    {
+     "scheduled": 1633,
+     "onTime": 74.6,
+     "cancelled": 3.2
+    },
+    {
+     "scheduled": 1648,
+     "onTime": 62.3,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 1439,
+     "onTime": 63,
+     "cancelled": 8.1
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1439,
+     "onTime": 63,
+     "cancelled": 8.1
+    }
+   ]
+  },
+  {
+   "id": "navigation-road",
+   "name": "Navigation Road",
+   "lat": 53.39538,
+   "lon": -2.34342,
+   "borough": "trafford",
+   "latest": {
+    "scheduled": 686,
+    "onTime": 67.9,
+    "cancelled": 4.2
+   },
+   "history": [
+    {
+     "scheduled": 990,
+     "onTime": 77.8,
+     "cancelled": 3.7
+    },
+    {
+     "scheduled": 908,
+     "onTime": 69,
+     "cancelled": 6.4
+    },
+    {
+     "scheduled": 992,
+     "onTime": 78.9,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 702,
+     "onTime": 90.3,
+     "cancelled": 0.6
+    },
+    {
+     "scheduled": 1086,
+     "onTime": 89.1,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 1143,
+     "onTime": null,
+     "cancelled": 3.5
+    },
+    {
+     "scheduled": 988,
+     "onTime": 82.9,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 996,
+     "onTime": 83.3,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 992,
+     "onTime": 79.7,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 992,
+     "onTime": 81.8,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 1000,
+     "onTime": 83.2,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 992,
+     "onTime": 83.5,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 686,
+     "onTime": 67.9,
+     "cancelled": 4.2
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 686,
+     "onTime": 67.9,
+     "cancelled": 4.2
+    }
+   ]
+  },
+  {
+   "id": "newton-for-hyde",
+   "name": "Newton for Hyde",
+   "lat": 53.45638,
+   "lon": -2.06714,
+   "borough": "tameside",
+   "latest": {
+    "scheduled": 1808,
+    "onTime": 77.8,
+    "cancelled": 2.7
+   },
+   "history": [
+    {
+     "scheduled": 1801,
+     "onTime": 76.9,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 1645,
+     "onTime": 86.5,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 1718,
+     "onTime": 91.4,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 1488,
+     "onTime": 91.5,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1978,
+     "onTime": 88.9,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 2076,
+     "onTime": 90,
+     "cancelled": 5
+    },
+    {
+     "scheduled": 1799,
+     "onTime": 88,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 1716,
+     "onTime": 88,
+     "cancelled": 0.8
+    },
+    {
+     "scheduled": 1789,
+     "onTime": 85.6,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 1580,
+     "onTime": 88.4,
+     "cancelled": 0.6
+    },
+    {
+     "scheduled": 1808,
+     "onTime": 90,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 1812,
+     "onTime": 90.4,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 1808,
+     "onTime": 77.8,
+     "cancelled": 2.7
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1808,
+     "onTime": 77.8,
+     "cancelled": 2.7
+    }
+   ]
+  },
+  {
+   "id": "orrell",
+   "name": "Orrell",
+   "lat": 53.53031,
+   "lon": -2.70884,
+   "borough": "wigan",
+   "latest": {
+    "scheduled": 541,
+    "onTime": 77.5,
+    "cancelled": 4.8
+   },
+   "history": [
+    {
+     "scheduled": 667,
+     "onTime": 79,
+     "cancelled": 4.6
+    },
+    {
+     "scheduled": 616,
+     "onTime": 89,
+     "cancelled": 5
+    },
+    {
+     "scheduled": 672,
+     "onTime": 88,
+     "cancelled": 3.9
+    },
+    {
+     "scheduled": 672,
+     "onTime": 86.6,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 728,
+     "onTime": 92.1,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 784,
+     "onTime": null,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 672,
+     "onTime": 84.5,
+     "cancelled": 4.2
+    },
+    {
+     "scheduled": 569,
+     "onTime": 92.8,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 672,
+     "onTime": 88.5,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 672,
+     "onTime": 90.6,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 672,
+     "onTime": 91,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 672,
+     "onTime": 78.3,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 541,
+     "onTime": 77.5,
+     "cancelled": 4.8
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 541,
+     "onTime": 77.5,
+     "cancelled": 4.8
+    }
+   ]
+  },
+  {
+   "id": "patricroft",
+   "name": "Patricroft",
+   "lat": 53.48478,
+   "lon": -2.35824,
+   "borough": "salford",
+   "latest": {
+    "scheduled": 984,
+    "onTime": 50.3,
+    "cancelled": 5.5
+   },
+   "history": [
+    {
+     "scheduled": 977,
+     "onTime": 35.3,
+     "cancelled": 3.1
+    },
+    {
+     "scheduled": 906,
+     "onTime": 54.4,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 985,
+     "onTime": 64.8,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 996,
+     "onTime": 71.1,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 1050,
+     "onTime": 67.1,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 1143,
+     "onTime": 68.8,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 981,
+     "onTime": 66,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 870,
+     "onTime": 62.3,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 995,
+     "onTime": 66,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 982,
+     "onTime": 62,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 982,
+     "onTime": 61.4,
+     "cancelled": 0.8
+    },
+    {
+     "scheduled": 996,
+     "onTime": 60.2,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 984,
+     "onTime": 50.3,
+     "cancelled": 5.5
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 984,
+     "onTime": 50.3,
+     "cancelled": 5.5
+    }
+   ]
+  },
+  {
+   "id": "pemberton",
+   "name": "Pemberton",
+   "lat": 53.53041,
+   "lon": -2.67035,
+   "borough": "wigan",
+   "latest": {
+    "scheduled": 541,
+    "onTime": 68.8,
+    "cancelled": 4.8
+   },
+   "history": [
+    {
+     "scheduled": 667,
+     "onTime": 72,
+     "cancelled": 4.6
+    },
+    {
+     "scheduled": 616,
+     "onTime": 82.4,
+     "cancelled": 5
+    },
+    {
+     "scheduled": 672,
+     "onTime": 83.4,
+     "cancelled": 3.9
+    },
+    {
+     "scheduled": 672,
+     "onTime": 81.8,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 728,
+     "onTime": 88.7,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 784,
+     "onTime": null,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 672,
+     "onTime": 79.7,
+     "cancelled": 4.2
+    },
+    {
+     "scheduled": 569,
+     "onTime": 88.5,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 672,
+     "onTime": 85.9,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 672,
+     "onTime": 88.1,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 672,
+     "onTime": 85.5,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 672,
+     "onTime": 72.2,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 541,
+     "onTime": 68.8,
+     "cancelled": 4.8
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 541,
+     "onTime": 68.8,
+     "cancelled": 4.8
+    }
+   ]
+  },
+  {
+   "id": "reddish-north",
+   "name": "Reddish North",
+   "lat": 53.44941,
+   "lon": -2.15625,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 1501,
+    "onTime": 72,
+    "cancelled": 4.2
+   },
+   "history": [
+    {
+     "scheduled": 1832,
+     "onTime": 80.2,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 1673,
+     "onTime": 85.9,
+     "cancelled": 6.2
+    },
+    {
+     "scheduled": 1815,
+     "onTime": 91.1,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 1291,
+     "onTime": 88.8,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 1996,
+     "onTime": 91.9,
+     "cancelled": 1
+    },
+    {
+     "scheduled": 2137,
+     "onTime": 86.6,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 1838,
+     "onTime": 84,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 1664,
+     "onTime": 83,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 1855,
+     "onTime": 84.1,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1844,
+     "onTime": 81.7,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 1844,
+     "onTime": 86.4,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 1856,
+     "onTime": 83.4,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 1501,
+     "onTime": 72,
+     "cancelled": 4.2
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1501,
+     "onTime": 72,
+     "cancelled": 4.2
+    }
+   ]
+  },
+  {
+   "id": "reddish-south",
+   "name": "Reddish South",
+   "lat": 53.43593,
+   "lon": -2.15876,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 8,
+    "onTime": null,
+    "cancelled": null
+   },
+   "history": [
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 4,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 6,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 10,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 4,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    },
+    {
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 8,
+     "onTime": null,
+     "cancelled": null
+    }
+   ]
+  },
+  {
+   "id": "rochdale",
+   "name": "Rochdale",
+   "lat": 53.61031,
+   "lon": -2.15352,
+   "borough": "rochdale",
+   "latest": {
+    "scheduled": 3902,
+    "onTime": 62.3,
+    "cancelled": 6.7
+   },
+   "history": [
+    {
+     "scheduled": 5205,
+     "onTime": 55.8,
+     "cancelled": 5.1
+    },
+    {
+     "scheduled": 4821,
+     "onTime": 67.5,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 5224,
+     "onTime": 65.1,
+     "cancelled": 3
+    },
+    {
+     "scheduled": 5224,
+     "onTime": 64.2,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 5602,
+     "onTime": 70.2,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 6048,
+     "onTime": 70.5,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 5260,
+     "onTime": 58.9,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 4836,
+     "onTime": 68.1,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 4393,
+     "onTime": 69.9,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 4801,
+     "onTime": 71.4,
+     "cancelled": 4.6
+    },
+    {
+     "scheduled": 5349,
+     "onTime": 71.3,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 5227,
+     "onTime": 60.7,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 3902,
+     "onTime": 62.3,
+     "cancelled": 6.7
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 3902,
+     "onTime": 62.3,
+     "cancelled": 6.7
+    }
+   ]
+  },
+  {
+   "id": "romiley",
+   "name": "Romiley",
+   "lat": 53.41401,
+   "lon": -2.08933,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 2349,
+    "onTime": 72.5,
+    "cancelled": 3
+   },
+   "history": [
+    {
+     "scheduled": 2805,
+     "onTime": 79,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 2567,
+     "onTime": 88.1,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 2795,
+     "onTime": 91.8,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 2261,
+     "onTime": 88.9,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 3058,
+     "onTime": 92.8,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 3275,
+     "onTime": 88.9,
+     "cancelled": 3.4
+    },
+    {
+     "scheduled": 2822,
+     "onTime": 87.3,
+     "cancelled": 3.5
+    },
+    {
+     "scheduled": 2541,
+     "onTime": 86.1,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 2823,
+     "onTime": 85.6,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 2728,
+     "onTime": 84.6,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 2824,
+     "onTime": 88.3,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 2840,
+     "onTime": 86.5,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 2349,
+     "onTime": 72.5,
+     "cancelled": 3
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 2349,
+     "onTime": 72.5,
+     "cancelled": 3
+    }
+   ]
+  },
+  {
+   "id": "rose-hill-marple",
+   "name": "Rose Hill Marple",
+   "lat": 53.39622,
+   "lon": -2.07652,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 844,
+    "onTime": 81.1,
+    "cancelled": 0.8
+   },
+   "history": [
+    {
+     "scheduled": 971,
+     "onTime": 84.6,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 894,
+     "onTime": 93.2,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 980,
+     "onTime": 94.2,
+     "cancelled": 0.8
+    },
+    {
+     "scheduled": 693,
+     "onTime": 96.4,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 1062,
+     "onTime": 96.1,
+     "cancelled": 0.8
+    },
+    {
+     "scheduled": 1137,
+     "onTime": 93.5,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 980,
+     "onTime": 94.3,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 877,
+     "onTime": 94.5,
+     "cancelled": 0.3
+    },
+    {
+     "scheduled": 961,
+     "onTime": 91.9,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 880,
+     "onTime": 94.4,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 980,
+     "onTime": 94.5,
+     "cancelled": 1.5
+    },
+    {
+     "scheduled": 980,
+     "onTime": 94.9,
+     "cancelled": 0.8
+    },
+    {
+     "scheduled": 844,
+     "onTime": 81.1,
+     "cancelled": 0.8
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 844,
+     "onTime": 81.1,
+     "cancelled": 0.8
+    }
+   ]
+  },
+  {
+   "id": "ryder-brow",
+   "name": "Ryder Brow",
+   "lat": 53.45658,
+   "lon": -2.17309,
+   "borough": "manchester",
+   "latest": {
+    "scheduled": 682,
+    "onTime": 85.3,
+    "cancelled": 2.9
+   },
+   "history": [
+    {
+     "scheduled": 984,
+     "onTime": 87,
+     "cancelled": 3.5
+    },
+    {
+     "scheduled": 897,
+     "onTime": 92.6,
+     "cancelled": 6.2
+    },
+    {
+     "scheduled": 1006,
+     "onTime": 96.4,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 707,
+     "onTime": 95,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 1082,
+     "onTime": 96.2,
+     "cancelled": 0.5
+    },
+    {
+     "scheduled": 1168,
+     "onTime": 92.9,
+     "cancelled": 3.2
+    },
+    {
+     "scheduled": 996,
+     "onTime": 91.6,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 820,
+     "onTime": 95.1,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 1007,
+     "onTime": 91.2,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 996,
+     "onTime": 91.5,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 996,
+     "onTime": 94.3,
+     "cancelled": 0.6
+    },
+    {
+     "scheduled": 1008,
+     "onTime": 91.4,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 682,
+     "onTime": 85.3,
+     "cancelled": 2.9
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 682,
+     "onTime": 85.3,
+     "cancelled": 2.9
+    }
+   ]
+  },
+  {
+   "id": "salford-central",
+   "name": "Salford Central",
+   "lat": 53.48308,
+   "lon": -2.25484,
+   "borough": "salford",
+   "latest": {
+    "scheduled": 3772,
+    "onTime": 69.9,
+    "cancelled": 5.5
+   },
+   "history": [
+    {
+     "scheduled": 4132,
+     "onTime": 68.3,
+     "cancelled": 4.6
+    },
+    {
+     "scheduled": 3765,
+     "onTime": 79.2,
+     "cancelled": 5.1
+    },
+    {
+     "scheduled": 4117,
+     "onTime": 78.8,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 4112,
+     "onTime": 80.1,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 4479,
+     "onTime": 82.9,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 4780,
+     "onTime": 81.2,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 4115,
+     "onTime": 75.2,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 3589,
+     "onTime": 80.3,
+     "cancelled": 3.1
+    },
+    {
+     "scheduled": 3446,
+     "onTime": 78.8,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 4059,
+     "onTime": 83.1,
+     "cancelled": 4.4
+    },
+    {
+     "scheduled": 4106,
+     "onTime": 81.8,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 4115,
+     "onTime": 74.1,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 3772,
+     "onTime": 69.9,
+     "cancelled": 5.5
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 3772,
+     "onTime": 69.9,
+     "cancelled": 5.5
+    }
+   ]
+  },
+  {
+   "id": "salford-crescent",
+   "name": "Salford Crescent",
+   "lat": 53.48659,
+   "lon": -2.27575,
+   "borough": "salford",
+   "latest": {
+    "scheduled": 6491,
+    "onTime": 64.5,
+    "cancelled": 5.6
+   },
+   "history": [
+    {
+     "scheduled": 6812,
+     "onTime": 62.7,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 6204,
+     "onTime": 74.5,
+     "cancelled": 5.6
+    },
+    {
+     "scheduled": 6799,
+     "onTime": 76,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 6855,
+     "onTime": 77.8,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 7436,
+     "onTime": 77.7,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 7904,
+     "onTime": 77,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 6816,
+     "onTime": 74,
+     "cancelled": 3.2
+    },
+    {
+     "scheduled": 6222,
+     "onTime": 74.7,
+     "cancelled": 3.7
+    },
+    {
+     "scheduled": 6479,
+     "onTime": 73.2,
+     "cancelled": 4.2
+    },
+    {
+     "scheduled": 6774,
+     "onTime": 77.4,
+     "cancelled": 4.9
+    },
+    {
+     "scheduled": 6806,
+     "onTime": 77,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 6815,
+     "onTime": 71.9,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 6491,
+     "onTime": 64.5,
+     "cancelled": 5.6
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 6491,
+     "onTime": 64.5,
+     "cancelled": 5.6
+    }
+   ]
+  },
+  {
+   "id": "smithy-bridge",
+   "name": "Smithy Bridge",
+   "lat": 53.63325,
+   "lon": -2.1135,
+   "borough": "rochdale",
+   "latest": {
+    "scheduled": 1641,
+    "onTime": 62.9,
+    "cancelled": 5.1
+   },
+   "history": [
+    {
+     "scheduled": 1801,
+     "onTime": 65.9,
+     "cancelled": 4.9
+    },
+    {
+     "scheduled": 1639,
+     "onTime": 73.8,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 1808,
+     "onTime": 68,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 1808,
+     "onTime": 67,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 1962,
+     "onTime": 74.1,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 2098,
+     "onTime": 74.9,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 1812,
+     "onTime": 61.3,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 1529,
+     "onTime": 71.6,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 1549,
+     "onTime": 73.3,
+     "cancelled": 3.5
+    },
+    {
+     "scheduled": 1646,
+     "onTime": 76.9,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 1797,
+     "onTime": 76.7,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 1811,
+     "onTime": 67.3,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1641,
+     "onTime": 62.9,
+     "cancelled": 5.1
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1641,
+     "onTime": 62.9,
+     "cancelled": 5.1
+    }
+   ]
+  },
+  {
+   "id": "stalybridge",
+   "name": "Stalybridge",
+   "lat": 53.48458,
+   "lon": -2.06274,
+   "borough": "tameside",
+   "latest": {
+    "scheduled": 3232,
+    "onTime": 58.4,
+    "cancelled": 2.2
+   },
+   "history": [
+    {
+     "scheduled": 3313,
+     "onTime": 56.2,
+     "cancelled": 3.5
+    },
+    {
+     "scheduled": 3015,
+     "onTime": 70.1,
+     "cancelled": 3.9
+    },
+    {
+     "scheduled": 3133,
+     "onTime": 75.3,
+     "cancelled": 6.4
+    },
+    {
+     "scheduled": 3124,
+     "onTime": 75,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 3562,
+     "onTime": 76.7,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 3621,
+     "onTime": 76.2,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 2840,
+     "onTime": 82.5,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 3173,
+     "onTime": 74.7,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 2709,
+     "onTime": 68.3,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 2878,
+     "onTime": 71.3,
+     "cancelled": 5.5
+    },
+    {
+     "scheduled": 3239,
+     "onTime": 74,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 2726,
+     "onTime": 76.1,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 3232,
+     "onTime": 58.4,
+     "cancelled": 2.2
+    }
+   ],
+   "operators": [
+    {
+     "name": "TransPennine Express",
+     "scheduled": 2317,
+     "onTime": 52.9,
+     "cancelled": 1.5
+    },
+    {
+     "name": "Northern Trains",
+     "scheduled": 915,
+     "onTime": 72.7,
+     "cancelled": 4
+    }
+   ]
+  },
+  {
+   "id": "stockport",
+   "name": "Stockport",
+   "lat": 53.40554,
+   "lon": -2.16301,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 11455,
+    "onTime": 58.2,
+    "cancelled": 3.7
+   },
+   "history": [
+    {
+     "scheduled": 12198,
+     "onTime": 60.1,
+     "cancelled": 5.4
+    },
+    {
+     "scheduled": 10904,
+     "onTime": 70.7,
+     "cancelled": 4.9
+    },
+    {
+     "scheduled": 12008,
+     "onTime": 73.5,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 10644,
+     "onTime": 73.1,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 13109,
+     "onTime": 75.4,
+     "cancelled": 3.2
+    },
+    {
+     "scheduled": 13543,
+     "onTime": 73.2,
+     "cancelled": 6
+    },
+    {
+     "scheduled": 12067,
+     "onTime": 68.5,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 11692,
+     "onTime": 67.2,
+     "cancelled": 3.6
+    },
+    {
+     "scheduled": 11949,
+     "onTime": 65.2,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 11883,
+     "onTime": 67,
+     "cancelled": 4.8
+    },
+    {
+     "scheduled": 12156,
+     "onTime": 68,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 11991,
+     "onTime": 68.4,
+     "cancelled": 3.2
+    },
+    {
+     "scheduled": 11455,
+     "onTime": 58.2,
+     "cancelled": 3.7
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 4934,
+     "onTime": 72,
+     "cancelled": 2.5
+    },
+    {
+     "name": "Avanti West Coast",
+     "scheduled": 2468,
+     "onTime": 47.5,
+     "cancelled": 3.8
+    },
+    {
+     "name": "CrossCountry",
+     "scheduled": 1502,
+     "onTime": 49,
+     "cancelled": 5.3
+    },
+    {
+     "name": "TfW Rail",
+     "scheduled": 891,
+     "onTime": 52.2,
+     "cancelled": 7.3
+    },
+    {
+     "name": "TransPennine Express",
+     "scheduled": 865,
+     "onTime": 44.7,
+     "cancelled": 3.2
+    },
+    {
+     "name": "East Midlands Railway",
+     "scheduled": 795,
+     "onTime": 43.1,
+     "cancelled": 4.5
+    }
+   ]
+  },
+  {
+   "id": "strines",
+   "name": "Strines",
+   "lat": 53.37504,
+   "lon": -2.03392,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 720,
+    "onTime": 79.9,
+    "cancelled": 2.5
+   },
+   "history": [
+    {
+     "scheduled": 1016,
+     "onTime": 85.4,
+     "cancelled": 3.1
+    },
+    {
+     "scheduled": 933,
+     "onTime": 92.4,
+     "cancelled": 4.4
+    },
+    {
+     "scheduled": 1039,
+     "onTime": 95,
+     "cancelled": 1.2
+    },
+    {
+     "scheduled": 988,
+     "onTime": 89.1,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 1114,
+     "onTime": 95.9,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 1189,
+     "onTime": 92.8,
+     "cancelled": 3.5
+    },
+    {
+     "scheduled": 1022,
+     "onTime": 90.6,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 856,
+     "onTime": 92,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 1039,
+     "onTime": 89,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 1028,
+     "onTime": 88.6,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 1028,
+     "onTime": 92.4,
+     "cancelled": 0.7
+    },
+    {
+     "scheduled": 1040,
+     "onTime": 89.2,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 720,
+     "onTime": 79.9,
+     "cancelled": 2.5
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 720,
+     "onTime": 79.9,
+     "cancelled": 2.5
+    }
+   ]
+  },
+  {
+   "id": "swinton-manchester",
+   "name": "Swinton (Manchester)",
+   "lat": 53.51483,
+   "lon": -2.33746,
+   "borough": "salford",
+   "latest": {
+    "scheduled": 1592,
+    "onTime": 75.1,
+    "cancelled": 5.7
+   },
+   "history": [
+    {
+     "scheduled": 1742,
+     "onTime": 74.6,
+     "cancelled": 5.4
+    },
+    {
+     "scheduled": 1567,
+     "onTime": 81.6,
+     "cancelled": 5.7
+    },
+    {
+     "scheduled": 1726,
+     "onTime": 82.5,
+     "cancelled": 6.9
+    },
+    {
+     "scheduled": 1720,
+     "onTime": 85,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 1883,
+     "onTime": 87.9,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 2001,
+     "onTime": 84.5,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 1721,
+     "onTime": 78,
+     "cancelled": 5.2
+    },
+    {
+     "scheduled": 1486,
+     "onTime": 84.1,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 1690,
+     "onTime": 80.8,
+     "cancelled": 5.1
+    },
+    {
+     "scheduled": 1720,
+     "onTime": 88.4,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 1718,
+     "onTime": 85.6,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 1722,
+     "onTime": 80,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1592,
+     "onTime": 75.1,
+     "cancelled": 5.7
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1592,
+     "onTime": 75.1,
+     "cancelled": 5.7
+    }
+   ]
+  },
+  {
+   "id": "trafford-park",
+   "name": "Trafford Park",
+   "lat": 53.45482,
+   "lon": -2.31063,
+   "borough": "trafford",
+   "latest": {
+    "scheduled": 644,
+    "onTime": 59,
+    "cancelled": 2.6
+   },
+   "history": [
+    {
+     "scheduled": 644,
+     "onTime": 58.4,
+     "cancelled": 6.1
+    },
+    {
+     "scheduled": 568,
+     "onTime": 71,
+     "cancelled": 9
+    },
+    {
+     "scheduled": 636,
+     "onTime": 76.2,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 644,
+     "onTime": 79.4,
+     "cancelled": 1.7
+    },
+    {
+     "scheduled": 694,
+     "onTime": 75.5,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 739,
+     "onTime": null,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 644,
+     "onTime": null,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 632,
+     "onTime": 65.2,
+     "cancelled": 3
+    },
+    {
+     "scheduled": 635,
+     "onTime": 69.8,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 644,
+     "onTime": 74.3,
+     "cancelled": 4.7
+    },
+    {
+     "scheduled": 636,
+     "onTime": 73.7,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 640,
+     "onTime": 71.3,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 644,
+     "onTime": 59,
+     "cancelled": 2.6
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 644,
+     "onTime": 59,
+     "cancelled": 2.6
+    }
+   ]
+  },
+  {
+   "id": "urmston",
+   "name": "Urmston",
+   "lat": 53.44827,
+   "lon": -2.3538,
+   "borough": "trafford",
+   "latest": {
+    "scheduled": 1846,
+    "onTime": 47.8,
+    "cancelled": 6.3
+   },
+   "history": [
+    {
+     "scheduled": 1838,
+     "onTime": 51,
+     "cancelled": 6.8
+    },
+    {
+     "scheduled": 1654,
+     "onTime": 57.8,
+     "cancelled": 9.3
+    },
+    {
+     "scheduled": 1797,
+     "onTime": 64.1,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 1850,
+     "onTime": 66.6,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 2014,
+     "onTime": 66.2,
+     "cancelled": 2.9
+    },
+    {
+     "scheduled": 2118,
+     "onTime": 62,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 1847,
+     "onTime": 62.9,
+     "cancelled": 5.7
+    },
+    {
+     "scheduled": 1828,
+     "onTime": 55.2,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 1832,
+     "onTime": 62.3,
+     "cancelled": 5.9
+    },
+    {
+     "scheduled": 1848,
+     "onTime": 61.3,
+     "cancelled": 6.5
+    },
+    {
+     "scheduled": 1837,
+     "onTime": 61.4,
+     "cancelled": 3.9
+    },
+    {
+     "scheduled": 1836,
+     "onTime": 62.1,
+     "cancelled": 3.4
+    },
+    {
+     "scheduled": 1846,
+     "onTime": 47.8,
+     "cancelled": 6.3
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1207,
+     "onTime": 52,
+     "cancelled": 4.6
+    },
+    {
+     "name": "TransPennine Express",
+     "scheduled": 639,
+     "onTime": 40.7,
+     "cancelled": 9.7
+    }
+   ]
+  },
+  {
+   "id": "walkden",
+   "name": "Walkden",
+   "lat": 53.51978,
+   "lon": -2.39632,
+   "borough": "salford",
+   "latest": {
+    "scheduled": 1592,
+    "onTime": 77.6,
+    "cancelled": 5.5
+   },
+   "history": [
+    {
+     "scheduled": 1742,
+     "onTime": 76.6,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 1567,
+     "onTime": 83.9,
+     "cancelled": 5.6
+    },
+    {
+     "scheduled": 1726,
+     "onTime": 84.2,
+     "cancelled": 6.9
+    },
+    {
+     "scheduled": 1720,
+     "onTime": 86.1,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 1883,
+     "onTime": 89.1,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 2001,
+     "onTime": 87.6,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 1721,
+     "onTime": 80.6,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 1486,
+     "onTime": 85.4,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 1690,
+     "onTime": 83.3,
+     "cancelled": 5.1
+    },
+    {
+     "scheduled": 1720,
+     "onTime": 88.9,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 1717,
+     "onTime": 86.3,
+     "cancelled": 1.6
+    },
+    {
+     "scheduled": 1722,
+     "onTime": 81.7,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 1592,
+     "onTime": 77.6,
+     "cancelled": 5.5
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1592,
+     "onTime": 77.6,
+     "cancelled": 5.5
+    }
+   ]
+  },
+  {
+   "id": "westhoughton",
+   "name": "Westhoughton",
+   "lat": 53.55567,
+   "lon": -2.52373,
+   "borough": "bolton",
+   "latest": {
+    "scheduled": 1628,
+    "onTime": 67.4,
+    "cancelled": 4.3
+   },
+   "history": [
+    {
+     "scheduled": 1612,
+     "onTime": 63.4,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 1480,
+     "onTime": 73.5,
+     "cancelled": 6.8
+    },
+    {
+     "scheduled": 1629,
+     "onTime": 78,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1620,
+     "onTime": 77.1,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 1768,
+     "onTime": 78.6,
+     "cancelled": 7.2
+    },
+    {
+     "scheduled": 1895,
+     "onTime": 77.7,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 1628,
+     "onTime": 75.3,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 1465,
+     "onTime": 75.8,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 1607,
+     "onTime": 73.3,
+     "cancelled": 3.9
+    },
+    {
+     "scheduled": 1609,
+     "onTime": 74.8,
+     "cancelled": 6.1
+    },
+    {
+     "scheduled": 1631,
+     "onTime": 71.8,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1629,
+     "onTime": 75.6,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 1628,
+     "onTime": 67.4,
+     "cancelled": 4.3
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1628,
+     "onTime": 67.4,
+     "cancelled": 4.3
+    }
+   ]
+  },
+  {
+   "id": "wigan-north-western",
+   "name": "Wigan North Western",
+   "lat": 53.54366,
+   "lon": -2.63327,
+   "borough": "wigan",
+   "latest": {
+    "scheduled": 4913,
+    "onTime": 67.2,
+    "cancelled": 4.5
+   },
+   "history": [
+    {
+     "scheduled": 4951,
+     "onTime": 62.6,
+     "cancelled": 5.2
+    },
+    {
+     "scheduled": 4142,
+     "onTime": 67,
+     "cancelled": 6.3
+    },
+    {
+     "scheduled": 4892,
+     "onTime": 77.7,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 4967,
+     "onTime": 74.8,
+     "cancelled": 2.2
+    },
+    {
+     "scheduled": 5342,
+     "onTime": 75.6,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 5650,
+     "onTime": 78.3,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 4690,
+     "onTime": 74.9,
+     "cancelled": 3
+    },
+    {
+     "scheduled": 4507,
+     "onTime": 71.6,
+     "cancelled": 2.7
+    },
+    {
+     "scheduled": 4955,
+     "onTime": 68.9,
+     "cancelled": 3.9
+    },
+    {
+     "scheduled": 5213,
+     "onTime": 71.7,
+     "cancelled": 5
+    },
+    {
+     "scheduled": 4920,
+     "onTime": 72.6,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 4942,
+     "onTime": 73.4,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 4913,
+     "onTime": 67.2,
+     "cancelled": 4.5
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 2992,
+     "onTime": 83.5,
+     "cancelled": 4.7
+    },
+    {
+     "name": "Avanti West Coast",
+     "scheduled": 1704,
+     "onTime": 39.4,
+     "cancelled": 3.4
+    },
+    {
+     "name": "TransPennine Express",
+     "scheduled": 217,
+     "onTime": 64.1,
+     "cancelled": 11.5
+    }
+   ]
+  },
+  {
+   "id": "wigan-wallgate",
+   "name": "Wigan Wallgate",
+   "lat": 53.54482,
+   "lon": -2.63319,
+   "borough": "wigan",
+   "latest": {
+    "scheduled": 3120,
+    "onTime": 66.7,
+    "cancelled": 3.4
+   },
+   "history": [
+    {
+     "scheduled": 3252,
+     "onTime": 67,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 2966,
+     "onTime": 75.5,
+     "cancelled": 4.4
+    },
+    {
+     "scheduled": 3254,
+     "onTime": 79.7,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 3247,
+     "onTime": 79.5,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 3511,
+     "onTime": 80.4,
+     "cancelled": 2.8
+    },
+    {
+     "scheduled": 3786,
+     "onTime": 81.8,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 3250,
+     "onTime": 75.9,
+     "cancelled": 2.5
+    },
+    {
+     "scheduled": 2894,
+     "onTime": 78.5,
+     "cancelled": 2.3
+    },
+    {
+     "scheduled": 3241,
+     "onTime": 76.6,
+     "cancelled": 3.1
+    },
+    {
+     "scheduled": 2932,
+     "onTime": 80.2,
+     "cancelled": 4.9
+    },
+    {
+     "scheduled": 3259,
+     "onTime": 76.1,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 3247,
+     "onTime": 74.8,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 3120,
+     "onTime": 66.7,
+     "cancelled": 3.4
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 3120,
+     "onTime": 66.7,
+     "cancelled": 3.4
+    }
+   ]
+  },
+  {
+   "id": "woodley",
+   "name": "Woodley",
+   "lat": 53.42925,
+   "lon": -2.09327,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 844,
+    "onTime": 78.4,
+    "cancelled": 1.4
+   },
+   "history": [
+    {
+     "scheduled": 973,
+     "onTime": 80.8,
+     "cancelled": 4.1
+    },
+    {
+     "scheduled": 894,
+     "onTime": 92.4,
+     "cancelled": 4.5
+    },
+    {
+     "scheduled": 980,
+     "onTime": 93.5,
+     "cancelled": 0.8
+    },
+    {
+     "scheduled": 931,
+     "onTime": 91.8,
+     "cancelled": 2
+    },
+    {
+     "scheduled": 1062,
+     "onTime": 96,
+     "cancelled": 0.9
+    },
+    {
+     "scheduled": 1138,
+     "onTime": 93.4,
+     "cancelled": 3.3
+    },
+    {
+     "scheduled": 980,
+     "onTime": 94.4,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 877,
+     "onTime": 93.9,
+     "cancelled": 0.6
+    },
+    {
+     "scheduled": 960,
+     "onTime": 92.1,
+     "cancelled": 1.3
+    },
+    {
+     "scheduled": 880,
+     "onTime": 93.7,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 980,
+     "onTime": 93.4,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 980,
+     "onTime": 93.9,
+     "cancelled": 1.4
+    },
+    {
+     "scheduled": 844,
+     "onTime": 78.4,
+     "cancelled": 1.4
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 844,
+     "onTime": 78.4,
+     "cancelled": 1.4
+    }
+   ]
+  },
+  {
+   "id": "woodsmoor",
+   "name": "Woodsmoor",
+   "lat": 53.38647,
+   "lon": -2.14209,
+   "borough": "stockport",
+   "latest": {
+    "scheduled": 1670,
+    "onTime": 74.7,
+    "cancelled": 2.9
+   },
+   "history": [
+    {
+     "scheduled": 1822,
+     "onTime": 79.6,
+     "cancelled": 4
+    },
+    {
+     "scheduled": 1674,
+     "onTime": 83.7,
+     "cancelled": 4.3
+    },
+    {
+     "scheduled": 1765,
+     "onTime": 83.7,
+     "cancelled": 2.4
+    },
+    {
+     "scheduled": 1544,
+     "onTime": 88.4,
+     "cancelled": 0.7
+    },
+    {
+     "scheduled": 1972,
+     "onTime": 86.6,
+     "cancelled": 1.1
+    },
+    {
+     "scheduled": 2050,
+     "onTime": 85.7,
+     "cancelled": 5.3
+    },
+    {
+     "scheduled": 1816,
+     "onTime": 82.5,
+     "cancelled": 3.9
+    },
+    {
+     "scheduled": 1642,
+     "onTime": 80.8,
+     "cancelled": 2.1
+    },
+    {
+     "scheduled": 1783,
+     "onTime": 81.8,
+     "cancelled": 1.8
+    },
+    {
+     "scheduled": 1783,
+     "onTime": 79.8,
+     "cancelled": 2.6
+    },
+    {
+     "scheduled": 1808,
+     "onTime": 84.3,
+     "cancelled": 0.7
+    },
+    {
+     "scheduled": 1769,
+     "onTime": 80.7,
+     "cancelled": 1.9
+    },
+    {
+     "scheduled": 1670,
+     "onTime": 74.7,
+     "cancelled": 2.9
+    }
+   ],
+   "operators": [
+    {
+     "name": "Northern Trains",
+     "scheduled": 1670,
+     "onTime": 74.7,
+     "cancelled": 2.9
+    }
+   ]
+  }
+ ]
+}

@@ -17,6 +17,7 @@
     "fetch:rainfall": "node pipeline/fetch-rainfall.ts",
     "import:annual": "node pipeline/import-annual.ts",
     "import:flytipping": "node pipeline/import-flytipping.ts",
+    "import:trains": "node pipeline/import-trains.ts",
     "import:pricecap": "node pipeline/import-pricecap.ts"
   },
   "dependencies": {

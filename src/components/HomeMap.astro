@@ -16,7 +16,19 @@ export interface BoroughInfo {
   incidentsPerPenalty: number | null;
   fixMyStreet: string;
 }
+export interface StationInfo {
+  name: string;
+  lat: number;
+  lon: number;
+  borough: string; // borough name
+  scheduled: number | null;
+  cancelled: number | null; // %
+  onTime: number | null; // %
+  operators: { name: string; cancelled: number | null; onTime: number | null }[];
+}
 export interface HomeData {
+  stations: StationInfo[];
+  trains: { periodName: string; note: string; delayRepayUrl: string } | null;
   overflows: MarkerRow[];
   riverLines: string[]; // URLs of river line files
   river: { name: string; href: string; company: string; companyContact: string } | null;
@@ -38,6 +50,10 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c-3.700 5-6.5 8.400-6.5 12a6.5 6.5 0 0 0 13 0c0-3.600-2.800-7-6.5-12z"/></svg>
       Rivers
     </button>
+    <button type="button" data-filter="trains" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3l2 3h-2.4l-2-3h-5.2l-2 3H5l2-3a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm-.5 3.5v4h11v-4h-11zM8 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm8 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>
+      Trains
+    </button>
     <button type="button" data-filter="streets" aria-pressed="false">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3h4l1.2 5H8.8L10 3zM8.3 10h7.400l1.2 5H7.1l1.2-5zM4 17h16a1 1 0 0 1 1 1v2H3v-2a1 1 0 0 1 1-1z"/></svg>
       Streets
@@ -47,14 +63,15 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
   <ul class="legend map-legend">
     {data.overflows.length > 0 ? (
       <>
-        <li><span class="dot spilling"></span> Spilling now ({count('spilling')})</li>
-        <li><span class="dot recent"></span> Spilled in the last 7 days ({count('recent')})</li>
-        <li><span class="dot quiet"></span> No recent spill ({count('quiet')})</li>
-        <li><span class="dot offline"></span> Monitor offline ({count('offline')})</li>
+        <li data-theme="rivers"><span class="dot spilling"></span> Spilling now ({count('spilling')})</li>
+        <li data-theme="rivers"><span class="dot recent"></span> Spilled in the last 7 days ({count('recent')})</li>
+        <li data-theme="rivers"><span class="dot quiet"></span> No recent spill ({count('quiet')})</li>
+        <li data-theme="rivers"><span class="dot offline"></span> Monitor offline ({count('offline')})</li>
       </>
     ) : (
-      <li>Live spill data unavailable</li>
+      <li data-theme="rivers">Live spill data unavailable</li>
     )}
+    {data.stations.length > 0 && <li data-theme="trains"><span class="dot station"></span> Railway station ({data.stations.length})</li>}
   </ul>
 </div>
 <script type="application/json" id="home-data" set:html={JSON.stringify(data)} />
@@ -63,9 +80,9 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
   import L from 'leaflet';
   import {
     TILES, PINNED, DRAW_ORDER, DOT_STYLE, RIVER_STYLE, BOROUGH_STYLE, BOROUGH_HOVER, BOROUGH_SELECTED,
-    STATE_LABEL, MAP_INK, pinSvg,
+    STATE_LABEL, MAP_INK, pinSvg, stationSvg,
   } from '../lib/map-style.ts';
-  import type { HomeData, BoroughInfo } from './HomeMap.astro';
+  import type { HomeData, BoroughInfo, StationInfo } from './HomeMap.astro';
   import type { MarkerRow } from '../lib/rivers.ts';
 
   const data: HomeData = JSON.parse(document.getElementById('home-data')!.textContent!);
@@ -80,7 +97,9 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
 
   const riverLines = L.layerGroup().addTo(map);
   const boroughs = L.layerGroup().addTo(map);
+  const stations = L.layerGroup().addTo(map);
   const overflows = L.layerGroup().addTo(map);
+  const stationLayers = new Map<StationInfo, L.Marker>();
   const pin = L.layerGroup().addTo(map);
   const boroughLayers = new Map<string, L.Path>(); // ONS code -> outline
   const overflowLayers = new Map<MarkerRow, L.Layer>();
@@ -99,6 +118,16 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
       : L.circleMarker([row[0], row[1]], DOT_STYLE[state as 'quiet' | 'offline']);
     layer.on('click', () => showOverflow(row)).addTo(overflows);
     overflowLayers.set(row, layer);
+  }
+
+  for (const s of data.stations) {
+    const marker = L.marker([s.lat, s.lon], {
+      icon: L.divIcon({ className: 'pin station', html: stationSvg(), iconSize: [20, 20], iconAnchor: [10, 10] }),
+      title: `${s.name} station`,
+      zIndexOffset: -200,
+    });
+    marker.on('click', () => showStation(s)).addTo(stations);
+    stationLayers.set(s, marker);
   }
 
   const getJson = (url: string) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -128,14 +157,20 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('.map-filters button')];
   const legend = document.querySelector<HTMLElement>('.map-legend')!;
   function setFilter(filter: string) {
-    const rivers = filter !== 'streets';
-    const streets = filter !== 'rivers';
-    for (const [layer, on] of [[overflows, rivers], [riverLines, rivers], [boroughs, streets]] as const) {
+    const rivers = filter === 'all' || filter === 'rivers';
+    const streets = filter === 'all' || filter === 'streets';
+    const trains = filter === 'all' || filter === 'trains';
+    for (const [layer, on] of [[overflows, rivers], [riverLines, rivers], [boroughs, streets], [stations, trains]] as const) {
       if (on) layer.addTo(map);
       else layer.remove();
     }
     if (rivers) dotsToFront();
-    legend.hidden = !rivers;
+    let shown = 0;
+    for (const li of legend.querySelectorAll<HTMLElement>('li')) {
+      li.hidden = !(li.dataset.theme === 'trains' ? trains : rivers);
+      if (!li.hidden) shown++;
+    }
+    legend.hidden = shown === 0;
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
   }
   for (const b of buttons) b.addEventListener('click', () => setFilter(b.dataset.filter!));
@@ -251,7 +286,15 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
         button(`${b.name}'s five-year record`, `/streets/${b.id}/`, true),
       ),
     ];
-    if (at) content.push(nearbyBlock(at.lat, at.lon));
+    if (at) {
+      const near = data.trains ? nearestStation(at.lat, at.lon) : null;
+      if (near) {
+        const item = h('button', { type: 'button' }, h('span', { class: 'dot station' }), `${near.s.name} · ${near.km.toFixed(1)} km · ${pctText(near.s.cancelled)} cancelled`);
+        item.addEventListener('click', () => showStation(near.s));
+        content.push(h('h3', {}, 'Nearest station'), h('ul', { class: 'nearby' }, h('li', {}, item)));
+      }
+      content.push(nearbyBlock(at.lat, at.lon));
+    }
     if (data.billsLine) {
       content.push(h('h3', {}, 'Bills'), h('p', {}, data.billsLine), h('div', { class: 'btn-stack' }, button('What you can do', '/bills/', true)));
     }
@@ -265,6 +308,47 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
       const layer = boroughLayers.get(code) as (L.Path & { getBounds?: () => L.LatLngBounds }) | undefined;
       if (layer?.getBounds) map.fitBounds(layer.getBounds(), fitOptions());
     }
+  }
+
+  const pctText = (v: number | null) => (v === null ? 'No data' : `${v.toFixed(1)}%`);
+
+  function nearestStation(lat: number, lon: number) {
+    let best: { s: StationInfo; km: number } | null = null;
+    for (const s of data.stations) {
+      const km = kmBetween(lat, lon, s.lat, s.lon);
+      if (!best || km < best.km) best = { s, km };
+    }
+    return best;
+  }
+
+  function showStation(s: StationInfo) {
+    deselect();
+    selectedPin = stationLayers.get(s)?.getElement() ?? null;
+    selectedPin?.classList.add('is-selected');
+    const content: Node[] = [h('h2', {}, s.name), h('div', { class: 'chips' }, chip('Railway station', true), chip(s.borough))];
+    if (!data.trains) content.push(h('p', { class: 'unavailable' }, 'Train performance figures unavailable.'));
+    else {
+      content.push(
+        h('div', { class: 'figures' }, figure(pctText(s.cancelled), 'of trains cancelled'), figure(pctText(s.onTime), 'on time, within 3 minutes')),
+        h('p', { class: 'meta' }, `In ${data.trains.periodName}${s.scheduled === null ? '' : `, from ${n(s.scheduled)} scheduled trains`}.`),
+      );
+      if (s.cancelled === null && s.onTime === null) content.push(h('p', {}, 'The regulator had too little data to publish reliable figures for this station.'));
+      if (s.operators.length > 1) {
+        const list = h('ul', {});
+        for (const o of s.operators) list.append(h('li', {}, `${o.name}: ${pctText(o.cancelled)} cancelled, ${pctText(o.onTime)} on time`));
+        content.push(h('h3', {}, 'By train company'), list);
+      } else if (s.operators.length === 1) content.push(h('p', { class: 'meta' }, `Run by ${s.operators[0].name}.`));
+      content.push(
+        h('p', { class: 'source' }, data.trains.note),
+        h('div', { class: 'btn-stack' }, button('Claim Delay Repay', data.trains.delayRepayUrl), button('Compare every station', '/trains/', true)),
+      );
+    }
+    open(...content);
+    if (isPhone()) {
+      const p = map.project([s.lat, s.lon]);
+      p.y += sheetPad() / 2;
+      map.panTo(map.unproject(p));
+    } else if (!map.getBounds().pad(-0.1).contains([s.lat, s.lon])) map.panTo([s.lat, s.lon]);
   }
 
   function showOverflow(row: MarkerRow) {

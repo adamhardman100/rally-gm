@@ -8,6 +8,7 @@ import { formatDay, formatDateTime } from '../../pipeline/lib/time.ts';
 import { summariseRiver, markerRows } from '../lib/rivers.ts';
 import { summariseStreets, yearName } from '../lib/streets.ts';
 import { summariseBills } from '../lib/bills.ts';
+import { summariseTrains } from '../lib/trains.ts';
 import type { SourceState } from '../lib/sources.ts';
 
 const config = loadConfig();
@@ -15,6 +16,7 @@ const now = Date.now();
 const rivers = config.catchments.map((c) => summariseRiver(c, now));
 const streets = summariseStreets(now);
 const { cap, source: capSource } = summariseBills(now);
+const { trains, source: trainSource } = summariseTrains(now);
 const n = (v: number) => v.toLocaleString('en-GB');
 const longDate = (d: string) => formatDay(d, { day: 'numeric', month: 'long' });
 // One short line on where a figure came from and when. The full notes are on each theme's page.
@@ -29,6 +31,17 @@ const billsLine =
 
 const first = config.catchments[0];
 const data: HomeData = {
+  stations: (trains?.stations ?? []).map((s) => ({
+    name: s.name,
+    lat: s.lat,
+    lon: s.lon,
+    borough: s.boroughName,
+    scheduled: s.latest.scheduled,
+    cancelled: s.latest.cancelled,
+    onTime: s.latest.onTime,
+    operators: s.operators.map((o) => ({ name: o.name, cancelled: o.cancelled, onTime: o.onTime })),
+  })),
+  trains: trains ? { periodName: trains.periodName, note: note(trainSource), delayRepayUrl: config.trains.delayRepayUrl } : null,
   overflows: rivers.flatMap((r) => (r.live ? markerRows(r.live.markers) : [])),
   riverLines: config.catchments.map((c) => `/geo/${c.id}-rivers.json`),
   river: first ? { name: first.name, href: `/rivers/${first.id}/`, company: first.company, companyContact: first.companyContactUrl } : null,
@@ -58,7 +71,7 @@ const data: HomeData = {
 <Layout
   map
   title="How Greater Manchester's services are doing"
-  description="A map of sewage spills, fly-tipping and bills across Greater Manchester, built from open data, with what you can do about each."
+  description="A map of sewage spills, train cancellations, fly-tipping and bills across Greater Manchester, built from open data, with what you can do about each."
 >
   <div class="home">
     <div class="panel">
@@ -97,7 +110,7 @@ const data: HomeData = {
             <strong>{config.site.descriptor}.</strong> Each person complains alone and is ignored alone. This map puts
             the evidence in one place, next to what you can do about it.
           </p>
-          <p>Search your postcode, or tap a pin or a borough.</p>
+          <p>Search your postcode, or tap a pin, a station or a borough.</p>
 
           <section class="theme">
             <h2>Rivers</h2>
@@ -118,6 +131,23 @@ const data: HomeData = {
             {rivers.map((r) => (
               <a class="btn secondary" href={`/rivers/${r.catchment.id}/`}>See the worst overflows</a>
             ))}
+          </section>
+
+          <section class="theme">
+            <h2>Trains</h2>
+            {trains && trains.cancelled !== null ? (
+              <>
+                <p>
+                  <span class="big">{trains.cancelled.toFixed(1)}%</span>
+                  of trains at Greater Manchester stations were cancelled in {trains.periodName}
+                  {trains.onTime !== null && `, and ${trains.onTime.toFixed(0)}% arrived on time`}.
+                </p>
+                <p class="source">{note(trainSource)}</p>
+              </>
+            ) : (
+              <p class="unavailable">Train performance figures unavailable.</p>
+            )}
+            <a class="btn secondary" href="/trains/">Compare every station</a>
           </section>
 
           <section class="theme">
@@ -164,7 +194,7 @@ const data: HomeData = {
 
           <section class="theme">
             <h2>Coming next</h2>
-            <p>Trains: cancellations and delays on your line, with how to claim Delay Repay. And a weekly email for your area.</p>
+            <p>Live train delays on your line, and a weekly email for your area.</p>
           </section>
         </div>
 

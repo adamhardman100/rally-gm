@@ -1,0 +1,122 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SourceNote from '../components/SourceNote.astro';
+import BarPanel from '../components/BarPanel.astro';
+import { loadConfig } from '../../pipeline/lib/io.ts';
+import { summariseTrains, periodEnd, MIN_TRAINS } from '../lib/trains.ts';
+
+const { source, trains } = summariseTrains(Date.now());
+const { delayRepayUrl } = loadConfig().trains;
+const n = (v: number | null) => (v === null ? 'No data' : v.toLocaleString('en-GB'));
+const pct = (v: number | null) => (v === null ? 'No reliable data' : `${v.toFixed(1)}%`);
+const byCancelled = trains
+  ? [...trains.stations].sort((a, b) => (b.latest.cancelled ?? -1) - (a.latest.cancelled ?? -1) || a.name.localeCompare(b.name))
+  : [];
+const bars = (pick: 'cancelled' | 'onTime') =>
+  (trains?.history ?? []).map((h) => {
+    const e = periodEnd(h.period);
+    return { tick: `P${h.period.number}`, name: `Four weeks ending in ${e.month} ${e.year}`, value: h[pick] };
+  });
+---
+<Layout
+  title="Train cancellations and delays at Greater Manchester stations"
+  description="How many trains were cancelled or late at every Greater Manchester station, from the rail regulator's figures, with how to claim Delay Repay."
+>
+  <h1>Trains</h1>
+  <p>
+    The rail regulator counts how many trains were cancelled and how many arrived on time at every station. These are
+    its figures for the stations in Greater Manchester. Trams are not included.
+  </p>
+
+  {trains ? (
+    <>
+      <h2>In {trains.periodName}</h2>
+      <div class="grid">
+        <div class="card stat">
+          <p class="label">Trains cancelled</p>
+          <p class="value">{trains.cancelled === null ? <span class="unavailable">No data</span> : `${trains.cancelled.toFixed(1)}%`}</p>
+          <p class="note">Scheduled to stop at a station but did not call.</p>
+        </div>
+        <div class="card stat">
+          <p class="label">Trains on time</p>
+          <p class="value">{trains.onTime === null ? <span class="unavailable">No data</span> : `${trains.onTime.toFixed(1)}%`}</p>
+          <p class="note">Arrived within 3 minutes of the timetable.</p>
+        </div>
+        <div class="card stat">
+          <p class="label">Stations counted</p>
+          <p class="value">{trains.stations.length}</p>
+          <p class="note">Averaged by how many trains each station had.</p>
+        </div>
+      </div>
+
+      <h2>The last year</h2>
+      <p class="muted small">The railway reports in 13 four-week periods a year, numbered P1 to P13 from April.</p>
+      <div class="card">
+        <BarPanel title="Trains cancelled" unit="%" color="--critical" bars={bars('cancelled')} emptyNote="No figures for these periods." />
+        <BarPanel title="Trains on time (within 3 minutes)" unit="%" color="--rain" bars={bars('onTime')} emptyNote="No figures for these periods." />
+        <details>
+          <summary>Show these figures as a table</summary>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Four weeks ending in</th><th class="num">Cancelled</th><th class="num">On time</th></tr></thead>
+              <tbody>
+                {trains.history.map((h) => {
+                  const e = periodEnd(h.period);
+                  return <tr><td>{e.month} {e.year}</td><td class="num">{pct(h.cancelled)}</td><td class="num">{pct(h.onTime)}</td></tr>;
+                })}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <h2>Every station, worst for cancellations first</h2>
+      <p class="muted small">
+        "No reliable data" means the regulator had too few trains or too few recorded stops to publish a figure. Small
+        stations with under {MIN_TRAINS} trains can swing a lot from one period to the next.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Station</th>
+              <th>Borough</th>
+              <th class="num">Trains</th>
+              <th class="num">Cancelled</th>
+              <th class="num">On time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {byCancelled.map((s) => (
+              <tr>
+                <td>{s.name}</td>
+                <td>{s.boroughName}</td>
+                <td class="num">{n(s.latest.scheduled)}</td>
+                <td class="num">{pct(s.latest.cancelled)}</td>
+                <td class="num">{pct(s.latest.onTime)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <SourceNote state={source} />
+    </>
+  ) : (
+    <div class="notice"><p class="unavailable">Train performance figures unavailable.</p></div>
+  )}
+
+  <aside class="action">
+    <h2>What you can do</h2>
+    <ol>
+      <li>
+        <strong>Claim Delay Repay.</strong> If your train was late or cancelled, the operator owes you money back, with
+        most paying from 15 minutes' delay. Claim from the company you travelled with and keep your ticket.{' '}
+        <a href={delayRepayUrl}>How to claim, on National Rail</a>.
+      </li>
+      <li>
+        <strong>Claim every time.</strong> Most delayed passengers never claim. Every claim is counted and costs the
+        operator, so a carriage that all claims is harder to ignore than one person complaining.
+      </li>
+    </ol>
+  </aside>
+</Layout>

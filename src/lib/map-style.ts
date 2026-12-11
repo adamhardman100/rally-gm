@@ -34,6 +34,10 @@ export const DRAW_ORDER: MarkerState[] = ['quiet', 'offline', 'recent', 'spillin
 export const pinSvg = (state: MarkerState) =>
   `<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C6 1 1 5.9 1 12c0 8 11 19 11 19s11-11 11-19C23 5.9 18 1 12 1z" fill="${STATE_COLOR[state]}" stroke="${INK}" stroke-width="1.5"/><path d="M12 6.5c-2 2.8-3.6 4.7-3.6 6.6a3.6 3.6 0 0 0 7.2 0c0-1.9-1.6-3.8-3.6-6.6z" fill="#fff"/></svg>`;
 
+/** A square marker with a train on it, for railway stations. */
+export const stationSvg = () =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="${INK}" stroke="#fff" stroke-width="1.5"/><path d="M8 5.5h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2l1.5 2h-1.9l-1.5-2H9.9l-1.5 2H6.5l1.5-2a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zm0 2.5v3h8v-3H8zm1 5.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" fill="#fff"/></svg>`;
+
 export const DOT_STYLE: Record<'quiet' | 'offline', Record<string, string | number>> = {
   quiet: { radius: 4, color: '#ffffff', weight: 1, fillColor: STATE_COLOR.quiet, fillOpacity: 0.9 },
   offline: { radius: 5, color: INK, weight: 1.5, dashArray: '2 3', fillColor: '#ffffff', fillOpacity: 0.8 },

@@ -91,5 +91,11 @@
     "energyRegionLabel": "North West England",
     "priceCapUrl": "https://www.ofgem.gov.uk/information-consumers/energy-advice-households/get-energy-price-cap-standing-charges-and-unit-rates-region",
     "waterCompany": "United Utilities"
+  },
+  "trains": {
+    "stationTableCsv": "https://dataportal.orr.gov.uk/umbraco/api/databricksreport/downloadcsv?contentId=5160",
+    "operatorTableCsv": "https://dataportal.orr.gov.uk/umbraco/api/databricksreport/downloadcsv?contentId=5161",
+    "stationLocationsCsv": "https://naptan.api.dft.gov.uk/v1/access-nodes?dataFormat=csv&atcoAreaCodes=910",
+    "delayRepayUrl": "https://www.nationalrail.co.uk/help-and-assistance/compensation/"
   }
 }

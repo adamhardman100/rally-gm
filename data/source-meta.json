@@ -33,5 +33,15 @@
   "lastAttempt": "2026-12-11T17:54:35.155Z",
   "lastSuccess": "2026-12-11T17:54:35.155Z",
   "error": null
+ },
+ "orr-stations/all": {
+  "lastAttempt": "2026-12-11T19:03:33.315Z",
+  "lastSuccess": "2026-12-11T19:03:33.315Z",
+  "error": null
+ },
+ "naptan-stations/all": {
+  "lastAttempt": "2026-12-11T19:03:33.312Z",
+  "lastSuccess": "2026-12-11T19:03:33.312Z",
+  "error": null
  }
 }

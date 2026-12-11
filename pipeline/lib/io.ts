@@ -67,6 +67,7 @@ export interface PilotConfig {
   lines: unknown[];
   boroughs: Borough[];
   streets: { flytippingContentApi: string; boundaryService: string; boundaryCodeField: string };
+  trains: { stationTableCsv: string; operatorTableCsv: string; stationLocationsCsv: string; delayRepayUrl: string };
   bills: { energyRegion: string; energyRegionLabel: string; priceCapUrl: string; waterCompany: string };
 }
 
