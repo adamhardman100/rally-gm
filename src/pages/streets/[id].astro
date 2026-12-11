@@ -1,0 +1,161 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BarPanel from '../../components/BarPanel.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { loadConfig } from '../../../pipeline/lib/io.ts';
+import type { Borough } from '../../../pipeline/lib/io.ts';
+import { summariseStreets, yearName, CHART_YEARS } from '../../lib/streets.ts';
+
+export function getStaticPaths() {
+  return loadConfig().boroughs.map((b) => ({ params: { id: b.id }, props: { borough: b } }));
+}
+interface Props {
+  borough: Borough;
+}
+const { borough } = Astro.props;
+const { source, boroughs } = summariseStreets(Date.now());
+const s = boroughs?.find((b) => b.borough.id === borough.id) ?? null;
+const n = (v: number | null) => (v === null ? 'No data' : v.toLocaleString('en-GB'));
+const bars = (pick: (y: NonNullable<typeof s>['years'][number]) => number | null) =>
+  (s?.years ?? []).map((y) => ({ tick: y.year, name: yearName(y.year), value: pick(y) }));
+const fixMyStreet = `https://www.fixmystreet.com/reports/${borough.fixMyStreetSlug}`;
+---
+<Layout
+  title={`Fly-tipping in ${borough.name}`}
+  description={`How much fly-tipping ${borough.name} Council records, how often anyone is fined for it, and what you can do.`}
+>
+  <p class="small"><a href="/streets/">Streets</a> / {borough.name}</p>
+  <h1>Fly-tipping in {borough.name}</h1>
+  <p>
+    {borough.name} Council is responsible for clearing fly-tipping from public land and for fining the people
+    who dump it. These are the council's own figures, as reported to the government.
+  </p>
+
+  {s ? (
+    <>
+      <h2>{yearName(s.latest.year)}</h2>
+      <div class="grid">
+        <div class="card stat">
+          <p class="label">Fly-tipping incidents</p>
+          <p class="value">{n(s.latest.incidents)}</p>
+          <p class="note">
+            {s.changePct === null
+              ? 'No comparison with the year before.'
+              : s.changePct === 0
+                ? 'The same as the year before.'
+                : `${Math.abs(s.changePct)}% ${s.changePct > 0 ? 'more' : 'fewer'} than the year before.`}
+          </p>
+        </div>
+        <div class="card stat">
+          <p class="label">Fixed penalty notices issued</p>
+          <p class="value">{n(s.latest.fixedPenalties)}</p>
+          <p class="note">
+            {s.incidentsPerPenalty ? `One for every ${n(s.incidentsPerPenalty)} incidents.` : 'On-the-spot fines for fly-tipping.'}
+          </p>
+        </div>
+        <div class="card stat">
+          <p class="label">Prosecutions</p>
+          <p class="value">{n(s.latest.prosecutions)}</p>
+          <p class="note">
+            {s.latest.courtFines !== null && `Courts issued £${n(s.latest.courtFines)} in fines.`}
+          </p>
+        </div>
+      </div>
+      {s.latest.reportingBasis && (
+        <p class="muted small">How {borough.name} counts incidents: {s.latest.reportingBasis.toLowerCase()}.</p>
+      )}
+      <SourceNote state={source} />
+    </>
+  ) : (
+    <div class="notice"><p class="unavailable">Fly-tipping figures unavailable.</p></div>
+  )}
+
+  <aside class="action">
+    <h2>What you can do</h2>
+    <ol>
+      <li>
+        <strong>Report it.</strong> Fly-tipping, potholes and litter go to the council through{' '}
+        <a href="https://www.fixmystreet.com/">FixMyStreet</a>. It takes two minutes and the report is public.{' '}
+        <a href={fixMyStreet}>See what's already been reported in {borough.name}</a>.
+      </li>
+      <li>
+        <strong>Keep the reference.</strong> Note the date you reported and the date it was cleared. We have
+        not found clean-up times published as open data, so members' records are the evidence.
+      </li>
+      <li>
+        <strong>Join a street audit.</strong> Members map every pothole and fly-tip in one area, report them all
+        on one day and track how long the council takes. The first date will be announced here.
+      </li>
+    </ol>
+  </aside>
+
+  {s && (
+    <>
+      <h2>The last {CHART_YEARS} years</h2>
+      <p class="muted">Years run from April to March.</p>
+      {s.basisChanged && (
+        <div class="notice">
+          <p>
+            {borough.name} changed how it counts incidents during these years, so part of any rise or fall may
+            be down to counting, not dumping.
+          </p>
+        </div>
+      )}
+      <BarPanel
+        title="Fly-tipping incidents per year"
+        unit="incidents"
+        color="--rain"
+        bars={bars((y) => y.incidents)}
+        emptyNote="Incident figures unavailable."
+      />
+      <BarPanel
+        title="Fixed penalty notices issued per year"
+        unit="notices"
+        color="--spill"
+        bars={bars((y) => y.fixedPenalties)}
+        emptyNote="Fixed penalty figures unavailable."
+      />
+      <SourceNote state={source} />
+      <details open>
+        <summary>These figures as a table</summary>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th class="num">Incidents</th>
+                <th class="num">Per 1,000 people</th>
+                <th class="num">All enforcement actions</th>
+                <th class="num">Fixed penalties</th>
+                <th class="num">Prosecutions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {s.years.map((y) => (
+                <tr>
+                  <td>{y.year}</td>
+                  <td class="num">{n(y.incidents)}</td>
+                  <td class="num">{n(y.per1000People)}</td>
+                  <td class="num">{n(y.actions)}</td>
+                  <td class="num">{n(y.fixedPenalties)}</td>
+                  <td class="num">{n(y.prosecutions)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p class="muted small">
+        "All enforcement actions" includes investigations and warning letters as well as fines, so it can be
+        larger than the number of incidents.
+      </p>
+    </>
+  )}
+
+  <h2>Potholes and clean-up times</h2>
+  <p>
+    We have not found pothole repair times or fly-tipping clean-up times published as open data for
+    Greater Manchester councils. Getting them means Freedom of Information requests and members' own records,
+    which is what street audits are for.
+  </p>
+</Layout>

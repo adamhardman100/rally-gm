@@ -11,6 +11,8 @@ const config = loadConfig();
 const here = Astro.url.pathname;
 const nav = [
   ...config.catchments.map((c) => ({ href: `/rivers/${c.id}/`, label: c.name })),
+  { href: '/streets/', label: 'Streets' },
+  { href: '/bills/', label: 'Bills' },
   { href: '/sources/', label: 'Sources' },
 ];
 ---
@@ -28,7 +30,7 @@ const nav = [
         <a class="wordmark" href="/">{config.site.name}</a>
         <span class="muted small">{config.site.descriptor}</span>
         <nav aria-label="Main">
-          {nav.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>)}
+          {nav.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
         </nav>
       </div>
     </header>

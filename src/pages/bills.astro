@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SourceNote from '../components/SourceNote.astro';
+import { loadConfig } from '../../pipeline/lib/io.ts';
+import { formatDay } from '../../pipeline/lib/time.ts';
+import { summariseBills, WATER } from '../lib/bills.ts';
+
+const { bills } = loadConfig();
+const { source, cap } = summariseBills(Date.now());
+const longDate = (d: string) => formatDay(d, { day: 'numeric', month: 'long', year: 'numeric' });
+const shortDate = (d: string) => formatDay(d, { day: 'numeric', month: 'short' });
+// A change that rounds to 0% is described by whether the price moved at all.
+const change = (r: { now: number; next: number | null; changePct: number | null }) =>
+  r.changePct === null ? '' : r.changePct !== 0 ? `${r.changePct > 0 ? 'Up' : 'Down'} ${Math.abs(r.changePct)}%` : r.next === r.now ? 'No change' : 'Under 1%';
+const rising = cap?.next && cap.rows.some((r) => (r.changePct ?? 0) > 0);
+---
+<Layout
+  title="Energy and water bills in the North West"
+  description="The energy price cap rates for North West England, what changes next, and where to get help with bills."
+>
+  <h1>Bills</h1>
+  <p>
+    Energy and water prices are set by companies within limits set by regulators. The energy price cap limits
+    what you pay for each unit on a standard tariff, and you can't shop around for water at all.
+  </p>
+
+  <h2>Energy price cap, {bills.energyRegionLabel}</h2>
+  {cap ? (
+    <>
+      {cap.headline && cap.next && (
+        <p class="headline">
+          From {longDate(cap.next.start)} the cap goes {cap.headline.direction} {cap.headline.changePct}%, to
+          £{cap.headline.typicalAnnualBill.toLocaleString('en-GB')} a year for a typical household.
+        </p>
+      )}
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Maximum price</th>
+              <th class="num">Now</th>
+              {cap.next && <th class="num">From {shortDate(cap.next.start)}</th>}
+              {cap.next && <th class="num">Change</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {cap.rows.map((r) => (
+              <tr>
+                <td>{r.label} <span class="muted small">({r.unit.slice(2)})</span></td>
+                <td class="num">{r.now.toFixed(2)}{r.unit.slice(0, 1)} </td>
+                {cap.next && <td class="num">{r.next?.toFixed(2)}{r.unit.slice(0, 1)}</td>}
+                {cap.next && <td class={`num ${(r.changePct ?? 0) > 0 ? 'up' : 'down'}`}>{change(r)}</td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">Current prices run until {longDate(cap.current.end)}.</p>
+      {cap.headline && (
+        <p class="muted small">
+          The yearly figure is Ofgem's, for a typical household in Great Britain paying by Direct Debit. Your own
+          bill depends on how much you use.
+        </p>
+      )}
+      <SourceNote state={source} />
+    </>
+  ) : (
+    <div class="notice">
+      <p class="unavailable">Price cap figures unavailable.</p>
+      <p>
+        We don't hold up-to-date rates for the current period. See{' '}
+        <a href={source.source.url}>Ofgem's price cap page</a> for the latest.
+      </p>
+    </div>
+  )}
+
+  <aside class="action">
+    <h2>What you can do</h2>
+    <ol>
+      {rising && cap?.next && (
+        <li>
+          <strong>Send a meter reading before {longDate(cap.next.start)}.</strong> If you don't have a smart
+          meter, a reading on or just before the change stops your supplier estimating old usage at the new,
+          higher price.
+        </li>
+      )}
+      <li>
+        <strong>Come to a bills clinic.</strong> Members help each other with billing errors, complaints and
+        ombudsman claims for energy and water. The first date will be announced here.
+      </li>
+      <li>
+        <strong>Struggling to pay? Tell your supplier.</strong> Energy suppliers must agree a payment plan you
+        can afford.{' '}
+        <a href="https://www.ofgem.gov.uk/information-consumers/energy-advice-households/getting-help-if-you-cant-afford-your-energy-bills">Ofgem explains your rights</a>.
+        For water, <a href="https://www.unitedutilities.com/my-account/your-bill/difficulty-paying-your-bill/">{bills.waterCompany} has support schemes</a>.
+      </li>
+      <li>
+        <strong>Get free debt advice.</strong> Rally's clinics don't give debt, legal or financial advice.{' '}
+        <a href="https://www.citizensadvice.org.uk/debt-and-money/">Citizens Advice</a>,{' '}
+        <a href="https://www.stepchange.org/">StepChange</a> and{' '}
+        <a href="https://nationaldebtline.org/">National Debtline</a> do, and they're free.
+      </li>
+    </ol>
+  </aside>
+
+  <h2>Water</h2>
+  <p>
+    The average household water bill in {WATER.area} rose {WATER.risePct}% to £{WATER.averageBill} a year from{' '}
+    {WATER.from}. {bills.waterCompany} supplies all of Greater Manchester, so you can't switch.
+  </p>
+  <p class="source">
+    Source: <a href={WATER.sourceUrl}>{WATER.sourceName}</a>. Entered by hand and last checked {WATER.checked}.
+    This is a national average; there is no open data feed for {bills.waterCompany} bills.
+  </p>
+</Layout>

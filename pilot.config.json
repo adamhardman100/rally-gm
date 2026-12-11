@@ -18,5 +18,75 @@
     }
   ],
   "lines": [],
-  "boroughs": []
+  "boroughs": [
+    {
+      "id": "bolton",
+      "name": "Bolton",
+      "onsCode": "E08000001",
+      "fixMyStreetSlug": "Bolton"
+    },
+    {
+      "id": "bury",
+      "name": "Bury",
+      "onsCode": "E08000002",
+      "fixMyStreetSlug": "Bury"
+    },
+    {
+      "id": "manchester",
+      "name": "Manchester",
+      "onsCode": "E08000003",
+      "fixMyStreetSlug": "Manchester"
+    },
+    {
+      "id": "oldham",
+      "name": "Oldham",
+      "onsCode": "E08000004",
+      "fixMyStreetSlug": "Oldham"
+    },
+    {
+      "id": "rochdale",
+      "name": "Rochdale",
+      "onsCode": "E08000005",
+      "fixMyStreetSlug": "Rochdale"
+    },
+    {
+      "id": "salford",
+      "name": "Salford",
+      "onsCode": "E08000006",
+      "fixMyStreetSlug": "Salford"
+    },
+    {
+      "id": "stockport",
+      "name": "Stockport",
+      "onsCode": "E08000007",
+      "fixMyStreetSlug": "Stockport"
+    },
+    {
+      "id": "tameside",
+      "name": "Tameside",
+      "onsCode": "E08000008",
+      "fixMyStreetSlug": "Tameside"
+    },
+    {
+      "id": "trafford",
+      "name": "Trafford",
+      "onsCode": "E08000009",
+      "fixMyStreetSlug": "Trafford"
+    },
+    {
+      "id": "wigan",
+      "name": "Wigan",
+      "onsCode": "E08000010",
+      "fixMyStreetSlug": "Wigan"
+    }
+  ],
+  "streets": {
+    "flytippingContentApi": "https://www.gov.uk/api/content/government/statistics/fly-tipping-statistics-for-england"
+  },
+  "bills": {
+    "energyRegion": "North Western England",
+    "energyRegionLabel": "North West England",
+    "priceCapUrl": "https://www.ofgem.gov.uk/information-consumers/energy-advice-households/get-energy-price-cap-standing-charges-and-unit-rates-region",
+    "waterCompany": "United Utilities"
+  }
 }

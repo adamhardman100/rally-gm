@@ -24,11 +24,11 @@ const areas = loadConfig().catchments;
           <tbody>
             <tr><th scope="row">Publisher</th><td>{s.publisher}</td></tr>
             <tr><th scope="row">We refresh it</th><td>{s.refresh}</td></tr>
-            {areas.map((a) => {
-              const st = sourceState(s.key, a.id, now);
+            {(s.scope === 'catchment' ? areas : [null]).map((a) => {
+              const st = sourceState(s.key, a?.id ?? null, now);
               return (
                 <tr>
-                  <th scope="row">Last updated ({a.name})</th>
+                  <th scope="row">Last updated{a && ` (${a.name})`}</th>
                   <td>
                     {st.lastSuccess ? formatDateTime(st.lastSuccess) : 'Not yet fetched'}
                     {!st.ok && <strong> (currently unavailable on the site)</strong>}

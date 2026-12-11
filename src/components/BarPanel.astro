@@ -1,34 +1,34 @@
 ---
-// A small bar chart of one value per day. Built from plain HTML so text stays
-// readable on a phone. Days with no data are left blank, never drawn as zero.
-import { formatDay } from '../../pipeline/lib/time.ts';
+// A small bar chart of one value per day or year. Built from plain HTML so text stays
+// readable on a phone. Bars with no data are left blank, never drawn as zero.
 
 interface Props {
   title: string;
   unit: string; // e.g. "mm" or "hours"
   color: string; // CSS variable name, e.g. "--rain"
-  days: { date: string; value: number | null }[];
+  bars: { tick: string; name: string; value: number | null }[]; // tick sits under the bar; name is the full label
   emptyNote: string;
 }
-const { title, unit, color, days, emptyNote } = Astro.props;
-const known = days.filter((d) => d.value !== null);
+const { title, unit, color, bars, emptyNote } = Astro.props;
+const known = bars.filter((d) => d.value !== null);
 const max = Math.max(0, ...known.map((d) => d.value as number));
-const peak = known.find((d) => d.value === max && max > 0)?.date;
+const peak = known.find((d) => d.value === max && max > 0);
 const fmt = (v: number) => (v >= 100 ? Math.round(v).toLocaleString('en-GB') : String(v));
+const wide = bars.length <= 7;
 ---
-<div class="bars" style={`--bar: var(${color})`}>
+<div class={`bars ${wide ? 'wide' : ''}`} style={`--bar: var(${color})`}>
   <h3>{title}</h3>
   {known.length === 0 ? (
     <div class="empty">{emptyNote}</div>
   ) : (
-    <div class="plot" role="img" aria-label={`${title}. Highest day: ${fmt(max)} ${unit}. Full figures are in the table below.`}>
-      {days.map((d) => {
+    <div class="plot" role="img" aria-label={`${title}. Highest: ${fmt(max)} ${unit}. Full figures are in the table below.`}>
+      {bars.map((d) => {
         const pct = d.value === null || max === 0 ? 0 : Math.max((d.value / max) * 100, d.value > 0 ? 2 : 0);
-        const tip = `${formatDay(d.date, { weekday: 'short', day: 'numeric', month: 'short' })}: ${d.value === null ? 'no data' : `${fmt(d.value)} ${unit}`}`;
+        const tip = `${d.name}: ${d.value === null ? 'no data' : `${fmt(d.value)} ${unit}`}`;
         return (
           <div class={`col ${d.value === null ? 'none' : ''}`} tabindex="0" aria-label={tip}>
             <div class="bar" style={`height:${pct}%`} />
-            {d.date === peak && <span class="peak" style={`bottom:calc(${pct}% + 2px)`}>{fmt(max)} {unit}</span>}
+            {d === peak && <span class="peak" style={`bottom:calc(${pct}% + 2px)`}>{fmt(max)} {unit}</span>}
             <span class="tip">{tip}</span>
           </div>
         );
@@ -36,6 +36,6 @@ const fmt = (v: number) => (v >= 100 ? Math.round(v).toLocaleString('en-GB') : S
     </div>
   )}
   <div class="ticks" aria-hidden="true">
-    {days.map((d) => <span>{Number(d.date.slice(8))}</span>)}
+    {bars.map((d) => <span>{d.tick}</span>)}
   </div>
 </div>

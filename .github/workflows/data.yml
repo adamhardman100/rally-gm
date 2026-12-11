@@ -6,13 +6,15 @@ on:
   schedule:
     - cron: '7 * * * *' # hourly: live storm overflow status
     - cron: '25 5 * * *' # daily: rainfall for the day before
+    - cron: '40 6 * * 1' # weekly: energy price cap
+    - cron: '50 6 2 * *' # monthly: check for new fly-tipping statistics
   workflow_dispatch:
     inputs:
       job:
         description: Which data to refresh
         type: choice
         default: hourly
-        options: [hourly, daily, annual]
+        options: [hourly, daily, weekly, monthly, annual]
 
 permissions:
   contents: write
@@ -46,6 +48,18 @@ jobs:
         continue-on-error: true
         run: npm run fetch:rainfall
 
+      - name: Energy price cap
+        id: pricecap
+        if: github.event.schedule == '40 6 * * 1' || inputs.job == 'weekly'
+        continue-on-error: true
+        run: npm run import:pricecap
+
+      - name: Fly-tipping statistics
+        id: flytipping
+        if: github.event.schedule == '50 6 2 * *' || inputs.job == 'monthly'
+        continue-on-error: true
+        run: npm run import:flytipping
+
       - name: Annual return
         id: annual
         if: inputs.job == 'annual'
@@ -64,5 +78,5 @@ jobs:
           git push
 
       - name: Fail the run if any fetch failed
-        if: steps.overflows.outcome == 'failure' || steps.rainfall.outcome == 'failure' || steps.annual.outcome == 'failure'
+        if: steps.overflows.outcome == 'failure' || steps.rainfall.outcome == 'failure' || steps.pricecap.outcome == 'failure' || steps.flytipping.outcome == 'failure' || steps.annual.outcome == 'failure'
         run: exit 1

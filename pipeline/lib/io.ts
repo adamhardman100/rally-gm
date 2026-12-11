@@ -53,32 +53,40 @@ export interface Catchment {
   annualReturn: { year: number; sheetPrefix: string; zipUrl: string };
 }
 
+export interface Borough {
+  id: string;
+  name: string;
+  onsCode: string;
+  fixMyStreetSlug: string;
+}
+
 export interface PilotConfig {
   site: { name: string; descriptor: string };
   catchments: Catchment[];
   lines: unknown[];
-  boroughs: unknown[];
+  boroughs: Borough[];
+  streets: { flytippingContentApi: string };
+  bills: { energyRegion: string; energyRegionLabel: string; priceCapUrl: string; waterCompany: string };
 }
 
 export const loadConfig = () => readJson<PilotConfig | null>('pilot.config.json', null)!;
 
-/** Runs one job per catchment; a failure is recorded and the others still run. */
-export async function runPerCatchment(
-  sourcePrefix: string,
-  job: (c: Catchment) => Promise<string>,
-) {
-  let failed = false;
-  for (const c of loadConfig().catchments) {
-    const key = `${sourcePrefix}/${c.id}`;
-    try {
-      console.log(`${key}: ${await job(c)}`);
-      recordSource(key, null);
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      console.error(`${key}: FAILED: ${msg}`);
-      recordSource(key, msg.slice(0, 300));
-      failed = true;
-    }
+/** Runs a fetch job and records whether it worked. Returns false if it failed. */
+export async function runJob(key: string, job: () => Promise<string>): Promise<boolean> {
+  try {
+    console.log(`${key}: ${await job()}`);
+    recordSource(key, null);
+    return true;
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    console.error(`${key}: FAILED: ${msg}`);
+    recordSource(key, msg.slice(0, 300));
+    process.exitCode = 1;
+    return false;
   }
-  if (failed) process.exitCode = 1;
+}
+
+/** Runs one job per catchment; a failure is recorded and the others still run. */
+export async function runPerCatchment(sourcePrefix: string, job: (c: Catchment) => Promise<string>) {
+  for (const c of loadConfig().catchments) await runJob(`${sourcePrefix}/${c.id}`, () => job(c));
 }

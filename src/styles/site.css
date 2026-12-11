@@ -92,6 +92,7 @@ summary { cursor: pointer; color: var(--link); font-size: 0.875rem; }
 .bars .plot { display: flex; align-items: flex-end; gap: 2px; height: 120px; border-bottom: 1px solid var(--axis); margin-top: 1.5rem; }
 .bars .col { flex: 1; height: 100%; display: flex; align-items: flex-end; position: relative; outline-offset: 1px; }
 .bars .bar { width: 100%; max-width: 28px; margin: 0 auto; border-radius: 4px 4px 0 0; background: var(--bar); min-height: 0; }
+.bars.wide .bar { max-width: 64px; }
 .bars .col.none::after { content: ""; position: absolute; inset: auto 30% 0 30%; height: 1px; }
 .bars .col .peak { position: absolute; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
 .bars .col .tip { display: none; position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--surface); font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: 4px; white-space: nowrap; z-index: 2; pointer-events: none; }
@@ -116,3 +117,8 @@ summary { cursor: pointer; color: var(--link); font-size: 0.875rem; }
 .leaflet-popup-content strong { display: block; }
 
 .stale-banner[hidden] { display: none; }
+
+/* Rates and comparison tables */
+.up { color: var(--critical); font-weight: 600; white-space: nowrap; }
+.down { font-weight: 600; white-space: nowrap; }
+.headline { font-size: 1.25rem; font-weight: 600; max-width: 40ch; }

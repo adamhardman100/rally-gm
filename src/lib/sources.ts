@@ -5,6 +5,7 @@ import { HOUR } from '../../pipeline/lib/time.ts';
 
 export interface Source {
   key: string; // matches the prefix the fetcher records under in data/source-meta.json
+  scope: 'catchment' | 'all'; // fetched once per river catchment, or once for the whole site
   name: string;
   publisher: string;
   url: string;
@@ -19,6 +20,7 @@ export interface Source {
 export const SOURCES: Source[] = [
   {
     key: 'overflows-live',
+    scope: 'catchment',
     name: 'Storm overflow activity (near real time)',
     publisher: 'United Utilities, via the Stream water data portal',
     url: 'https://www.streamwaterdata.co.uk/',
@@ -32,6 +34,7 @@ export const SOURCES: Source[] = [
   },
   {
     key: 'ea-edm-annual',
+    scope: 'catchment',
     name: 'Event Duration Monitoring annual return',
     publisher: 'Environment Agency',
     url: 'https://www.data.gov.uk/dataset/event-duration-monitoring-storm-overflows-annual-returns',
@@ -44,6 +47,7 @@ export const SOURCES: Source[] = [
   },
   {
     key: 'ea-rainfall',
+    scope: 'catchment',
     name: 'Rainfall from the real-time flood-monitoring API',
     publisher: 'Environment Agency',
     url: 'https://environment.data.gov.uk/flood-monitoring/doc/rainfall',
@@ -56,6 +60,7 @@ export const SOURCES: Source[] = [
   },
   {
     key: 'ea-catchments',
+    scope: 'catchment',
     name: 'Catchment Data Explorer boundaries',
     publisher: 'Environment Agency',
     url: 'https://environment.data.gov.uk/catchment-planning/',
@@ -64,6 +69,34 @@ export const SOURCES: Source[] = [
     staleAfterHours: null,
     licence: 'Open Government Licence v3.0',
     attribution: 'Contains Environment Agency information licensed under the Open Government Licence v3.0.',
+  },
+  {
+    key: 'defra-flytipping',
+    scope: 'all',
+    name: 'Fly-tipping statistics for England',
+    publisher: 'Defra',
+    url: 'https://www.gov.uk/government/statistics/fly-tipping-statistics-for-england',
+    gives: 'Fly-tipping incidents and enforcement actions reported by each council, by financial year.',
+    refresh: 'Checked monthly; new figures once a year',
+    staleAfterHours: null,
+    licence: 'Open Government Licence v3.0',
+    attribution: 'Contains public sector information from Defra, licensed under the Open Government Licence v3.0.',
+    caveat:
+      'Councils count incidents in different ways, and some changed method partway through. Compare a council with its own past, not with its neighbours.',
+  },
+  {
+    key: 'ofgem-price-cap',
+    scope: 'all',
+    name: 'Energy price cap unit rates and standing charges',
+    publisher: 'Ofgem',
+    url: 'https://www.ofgem.gov.uk/information-consumers/energy-advice-households/get-energy-price-cap-standing-charges-and-unit-rates-region',
+    gives: 'The maximum unit rates and standing charges for our region on a standard variable tariff.',
+    refresh: 'Weekly; the cap changes every three months',
+    staleAfterHours: 24 * 21,
+    licence: 'Open Government Licence v3.0',
+    attribution: 'Contains public sector information from Ofgem, licensed under the Open Government Licence v3.0.',
+    caveat:
+      'Rates are for Direct Debit customers on a single-rate meter. The cap limits the price of each unit, not your total bill.',
   },
 ];
 
@@ -74,7 +107,8 @@ export interface SourceState {
 }
 
 /** Whether a source has data fresh enough to publish, as of build time. */
-export function sourceState(key: string, areaId: string, now: number): SourceState {
+export function sourceState(key: string, areaId: string | null, now: number): SourceState {
+  areaId ??= 'all';
   const source = SOURCES.find((s) => s.key === key)!;
   const status = readSourceMeta()[`${key}/${areaId}`];
   const lastSuccess = status?.lastSuccess ? Date.parse(status.lastSuccess) : null;

@@ -4,7 +4,8 @@ A public, mobile-friendly dashboard for Rally GM, the union for passengers, bill
 Greater Manchester. It shows how local services are doing, using open data only, and puts an action next to
 every number.
 
-**Status:** rivers are built (River Irwell). Trains, streets, bills and the weekly email digest are next.
+**Status:** rivers (River Irwell), streets (all ten boroughs) and bills are built. Trains and the weekly
+email digest are next.
 
 ## How it works
 
@@ -34,6 +35,8 @@ To refresh the data yourself:
 | --- | --- | --- |
 | `npm run fetch:overflows` | Snapshots which storm overflows are spilling and updates the spill history | Hourly |
 | `npm run fetch:rainfall` | Daily rainfall across the catchment's gauges | Daily |
+| `npm run import:pricecap` | Ofgem's energy price cap rates for the North West | Weekly |
+| `npm run import:flytipping` | Defra's fly-tipping figures for each council | Monthly |
 | `npm run import:annual` | Imports the Environment Agency's validated annual return | By hand, each spring |
 | `npm run fetch:boundary` | Downloads catchment boundaries and river lines | Once per catchment |
 | `npm test` | Runs the tests for the spill history logic | On every change |
@@ -48,7 +51,7 @@ To refresh the data yourself:
 | `data/` | The fetched data. Written by the fetchers; don't edit by hand |
 | `data/source-meta.json` | When each source last worked. Drives "data unavailable" on the site |
 | `src/lib/sources.ts` | Every dataset with its licence and attribution. Shown on the Sources page |
-| `src/lib/rivers.ts` | Turns the data files into the figures on the page |
+| `src/lib/rivers.ts`, `streets.ts`, `bills.ts` | Turn the data files into the figures on each page |
 | `src/pages/` | The pages. `data/rivers/[id].json.ts` publishes the summaries as JSON |
 | `.github/workflows/` | The schedules (`data.yml`) and the checks on each change (`ci.yml`) |
 
@@ -68,6 +71,16 @@ To refresh the data yourself:
 - We check hourly. If an overflow starts and stops twice between checks, we only see the second spill, so
   live counts are a minimum.
 - Live spill counts and the annual return's counts use different methods and should not be compared directly.
+
+## Things to know about the other data
+
+- **Price cap:** Ofgem publishes regional rates as embedded widgets, not a data file. The importer reads the
+  widgets and checks every value. If Ofgem redesigns the page the job will fail, and the Bills page will
+  show "unavailable" once the current price period ends. Fix `pipeline/import-pricecap.ts` when that happens.
+- **Water bills:** there is no data feed. The figure is entered by hand in `src/lib/bills.ts`; update it
+  each spring.
+- **Fly-tipping:** councils count incidents differently, so the site compares each council with its own
+  past, not with its neighbours.
 
 ## Add another river
 

@@ -1,0 +1,38 @@
+{
+ "region": "North Western England",
+ "paymentMethod": "Direct Debit",
+ "periods": [
+  {
+   "label": "October to December 2026",
+   "start": "2026-10-01",
+   "end": "2026-12-31",
+   "electricity": {
+    "unitRate": 26.49,
+    "standingCharge": 45.68
+   },
+   "gas": {
+    "unitRate": 7.86,
+    "standingCharge": 29.81
+   }
+  },
+  {
+   "label": "January to March 2027",
+   "start": "2027-01-01",
+   "end": "2027-03-31",
+   "electricity": {
+    "unitRate": 32.85,
+    "standingCharge": 45.62
+   },
+   "gas": {
+    "unitRate": 10.85,
+    "standingCharge": 29.78
+   }
+  }
+ ],
+ "headline": {
+  "periodStart": "2027-01-01",
+  "typicalAnnualBill": 2166,
+  "changePct": 26,
+  "direction": "up"
+ }
+}

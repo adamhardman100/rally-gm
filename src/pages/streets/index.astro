@@ -1,0 +1,73 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { summariseStreets, yearName } from '../../lib/streets.ts';
+
+const { source, boroughs, latestYear, total } = summariseStreets(Date.now());
+const n = (v: number | null) => (v === null ? 'No data' : v.toLocaleString('en-GB'));
+---
+<Layout
+  title="Fly-tipping across Greater Manchester"
+  description="Fly-tipping incidents and fines for each of the ten Greater Manchester councils, with how to report and follow up."
+>
+  <h1>Streets</h1>
+  <p>
+    Local roads are the worst-rated council service in the Greater Manchester Residents' Survey. Potholes, fly-tipping and litter are the
+    council's job to fix. Pick your borough to see its record and what you can do.
+  </p>
+
+  {boroughs && latestYear ? (
+    <>
+      <h2>Fly-tipping by borough, {yearName(latestYear)}</h2>
+      {total?.incidents != null && (
+        <p>
+          The ten councils recorded {n(total.incidents)} incidents between them
+          {total.fixedPenalties != null && ` and issued ${n(total.fixedPenalties)} fixed penalty notices`}.
+        </p>
+      )}
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Borough</th>
+              <th class="num">Incidents</th>
+              <th class="num">Change on last year</th>
+              <th class="num">Fixed penalties</th>
+              <th class="num">Prosecutions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {boroughs.map((b) => (
+              <tr>
+                <td><a href={`/streets/${b.borough.id}/`}>{b.borough.name}</a></td>
+                <td class="num">{n(b.latest.incidents)}</td>
+                <td class="num">
+                  {b.changePct === null ? 'No data' : `${b.changePct > 0 ? 'Up' : b.changePct < 0 ? 'Down' : 'No change'}${b.changePct ? ` ${Math.abs(b.changePct)}%` : ''}`}
+                </td>
+                <td class="num">{n(b.latest.fixedPenalties)}</td>
+                <td class="num">{n(b.latest.prosecutions)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <SourceNote state={source} />
+    </>
+  ) : (
+    <div class="notice"><p class="unavailable">Fly-tipping figures unavailable.</p></div>
+  )}
+
+  <aside class="action">
+    <h2>What you can do</h2>
+    <ol>
+      <li>
+        <strong>Report it.</strong> Fly-tipping, potholes and litter go to your council through{' '}
+        <a href="https://www.fixmystreet.com/">FixMyStreet</a>. Keep the reference and note when it gets fixed.
+      </li>
+      <li>
+        <strong>Join a street audit.</strong> Members map every pothole and fly-tip in one area, report them all
+        on one day and track how long the council takes. The first date will be announced here.
+      </li>
+    </ol>
+  </aside>
+</Layout>

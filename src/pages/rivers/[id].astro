@@ -18,6 +18,12 @@ const { catchment } = Astro.props;
 const { live, days, annual, sources } = summariseRiver(catchment, Date.now());
 const n = (v: number) => v.toLocaleString('en-GB');
 const atLeast = live?.weekIncomplete ? 'At least ' : '';
+const dayBars = (pick: (d: (typeof days)[number]) => number | null) =>
+  days.map((d) => ({
+    tick: String(Number(d.date.slice(8))),
+    name: formatDay(d.date, { weekday: 'short', day: 'numeric', month: 'short' }),
+    value: pick(d),
+  }));
 ---
 <Layout
   title={`Sewage spills into the ${catchment.name}`}
@@ -109,7 +115,7 @@ const atLeast = live?.weekIncomplete ? 'At least ' : '';
     title="Rainfall per day"
     unit="mm"
     color="--rain"
-    days={days.map((d) => ({ date: d.date, value: d.rainMm }))}
+    bars={dayBars((d) => d.rainMm)}
     emptyNote="Rainfall data unavailable."
   />
   <SourceNote state={sources.rain} />
@@ -117,7 +123,7 @@ const atLeast = live?.weekIncomplete ? 'At least ' : '';
     title="Hours of spilling per day, all overflows"
     unit="hours"
     color="--spill"
-    days={days.map((d) => ({ date: d.date, value: d.spillHours }))}
+    bars={dayBars((d) => d.spillHours)}
     emptyNote={
       live
         ? `We began recording on ${formatDay(new Date(live.recordingSince).toISOString().slice(0, 10))}. This chart fills in one day at a time from then.`
