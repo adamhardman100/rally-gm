@@ -1,0 +1,1031 @@
+{
+ "year": 2025,
+ "overflows": [
+  {
+   "id": "UUP00685",
+   "site": "ECCLESTONE BRIDGE CSO 12065",
+   "receivingWater": "RIVER YARROW",
+   "waterBody": "Yarrow Culbeck Brook to tidal",
+   "spills": 106,
+   "hours": 1966.6,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01181",
+   "site": "LONGTON WASTEWATER TREATMENT WORKS",
+   "receivingWater": "TARRA CARR GUTTER",
+   "waterBody": "Tarra Carr Gutter",
+   "spills": 121,
+   "hours": 1687.8,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02155",
+   "site": "WITHNELL FOLD NETWORK PUMPING STATI",
+   "receivingWater": "KYLN CLOUGH, TRIB OF R LOSTOCK",
+   "waterBody": "Lostock US Farington Weir",
+   "spills": 88,
+   "hours": 960.7,
+   "monitorUptimePct": 99.81
+  },
+  {
+   "id": "UUP01417",
+   "site": "HARRISONS FARM CSO (12067)",
+   "receivingWater": "RIVER DOUGLAS",
+   "waterBody": "Douglas - Upper",
+   "spills": 63,
+   "hours": 739.9,
+   "monitorUptimePct": 99.61
+  },
+  {
+   "id": "UUP02220",
+   "site": "TBC",
+   "receivingWater": "River Douglas",
+   "waterBody": "Douglas - Lower",
+   "spills": 45,
+   "hours": 531.8,
+   "monitorUptimePct": 99.85000000000001
+  },
+  {
+   "id": "UUP02131",
+   "site": "WIGAN WASTEWATER TREATMENT WORKS",
+   "receivingWater": "RIVER DOUGLAS",
+   "waterBody": "Douglas - Lower",
+   "spills": 33,
+   "hours": 477.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00552",
+   "site": "COWLING FARM CSO",
+   "receivingWater": "CLANCUTT BROOK",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 33,
+   "hours": 437.5,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00539",
+   "site": "COPPULL NEW RD/BUTTERWORTH RD CSO",
+   "receivingWater": "RIVER YARROW",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 83,
+   "hours": 421.3,
+   "monitorUptimePct": 99.66000000000001
+  },
+  {
+   "id": "UUP01138",
+   "site": "LEYLAND WASTE WATER TREATMENT WORKS",
+   "receivingWater": "RIVER LOSTOCK",
+   "waterBody": "Lostock DS Farington Weir",
+   "spills": 56,
+   "hours": 399.2,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00624",
+   "site": "DEAN WOOD CSO",
+   "receivingWater": "DEAN BROOK TRIB OF R DOUGLAS",
+   "waterBody": "Douglas - Lower",
+   "spills": 70,
+   "hours": 303.9,
+   "monitorUptimePct": 97.94
+  },
+  {
+   "id": "UUP01164",
+   "site": "LODGE BANK PUMPING STN",
+   "receivingWater": "BRINSCALL BROOK",
+   "waterBody": "Yarrow US Big Lodge Water",
+   "spills": 27,
+   "hours": 292.1,
+   "monitorUptimePct": 84.13000000000001
+  },
+  {
+   "id": "UUP00468",
+   "site": "CHORLEY LOWER WORKS PS CHR0091",
+   "receivingWater": "RIVER YARROW",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 48,
+   "hours": 265.5,
+   "monitorUptimePct": 99.78
+  },
+  {
+   "id": "UUP01028",
+   "site": "IRVINES FARM CSO",
+   "receivingWater": "ACKHURST BROOK TRIB R DOUGLAS",
+   "waterBody": "Douglas - Lower",
+   "spills": 75,
+   "hours": 241.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02084",
+   "site": "WESTHEAD WWTW",
+   "receivingWater": "CASTLE BROOK",
+   "waterBody": "Eller Brook",
+   "spills": 51,
+   "hours": 232.4,
+   "monitorUptimePct": 97.55
+  },
+  {
+   "id": "UUP00435",
+   "site": "CENTRAL PARK CSO 50090",
+   "receivingWater": "RIVER DOUGLAS",
+   "waterBody": "Douglas - Mid",
+   "spills": 91,
+   "hours": 226.6,
+   "monitorUptimePct": 99.39
+  },
+  {
+   "id": "UUP00344",
+   "site": "BROOK LANE PUMPING STATION",
+   "receivingWater": "unnamed tributary of Syd Brook",
+   "waterBody": "Syd Brook",
+   "spills": 31,
+   "hours": 219.7,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00575",
+   "site": "CROSTON WWTW CRSTN",
+   "receivingWater": "RIVER YARROW",
+   "waterBody": "Yarrow Culbeck Brook to tidal",
+   "spills": 33,
+   "hours": 211.4,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01477",
+   "site": "ORRELL HOUSE FARM CSO 50085",
+   "receivingWater": "DEAN BROOK TRID OF R DOUGLAS",
+   "waterBody": "Douglas - Lower",
+   "spills": 66,
+   "hours": 209.9,
+   "monitorUptimePct": 99.56
+  },
+  {
+   "id": "UUP01426",
+   "site": "O/S 8 HARDY DRIVE CSO",
+   "receivingWater": "TRIB RIVER CHOR",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 99,
+   "hours": 196.5,
+   "monitorUptimePct": 99.13
+  },
+  {
+   "id": "UUP00991",
+   "site": "HORWICH WASTEWATER TREATMENT WORKS",
+   "receivingWater": "PEARL BROOK",
+   "waterBody": "Douglas - Upper",
+   "spills": 31,
+   "hours": 194.8,
+   "monitorUptimePct": 98.19
+  },
+  {
+   "id": "UUP01726",
+   "site": "SCHOOL LANE CSO",
+   "receivingWater": "BANNISTER BROOK",
+   "waterBody": "Lostock DS Farington Weir",
+   "spills": 91,
+   "hours": 186.1,
+   "monitorUptimePct": 98.4
+  },
+  {
+   "id": "UUP00081",
+   "site": "ADJ DUXBURY MILL P.S. CSO ID 12006",
+   "receivingWater": "RIVER YARROW",
+   "waterBody": "Yarrow US Big Lodge Water",
+   "spills": 61,
+   "hours": 171.3,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP00992",
+   "site": "HORWICH WASTEWATER TREATMENT WORKS",
+   "receivingWater": "PEARL BROOK",
+   "waterBody": "Douglas - Upper",
+   "spills": 19,
+   "hours": 167.7,
+   "monitorUptimePct": 98.19
+  },
+  {
+   "id": "UUP02128",
+   "site": "WIGAN ROAD CSO 50087",
+   "receivingWater": "MILL BROOK",
+   "waterBody": "Douglas - Lower",
+   "spills": 62,
+   "hours": 155,
+   "monitorUptimePct": 99.86
+  },
+  {
+   "id": "UUP01167",
+   "site": "LODGE RD, ORRELL(M.H. A4)",
+   "receivingWater": "Smithy Brook",
+   "waterBody": "Smithy Brook",
+   "spills": 63,
+   "hours": 148.3,
+   "monitorUptimePct": 99.46000000000001
+  },
+  {
+   "id": "UUP01018",
+   "site": "INCE CEMETARY CSO",
+   "receivingWater": "INCE BROOK",
+   "waterBody": "Poolstock Brook",
+   "spills": 11,
+   "hours": 143.2,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00673",
+   "site": "EARLS WAY CSO 12066",
+   "receivingWater": "CHAPEL BROOK",
+   "waterBody": "Yarrow Culbeck Brook to tidal",
+   "spills": 51,
+   "hours": 121.6,
+   "monitorUptimePct": 99.18
+  },
+  {
+   "id": "UUP00857",
+   "site": "GREENWOOD AVENUE CSO",
+   "receivingWater": "CLOSE BROOK",
+   "waterBody": "Douglas - Lower",
+   "spills": 49,
+   "hours": 118.7,
+   "monitorUptimePct": 81.63
+  },
+  {
+   "id": "UUP00820",
+   "site": "GOWER STREET CSO 50126",
+   "receivingWater": "RIVER DOUGLAS",
+   "waterBody": "Douglas - Lower",
+   "spills": 38,
+   "hours": 117.8,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP00474",
+   "site": "CHORLEY RD MANHOLE E36 CSO (501JP)",
+   "receivingWater": "RIVER DOUGLAS",
+   "waterBody": "Douglas - Mid",
+   "spills": 65,
+   "hours": 117.3,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP01670",
+   "site": "ROBIN HOOD PUMPING STATION",
+   "receivingWater": "UNNAMED TRIB OF SYD BROOK",
+   "waterBody": "Syd Brook",
+   "spills": 29,
+   "hours": 116.4,
+   "monitorUptimePct": 99.85000000000001
+  },
+  {
+   "id": "UUP00042",
+   "site": "39 PARK AVENUE CSO",
+   "receivingWater": "Chapel Brook",
+   "waterBody": "Yarrow Culbeck Brook to tidal",
+   "spills": 48,
+   "hours": 113.4,
+   "monitorUptimePct": 99.72
+  },
+  {
+   "id": "UUP01826",
+   "site": "ST MARY'S ROAD CSO",
+   "receivingWater": "TRIB. OF INCE BROOK VIA SWS",
+   "waterBody": "Poolstock Brook",
+   "spills": 41,
+   "hours": 111.5,
+   "monitorUptimePct": 99.29
+  },
+  {
+   "id": "UUP00475",
+   "site": "CHORLEY WASTE WATER TREATMENT WORKS",
+   "receivingWater": "RIVER YARROW & CHOR",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 18,
+   "hours": 105.9,
+   "monitorUptimePct": 95.7
+  },
+  {
+   "id": "UUP01265",
+   "site": "MAVIS DRIVE",
+   "receivingWater": "CLANCUTT BROOK",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 6,
+   "hours": 98,
+   "monitorUptimePct": 99.33
+  },
+  {
+   "id": "UUP00057",
+   "site": "74 SLATER LANE (LEYLAND) CSO",
+   "receivingWater": "RIVER LOSTOCK",
+   "waterBody": "Lostock DS Farington Weir",
+   "spills": 34,
+   "hours": 95.7,
+   "monitorUptimePct": 99.87
+  },
+  {
+   "id": "UUP01620",
+   "site": "REAR 24 BISPHAM AVENUE CSO",
+   "receivingWater": "RIVER LOSTOCK",
+   "waterBody": "Lostock US Farington Weir",
+   "spills": 40,
+   "hours": 90.8,
+   "monitorUptimePct": 97.53
+  },
+  {
+   "id": "UUP00553",
+   "site": "COWLING LANE LEYLAND LANE CSO 401PW",
+   "receivingWater": "RIVER LOSTOCK",
+   "waterBody": "Lostock DS Farington Weir",
+   "spills": 40,
+   "hours": 86.2,
+   "monitorUptimePct": 95.11
+  },
+  {
+   "id": "UUP01021",
+   "site": "INGLEBROUGH WAY BOW LANE CSO 40040",
+   "receivingWater": "BANNISTER BROOK",
+   "waterBody": "Lostock DS Farington Weir",
+   "spills": 51,
+   "hours": 85.6,
+   "monitorUptimePct": 99.77000000000001
+  },
+  {
+   "id": "UUP00015",
+   "site": "194 ORMSKIRK ROAD CSO",
+   "receivingWater": "RIVER TAWD VIA SWS",
+   "waterBody": "Tawd",
+   "spills": 48,
+   "hours": 85.1,
+   "monitorUptimePct": 99.78
+  },
+  {
+   "id": "UUP02163",
+   "site": "WOODBARN FARM CSO 07059",
+   "receivingWater": "UNNAMED TRIB THE RIVER DOUGLAS",
+   "waterBody": "Douglas - Upper",
+   "spills": 48,
+   "hours": 83.9,
+   "monitorUptimePct": 99.00999999999999
+  },
+  {
+   "id": "UUP00297",
+   "site": "BRADLEY LANE CSO (M.H.830)",
+   "receivingWater": "Bradley Brook (tributary of River Douglas)",
+   "waterBody": "Douglas - Mid",
+   "spills": 51,
+   "hours": 80.5,
+   "monitorUptimePct": 99.06
+  },
+  {
+   "id": "UUP01782",
+   "site": "SOUTH OF BALL STREET CSO",
+   "receivingWater": "RIVER DOUGLAS VIA SWS",
+   "waterBody": "Douglas - Lower",
+   "spills": 34,
+   "hours": 73,
+   "monitorUptimePct": 73.21
+  },
+  {
+   "id": "UUP01624",
+   "site": "REAR OF 125 BAKER STREET CSO",
+   "receivingWater": "POOLSTOCK BROOK",
+   "waterBody": "Poolstock Brook",
+   "spills": 25,
+   "hours": 71.6,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP02207",
+   "site": "TBC",
+   "receivingWater": "Eller Brook",
+   "waterBody": "Eller Brook",
+   "spills": 35,
+   "hours": 69.7,
+   "monitorUptimePct": 98.77
+  },
+  {
+   "id": "UUP00551",
+   "site": "COWLING BROW CSO CHORL",
+   "receivingWater": "BLACK BROOK",
+   "waterBody": "Yarrow US Big Lodge Water",
+   "spills": 43,
+   "hours": 69.3,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP02127",
+   "site": "LANCASTER LANE CSO 12045",
+   "receivingWater": "BOW BROOK",
+   "waterBody": "Douglas - Lower",
+   "spills": 53,
+   "hours": 64.5,
+   "monitorUptimePct": 99.68
+  },
+  {
+   "id": "UUP00783",
+   "site": "GATHURST LANE SHEVINGTON CSO",
+   "receivingWater": "RIVER DOUGLAS",
+   "waterBody": "Douglas - Lower",
+   "spills": 24,
+   "hours": 58.1,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01762",
+   "site": "SKELMERSDALE WWTW",
+   "receivingWater": "RIVER DOUGLAS",
+   "waterBody": "Douglas - Lower",
+   "spills": 12,
+   "hours": 56.7,
+   "monitorUptimePct": 99.71
+  },
+  {
+   "id": "UUP00813",
+   "site": "GOLDEN HILL LANE CSO",
+   "receivingWater": "RIVER LOSTOCK",
+   "waterBody": "Lostock DS Farington Weir",
+   "spills": 32,
+   "hours": 56.6,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP00904",
+   "site": "HARRISON ROAD WAGON AND HORSE CSO",
+   "receivingWater": "River Douglas",
+   "waterBody": "Douglas - Upper",
+   "spills": 43,
+   "hours": 55.8,
+   "monitorUptimePct": 99.55000000000001
+  },
+  {
+   "id": "UUP00215",
+   "site": "BEHIND 33 THE ORCHARD CSO 123KF",
+   "receivingWater": "TRIB OF RIVER LOSTOCK",
+   "waterBody": "Lostock DS Farington Weir",
+   "spills": 21,
+   "hours": 53.6,
+   "monitorUptimePct": 97.99
+  },
+  {
+   "id": "UUP00514",
+   "site": "CLOVER ROAD BUTTERWORTH BROW CSO",
+   "receivingWater": "SWS TO RIVER YARROW",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 37,
+   "hours": 53.2,
+   "monitorUptimePct": 96.66
+  },
+  {
+   "id": "UUP01761",
+   "site": "SKELMERSDALE WWTW",
+   "receivingWater": "RIVER DOUGLAS",
+   "waterBody": "Douglas - Lower",
+   "spills": 14,
+   "hours": 47.5,
+   "monitorUptimePct": 96.43
+  },
+  {
+   "id": "UUP00127",
+   "site": "ARBOUR LANE PUMPING STATION",
+   "receivingWater": "MILL BROOK",
+   "waterBody": "Douglas - Lower",
+   "spills": 14,
+   "hours": 45.8,
+   "monitorUptimePct": 99.85000000000001
+  },
+  {
+   "id": "UUP00782",
+   "site": "GATHURST LANE SHEVINGTON CSO",
+   "receivingWater": "River Douglas",
+   "waterBody": "Douglas - Lower",
+   "spills": 29,
+   "hours": 44.4,
+   "monitorUptimePct": 91.11
+  },
+  {
+   "id": "UUP00043",
+   "site": "39 PARK AVENUE CSO",
+   "receivingWater": "River Yarrow",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 25,
+   "hours": 41.5,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00559",
+   "site": "CRANBERRY LODGE PUMPING STATION",
+   "receivingWater": "PARK BROOK",
+   "waterBody": "Poolstock Brook",
+   "spills": 6,
+   "hours": 41.2,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP01372",
+   "site": "NEAR TAWD VALE INN CSO",
+   "receivingWater": "RIVER TAWD VIA SWS",
+   "waterBody": "Tawd",
+   "spills": 28,
+   "hours": 32.6,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP00947",
+   "site": "HEWLETT AVENUE CSO",
+   "receivingWater": "TANYARD BROOK",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 27,
+   "hours": 32,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00252",
+   "site": "BLACKMOOR ROAD CSO",
+   "receivingWater": "NEW REED BROOK",
+   "waterBody": "Douglas - Lower",
+   "spills": 37,
+   "hours": 31.6,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00471",
+   "site": "CHORLEY NEW ROAD SPS",
+   "receivingWater": "PEARL BROOK",
+   "waterBody": "Douglas - Upper",
+   "spills": 25,
+   "hours": 30.2,
+   "monitorUptimePct": 66.95
+  },
+  {
+   "id": "UUP01437",
+   "site": "OFF BRIDGE ST",
+   "receivingWater": "KENYON BROOK",
+   "waterBody": "Lostock US Farington Weir",
+   "spills": 3,
+   "hours": 27.3,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00977",
+   "site": "HOLLY STREET/NEW SPRINGS CSO",
+   "receivingWater": "YELLOW BROOK",
+   "waterBody": "Douglas - Mid",
+   "spills": 10,
+   "hours": 26.8,
+   "monitorUptimePct": 99.77000000000001
+  },
+  {
+   "id": "UUP01214",
+   "site": "LYNTON AVENUE CSO",
+   "receivingWater": "CULVERTED TRIB. RIVER DOUGLAS",
+   "waterBody": "Douglas - Lower",
+   "spills": 28,
+   "hours": 24.7,
+   "monitorUptimePct": 99.38
+  },
+  {
+   "id": "UUP00512",
+   "site": "CLOSE BROOK CSO",
+   "receivingWater": "CLOSE BROOK TRIB OF R DOUGLAS",
+   "waterBody": "Douglas - Lower",
+   "spills": 4,
+   "hours": 23.3,
+   "monitorUptimePct": 99.89
+  },
+  {
+   "id": "UUP01636",
+   "site": "REAR OF LUNAR CARAVANS CSO",
+   "receivingWater": "RIVER LOSTOCK",
+   "waterBody": "Lostock US Farington Weir",
+   "spills": 15,
+   "hours": 22.8,
+   "monitorUptimePct": 99.56
+  },
+  {
+   "id": "UUP00754",
+   "site": "FOWLER LANE/CROSTON ROAD CSO",
+   "receivingWater": "RIVER LOSTOCK",
+   "waterBody": "Lostock US Farington Weir",
+   "spills": 9,
+   "hours": 22.3,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP00299",
+   "site": "BRADSHAW STREET CSO",
+   "receivingWater": "RIVER DOUGLAS VIA SWS",
+   "waterBody": "Douglas - Mid",
+   "spills": 27,
+   "hours": 21.9,
+   "monitorUptimePct": 99.81
+  },
+  {
+   "id": "UUP01212",
+   "site": "LYDD GROVE PS",
+   "receivingWater": "UNNAMED TRIB OF RIVER CHOR",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 9,
+   "hours": 19.8,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP00681",
+   "site": "EAVES GREEN RD CSO",
+   "receivingWater": "TRIB RIVER YARROW",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 12,
+   "hours": 19.2,
+   "monitorUptimePct": 96.76
+  },
+  {
+   "id": "UUP01137",
+   "site": "LEYLAND LANE (SEVEN STARS) CSO",
+   "receivingWater": "BANNISTER BROOK",
+   "waterBody": "Lostock DS Farington Weir",
+   "spills": 21,
+   "hours": 18.4,
+   "monitorUptimePct": 99.17
+  },
+  {
+   "id": "UUP01059",
+   "site": "KERN MILL LANE CSO 122BI",
+   "receivingWater": "RIVER LOSTOCK",
+   "waterBody": "Lostock US Farington Weir",
+   "spills": 6,
+   "hours": 16.7,
+   "monitorUptimePct": 91.45
+  },
+  {
+   "id": "UUP02262",
+   "site": "GRIMEFORD LANE PS 12007",
+   "receivingWater": "Unnamed tributary of River Douglas",
+   "waterBody": "Douglas - Upper",
+   "spills": 2,
+   "hours": 15.8,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP02289",
+   "site": "FAIRHURST DRIVE SPS",
+   "receivingWater": "River Douglas",
+   "waterBody": "Douglas - Lower",
+   "spills": 3,
+   "hours": 15.2,
+   "monitorUptimePct": 98.83
+  },
+  {
+   "id": "UUP01104",
+   "site": "LANDGATE SPS",
+   "receivingWater": "PARK BROOK",
+   "waterBody": "Poolstock Brook",
+   "spills": 4,
+   "hours": 14.5,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01486",
+   "site": "O/S 1 TEVERSHAM CSO",
+   "receivingWater": "Pond tributary of River Tawd via surface water sewer",
+   "waterBody": "Tawd",
+   "spills": 11,
+   "hours": 14.1,
+   "monitorUptimePct": 97.31
+  },
+  {
+   "id": "UUP00465",
+   "site": "CHESTNUT ROAD CSO",
+   "receivingWater": "RIVER DOUGLAS VIA SWS",
+   "waterBody": "Douglas - Mid",
+   "spills": 14,
+   "hours": 13.6,
+   "monitorUptimePct": 95.64
+  },
+  {
+   "id": "UUP01790",
+   "site": "STOCKS LANE CSO SITE ID 123IK",
+   "receivingWater": "SYD BROOK",
+   "waterBody": "Syd Brook",
+   "spills": 8,
+   "hours": 11.9,
+   "monitorUptimePct": 82.87
+  },
+  {
+   "id": "UUP01561",
+   "site": "POOLSTOCK LANE/HOLT STREET CSO",
+   "receivingWater": "SMITHY BROOK",
+   "waterBody": "Smithy Brook",
+   "spills": 2,
+   "hours": 11.2,
+   "monitorUptimePct": 99.15
+  },
+  {
+   "id": "UUP00682",
+   "site": "EAVES GREEN RD CSO",
+   "receivingWater": "TRIB RIVER YARROW",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 24,
+   "hours": 11.2,
+   "monitorUptimePct": 99.52
+  },
+  {
+   "id": "UUP00169",
+   "site": "BAGANLEY FROOM CSO 121CW",
+   "receivingWater": "BLACK BROOK TRIB RIVER YARROW",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 12,
+   "hours": 10.6,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP01633",
+   "site": "REAR OF KEATS AVENUE CSO",
+   "receivingWater": "SMITHY BROOK",
+   "waterBody": "Smithy Brook",
+   "spills": 9,
+   "hours": 10.5,
+   "monitorUptimePct": 99.91
+  },
+  {
+   "id": "UUP01972",
+   "site": "TURPIN GREEN LANE CSO",
+   "receivingWater": "BANNISTER BROOK",
+   "waterBody": "Lostock DS Farington Weir",
+   "spills": 15,
+   "hours": 10.5,
+   "monitorUptimePct": 99.86
+  },
+  {
+   "id": "UUP00718",
+   "site": "FAIRFIELD STREET CSO",
+   "receivingWater": "RIVER LOSTOCK",
+   "waterBody": "Lostock US Farington Weir",
+   "spills": 3,
+   "hours": 10.4,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01335",
+   "site": "MOOR ROAD EAVES GREEN RD CSO 122GB",
+   "receivingWater": "RIVER YARROW",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 23,
+   "hours": 9.7,
+   "monitorUptimePct": 99.75
+  },
+  {
+   "id": "UUP00211",
+   "site": "BEECH HILL LANE CSO 50089",
+   "receivingWater": "BILLY PIT BROOK LPOOL CANAL",
+   "waterBody": "Douglas - Lower",
+   "spills": 2,
+   "hours": 9.1,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01806",
+   "site": "SPRINGFIELD ROAD CSO",
+   "receivingWater": "RIVER DOUGLAS VIA SWS",
+   "waterBody": "Douglas - Lower",
+   "spills": 11,
+   "hours": 8.6,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP00065",
+   "site": "96 COLLINGWOOD ROAD CSO 121PB",
+   "receivingWater": "CLVRTED TRIB RIVER CHOR",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 10,
+   "hours": 8.5,
+   "monitorUptimePct": 99.91
+  },
+  {
+   "id": "UUP00515",
+   "site": "CLOVER ROAD PUMPING STATION",
+   "receivingWater": "RIVER YARROW",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 4,
+   "hours": 8.1,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00527",
+   "site": "COMMON BANK LANE CSO CHORL",
+   "receivingWater": "RIVER CHOR DIVERSION CHANNEL",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 1,
+   "hours": 8,
+   "monitorUptimePct": 99.32
+  },
+  {
+   "id": "UUP01126",
+   "site": "LEADALE ROAD CSO 402CQ",
+   "receivingWater": "A culverted section Bannister Brook, tributary of the River Lostock",
+   "waterBody": "Lostock DS Farington Weir",
+   "spills": 7,
+   "hours": 7.9,
+   "monitorUptimePct": 94.98
+  },
+  {
+   "id": "UUP01415",
+   "site": "NR FIRE STN ORMSKIRK RD",
+   "receivingWater": "RIVER TAWD",
+   "waterBody": "Tawd",
+   "spills": 10,
+   "hours": 6.7,
+   "monitorUptimePct": 99.82
+  },
+  {
+   "id": "UUP00635",
+   "site": "DERBY STREET CSO (49200)",
+   "receivingWater": "TRIB OF ELLER BROOK VIA SWS",
+   "waterBody": "Eller Brook",
+   "spills": 4,
+   "hours": 4.3,
+   "monitorUptimePct": 93.19
+  },
+  {
+   "id": "UUP01518",
+   "site": "PARKLANDS CSO 123JR CHR0015",
+   "receivingWater": "RIVER CHOR TRIB RIVER YARROW",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 2,
+   "hours": 3.9,
+   "monitorUptimePct": 97.48
+  },
+  {
+   "id": "UUP02126",
+   "site": "WIGAN CEMETERY COMBINED SEWER OV",
+   "receivingWater": "INCE BROOK",
+   "waterBody": "Poolstock Brook",
+   "spills": 2,
+   "hours": 3.5,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01960",
+   "site": "TOWNGATE/FOX LANE CSO",
+   "receivingWater": "CRICKETFIELD BROOK VIA SWS",
+   "waterBody": "Lostock DS Farington Weir",
+   "spills": 6,
+   "hours": 2.5,
+   "monitorUptimePct": 96.28
+  },
+  {
+   "id": "UUP01552",
+   "site": "PLATT LANE CSO (502L1) WIG0016",
+   "receivingWater": "Clarington Brook",
+   "waterBody": "Douglas - Mid",
+   "spills": 2,
+   "hours": 2.1,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP00236",
+   "site": "BILLINGE HIGHER END SPS",
+   "receivingWater": "SMITHY BROOK",
+   "waterBody": "Smithy Brook",
+   "spills": 4,
+   "hours": 1.7,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01423",
+   "site": "O/S 50 BISPHAM AVE",
+   "receivingWater": "RIVER LOSTOCK",
+   "waterBody": "Lostock US Farington Weir",
+   "spills": 1,
+   "hours": 1.1,
+   "monitorUptimePct": 93.63
+  },
+  {
+   "id": "UUP02149",
+   "site": "WINSTANLEY ROAD PUMPING STATION",
+   "receivingWater": "SMITHY BROOK",
+   "waterBody": "Smithy Brook",
+   "spills": 1,
+   "hours": 0.9,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01291",
+   "site": "MH Y6 HAVELOCK ROAD CSO",
+   "receivingWater": "RIVER LOSTOCK",
+   "waterBody": "Lostock US Farington Weir",
+   "spills": 5,
+   "hours": 0.7,
+   "monitorUptimePct": 95.39999999999999
+  },
+  {
+   "id": "UUP01141",
+   "site": "LIMBRICK PUMPING STATION",
+   "receivingWater": "RIVER YARROW",
+   "waterBody": "Yarrow US Big Lodge Water",
+   "spills": 2,
+   "hours": 0.4,
+   "monitorUptimePct": 99.91
+  },
+  {
+   "id": "UUP01476",
+   "site": "ORMSKIRK ROAD/FRANCE STREET CSO",
+   "receivingWater": "RIVER DOUGLAS",
+   "waterBody": "Douglas - Lower",
+   "spills": 2,
+   "hours": 0.2,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP01419",
+   "site": "NW JCT WOODHOUSE LANE",
+   "receivingWater": "THE RIVER DOUGLAS",
+   "waterBody": "Douglas - Lower",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 99.53
+  },
+  {
+   "id": "UUP02091",
+   "site": "WESTMOORLAND STREET/SCHOLES CSO",
+   "receivingWater": "CLARINGTON BROOK",
+   "waterBody": "Douglas - Mid",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 97.36
+  },
+  {
+   "id": "UUP00469",
+   "site": "CHORLEY NEW RD TELFORD ST CSO 071JQ",
+   "receivingWater": "MIDDLE BROOK",
+   "waterBody": "Douglas - Upper",
+   "spills": 2,
+   "hours": 0.1,
+   "monitorUptimePct": 99.88
+  },
+  {
+   "id": "UUP00012",
+   "site": "184 WARRINGTON ROAD CSO",
+   "receivingWater": "TRIB OF RIVER DOUGLAS VIA SWS",
+   "waterBody": "Douglas - Lower",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00764",
+   "site": "FRIDAY STREET CSO 121UY",
+   "receivingWater": "RIVER CHOR",
+   "waterBody": "Yarrow DS Big Lodge Water",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 96.77
+  },
+  {
+   "id": "UUP01857",
+   "site": "STEVENSON CLOSE (WORSLEY) CSO",
+   "receivingWater": "SMITHY BROOK VIA SWS",
+   "waterBody": "Smithy Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00807",
+   "site": "GLENCROFT PUMPING STATION",
+   "receivingWater": "RANSNAP BROOK",
+   "waterBody": "Yarrow Culbeck Brook to tidal",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 95.61
+  },
+  {
+   "id": "UUP00932",
+   "site": "HEAPEY ROAD CSO 121YP",
+   "receivingWater": "BLACK BROOK, TRIB OF R YARROW",
+   "waterBody": "Yarrow US Big Lodge Water",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.39
+  },
+  {
+   "id": "UUP02190",
+   "site": "DUXBURY MILL PS 12006 CHR0059",
+   "receivingWater": "River Yarrow",
+   "waterBody": "Yarrow US Big Lodge Water",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02280",
+   "site": "Wood Lane Road, near High Barn Cottage LB",
+   "receivingWater": "SYD BROOK",
+   "waterBody": "Syd Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  }
+ ]
+}

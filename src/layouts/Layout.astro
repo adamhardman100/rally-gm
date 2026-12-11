@@ -27,7 +27,7 @@ const config = loadConfig();
       <>
         <header class="site-header">
           <div class="wrap">
-            <a class="wordmark" href="/">{config.site.name}</a>
+            <a class="wordmark" href="/">{config.site.name} <span class="branch">{config.site.branch}</span></a>
             <span class="muted small">{config.site.descriptor}</span>
             <SiteNav />
           </div>

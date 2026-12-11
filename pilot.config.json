@@ -1,6 +1,7 @@
 {
   "site": {
-    "name": "Rally GM",
+    "name": "Rally",
+    "branch": "Greater Manchester",
     "descriptor": "The union for passengers, bill payers and residents"
   },
   "catchments": [
@@ -8,6 +9,45 @@
       "id": "irwell",
       "name": "River Irwell",
       "eaManagementCatchmentId": 3042,
+      "company": "United Utilities",
+      "overflowFeedUrl": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0",
+      "annualReturn": {
+        "year": 2025,
+        "sheetPrefix": "United Utilities",
+        "zipUrl": "https://environment.data.gov.uk/api/file/download?fileDataSetId=c55e170e-3c75-49a5-8026-a961ff94c8e0&fileName=EDM_2025_Storm_Overflow_Annual_Return.zip"
+      },
+      "companyContactUrl": "https://www.unitedutilities.com/help-and-support/contact-us/"
+    },
+    {
+      "id": "upper-mersey",
+      "name": "Upper Mersey",
+      "eaManagementCatchmentId": 3106,
+      "company": "United Utilities",
+      "overflowFeedUrl": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0",
+      "annualReturn": {
+        "year": 2025,
+        "sheetPrefix": "United Utilities",
+        "zipUrl": "https://environment.data.gov.uk/api/file/download?fileDataSetId=c55e170e-3c75-49a5-8026-a961ff94c8e0&fileName=EDM_2025_Storm_Overflow_Annual_Return.zip"
+      },
+      "companyContactUrl": "https://www.unitedutilities.com/help-and-support/contact-us/"
+    },
+    {
+      "id": "lower-mersey",
+      "name": "Lower Mersey",
+      "eaManagementCatchmentId": 3051,
+      "company": "United Utilities",
+      "overflowFeedUrl": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0",
+      "annualReturn": {
+        "year": 2025,
+        "sheetPrefix": "United Utilities",
+        "zipUrl": "https://environment.data.gov.uk/api/file/download?fileDataSetId=c55e170e-3c75-49a5-8026-a961ff94c8e0&fileName=EDM_2025_Storm_Overflow_Annual_Return.zip"
+      },
+      "companyContactUrl": "https://www.unitedutilities.com/help-and-support/contact-us/"
+    },
+    {
+      "id": "douglas",
+      "name": "River Douglas",
+      "eaManagementCatchmentId": 3031,
       "company": "United Utilities",
       "overflowFeedUrl": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0",
       "annualReturn": {

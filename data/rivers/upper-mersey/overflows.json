@@ -1,0 +1,2905 @@
+{
+ "recordingSince": 1797018575198,
+ "snapshotAt": 1797018575198,
+ "feedUpdatedAt": 1797018377475,
+ "overflows": [
+  {
+   "id": "UUP00004",
+   "lat": 53.40643,
+   "lon": -2.1752,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1792865520000
+  },
+  {
+   "id": "UUP00009",
+   "lat": 53.45276,
+   "lon": -2.21063,
+   "watercourse": "Gore Brook",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "status": 0,
+   "statusStart": 1748779560000
+  },
+  {
+   "id": "UUP00014",
+   "lat": 53.39215,
+   "lon": -2.08026,
+   "watercourse": "A tributary of Torkington Brook via a surface water sewer",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1748872560000
+  },
+  {
+   "id": "UUP00017",
+   "lat": 53.29892,
+   "lon": -2.10559,
+   "watercourse": "River Dean",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "status": 0,
+   "statusStart": 1796902320000
+  },
+  {
+   "id": "UUP00020",
+   "lat": 53.47244,
+   "lon": -2.0435,
+   "watercourse": "Tributary of Acres Brook via a surface water sewer",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1775728989278
+  },
+  {
+   "id": "UUP00022",
+   "lat": 53.42251,
+   "lon": -2.12154,
+   "watercourse": "Crookilley Brook",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1773135120000
+  },
+  {
+   "id": "UUP00024",
+   "lat": 53.38609,
+   "lon": -2.19286,
+   "watercourse": "Micker Brook via surface water sewer",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1789240440000
+  },
+  {
+   "id": "UUP00039",
+   "lat": 53.39261,
+   "lon": -2.07259,
+   "watercourse": "Marple Brook a tributary of Torkington Brook",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1759832286194
+  },
+  {
+   "id": "UUP00049",
+   "lat": 53.37347,
+   "lon": -2.15583,
+   "watercourse": "Lady Brook",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1792866360000
+  },
+  {
+   "id": "UUP00052",
+   "lat": 53.37539,
+   "lon": -2.19927,
+   "watercourse": "Turves Brook tributary of Micker Brook",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1792866360000
+  },
+  {
+   "id": "UUP00054",
+   "lat": 53.40094,
+   "lon": -2.23459,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796950200000
+  },
+  {
+   "id": "UUP00064",
+   "lat": 53.40605,
+   "lon": -2.1931,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1795617741536
+  },
+  {
+   "id": "UUP00073",
+   "lat": 53.3999,
+   "lon": -2.21653,
+   "watercourse": "Chorlton Brook",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1796209068219
+  },
+  {
+   "id": "UUP00084",
+   "lat": 53.29901,
+   "lon": -2.10499,
+   "watercourse": "River Dean",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "status": 0,
+   "statusStart": 1794411703534
+  },
+  {
+   "id": "UUP00098",
+   "lat": 53.3039,
+   "lon": -2.25911,
+   "watercourse": "Whitehall Brook",
+   "waterBody": "Mobberley Brook",
+   "status": 0,
+   "statusStart": 1796936304785
+  },
+  {
+   "id": "UUP00099",
+   "lat": 53.30597,
+   "lon": -2.25627,
+   "watercourse": "Carr Brook a tributary of Whitehall/Mobberley Brook",
+   "waterBody": "Mobberley Brook",
+   "status": 0,
+   "statusStart": 1796880751829
+  },
+  {
+   "id": "UUP00102",
+   "lat": 53.2957,
+   "lon": -2.09538,
+   "watercourse": "River Dean",
+   "waterBody": "Dean (Lamaload to Bollington)",
+   "status": 0,
+   "statusStart": 1794829735982
+  },
+  {
+   "id": "UUP00110",
+   "lat": 53.39518,
+   "lon": -2.23741,
+   "watercourse": "Gatley Brook via SW Sewer",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1764332520000
+  },
+  {
+   "id": "UUP00111",
+   "lat": 53.41019,
+   "lon": -2.37695,
+   "watercourse": "Sinderland Brook",
+   "waterBody": "Sinderland Brook",
+   "status": 0,
+   "statusStart": 1796059514250
+  },
+  {
+   "id": "UUP00112",
+   "lat": 53.40868,
+   "lon": -2.37272,
+   "watercourse": "Sinderland Brook",
+   "waterBody": "Sinderland Brook",
+   "status": 0,
+   "statusStart": 1796804160000
+  },
+  {
+   "id": "UUP00120",
+   "lat": 53.43799,
+   "lon": -2.08275,
+   "watercourse": "trib of River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1762893360000
+  },
+  {
+   "id": "UUP00128",
+   "lat": 53.48771,
+   "lon": -2.07366,
+   "watercourse": "Cock Brook",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1773135120000
+  },
+  {
+   "id": "UUP00146",
+   "lat": 53.47096,
+   "lon": -2.10692,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796946897520
+  },
+  {
+   "id": "UUP00147",
+   "lat": 53.47096,
+   "lon": -2.10692,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1793171160014
+  },
+  {
+   "id": "UUP00161",
+   "lat": 53.41455,
+   "lon": -2.15417,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1795865640000
+  },
+  {
+   "id": "UUP00170",
+   "lat": 53.40219,
+   "lon": -2.348,
+   "watercourse": "Timperley Brook",
+   "waterBody": "Timperley Brook",
+   "status": 0,
+   "statusStart": 1758393720000
+  },
+  {
+   "id": "UUP00176",
+   "lat": 53.27087,
+   "lon": -2.11736,
+   "watercourse": "Shoresclough Brook via Surface Water Sewer",
+   "waterBody": "Bollin (Source to Dean)",
+   "status": 0,
+   "statusStart": 1788108600000
+  },
+  {
+   "id": "UUP00177",
+   "lat": 53.46957,
+   "lon": -1.97043,
+   "watercourse": "River Etherow",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "status": 0,
+   "statusStart": 1796877807053
+  },
+  {
+   "id": "UUP00181",
+   "lat": 53.4657,
+   "lon": -1.96863,
+   "watercourse": "Tributary of River Etherow",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "status": 0,
+   "statusStart": 1788110280000
+  },
+  {
+   "id": "UUP00187",
+   "lat": 53.42113,
+   "lon": -2.25035,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1787915400000
+  },
+  {
+   "id": "UUP00188",
+   "lat": 53.42256,
+   "lon": -2.25291,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796985969763
+  },
+  {
+   "id": "UUP00189",
+   "lat": 53.35094,
+   "lon": -2.12945,
+   "watercourse": "Poynton Brook via surface water sewer",
+   "waterBody": "Poynton Brook",
+   "status": 0,
+   "statusStart": 1795522930503
+  },
+  {
+   "id": "UUP00193",
+   "lat": 53.36297,
+   "lon": -2.32604,
+   "watercourse": "Tributary of the River Bollin",
+   "waterBody": "Bollin (River Dean to Ashley Mill)",
+   "status": 0,
+   "statusStart": 1796870280000
+  },
+  {
+   "id": "UUP00202",
+   "lat": 53.37906,
+   "lon": -1.98733,
+   "watercourse": "River Sett",
+   "waterBody": "Sett",
+   "status": 0,
+   "statusStart": 1782384779606
+  },
+  {
+   "id": "UUP00209",
+   "lat": 53.26789,
+   "lon": -2.12905,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Source to Dean)",
+   "status": 0,
+   "statusStart": 1782450720000
+  },
+  {
+   "id": "UUP00212",
+   "lat": 53.43564,
+   "lon": -2.27361,
+   "watercourse": "Chorlton Brook",
+   "waterBody": "Chorlton Brook (Princess Parkway to Mersey)",
+   "status": 0,
+   "statusStart": 1796245560000
+  },
+  {
+   "id": "UUP00222",
+   "lat": 53.45376,
+   "lon": -2.20401,
+   "watercourse": "Culverted section Gore Brook",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "status": 0,
+   "statusStart": 1796391430784
+  },
+  {
+   "id": "UUP00240",
+   "lat": 53.37216,
+   "lon": -2.1964,
+   "watercourse": "Turves Brook, A tributary of Micker Brook",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1795865640000
+  },
+  {
+   "id": "UUP00241",
+   "lat": 53.47989,
+   "lon": -2.07168,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1787865600000
+  },
+  {
+   "id": "UUP00242",
+   "lat": 53.45312,
+   "lon": -2.20732,
+   "watercourse": "Gore Brook Via Surface Water Sewer",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "status": 0,
+   "statusStart": 1758386880000
+  },
+  {
+   "id": "UUP00265",
+   "lat": 53.3278,
+   "lon": -2.22232,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Source to Dean)",
+   "status": 0,
+   "statusStart": 1796404586553
+  },
+  {
+   "id": "UUP00279",
+   "lat": 53.39787,
+   "lon": -2.10229,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1795867200000
+  },
+  {
+   "id": "UUP00280",
+   "lat": 53.39906,
+   "lon": -2.10358,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1796879640001
+  },
+  {
+   "id": "UUP00290",
+   "lat": 53.33059,
+   "lon": -1.9118,
+   "watercourse": "Black Brook (tributary of the River Goyt)",
+   "waterBody": "Black Brook (Upper Mersey)",
+   "status": 0,
+   "statusStart": 1796925120000
+  },
+  {
+   "id": "UUP00291",
+   "lat": 53.36551,
+   "lon": -2.37448,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
+   "status": -1,
+   "statusStart": 1796283179000
+  },
+  {
+   "id": "UUP00296",
+   "lat": 53.43746,
+   "lon": -2.33459,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1795871760000
+  },
+  {
+   "id": "UUP00302",
+   "lat": 53.374,
+   "lon": -2.16289,
+   "watercourse": "Lady Brook",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1795864320000
+  },
+  {
+   "id": "UUP00303",
+   "lat": 53.37508,
+   "lon": -2.16169,
+   "watercourse": "Lady Brook",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1796868120000
+  },
+  {
+   "id": "UUP00304",
+   "lat": 53.37839,
+   "lon": -2.17713,
+   "watercourse": "Lady Brook",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1796880947019
+  },
+  {
+   "id": "UUP00307",
+   "lat": 53.42216,
+   "lon": -2.12051,
+   "watercourse": "Crookilley Brook Via Surface Water Sewer",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1784891363196
+  },
+  {
+   "id": "UUP00309",
+   "lat": 53.35944,
+   "lon": -2.16569,
+   "watercourse": "Carrwood Park Brook a tributary of Lady Brook",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1796878920000
+  },
+  {
+   "id": "UUP00323",
+   "lat": 53.33807,
+   "lon": -1.97818,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Randall Carr Brook to Sett)",
+   "status": 0,
+   "statusStart": 1796920080000
+  },
+  {
+   "id": "UUP00326",
+   "lat": 53.40661,
+   "lon": -2.18031,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796867880000
+  },
+  {
+   "id": "UUP00327",
+   "lat": 53.40689,
+   "lon": -2.17445,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796129874732
+  },
+  {
+   "id": "UUP00328",
+   "lat": 53.42338,
+   "lon": -2.14231,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1795865880000
+  },
+  {
+   "id": "UUP00331",
+   "lat": 53.43524,
+   "lon": -2.02088,
+   "watercourse": "River Etherow, via a surface water sewer",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "status": 0,
+   "statusStart": 1784720172601
+  },
+  {
+   "id": "UUP00341",
+   "lat": 53.39995,
+   "lon": -2.34437,
+   "watercourse": "Timperley Brook",
+   "waterBody": "Timperley Brook",
+   "status": 0,
+   "statusStart": 1795865282336
+  },
+  {
+   "id": "UUP00350",
+   "lat": 53.46539,
+   "lon": -2.1063,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796886413075
+  },
+  {
+   "id": "UUP00358",
+   "lat": 53.49716,
+   "lon": -2.03644,
+   "watercourse": "Culverted tributary leading to River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1795267049320
+  },
+  {
+   "id": "UUP00375",
+   "lat": 53.42114,
+   "lon": -2.25035,
+   "watercourse": "River Mersey via a surface water sewer",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1791437101200
+  },
+  {
+   "id": "UUP00386",
+   "lat": 53.36574,
+   "lon": -2.06819,
+   "watercourse": "An unnamed tributary of Poise Brook via SW sewer",
+   "waterBody": "Poise Brook",
+   "status": 0,
+   "statusStart": 1792866240000
+  },
+  {
+   "id": "UUP00399",
+   "lat": 53.4959,
+   "lon": -2.03885,
+   "watercourse": "Swineshaw Brook a tributary of the River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1796868840000
+  },
+  {
+   "id": "UUP00411",
+   "lat": 53.3695,
+   "lon": -2.16708,
+   "watercourse": "Carr Brook, a tributary of the Lady/Micker Brook",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1796945640000
+  },
+  {
+   "id": "UUP00412",
+   "lat": 53.44008,
+   "lon": -2.38986,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1787914440000
+  },
+  {
+   "id": "UUP00413",
+   "lat": 53.44054,
+   "lon": -2.387,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796868960381
+  },
+  {
+   "id": "UUP00414",
+   "lat": 53.41538,
+   "lon": -2.14184,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1787864280000
+  },
+  {
+   "id": "UUP00416",
+   "lat": 53.273,
+   "lon": -2.13911,
+   "watercourse": "River Bollin via a sws",
+   "waterBody": "Bollin (Source to Dean)",
+   "status": 0,
+   "statusStart": 1793072880000
+  },
+  {
+   "id": "UUP00432",
+   "lat": 53.37001,
+   "lon": -2.34984,
+   "watercourse": "Tributary of the River Bollin via surface water sewer",
+   "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1758390960000
+  },
+  {
+   "id": "UUP00437",
+   "lat": 53.44989,
+   "lon": -2.02119,
+   "watercourse": "Hurst Clough Brook",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "status": 0,
+   "statusStart": 1788110160000
+  },
+  {
+   "id": "UUP00439",
+   "lat": 53.33066,
+   "lon": -2.22954,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Source to Dean)",
+   "status": 0,
+   "statusStart": 1796869320000
+  },
+  {
+   "id": "UUP00445",
+   "lat": 53.36642,
+   "lon": -2.31419,
+   "watercourse": "Unnamed tributary of the River Bollin",
+   "waterBody": "Bollin (River Dean to Ashley Mill)",
+   "status": 0,
+   "statusStart": 1796977440000
+  },
+  {
+   "id": "UUP00447",
+   "lat": 53.33508,
+   "lon": -1.92923,
+   "watercourse": "Black Brook",
+   "waterBody": "Black Brook (Upper Mersey)",
+   "status": 1,
+   "statusStart": 1796976534700
+  },
+  {
+   "id": "UUP00453",
+   "lat": 53.43694,
+   "lon": -2.00523,
+   "watercourse": "River Etherow",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "status": 0,
+   "statusStart": 1796089800000
+  },
+  {
+   "id": "UUP00456",
+   "lat": 53.3876,
+   "lon": -2.2085,
+   "watercourse": "Micker Brook a tributary of the River Mersey",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1796878200000
+  },
+  {
+   "id": "UUP00457",
+   "lat": 53.46622,
+   "lon": -2.07844,
+   "watercourse": "Johnson Brook",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1795865551811
+  },
+  {
+   "id": "UUP00462",
+   "lat": 53.40942,
+   "lon": -2.16303,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1787106480000
+  },
+  {
+   "id": "UUP00463",
+   "lat": 53.40905,
+   "lon": -2.16709,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1795617741551
+  },
+  {
+   "id": "UUP00467",
+   "lat": 53.42742,
+   "lon": -2.00101,
+   "watercourse": "Chisworth Brook",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "status": 0,
+   "statusStart": 1796913120000
+  },
+  {
+   "id": "UUP00481",
+   "lat": 53.43984,
+   "lon": -2.38037,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796871360000
+  },
+  {
+   "id": "UUP00493",
+   "lat": 53.4385,
+   "lon": -2.19189,
+   "watercourse": "Cringle Beck via surface water sewer",
+   "waterBody": "Fallowfield Brook",
+   "status": 0,
+   "statusStart": 1749540240000
+  },
+  {
+   "id": "UUP00504",
+   "lat": 53.56898,
+   "lon": -2.02895,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "status": 0,
+   "statusStart": 1796990520000
+  },
+  {
+   "id": "UUP00513",
+   "lat": 53.4462,
+   "lon": -2.02194,
+   "watercourse": "Hurst Clough Brook",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "status": 0,
+   "statusStart": 1765283760000
+  },
+  {
+   "id": "UUP00525",
+   "lat": 53.45526,
+   "lon": -2.06863,
+   "watercourse": "Wilson Brook",
+   "waterBody": "Wilson Brook",
+   "status": 0,
+   "statusStart": 1796868600000
+  },
+  {
+   "id": "UUP00526",
+   "lat": 53.45346,
+   "lon": -2.07315,
+   "watercourse": "Godley Brook",
+   "waterBody": "Wilson Brook",
+   "status": 0,
+   "statusStart": 1791520200000
+  },
+  {
+   "id": "UUP00529",
+   "lat": 53.40862,
+   "lon": -2.05517,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Sett to Etherow)",
+   "status": 0,
+   "statusStart": 1796915640000
+  },
+  {
+   "id": "UUP00530",
+   "lat": 53.40527,
+   "lon": -2.09036,
+   "watercourse": "River Goyt via a surface water sewer",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1796899560000
+  },
+  {
+   "id": "UUP00531",
+   "lat": 53.41302,
+   "lon": -2.05517,
+   "watercourse": "River Etherow",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "status": 0,
+   "statusStart": 1765809720000
+  },
+  {
+   "id": "UUP00538",
+   "lat": 53.35846,
+   "lon": -2.06382,
+   "watercourse": "Bollinhurst Brook",
+   "waterBody": "Micker (Norbury) Brook",
+   "status": 0,
+   "statusStart": 1796923783500
+  },
+  {
+   "id": "UUP00541",
+   "lat": 53.37306,
+   "lon": -2.12937,
+   "watercourse": "Norbury Brook via surface water sewer",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1747738800000
+  },
+  {
+   "id": "UUP00542",
+   "lat": 53.4443,
+   "lon": -1.94169,
+   "watercourse": "Shelf Brook via a surface water sewer",
+   "waterBody": "Glossop (Shelf) Brook (Source to Long Clough Brook)",
+   "status": 0,
+   "statusStart": 1796877600000
+  },
+  {
+   "id": "UUP00544",
+   "lat": 53.48367,
+   "lon": -2.05346,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1796913000000
+  },
+  {
+   "id": "UUP00583",
+   "lat": 53.26798,
+   "lon": -2.1283,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Source to Dean)",
+   "status": 0,
+   "statusStart": 1796877480000
+  },
+  {
+   "id": "UUP00594",
+   "lat": 53.48592,
+   "lon": -2.06325,
+   "watercourse": "Culvert to River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1795249025424
+  },
+  {
+   "id": "UUP00596",
+   "lat": 53.53139,
+   "lon": -2.01858,
+   "watercourse": "A culverted tributary of River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1794829735973
+  },
+  {
+   "id": "UUP00608",
+   "lat": 53.43527,
+   "lon": -2.31335,
+   "watercourse": "River Mersey (under M60) (via a surface water sewer)",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1795865799727
+  },
+  {
+   "id": "UUP00616",
+   "lat": 53.52017,
+   "lon": -2.03691,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1792865640000
+  },
+  {
+   "id": "UUP00621",
+   "lat": 53.34176,
+   "lon": -2.20723,
+   "watercourse": "River Dean",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "status": 0,
+   "statusStart": 1797017400000
+  },
+  {
+   "id": "UUP00628",
+   "lat": 53.5635,
+   "lon": -2.02064,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "status": 0,
+   "statusStart": 1794905760000
+  },
+  {
+   "id": "UUP00631",
+   "lat": 53.43716,
+   "lon": -2.11782,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1797003840000
+  },
+  {
+   "id": "UUP00632",
+   "lat": 53.43716,
+   "lon": -2.11782,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796920581700
+  },
+  {
+   "id": "UUP00642",
+   "lat": 53.36566,
+   "lon": -2.02971,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Sett to Etherow)",
+   "status": 0,
+   "statusStart": 1796928594000
+  },
+  {
+   "id": "UUP00643",
+   "lat": 53.55352,
+   "lon": -2.01596,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "status": 0,
+   "statusStart": 1797004232181
+  },
+  {
+   "id": "UUP00662",
+   "lat": 53.46701,
+   "lon": -2.10284,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1795611501679
+  },
+  {
+   "id": "UUP00663",
+   "lat": 53.45723,
+   "lon": -2.08927,
+   "watercourse": "culveted section an unnamed trib of the River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1787865960000
+  },
+  {
+   "id": "UUP00664",
+   "lat": 53.46728,
+   "lon": -2.103,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796924592367
+  },
+  {
+   "id": "UUP00665",
+   "lat": 53.46728,
+   "lon": -2.103,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796919447665
+  },
+  {
+   "id": "UUP00668",
+   "lat": 53.38402,
+   "lon": -2.41205,
+   "watercourse": "River Bollin via surface water sewer",
+   "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796881080000
+  },
+  {
+   "id": "UUP00669",
+   "lat": 53.38401,
+   "lon": -2.41205,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796892808200
+  },
+  {
+   "id": "UUP00674",
+   "lat": 53.53528,
+   "lon": -2.01218,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1793721744010
+  },
+  {
+   "id": "UUP00688",
+   "lat": 53.4389,
+   "lon": -2.28845,
+   "watercourse": "Chorlton Brook via surface water sewer",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1788111000000
+  },
+  {
+   "id": "UUP00689",
+   "lat": 53.43578,
+   "lon": -2.29077,
+   "watercourse": "Chorlton Brook via surface water sewer",
+   "waterBody": "Chorlton Brook (Princess Parkway to Mersey)",
+   "status": 0,
+   "statusStart": 1796390269520
+  },
+  {
+   "id": "UUP00693",
+   "lat": 53.46387,
+   "lon": -2.09862,
+   "watercourse": "Culverted tributary of the River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796868840000
+  },
+  {
+   "id": "UUP00725",
+   "lat": 53.47819,
+   "lon": -2.0432,
+   "watercourse": "Stocks Brook",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1796877120000
+  },
+  {
+   "id": "UUP00747",
+   "lat": 53.44082,
+   "lon": -2.3855,
+   "watercourse": "River Mersey via a surface water sewer",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1792867440000
+  },
+  {
+   "id": "UUP00748",
+   "lat": 53.44082,
+   "lon": -2.3855,
+   "watercourse": "River Mersey via SW Sewer",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": -1,
+   "statusStart": 1782308016000
+  },
+  {
+   "id": "UUP00766",
+   "lat": 53.31293,
+   "lon": -2.23875,
+   "watercourse": "Whitehall Brook via a surface water sewer",
+   "waterBody": "Mobberley Brook",
+   "status": 0,
+   "statusStart": 1795883640000
+  },
+  {
+   "id": "UUP00809",
+   "lat": 53.45097,
+   "lon": -1.99273,
+   "watercourse": "River Etherow",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "status": 1,
+   "statusStart": 1797011831358
+  },
+  {
+   "id": "UUP00814",
+   "lat": 53.3865,
+   "lon": -2.33554,
+   "watercourse": "Timperley Brook",
+   "waterBody": "Timperley Brook",
+   "status": 0,
+   "statusStart": 1795866120000
+  },
+  {
+   "id": "UUP00822",
+   "lat": 53.36279,
+   "lon": -1.99921,
+   "watercourse": "River Goyt, A Tributary of the River Mersey",
+   "waterBody": "Goyt (Randall Carr Brook to Sett)",
+   "status": 0,
+   "statusStart": 1796924239000
+  },
+  {
+   "id": "UUP00830",
+   "lat": 53.53204,
+   "lon": -2.03134,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1795866840000
+  },
+  {
+   "id": "UUP00844",
+   "lat": 53.41086,
+   "lon": -2.15987,
+   "watercourse": "A culverted section of the River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796869080000
+  },
+  {
+   "id": "UUP00846",
+   "lat": 53.39475,
+   "lon": -2.44944,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1793231520000
+  },
+  {
+   "id": "UUP00852",
+   "lat": 53.53582,
+   "lon": -2.01128,
+   "watercourse": "River Tame vis SWS",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1796058240000
+  },
+  {
+   "id": "UUP00869",
+   "lat": 53.49626,
+   "lon": -2.03945,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1796912279442
+  },
+  {
+   "id": "UUP00876",
+   "lat": 53.3667,
+   "lon": -2.34275,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (River Dean to Ashley Mill)",
+   "status": 0,
+   "statusStart": 1796870160000
+  },
+  {
+   "id": "UUP00877",
+   "lat": 53.3667,
+   "lon": -2.34275,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (River Dean to Ashley Mill)",
+   "status": 0,
+   "statusStart": 1796965415400
+  },
+  {
+   "id": "UUP00883",
+   "lat": 53.35142,
+   "lon": -2.18158,
+   "watercourse": "An unnamed tributary of Spath Brook, a tributary of the River Dean",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "status": 0,
+   "statusStart": 1742840164833
+  },
+  {
+   "id": "UUP00895",
+   "lat": 53.48609,
+   "lon": -2.06326,
+   "watercourse": "Culvert to River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": null
+  },
+  {
+   "id": "UUP00922",
+   "lat": 53.32985,
+   "lon": -2.23134,
+   "watercourse": "Culverted tributary of River Bollin",
+   "waterBody": "Bollin (Source to Dean)",
+   "status": 0,
+   "statusStart": 1792866120000
+  },
+  {
+   "id": "UUP00923",
+   "lat": 53.38828,
+   "lon": -2.34007,
+   "watercourse": "Timperley Brook",
+   "waterBody": "Timperley Brook",
+   "status": 0,
+   "statusStart": 1791541200000
+  },
+  {
+   "id": "UUP00925",
+   "lat": 53.38112,
+   "lon": -1.96147,
+   "watercourse": "River Sett",
+   "waterBody": "Sett",
+   "status": 1,
+   "statusStart": 1796905680500
+  },
+  {
+   "id": "UUP00928",
+   "lat": 53.40175,
+   "lon": -2.10494,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1796919459284
+  },
+  {
+   "id": "UUP00929",
+   "lat": 53.3817,
+   "lon": -2.11136,
+   "watercourse": "Poise Brook a tributary of the River Goyt",
+   "waterBody": "Poise Brook",
+   "status": 0,
+   "statusStart": 1796877480000
+  },
+  {
+   "id": "UUP00934",
+   "lat": 53.40709,
+   "lon": -2.21266,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796878440000
+  },
+  {
+   "id": "UUP00953",
+   "lat": 53.26699,
+   "lon": -2.12485,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Source to Dean)",
+   "status": 0,
+   "statusStart": 1793017885539
+  },
+  {
+   "id": "UUP00957",
+   "lat": 53.37242,
+   "lon": -1.98968,
+   "watercourse": "Culverted tributary of River Sett",
+   "waterBody": "Sett",
+   "status": 0,
+   "statusStart": 1789240080000
+  },
+  {
+   "id": "UUP00959",
+   "lat": 53.44449,
+   "lon": -1.96759,
+   "watercourse": "Glossop Brook",
+   "waterBody": "Glossop Brook (Long Clough Brook to Etherow)",
+   "status": 0,
+   "statusStart": 1797015360000
+  },
+  {
+   "id": "UUP00960",
+   "lat": 53.44485,
+   "lon": -1.96849,
+   "watercourse": "Glossop Brook",
+   "waterBody": "Glossop Brook (Long Clough Brook to Etherow)",
+   "status": 0,
+   "statusStart": 1796913600000
+  },
+  {
+   "id": "UUP00964",
+   "lat": 53.41684,
+   "lon": -2.11641,
+   "watercourse": "Bredbury Stream via surface water sewer",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1792866240000
+  },
+  {
+   "id": "UUP00988",
+   "lat": 53.57985,
+   "lon": -2.04603,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "status": 0,
+   "statusStart": 1793721744019
+  },
+  {
+   "id": "UUP00993",
+   "lat": 53.48035,
+   "lon": -2.05496,
+   "watercourse": "River Tame via surface water sewer",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1785851160000
+  },
+  {
+   "id": "UUP00997",
+   "lat": 53.48601,
+   "lon": -2.04321,
+   "watercourse": "River Tame via a culvert",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1793107800000
+  },
+  {
+   "id": "UUP01004",
+   "lat": 53.41066,
+   "lon": -2.09834,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1796879280000
+  },
+  {
+   "id": "UUP01010",
+   "lat": 53.45984,
+   "lon": -2.16714,
+   "watercourse": "River Tame",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "status": 0,
+   "statusStart": 1796868480000
+  },
+  {
+   "id": "UUP01011",
+   "lat": 53.4503,
+   "lon": -2.09497,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796948816900
+  },
+  {
+   "id": "UUP01012",
+   "lat": 53.4503,
+   "lon": -2.09497,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1792877604800
+  },
+  {
+   "id": "UUP01014",
+   "lat": 53.4826,
+   "lon": -2.04261,
+   "watercourse": "Stocks Brook",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1782385346918
+  },
+  {
+   "id": "UUP01041",
+   "lat": 53.41304,
+   "lon": -2.14604,
+   "watercourse": "River Goyt via surface water sewer",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1796997000000
+  },
+  {
+   "id": "UUP01042",
+   "lat": 53.41304,
+   "lon": -2.14604,
+   "watercourse": "River Goyt via a surface water sewer",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1795863480000
+  },
+  {
+   "id": "UUP01056",
+   "lat": 53.41594,
+   "lon": -2.26159,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1795869120000
+  },
+  {
+   "id": "UUP01091",
+   "lat": 53.48412,
+   "lon": -2.0518,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1795259828755
+  },
+  {
+   "id": "UUP01092",
+   "lat": 53.30496,
+   "lon": -2.36942,
+   "watercourse": "Moor Pool",
+   "waterBody": "Birkin Brook - Source to Mobberley Brook",
+   "status": -1,
+   "statusStart": 1796980979000
+  },
+  {
+   "id": "UUP01094",
+   "lat": 53.31562,
+   "lon": -2.34969,
+   "watercourse": "Birkin Brook",
+   "waterBody": "Birkin Brook - Source to Mobberley Brook",
+   "status": 0,
+   "statusStart": 1794905657311
+  },
+  {
+   "id": "UUP01102",
+   "lat": 53.41276,
+   "lon": -2.14754,
+   "watercourse": "River Goyt via a surface water sewer",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1793270518225
+  },
+  {
+   "id": "UUP01106",
+   "lat": 53.35917,
+   "lon": -2.16599,
+   "watercourse": "Carr Brook",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1792866480000
+  },
+  {
+   "id": "UUP01143",
+   "lat": 53.44058,
+   "lon": -2.3456,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1795867018755
+  },
+  {
+   "id": "UUP01163",
+   "lat": 53.4196,
+   "lon": -2.43962,
+   "watercourse": "Manchester Ship Canal",
+   "waterBody": "Mersey/ Manchester Ship Canal  (Irwell/Manchester Ship Canal to Bollin)",
+   "status": 0,
+   "statusStart": 1796868120000
+  },
+  {
+   "id": "UUP01169",
+   "lat": 53.43826,
+   "lon": -2.2238,
+   "watercourse": "Cringle Brook",
+   "waterBody": "Fallowfield Brook",
+   "status": 0,
+   "statusStart": 1792013400000
+  },
+  {
+   "id": "UUP01188",
+   "lat": 53.4224,
+   "lon": -2.43499,
+   "watercourse": "Manchester Ship Canal",
+   "waterBody": "Mersey/ Manchester Ship Canal  (Irwell/Manchester Ship Canal to Bollin)",
+   "status": 0,
+   "statusStart": 1795865160000
+  },
+  {
+   "id": "UUP01197",
+   "lat": 53.41131,
+   "lon": -2.06044,
+   "watercourse": "River Etherow",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "status": 0,
+   "statusStart": 1796920440000
+  },
+  {
+   "id": "UUP01207",
+   "lat": 53.48545,
+   "lon": -2.09098,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796877600000
+  },
+  {
+   "id": "UUP01208",
+   "lat": 53.4851,
+   "lon": -2.09008,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796877009178
+  },
+  {
+   "id": "UUP01210",
+   "lat": 53.35827,
+   "lon": -2.16358,
+   "watercourse": "Carr Brook via surface water sewer",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1792866120000
+  },
+  {
+   "id": "UUP01218",
+   "lat": 53.30066,
+   "lon": -2.15736,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Source to Dean)",
+   "status": 0,
+   "statusStart": 1796932560001
+  },
+  {
+   "id": "UUP01219",
+   "lat": 53.45647,
+   "lon": -2.19348,
+   "watercourse": "Gore Brook",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "status": 0,
+   "statusStart": 1796494800000
+  },
+  {
+   "id": "UUP01225",
+   "lat": 53.32106,
+   "lon": -1.9258,
+   "watercourse": "tributary of Combs Reservoir via surface water sewer",
+   "waterBody": "Randall Carr Brook",
+   "status": 0,
+   "statusStart": 1796829377774
+  },
+  {
+   "id": "UUP01235",
+   "lat": 53.51163,
+   "lon": -2.04067,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1793106720000
+  },
+  {
+   "id": "UUP01242",
+   "lat": 53.43184,
+   "lon": -2.35592,
+   "watercourse": "Stromford Brook via surface water sewer",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796875800000
+  },
+  {
+   "id": "UUP01243",
+   "lat": 53.43192,
+   "lon": -2.35727,
+   "watercourse": "Stromford Brook via a surface water sewer",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1787861280000
+  },
+  {
+   "id": "UUP01244",
+   "lat": 53.43183,
+   "lon": -2.35592,
+   "watercourse": "Stromford Brook",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1795866360000
+  },
+  {
+   "id": "UUP01245",
+   "lat": 53.43183,
+   "lon": -2.35577,
+   "watercourse": "Stromford Brook",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1795864440000
+  },
+  {
+   "id": "UUP01248",
+   "lat": 53.42882,
+   "lon": -2.09688,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1779042480000
+  },
+  {
+   "id": "UUP01253",
+   "lat": 53.48412,
+   "lon": -2.05647,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1794906120000
+  },
+  {
+   "id": "UUP01256",
+   "lat": 53.39662,
+   "lon": -2.11185,
+   "watercourse": "Poise Brook",
+   "waterBody": "Poise Brook",
+   "status": 0,
+   "statusStart": 1795866600000
+  },
+  {
+   "id": "UUP01263",
+   "lat": 53.43829,
+   "lon": -2.25707,
+   "watercourse": "Chorlton Brook in Culvert",
+   "waterBody": "Chorlton Brook (Princess Parkway to Mersey)",
+   "status": 0,
+   "statusStart": 1796870280000
+  },
+  {
+   "id": "UUP01264",
+   "lat": 53.43938,
+   "lon": -2.25136,
+   "watercourse": "Chorlton Brook via a Culvert",
+   "waterBody": "Chorlton Brook (Princess Parkway to Mersey)",
+   "status": 0,
+   "statusStart": 1796868517890
+  },
+  {
+   "id": "UUP01268",
+   "lat": 53.43438,
+   "lon": -2.10108,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796879704901
+  },
+  {
+   "id": "UUP01275",
+   "lat": 53.45393,
+   "lon": -1.98626,
+   "watercourse": "Glossop Brook",
+   "waterBody": "Glossop Brook (Long Clough Brook to Etherow)",
+   "status": 0,
+   "statusStart": 1796915520000
+  },
+  {
+   "id": "UUP01277",
+   "lat": 53.48349,
+   "lon": -2.05753,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1774826040000
+  },
+  {
+   "id": "UUP01309",
+   "lat": 53.39945,
+   "lon": -2.21427,
+   "watercourse": "Chorlton Brook",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1792866360000
+  },
+  {
+   "id": "UUP01310",
+   "lat": 53.44976,
+   "lon": -2.09091,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1787919447380
+  },
+  {
+   "id": "UUP01329",
+   "lat": 53.44736,
+   "lon": -2.04448,
+   "watercourse": "Godley Brook",
+   "waterBody": "Wilson Brook",
+   "status": 0,
+   "statusStart": 1749190200000
+  },
+  {
+   "id": "UUP01330",
+   "lat": 53.31221,
+   "lon": -2.34907,
+   "watercourse": "Birkin Brook which is a tributary of Mobberley Brook",
+   "waterBody": "Birkin Brook - Source to Mobberley Brook",
+   "status": 0,
+   "statusStart": 1791314640000
+  },
+  {
+   "id": "UUP01331",
+   "lat": 53.31911,
+   "lon": -2.32661,
+   "watercourse": "Mobberley Brook",
+   "waterBody": "Mobberley Brook",
+   "status": 0,
+   "statusStart": 1796873400000
+  },
+  {
+   "id": "UUP01332",
+   "lat": 53.31911,
+   "lon": -2.32661,
+   "watercourse": "Mobberley Brook",
+   "waterBody": "Mobberley Brook",
+   "status": 0,
+   "statusStart": 1796878302900
+  },
+  {
+   "id": "UUP01338",
+   "lat": 53.35098,
+   "lon": -2.17497,
+   "watercourse": "Unnamed tributary of Spath Brook",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "status": 0,
+   "statusStart": 1796904960000
+  },
+  {
+   "id": "UUP01347",
+   "lat": 53.35918,
+   "lon": -2.16599,
+   "watercourse": "Carr Brook",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1787207040000
+  },
+  {
+   "id": "UUP01351",
+   "lat": 53.50462,
+   "lon": -2.04187,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1796945704207
+  },
+  {
+   "id": "UUP01352",
+   "lat": 53.50462,
+   "lon": -2.04187,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1796918040000
+  },
+  {
+   "id": "UUP01357",
+   "lat": 53.45407,
+   "lon": -2.18112,
+   "watercourse": "Gore Brook via a surface water sewer",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "status": 0,
+   "statusStart": 1795868880000
+  },
+  {
+   "id": "UUP01360",
+   "lat": 53.36369,
+   "lon": -2.01198,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Sett to Etherow)",
+   "status": 0,
+   "statusStart": 1789131982000
+  },
+  {
+   "id": "UUP01384",
+   "lat": 53.41509,
+   "lon": -2.1406,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1759474967844
+  },
+  {
+   "id": "UUP01385",
+   "lat": 53.41526,
+   "lon": -2.13977,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1796490240000
+  },
+  {
+   "id": "UUP01386",
+   "lat": 53.41376,
+   "lon": -2.14499,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1791971520000
+  },
+  {
+   "id": "UUP01396",
+   "lat": 53.45384,
+   "lon": -1.97707,
+   "watercourse": "Glossop Brook via surface water sewer",
+   "waterBody": "Glossop Brook (Long Clough Brook to Etherow)",
+   "status": 0,
+   "statusStart": 1788110400000
+  },
+  {
+   "id": "UUP01405",
+   "lat": 53.44754,
+   "lon": -1.95494,
+   "watercourse": "Culverted tributary of Glossop Brook via surface water sewer",
+   "waterBody": "Glossop (Shelf) Brook (Source to Long Clough Brook)",
+   "status": 0,
+   "statusStart": 1796912040000
+  },
+  {
+   "id": "UUP01432",
+   "lat": 53.38828,
+   "lon": -2.34067,
+   "watercourse": "Timperley Brook",
+   "waterBody": "Timperley Brook",
+   "status": 0,
+   "statusStart": 1796868480000
+  },
+  {
+   "id": "UUP01439",
+   "lat": 53.44276,
+   "lon": -2.08668,
+   "watercourse": "Tributary of River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1795864800000
+  },
+  {
+   "id": "UUP01440",
+   "lat": 53.44077,
+   "lon": -2.09254,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796875920000
+  },
+  {
+   "id": "UUP01441",
+   "lat": 53.49475,
+   "lon": -2.03677,
+   "watercourse": "Culverted section of Swineshaw Brook, a tributary of the River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1792866240000
+  },
+  {
+   "id": "UUP01442",
+   "lat": 53.49204,
+   "lon": -2.03387,
+   "watercourse": "A culverted section of an unnamed tributary of the River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1795611501674
+  },
+  {
+   "id": "UUP01445",
+   "lat": 53.4441,
+   "lon": -2.08954,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796876040000
+  },
+  {
+   "id": "UUP01450",
+   "lat": 53.45254,
+   "lon": -2.1016,
+   "watercourse": "Tributary of the River Tame via surface water sewer",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1795432614482
+  },
+  {
+   "id": "UUP01453",
+   "lat": 53.33259,
+   "lon": -1.98359,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Randall Carr Brook to Sett)",
+   "status": 0,
+   "statusStart": 1792600610350
+  },
+  {
+   "id": "UUP01456",
+   "lat": 53.47307,
+   "lon": -1.96697,
+   "watercourse": "Syke Culvert leading into River Etherow",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "status": 0,
+   "statusStart": 1788109440000
+  },
+  {
+   "id": "UUP01463",
+   "lat": 53.28827,
+   "lon": -2.33057,
+   "watercourse": "Tributary of Marthall Brook",
+   "waterBody": "Birkin Brook - Source to Mobberley Brook",
+   "status": 0,
+   "statusStart": 1795891320000
+  },
+  {
+   "id": "UUP01465",
+   "lat": 53.36958,
+   "lon": -2.0984,
+   "watercourse": "Hazel Grove Brook",
+   "waterBody": "Poise Brook",
+   "status": 0,
+   "statusStart": 1773135120000
+  },
+  {
+   "id": "UUP01467",
+   "lat": 53.33075,
+   "lon": -2.2303,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Source to Dean)",
+   "status": 0,
+   "statusStart": 1773135120000
+  },
+  {
+   "id": "UUP01482",
+   "lat": 53.4032,
+   "lon": -2.09697,
+   "watercourse": "The River Goyt",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1796944080000
+  },
+  {
+   "id": "UUP01484",
+   "lat": 53.38286,
+   "lon": -2.45714,
+   "watercourse": "Bridgewater Canal",
+   "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1793192539224
+  },
+  {
+   "id": "UUP01490",
+   "lat": 53.38564,
+   "lon": -2.24247,
+   "watercourse": "Gatley Brook via surface water sewer",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1795866840000
+  },
+  {
+   "id": "UUP01503",
+   "lat": 53.29884,
+   "lon": -2.09224,
+   "watercourse": "Harrop Brook",
+   "waterBody": "Harrop Brook",
+   "status": 0,
+   "statusStart": 1796901480000
+  },
+  {
+   "id": "UUP01510",
+   "lat": 53.4196,
+   "lon": -2.43962,
+   "watercourse": "Manchester Ship Canal via surface water sewer",
+   "waterBody": "Mersey/ Manchester Ship Canal  (Irwell/Manchester Ship Canal to Bollin)",
+   "status": 0,
+   "statusStart": 1793070840000
+  },
+  {
+   "id": "UUP01511",
+   "lat": 53.4196,
+   "lon": -2.43962,
+   "watercourse": "Culverted tributary of Bent Lane Brook",
+   "waterBody": "Mersey/ Manchester Ship Canal  (Irwell/Manchester Ship Canal to Bollin)",
+   "status": 0,
+   "statusStart": 1788110880000
+  },
+  {
+   "id": "UUP01512",
+   "lat": 53.36788,
+   "lon": -2.3393,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (River Dean to Ashley Mill)",
+   "status": 0,
+   "statusStart": 1796877240000
+  },
+  {
+   "id": "UUP01517",
+   "lat": 53.40417,
+   "lon": -2.45436,
+   "watercourse": "Tributary of Manchester Ship Canal",
+   "waterBody": "Mersey/ Manchester Ship Canal  (Irwell/Manchester Ship Canal to Bollin)",
+   "status": 0,
+   "statusStart": 1795048080000
+  },
+  {
+   "id": "UUP01522",
+   "lat": 53.41373,
+   "lon": -2.44498,
+   "watercourse": "Red Brook",
+   "waterBody": "Sinderland Brook",
+   "status": 0,
+   "statusStart": 1795890490300
+  },
+  {
+   "id": "UUP01533",
+   "lat": 53.41788,
+   "lon": -2.15569,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796883600000
+  },
+  {
+   "id": "UUP01542",
+   "lat": 53.46948,
+   "lon": -1.97028,
+   "watercourse": "River Etherow",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "status": 0,
+   "statusStart": 1735724280000
+  },
+  {
+   "id": "UUP01553",
+   "lat": 53.44616,
+   "lon": -2.22881,
+   "watercourse": "Platt Brook via surface water sewer",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "status": 0,
+   "statusStart": 1753117560000
+  },
+  {
+   "id": "UUP01558",
+   "lat": 53.36668,
+   "lon": -2.37802,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796878560000
+  },
+  {
+   "id": "UUP01570",
+   "lat": 53.36479,
+   "lon": -2.12799,
+   "watercourse": "Norbury Brook",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1796952823000
+  },
+  {
+   "id": "UUP01580",
+   "lat": 53.44377,
+   "lon": -1.96654,
+   "watercourse": "Long Clough Brook",
+   "waterBody": "Long Clough Brook",
+   "status": 0,
+   "statusStart": 1795022233206
+  },
+  {
+   "id": "UUP01581",
+   "lat": 53.41626,
+   "lon": -2.26415,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796881200000
+  },
+  {
+   "id": "UUP01582",
+   "lat": 53.41203,
+   "lon": -2.15973,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796868240000
+  },
+  {
+   "id": "UUP01591",
+   "lat": 53.34185,
+   "lon": -2.25018,
+   "watercourse": "Unnamed tributary of River Bollin",
+   "waterBody": "Bollin (River Dean to Ashley Mill)",
+   "status": 0,
+   "statusStart": 1792867440000
+  },
+  {
+   "id": "UUP01603",
+   "lat": 53.44941,
+   "lon": -2.08789,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796878684349
+  },
+  {
+   "id": "UUP01611",
+   "lat": 53.48394,
+   "lon": -2.06355,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1794387360000
+  },
+  {
+   "id": "UUP01634",
+   "lat": 53.44676,
+   "lon": -2.12824,
+   "watercourse": "Denton Brook via a surface water sewer",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796913480000
+  },
+  {
+   "id": "UUP01635",
+   "lat": 53.34586,
+   "lon": -2.22392,
+   "watercourse": "River Dean",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "status": 0,
+   "statusStart": 1796868480000
+  },
+  {
+   "id": "UUP01644",
+   "lat": 53.33975,
+   "lon": -2.23435,
+   "watercourse": "River Dean",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "status": 0,
+   "statusStart": 1792069191963
+  },
+  {
+   "id": "UUP01661",
+   "lat": 53.29586,
+   "lon": -2.11038,
+   "watercourse": "River Dean",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "status": 0,
+   "statusStart": 1796910120000
+  },
+  {
+   "id": "UUP01666",
+   "lat": 53.52485,
+   "lon": -2.03224,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1795883040000
+  },
+  {
+   "id": "UUP01680",
+   "lat": 53.27245,
+   "lon": -2.14691,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Source to Dean)",
+   "status": 0,
+   "statusStart": 1795884600000
+  },
+  {
+   "id": "UUP01687",
+   "lat": 53.44676,
+   "lon": -2.12809,
+   "watercourse": "An un-named tributary of Denton Brook",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796880720000
+  },
+  {
+   "id": "UUP01704",
+   "lat": 53.53546,
+   "lon": -2.01218,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "status": 0,
+   "statusStart": 1784552034490
+  },
+  {
+   "id": "UUP01705",
+   "lat": 53.43256,
+   "lon": -2.35111,
+   "watercourse": "Stromford Brook",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796876760031
+  },
+  {
+   "id": "UUP01706",
+   "lat": 53.43256,
+   "lon": -2.35111,
+   "watercourse": "Stromford Brook",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796883920694
+  },
+  {
+   "id": "UUP01715",
+   "lat": 53.2881,
+   "lon": -2.29067,
+   "watercourse": "Pedley Brook",
+   "waterBody": "Birkin Brook - Source to Mobberley Brook",
+   "status": 0,
+   "statusStart": 1786629233923
+  },
+  {
+   "id": "UUP01722",
+   "lat": 53.45985,
+   "lon": -2.06774,
+   "watercourse": "Culverted tributary of Wilson Brook",
+   "waterBody": "Wilson Brook",
+   "status": 0,
+   "statusStart": 1795258623001
+  },
+  {
+   "id": "UUP01747",
+   "lat": 53.45159,
+   "lon": -1.97993,
+   "watercourse": "Glossop Brook",
+   "waterBody": "Glossop Brook (Long Clough Brook to Etherow)",
+   "status": 0,
+   "statusStart": 1795352218888
+  },
+  {
+   "id": "UUP01752",
+   "lat": 53.43864,
+   "lon": -2.11114,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796876649457
+  },
+  {
+   "id": "UUP01753",
+   "lat": 53.45036,
+   "lon": -2.12313,
+   "watercourse": "Denton Brook via a surface water sewer",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1795865280000
+  },
+  {
+   "id": "UUP01771",
+   "lat": 53.42403,
+   "lon": -2.28121,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796875200000
+  },
+  {
+   "id": "UUP01787",
+   "lat": 53.43708,
+   "lon": -2.3108,
+   "watercourse": "River Mersey (Outlet 1) / Kickety Brook (Outlet 2)",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1795867680000
+  },
+  {
+   "id": "UUP01788",
+   "lat": 53.43708,
+   "lon": -2.3108,
+   "watercourse": "Kicekty Brook",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": null
+  },
+  {
+   "id": "UUP01812",
+   "lat": 53.56754,
+   "lon": -2.02232,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "status": 0,
+   "statusStart": 1796877720000
+  },
+  {
+   "id": "UUP01815",
+   "lat": 53.48359,
+   "lon": -2.0631,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": null
+  },
+  {
+   "id": "UUP01822",
+   "lat": 53.31042,
+   "lon": -2.34785,
+   "watercourse": "Birkin Brook",
+   "waterBody": "Birkin Brook - Source to Mobberley Brook",
+   "status": 0,
+   "statusStart": 1796870040000
+  },
+  {
+   "id": "UUP01825",
+   "lat": 53.44224,
+   "lon": -1.95464,
+   "watercourse": "Glossop Brook",
+   "waterBody": "Glossop (Shelf) Brook (Source to Long Clough Brook)",
+   "status": 0,
+   "statusStart": 1795250230875
+  },
+  {
+   "id": "UUP01833",
+   "lat": 53.43656,
+   "lon": -2.2673,
+   "watercourse": "Chorlton Brook",
+   "waterBody": "Chorlton Brook (Princess Parkway to Mersey)",
+   "status": 0,
+   "statusStart": 1751452800000
+  },
+  {
+   "id": "UUP01835",
+   "lat": 53.48753,
+   "lon": -2.06703,
+   "watercourse": "River Tame via a Culvert",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1795787854783
+  },
+  {
+   "id": "UUP01836",
+   "lat": 53.39142,
+   "lon": -2.34145,
+   "watercourse": "Timperley Brook",
+   "waterBody": "Timperley Brook",
+   "status": 0,
+   "statusStart": 1796867640000
+  },
+  {
+   "id": "UUP01837",
+   "lat": 53.52053,
+   "lon": -2.0443,
+   "watercourse": "County Brook",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1786638120000
+  },
+  {
+   "id": "UUP01838",
+   "lat": 53.49384,
+   "lon": -2.03327,
+   "watercourse": "Swineshaw Brook via surface water sewer",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1785851640000
+  },
+  {
+   "id": "UUP01841",
+   "lat": 53.55874,
+   "lon": -2.00373,
+   "watercourse": "Diggle Brook",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "status": 0,
+   "statusStart": 1795021440000
+  },
+  {
+   "id": "UUP01861",
+   "lat": 53.40571,
+   "lon": -2.18558,
+   "watercourse": "River Mersey Estuary (via a surface water sewer)",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1795865040000
+  },
+  {
+   "id": "UUP01862",
+   "lat": 53.42205,
+   "lon": -2.12455,
+   "watercourse": "Crookilley Brook via surface water sewer",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1793278923523
+  },
+  {
+   "id": "UUP01863",
+   "lat": 53.51981,
+   "lon": -2.04596,
+   "watercourse": "County Brook",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1796868120000
+  },
+  {
+   "id": "UUP01864",
+   "lat": 53.41682,
+   "lon": -2.13657,
+   "watercourse": "River Goyt via surface water sewer",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1792866120000
+  },
+  {
+   "id": "UUP01865",
+   "lat": 53.39646,
+   "lon": -2.0872,
+   "watercourse": "Marple Brook via surface water sewer",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1749500760000
+  },
+  {
+   "id": "UUP01866",
+   "lat": 53.40504,
+   "lon": -2.20422,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1795905172801
+  },
+  {
+   "id": "UUP01867",
+   "lat": 53.40504,
+   "lon": -2.20422,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796917379414
+  },
+  {
+   "id": "UUP01868",
+   "lat": 53.48134,
+   "lon": -2.04049,
+   "watercourse": "Stocks Brook",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1795787854771
+  },
+  {
+   "id": "UUP01884",
+   "lat": 53.43496,
+   "lon": -2.33171,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796889213400
+  },
+  {
+   "id": "UUP01885",
+   "lat": 53.38077,
+   "lon": -2.0464,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Sett to Etherow)",
+   "status": 0,
+   "statusStart": 1796885760000
+  },
+  {
+   "id": "UUP01886",
+   "lat": 53.38077,
+   "lon": -2.0464,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Sett to Etherow)",
+   "status": 0,
+   "statusStart": 1782386284815
+  },
+  {
+   "id": "UUP01892",
+   "lat": 53.38301,
+   "lon": -1.95516,
+   "watercourse": "Hollingworth Clough",
+   "waterBody": "Sett",
+   "status": 0,
+   "statusStart": 1794905400000
+  },
+  {
+   "id": "UUP01898",
+   "lat": 53.48016,
+   "lon": -2.07093,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1792325760000
+  },
+  {
+   "id": "UUP01909",
+   "lat": 53.43185,
+   "lon": -2.35592,
+   "watercourse": "Stromford Brook a tributary of River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1795871160000
+  },
+  {
+   "id": "UUP01913",
+   "lat": 53.33199,
+   "lon": -2.23871,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Source to Dean)",
+   "status": 0,
+   "statusStart": 1792868760000
+  },
+  {
+   "id": "UUP01915",
+   "lat": 53.40569,
+   "lon": -2.18979,
+   "watercourse": "River Mersey via Sykes Sewer",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796868000000
+  },
+  {
+   "id": "UUP01923",
+   "lat": 53.32405,
+   "lon": -1.9854,
+   "watercourse": "Randall Carr Brook (tributary of the River Goyt)",
+   "waterBody": "Randall Carr Brook",
+   "status": 0,
+   "statusStart": 1787760120000
+  },
+  {
+   "id": "UUP01931",
+   "lat": 53.44539,
+   "lon": -2.1463,
+   "watercourse": "An unnamed tributary of Denton Brook via a surface water sewer",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1795865640000
+  },
+  {
+   "id": "UUP01946",
+   "lat": 53.46768,
+   "lon": -1.97495,
+   "watercourse": "River Etherow",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "status": 0,
+   "statusStart": 1795679040000
+  },
+  {
+   "id": "UUP01951",
+   "lat": 53.38045,
+   "lon": -2.10098,
+   "watercourse": "Culverted tributary of Ocherley Brook",
+   "waterBody": "Poise Brook",
+   "status": 0,
+   "statusStart": 1757926200000
+  },
+  {
+   "id": "UUP01953",
+   "lat": 53.36433,
+   "lon": -1.99981,
+   "watercourse": "River Goyt via SW Sewer",
+   "waterBody": "Sett",
+   "status": 1,
+   "statusStart": 1796898480000
+  },
+  {
+   "id": "UUP01956",
+   "lat": 53.45037,
+   "lon": -2.12313,
+   "watercourse": "Denton Brook, a tributary of the River Tame via a surface water sewer",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796877480000
+  },
+  {
+   "id": "UUP01957",
+   "lat": 53.3149,
+   "lon": -2.31802,
+   "watercourse": "Mobberley Brook, a trib of the River Bollin",
+   "waterBody": "Mobberley Brook",
+   "status": 0,
+   "statusStart": 1796924880000
+  },
+  {
+   "id": "UUP01959",
+   "lat": 53.40179,
+   "lon": -2.05426,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Sett to Etherow)",
+   "status": 0,
+   "statusStart": 1792874072400
+  },
+  {
+   "id": "UUP01964",
+   "lat": 53.40914,
+   "lon": -2.17055,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796877600000
+  },
+  {
+   "id": "UUP01965",
+   "lat": 53.4086,
+   "lon": -2.17295,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796876400000
+  },
+  {
+   "id": "UUP01967",
+   "lat": 53.48349,
+   "lon": -2.05632,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1789444080000
+  },
+  {
+   "id": "UUP01971",
+   "lat": 53.48563,
+   "lon": -2.09279,
+   "watercourse": "River Tame via a surface water sewer",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796912280000
+  },
+  {
+   "id": "UUP02000",
+   "lat": 53.44224,
+   "lon": -1.94937,
+   "watercourse": "Glossop Brook",
+   "waterBody": "Glossop (Shelf) Brook (Source to Long Clough Brook)",
+   "status": 0,
+   "statusStart": 1795443431065
+  },
+  {
+   "id": "UUP02001",
+   "lat": 53.44856,
+   "lon": -2.12659,
+   "watercourse": "Denton Brook via surface water sewer",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796868240000
+  },
+  {
+   "id": "UUP02004",
+   "lat": 53.51442,
+   "lon": -2.03872,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1797017400000
+  },
+  {
+   "id": "UUP02005",
+   "lat": 53.44165,
+   "lon": -2.11844,
+   "watercourse": "A tributary of the River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1743603720000
+  },
+  {
+   "id": "UUP02016",
+   "lat": 53.43836,
+   "lon": -2.30118,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796870880000
+  },
+  {
+   "id": "UUP02038",
+   "lat": 53.29756,
+   "lon": -2.09874,
+   "watercourse": "River Dean",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "status": 0,
+   "statusStart": 1796901360000
+  },
+  {
+   "id": "UUP02048",
+   "lat": 53.25893,
+   "lon": -2.12213,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Source to Dean)",
+   "status": 0,
+   "statusStart": 1796979600000
+  },
+  {
+   "id": "UUP02050",
+   "lat": 53.37447,
+   "lon": -2.03002,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Sett to Etherow)",
+   "status": 0,
+   "statusStart": 1792683714415
+  },
+  {
+   "id": "UUP02054",
+   "lat": 53.46535,
+   "lon": -1.97239,
+   "watercourse": "River Etherow",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "status": 0,
+   "statusStart": 1795710720000
+  },
+  {
+   "id": "UUP02059",
+   "lat": 53.37456,
+   "lon": -1.9932,
+   "watercourse": "River Sett",
+   "waterBody": "Sett",
+   "status": 0,
+   "statusStart": 1792871160000
+  },
+  {
+   "id": "UUP02068",
+   "lat": 53.44,
+   "lon": -2.0123,
+   "watercourse": "River Etherow",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "status": -1,
+   "statusStart": 1794839510000
+  },
+  {
+   "id": "UUP02070",
+   "lat": 53.43527,
+   "lon": -2.18435,
+   "watercourse": "Black Brook",
+   "waterBody": "Fallowfield Brook",
+   "status": 0,
+   "statusStart": 1796882819290
+  },
+  {
+   "id": "UUP02072",
+   "lat": 53.40961,
+   "lon": -2.16241,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796869680000
+  },
+  {
+   "id": "UUP02083",
+   "lat": 53.44512,
+   "lon": -2.39005,
+   "watercourse": "Carrs Ditch (Culvert)",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1787913840000
+  },
+  {
+   "id": "UUP02090",
+   "lat": 53.26717,
+   "lon": -2.1337,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Source to Dean)",
+   "status": 0,
+   "statusStart": 1796869143387
+  },
+  {
+   "id": "UUP02097",
+   "lat": 53.34589,
+   "lon": -1.98269,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Randall Carr Brook to Sett)",
+   "status": 0,
+   "statusStart": 1796989680000
+  },
+  {
+   "id": "UUP02107",
+   "lat": 53.48044,
+   "lon": -2.09974,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1796886000000
+  },
+  {
+   "id": "UUP02111",
+   "lat": 53.32908,
+   "lon": -1.98329,
+   "watercourse": "River Goyt",
+   "waterBody": "Goyt (Randall Carr Brook to Sett)",
+   "status": 0,
+   "statusStart": 1793270518220
+  },
+  {
+   "id": "UUP02124",
+   "lat": 53.45339,
+   "lon": -1.99092,
+   "watercourse": "River Etherow",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "status": 0,
+   "statusStart": 1796878581503
+  },
+  {
+   "id": "UUP02135",
+   "lat": 53.32798,
+   "lon": -2.22232,
+   "watercourse": "River Bollin",
+   "waterBody": "Bollin (Source to Dean)",
+   "status": 0,
+   "statusStart": 1792866720000
+  },
+  {
+   "id": "UUP02136",
+   "lat": 53.43791,
+   "lon": -2.22214,
+   "watercourse": "Leigh Brook a tributary of Chorlton Brook",
+   "waterBody": "Fallowfield Brook",
+   "status": 0,
+   "statusStart": 1796356320000
+  },
+  {
+   "id": "UUP02137",
+   "lat": 53.33756,
+   "lon": -2.23979,
+   "watercourse": "River Dean",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "status": 0,
+   "statusStart": 1796993104600
+  },
+  {
+   "id": "UUP02138",
+   "lat": 53.33756,
+   "lon": -2.23979,
+   "watercourse": "River Dean",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "status": 0,
+   "statusStart": 1796994657100
+  },
+  {
+   "id": "UUP02141",
+   "lat": 53.45008,
+   "lon": -2.13472,
+   "watercourse": "Denton Brook via a surfae water sewer",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "status": 0,
+   "statusStart": 1790601604330
+  },
+  {
+   "id": "UUP02154",
+   "lat": 53.43201,
+   "lon": -2.28879,
+   "watercourse": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1796881426100
+  },
+  {
+   "id": "UUP02167",
+   "lat": 53.46876,
+   "lon": -1.97631,
+   "watercourse": "River Etherow",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "status": 0,
+   "statusStart": 1796916840000
+  },
+  {
+   "id": "UUP02171",
+   "lat": 53.46094,
+   "lon": -1.98279,
+   "watercourse": "River Etherow",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "status": 0,
+   "statusStart": 1795866480000
+  },
+  {
+   "id": "UUP02172",
+   "lat": 53.45915,
+   "lon": -1.98761,
+   "watercourse": "River Etherow",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "status": 0,
+   "statusStart": 1796913720000
+  },
+  {
+   "id": "UUP02206",
+   "lat": 53.56391,
+   "lon": -2.02075,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "status": 0,
+   "statusStart": null
+  },
+  {
+   "id": "UUP02211",
+   "lat": 53.45075,
+   "lon": -1.99272,
+   "watercourse": "River Etherow",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "status": 0,
+   "statusStart": 1796919415501
+  },
+  {
+   "id": "UUP02212",
+   "lat": 53.43764,
+   "lon": -2.33501,
+   "watercourse": "Chorlton Brook",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "status": 0,
+   "statusStart": 1785695880000
+  },
+  {
+   "id": "UUP02216",
+   "lat": 53.56782,
+   "lon": -2.02691,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "status": 1,
+   "statusStart": 1796967000000
+  },
+  {
+   "id": "UUP02218",
+   "lat": 53.40055,
+   "lon": -2.2213,
+   "watercourse": "Micker Brook",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1796876880000
+  },
+  {
+   "id": "UUP02229",
+   "lat": 53.48367,
+   "lon": -2.05088,
+   "watercourse": "unnamed culverted  tributary of River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1796877600000
+  },
+  {
+   "id": "UUP02237",
+   "lat": 53.34921,
+   "lon": -2.22349,
+   "watercourse": "Dean Brook",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "status": 0,
+   "statusStart": 1747645080000
+  },
+  {
+   "id": "UUP02241",
+   "lat": 53.40387,
+   "lon": -2.20542,
+   "watercourse": "River Mersey",
+   "waterBody": "Micker Brook",
+   "status": 0,
+   "statusStart": 1796878920000
+  },
+  {
+   "id": "UUP02246",
+   "lat": 53.49601,
+   "lon": -2.04045,
+   "watercourse": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "status": 0,
+   "statusStart": 1796868360000
+  },
+  {
+   "id": "UUP02257",
+   "lat": 53.39326,
+   "lon": -2.07364,
+   "watercourse": "Un-named tributary of Marple Brook",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "status": 0,
+   "statusStart": 1773135120000
+  }
+ ]
+}

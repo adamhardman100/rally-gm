@@ -1,0 +1,94 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { loadConfig } from '../../../pipeline/lib/io.ts';
+import { summariseRiver } from '../../lib/rivers.ts';
+
+const config = loadConfig();
+const now = Date.now();
+const rivers = config.catchments.map((c) => summariseRiver(c, now));
+const n = (v: number | null | undefined) => (v == null ? 'No data' : v.toLocaleString('en-GB'));
+const live = rivers.filter((r) => r.live);
+const total = (pick: (r: (typeof rivers)[number]) => number) => live.reduce((s, r) => s + pick(r), 0);
+const incomplete = live.some((r) => r.live!.weekIncomplete);
+const companies = [...new Set(config.catchments.map((c) => c.company))].join(' and ');
+---
+<Layout
+  title={`Sewage spills into ${config.site.branch}'s rivers`}
+  description={`Which storm overflows are spilling into the rivers of ${config.site.branch}, how often, and what you can do about it.`}
+>
+  <h1>Rivers</h1>
+  <p>
+    Storm overflows release untreated sewage mixed with rainwater into rivers. {companies} runs the ones here. Pick a
+    river to see its worst overflows and what you can do. Each river is counted with its tributaries, so some
+    overflows sit outside {config.site.branch}.
+  </p>
+
+  {live.length > 0 ? (
+    <>
+      <h2>Right now and this week</h2>
+      <div class="grid">
+        <div class="card stat">
+          <p class="label">Overflows spilling now</p>
+          <p class="value">{n(total((r) => r.live!.spillingNow))}</p>
+          <p class="note">of {n(total((r) => r.live!.total))} monitored.</p>
+        </div>
+        <div class="card stat">
+          <p class="label">Overflows that spilled in the last 7 days</p>
+          <p class="value">{incomplete && <span class="small">at least </span>}{n(total((r) => r.live!.week.overflows))}</p>
+          <p class="note">{n(total((r) => r.live!.week.hours))} hours of spilling recorded.</p>
+        </div>
+      </div>
+      {incomplete && (
+        <p class="muted small">
+          We build the weekly figures from our own hourly checks. Some rivers were added less than a week ago, so
+          their weekly figures are "at least" until a full week is on record.
+        </p>
+      )}
+    </>
+  ) : (
+    <div class="notice"><p class="unavailable">Live spill data unavailable.</p></div>
+  )}
+
+  <h2>By river</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>River</th>
+          <th class="num">Overflows</th>
+          <th class="num">Spilling now</th>
+          <th class="num">Spilled, last 7 days</th>
+          <th class="num">Hours spilling, {rivers.find((r) => r.annual)?.annual?.year ?? 'last year'}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rivers.map((r) => (
+          <tr>
+            <td><a href={`/rivers/${r.catchment.id}/`}>{r.catchment.name}</a></td>
+            <td class="num">{n(r.live?.total ?? r.annual?.overflows)}</td>
+            <td class="num">{r.live ? n(r.live.spillingNow) : 'Unavailable'}</td>
+            <td class="num">{r.live ? `${r.live.weekIncomplete ? 'At least ' : ''}${n(r.live.week.overflows)}` : 'Unavailable'}</td>
+            <td class="num">{n(r.annual?.hours)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {rivers[0] && <SourceNote state={rivers[0].sources.live} status="Unvalidated" />}
+  {rivers[0] && <SourceNote state={rivers[0].sources.annual} status="Validated" compact />}
+
+  <aside class="action">
+    <h2>What you can do</h2>
+    <ol>
+      <li>
+        <strong>Report pollution you can see.</strong> Call the Environment Agency incident hotline on{' '}
+        <a href="tel:0800807060">0800 80 70 60</a>, free, any time.
+      </li>
+      <li>
+        <strong>Pick your river.</strong> Each river page names its worst overflows, so a complaint can point at a
+        specific pipe and a specific number of hours.
+      </li>
+    </ol>
+  </aside>
+</Layout>

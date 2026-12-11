@@ -62,7 +62,7 @@ export interface Borough {
 }
 
 export interface PilotConfig {
-  site: { name: string; descriptor: string };
+  site: { name: string; branch: string; descriptor: string }; // one union, many branches: `branch` is the area this site covers
   catchments: Catchment[];
   lines: unknown[];
   boroughs: Borough[];

@@ -1,0 +1,2966 @@
+{
+ "year": 2025,
+ "overflows": [
+  {
+   "id": "UUP00375",
+   "site": "BURTON ROAD WITHINGTON CSO 28056",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 75,
+   "hours": 1716.7,
+   "monitorUptimePct": 80.43
+  },
+  {
+   "id": "UUP01163",
+   "site": "LOCK LANE PARTINGTON CSO",
+   "receivingWater": "MANCHESTER SHIP CANAL",
+   "waterBody": "Mersey/ Manchester Ship Canal  (Irwell/Manchester Ship Canal to Bollin)",
+   "spills": 217,
+   "hours": 1573.9,
+   "monitorUptimePct": 94.87
+  },
+  {
+   "id": "UUP00809",
+   "site": "GLOSSOP STW",
+   "receivingWater": "TRIB RIVER ETHEROW",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "spills": 102,
+   "hours": 1411.2,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP00447",
+   "site": "CHAPEL-EN-LE-FRITH WWTW",
+   "receivingWater": "BLACK BROOK",
+   "waterBody": "Black Brook (Upper Mersey)",
+   "spills": 107,
+   "hours": 1347.1,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP00925",
+   "site": "HAYFIELD WASTEWATER TREATMENT WORKS",
+   "receivingWater": "RIVER SETT",
+   "waterBody": "Sett",
+   "spills": 59,
+   "hours": 1027.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02097",
+   "site": "WHALEY BRIDGE WWTW",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Randall Carr Brook to Sett)",
+   "spills": 53,
+   "hours": 940.3,
+   "monitorUptimePct": 99.47
+  },
+  {
+   "id": "UUP00098",
+   "site": "ALDERLEY EDGE WWTW ALDYE",
+   "receivingWater": "WHITEHALL BROOK",
+   "waterBody": "Mobberley Brook",
+   "spills": 91,
+   "hours": 908.2,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP01953",
+   "site": "TORRS DIVERSION CSO 21123",
+   "receivingWater": "RIVER GOYT VIS SWS",
+   "waterBody": "Sett",
+   "spills": 104,
+   "hours": 870,
+   "monitorUptimePct": 99.83
+  },
+  {
+   "id": "UUP01704",
+   "site": "SADDLEWORTH WWTW",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 53,
+   "hours": 868.5,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01332",
+   "site": "MOBBERLEY WWTW",
+   "receivingWater": "MOBBERLEY BROOK",
+   "waterBody": "Mobberley Brook",
+   "spills": 70,
+   "hours": 839.1,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP01957",
+   "site": "TOWN LANE CSO",
+   "receivingWater": "MOBBERLEY BROOK TRIB RV BOLLIN",
+   "waterBody": "Mobberley Brook",
+   "spills": 101,
+   "hours": 835,
+   "monitorUptimePct": 89.57000000000001
+  },
+  {
+   "id": "UUP00877",
+   "site": "HALE STORM TANKS & PUMPING STATION",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (River Dean to Ashley Mill)",
+   "spills": 61,
+   "hours": 834.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01482",
+   "site": "OTTERSPOOL ROAD CSO",
+   "receivingWater": "THE RIVER GOYT",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 117,
+   "hours": 729,
+   "monitorUptimePct": 99.4
+  },
+  {
+   "id": "UUP02137",
+   "site": "WILMSLOW WASTEWATER TREATMENT WORKS",
+   "receivingWater": "RIVER DEAN",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "spills": 71,
+   "hours": 702.5,
+   "monitorUptimePct": 99.46000000000001
+  },
+  {
+   "id": "UUP01706",
+   "site": "SALE WWTW (SALEZ)",
+   "receivingWater": "STROMFORD BROOK",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 89,
+   "hours": 679.8,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01570",
+   "site": "POYNTON TANKS CSO",
+   "receivingWater": "NORBURY BROOK",
+   "waterBody": "Micker Brook",
+   "spills": 53,
+   "hours": 658.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01352",
+   "site": "MOSSLEY STW",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 60,
+   "hours": 649.7,
+   "monitorUptimePct": 99.25
+  },
+  {
+   "id": "UUP00852",
+   "site": "GREENFIELD CHEW VALLEY ROAD CSO",
+   "receivingWater": "RIVER TAME VIA SWS",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 54,
+   "hours": 648.9,
+   "monitorUptimePct": 99.47
+  },
+  {
+   "id": "UUP02216",
+   "site": "TBC",
+   "receivingWater": "River Tame",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "spills": 49,
+   "hours": 645.7,
+   "monitorUptimePct": 99.11
+  },
+  {
+   "id": "UUP00291",
+   "site": "BOWDON WASTEWATER TREATMENT WORKS",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
+   "spills": 61,
+   "hours": 604.8,
+   "monitorUptimePct": 98.41
+  },
+  {
+   "id": "UUP00632",
+   "site": "DENTON TRANSFER PUMPING STATION",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 71,
+   "hours": 598.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01094",
+   "site": "KNUTSFORD WWTW",
+   "receivingWater": "BIRKIN BROOK",
+   "waterBody": "Birkin Brook - Source to Mobberley Brook",
+   "spills": 82,
+   "hours": 574.5,
+   "monitorUptimePct": 99.32
+  },
+  {
+   "id": "UUP00664",
+   "site": "DUKINFIELD WWTW",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 52,
+   "hours": 563.3,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02211",
+   "site": "TBC",
+   "receivingWater": "River Etherow",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "spills": 58,
+   "hours": 533.5,
+   "monitorUptimePct": 99.78
+  },
+  {
+   "id": "UUP00188",
+   "site": "BARLOW MOOR ROAD",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 79,
+   "hours": 516.8,
+   "monitorUptimePct": 97.18
+  },
+  {
+   "id": "UUP00099",
+   "site": "ALDERLEY EDGE WWTW CSO",
+   "receivingWater": "CARR BROOK",
+   "waterBody": "Mobberley Brook",
+   "spills": 60,
+   "hours": 479.2,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00146",
+   "site": "ASHTON-UNDER-LYNE WWTW",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 39,
+   "hours": 467.3,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00642",
+   "site": "DISLEY PS",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Sett to Etherow)",
+   "spills": 86,
+   "hours": 457.3,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01351",
+   "site": "MOSSLEY STW",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 48,
+   "hours": 443.9,
+   "monitorUptimePct": 99.11999999999999
+  },
+  {
+   "id": "UUP01275",
+   "site": "MELANDRA ROAD PUMPING STATION",
+   "receivingWater": "GLOSSOP BROOK",
+   "waterBody": "Glossop Brook (Long Clough Brook to Etherow)",
+   "spills": 87,
+   "hours": 443.7,
+   "monitorUptimePct": 99.25
+  },
+  {
+   "id": "UUP01867",
+   "site": "STOCKPORT WWTW",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 82,
+   "hours": 436.9,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01197",
+   "site": "LOW MARPLE WWTW",
+   "receivingWater": "RIVER ETHEROW",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "spills": 72,
+   "hours": 414.2,
+   "monitorUptimePct": 98.37
+  },
+  {
+   "id": "UUP00481",
+   "site": "CHURCH ROAD",
+   "receivingWater": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 76,
+   "hours": 413.6,
+   "monitorUptimePct": 81.84
+  },
+  {
+   "id": "UUP01884",
+   "site": "STRETFORD WWTW",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 31,
+   "hours": 382.5,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01885",
+   "site": "STRINES WWTW",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Sett to Etherow)",
+   "spills": 65,
+   "hours": 375.7,
+   "monitorUptimePct": 98.5
+  },
+  {
+   "id": "UUP01338",
+   "site": "MOORFILED HALL CSO 432G4",
+   "receivingWater": "TRIB SPATH BROOK",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "spills": 53,
+   "hours": 374.8,
+   "monitorUptimePct": 99.28
+  },
+  {
+   "id": "UUP01218",
+   "site": "MACCLESFIELD WWTW",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (Source to Dean)",
+   "spills": 56,
+   "hours": 373.9,
+   "monitorUptimePct": 98.88
+  },
+  {
+   "id": "UUP00928",
+   "site": "HAZEL GROVE WWTW",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 38,
+   "hours": 360.5,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00111",
+   "site": "ALTRINCHAM STW",
+   "receivingWater": "SINDERLAND BROOK",
+   "waterBody": "Sinderland Brook",
+   "spills": 57,
+   "hours": 346.2,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00147",
+   "site": "ASHTON-UNDER-LYNE WWTW",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 38,
+   "hours": 344.3,
+   "monitorUptimePct": 99.78
+  },
+  {
+   "id": "UUP02167",
+   "site": "WOODLANDS CLOSE CSO (21117)",
+   "receivingWater": "RIVER ETHEROW",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "spills": 82,
+   "hours": 341.5,
+   "monitorUptimePct": 98.99
+  },
+  {
+   "id": "UUP02154",
+   "site": "WITHINGTON PUMPING STATION 28009",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 67,
+   "hours": 329.5,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01004",
+   "site": "HURSTHEADS LANE/GREEN LANE CSO",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 81,
+   "hours": 299.1,
+   "monitorUptimePct": 99.2
+  },
+  {
+   "id": "UUP00631",
+   "site": "DENTON TRANSFER PUMPING STATION",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 64,
+   "hours": 297.6,
+   "monitorUptimePct": 99.8
+  },
+  {
+   "id": "UUP00606",
+   "site": "DANE BANK ROAD CSO 481QY",
+   "receivingWater": "SLITTEN BROOK",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 79,
+   "hours": 294.9,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP01011",
+   "site": "HYDE WASTEWATER TREATMENT WORKS",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 69,
+   "hours": 292.8,
+   "monitorUptimePct": 95.38
+  },
+  {
+   "id": "UUP01558",
+   "site": "POOL BANK FARM BOWDON CSO 452L6",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
+   "spills": 71,
+   "hours": 286.1,
+   "monitorUptimePct": 83.54
+  },
+  {
+   "id": "UUP02172",
+   "site": "SPRING TAVERN CSO 218NH",
+   "receivingWater": "RIVER ETHEROW",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "spills": 68,
+   "hours": 283.1,
+   "monitorUptimePct": 99.86
+  },
+  {
+   "id": "UUP00538",
+   "site": "COPPICESIDE PS DISLEY",
+   "receivingWater": "BOLLINHURST BROOK",
+   "waterBody": "Micker (Norbury) Brook",
+   "spills": 31,
+   "hours": 262.8,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01268",
+   "site": "MEADOW LANE COMBINED SEWER OVERFLOW",
+   "receivingWater": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 67,
+   "hours": 256.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00350",
+   "site": "BROOMSTAIR ROAD CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 43,
+   "hours": 253.1,
+   "monitorUptimePct": 98.17
+  },
+  {
+   "id": "UUP00869",
+   "site": "GROVE ROAD CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 71,
+   "hours": 246.1,
+   "monitorUptimePct": 99.63
+  },
+  {
+   "id": "UUP00411",
+   "site": "CARR WOOD COMBINED SEWER OVERFLOW",
+   "receivingWater": "CARR BROOK",
+   "waterBody": "Micker Brook",
+   "spills": 83,
+   "hours": 241.8,
+   "monitorUptimePct": 94.51
+  },
+  {
+   "id": "UUP00669",
+   "site": "DUNHAM MASSEY STW",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
+   "spills": 43,
+   "hours": 237.9,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01634",
+   "site": "REAR OF KENNEDY WAY CSO",
+   "receivingWater": "DENTON BROOK VIA SWS",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 83,
+   "hours": 231.2,
+   "monitorUptimePct": 98.39
+  },
+  {
+   "id": "UUP00959",
+   "site": "HIGH ST WEST CSO (21120)",
+   "receivingWater": "GLOSSOP BROOK",
+   "waterBody": "Glossop Brook (Long Clough Brook to Etherow)",
+   "spills": 36,
+   "hours": 230.5,
+   "monitorUptimePct": 91.88
+  },
+  {
+   "id": "UUP00529",
+   "site": "COMPSTALL RD (NEAR IRONBRIDGE) CSO",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Sett to Etherow)",
+   "spills": 63,
+   "hours": 229.7,
+   "monitorUptimePct": 99.91
+  },
+  {
+   "id": "UUP02138",
+   "site": "WILMSLOW WASTEWATER TREATMENT WORKS",
+   "receivingWater": "RIVER DEAN",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "spills": 51,
+   "hours": 223.6,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00054",
+   "site": "650YDS DS KINGWAY RVR BRIDGE CSO",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 48,
+   "hours": 219.1,
+   "monitorUptimePct": 99.83999999999999
+  },
+  {
+   "id": "UUP00960",
+   "site": "High Street West CSO (AKA Dinting Lane CSO)",
+   "receivingWater": "Glossop Brook",
+   "waterBody": "Glossop Brook (Long Clough Brook to Etherow)",
+   "spills": 50,
+   "hours": 216.7,
+   "monitorUptimePct": 83.95
+  },
+  {
+   "id": "UUP00544",
+   "site": "CORPORATION STREET",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 75,
+   "hours": 215.3,
+   "monitorUptimePct": 97.6
+  },
+  {
+   "id": "UUP00413",
+   "site": "CARRINGTON RD PUMPING STATION",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 53,
+   "hours": 210.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01971",
+   "site": "TURNER LANE/ALEXANDRA ROAD CSO",
+   "receivingWater": "THE RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 77,
+   "hours": 208.2,
+   "monitorUptimePct": 99.29
+  },
+  {
+   "id": "UUP01512",
+   "site": "PARK ROAD ARTHOG ROAD CSO 452LS",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (River Dean to Ashley Mill)",
+   "spills": 74,
+   "hours": 203.2,
+   "monitorUptimePct": 99.86
+  },
+  {
+   "id": "UUP02107",
+   "site": "WHARF STREET CSO 44184",
+   "receivingWater": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 59,
+   "hours": 202.4,
+   "monitorUptimePct": 99.87
+  },
+  {
+   "id": "UUP01463",
+   "site": "OLLERTON PUMPING STATION",
+   "receivingWater": "TRIB MARTHALL BROOK",
+   "waterBody": "Birkin Brook - Source to Mobberley Brook",
+   "spills": 30,
+   "hours": 197.5,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP01866",
+   "site": "STOCKPORT WWTW",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 18,
+   "hours": 195.6,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00323",
+   "site": "BRIDGEMONT COMBINED SEWER OVERFLOW",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Randall Carr Brook to Sett)",
+   "spills": 31,
+   "hours": 191.8,
+   "monitorUptimePct": 99.26
+  },
+  {
+   "id": "UUP01387",
+   "site": "NEWBY EAST PS",
+   "receivingWater": "RIVER IRTHING VIA SWS",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 68,
+   "hours": 191.4,
+   "monitorUptimePct": 98.78
+  },
+  {
+   "id": "UUP00748",
+   "site": "FLIXTON ROAD CSO",
+   "receivingWater": "River Mersey via surface water sewer",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 59,
+   "hours": 186.6,
+   "monitorUptimePct": 95.72
+  },
+  {
+   "id": "UUP01964",
+   "site": "HOPE STREET COMBINED SEWER OVERFLOW",
+   "receivingWater": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 84,
+   "hours": 184.3,
+   "monitorUptimePct": 99.25
+  },
+  {
+   "id": "UUP00665",
+   "site": "DUKINFIELD WWTW",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 51,
+   "hours": 182.6,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01522",
+   "site": "PARTINGTON WWTW",
+   "receivingWater": "RED BROOK",
+   "waterBody": "Sinderland Brook",
+   "spills": 40,
+   "hours": 180.8,
+   "monitorUptimePct": 96.16
+  },
+  {
+   "id": "UUP01812",
+   "site": "ST ANNES SQUARE CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "spills": 42,
+   "hours": 179.7,
+   "monitorUptimePct": 98.61999999999999
+  },
+  {
+   "id": "UUP01898",
+   "site": "TAME STREET/PARK ROAD CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 50,
+   "hours": 178.3,
+   "monitorUptimePct": 86.33999999999999
+  },
+  {
+   "id": "UUP01687",
+   "site": "ROSS LAVE LANE CSO",
+   "receivingWater": "UNNAMED TRIB OF DENTON BROOK",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 65,
+   "hours": 177.8,
+   "monitorUptimePct": 99.89
+  },
+  {
+   "id": "UUP01752",
+   "site": "SHERIDAN WAY CSO 44179",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 48,
+   "hours": 170.2,
+   "monitorUptimePct": 99.69
+  },
+  {
+   "id": "UUP00467",
+   "site": "CHISWORTH MARPLE ROAD WWNPS",
+   "receivingWater": "CHISWORTH BROOK",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "spills": 54,
+   "hours": 170.2,
+   "monitorUptimePct": 96.50999999999999
+  },
+  {
+   "id": "UUP00280",
+   "site": "BONGS VALLEY PUMPING STATION",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 54,
+   "hours": 170.1,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00290",
+   "site": "BOWDEN LANE CSO 211FL",
+   "receivingWater": "BLACK BROOK",
+   "waterBody": "Black Brook (Upper Mersey)",
+   "spills": 59,
+   "hours": 167.6,
+   "monitorUptimePct": 99.53999999999999
+  },
+  {
+   "id": "UUP00668",
+   "site": "DUNHAM MASSEY OUTFALL CSO (451SS)",
+   "receivingWater": "RIVER BOLLIN VIA SWS",
+   "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
+   "spills": 43,
+   "hours": 166.8,
+   "monitorUptimePct": 95.44
+  },
+  {
+   "id": "UUP00876",
+   "site": "HALE STORM TANKS & PUMPING STATION",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (River Dean to Ashley Mill)",
+   "spills": 68,
+   "hours": 162,
+   "monitorUptimePct": 99.83
+  },
+  {
+   "id": "UUP00304",
+   "site": "BRAMHALL PARK CSO",
+   "receivingWater": "LADY BROOK",
+   "waterBody": "Micker Brook",
+   "spills": 43,
+   "hours": 159.9,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP01796",
+   "site": "SOW BROOK PS",
+   "receivingWater": "SOW BROOK",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 12,
+   "hours": 158.9,
+   "monitorUptimePct": 99.87
+  },
+  {
+   "id": "UUP02070",
+   "site": "WELLINGTON RD NORTH/",
+   "receivingWater": "Black Brook",
+   "waterBody": "Fallowfield Brook",
+   "spills": 55,
+   "hours": 155.2,
+   "monitorUptimePct": 66.27
+  },
+  {
+   "id": "UUP01331",
+   "site": "MOBBERLEY WWTW",
+   "receivingWater": "MOBBERLEY BROOK",
+   "waterBody": "Mobberley Brook",
+   "spills": 61,
+   "hours": 147.6,
+   "monitorUptimePct": 99.6
+  },
+  {
+   "id": "UUP01661",
+   "site": "RIVER BANK CSO",
+   "receivingWater": "RIVER DEAN",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "spills": 69,
+   "hours": 145.3,
+   "monitorUptimePct": 99.72999999999999
+  },
+  {
+   "id": "UUP02016",
+   "site": "WALWYN CLOSE CSO 45049",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 55,
+   "hours": 140.9,
+   "monitorUptimePct": 99.05000000000001
+  },
+  {
+   "id": "UUP01533",
+   "site": "PENNY LANE GRIMESBOTTOM CSO 43122",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 35,
+   "hours": 138,
+   "monitorUptimePct": 99.65
+  },
+  {
+   "id": "UUP01635",
+   "site": "REAR OF KNOWLE HOUSE",
+   "receivingWater": "TRIB RIVER DEAN",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "spills": 48,
+   "hours": 136.9,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP00296",
+   "site": "BRADLEY LANE (SRETFORD) CSO",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 34,
+   "hours": 136,
+   "monitorUptimePct": 86.72999999999999
+  },
+  {
+   "id": "UUP01603",
+   "site": "RAGLAN STREET CSO 44180",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 58,
+   "hours": 135.3,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP00530",
+   "site": "COMPSTALL ROAD ROMILY CSO",
+   "receivingWater": "RIVER GOYT VIA SWS",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "spills": 46,
+   "hours": 133.8,
+   "monitorUptimePct": 98.63
+  },
+  {
+   "id": "UUP00453",
+   "site": "CHARLESWORTH PUMPING STATION",
+   "receivingWater": "RIVER ETHEROW",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "spills": 13,
+   "hours": 127.8,
+   "monitorUptimePct": 99.88
+  },
+  {
+   "id": "UUP02124",
+   "site": "WHOOLLEY LANE CSO 44024",
+   "receivingWater": "RIVER ETHEROW",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "spills": 56,
+   "hours": 127.6,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP01946",
+   "site": "TINTWISTLE STW",
+   "receivingWater": "RIVER ETHEROW",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "spills": 29,
+   "hours": 127.4,
+   "monitorUptimePct": 96.55
+  },
+  {
+   "id": "UUP00309",
+   "site": "BRIARLANDS CL CSO AKA 4 ACK LANE",
+   "receivingWater": "CARRWOOD PK BROOK TRIB LADY B",
+   "waterBody": "Micker Brook",
+   "spills": 50,
+   "hours": 124.6,
+   "monitorUptimePct": 98.6
+  },
+  {
+   "id": "UUP00456",
+   "site": "CHEADLE GOLF COURSE CSO (43198)",
+   "receivingWater": "MICKER BROOK",
+   "waterBody": "Micker Brook",
+   "spills": 36,
+   "hours": 121.8,
+   "monitorUptimePct": 99.08
+  },
+  {
+   "id": "UUP01567",
+   "site": "OXFORD ST/POTTINGER ST CSO (44045)",
+   "receivingWater": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 55,
+   "hours": 120.9,
+   "monitorUptimePct": 99.07000000000001
+  },
+  {
+   "id": "UUP00583",
+   "site": "CSO AT 18/20 BEECH FARM DRIVE",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (Source to Dean)",
+   "spills": 66,
+   "hours": 119.7,
+   "monitorUptimePct": 99.89
+  },
+  {
+   "id": "UUP01694",
+   "site": "RR NO 16 BRIDGEWATER ST CSO 483BR",
+   "receivingWater": "SLITTEN BROOK",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 51,
+   "hours": 119.3,
+   "monitorUptimePct": 99.64
+  },
+  {
+   "id": "UUP02171",
+   "site": "WOOLLEY BRIDGE ROAD CSO 43133",
+   "receivingWater": "RIVER ETHEROW",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "spills": 40,
+   "hours": 118.5,
+   "monitorUptimePct": 96.31
+  },
+  {
+   "id": "UUP02072",
+   "site": "WELLINGTON ROAD SOUTH CSO",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 50,
+   "hours": 115.4,
+   "monitorUptimePct": 66.85
+  },
+  {
+   "id": "UUP01582",
+   "site": "PRINCES STREET CSO",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 54,
+   "hours": 113.6,
+   "monitorUptimePct": 99.63
+  },
+  {
+   "id": "UUP01012",
+   "site": "HYDE WASTEWATER TREATMENT WORKS",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 18,
+   "hours": 112.3,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01208",
+   "site": "LOWER WHARF ST/SCOTLAND ST CSO",
+   "receivingWater": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 60,
+   "hours": 110.8,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02218",
+   "site": "TBC",
+   "receivingWater": "Micker Brook",
+   "waterBody": "Micker Brook",
+   "spills": 44,
+   "hours": 109,
+   "monitorUptimePct": 93.22
+  },
+  {
+   "id": "UUP01242",
+   "site": "MANOR AVENUE CSO (459NG)",
+   "receivingWater": "STROMFORD BROOK VIA SWS",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 74,
+   "hours": 107.2,
+   "monitorUptimePct": 95.64
+  },
+  {
+   "id": "UUP02241",
+   "site": "TBC",
+   "receivingWater": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 38,
+   "hours": 106.1,
+   "monitorUptimePct": 99.42999999999999
+  },
+  {
+   "id": "UUP01207",
+   "site": "LOWER WHARF STREET CSO 442EC",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 66,
+   "hours": 103.3,
+   "monitorUptimePct": 98.54
+  },
+  {
+   "id": "UUP00542",
+   "site": "CORNMILL BRIDGE CSO",
+   "receivingWater": "SHELF BROOK VIA SWS",
+   "waterBody": "Glossop (Shelf) Brook (Source to Long Clough Brook)",
+   "spills": 44,
+   "hours": 102.4,
+   "monitorUptimePct": 99.03
+  },
+  {
+   "id": "UUP01892",
+   "site": "SWALLOW HOUSE LANE CSO 212UB",
+   "receivingWater": "HOLLINGWORTH CLOUGH",
+   "waterBody": "Sett",
+   "spills": 29,
+   "hours": 102.1,
+   "monitorUptimePct": 99.85000000000001
+  },
+  {
+   "id": "UUP01915",
+   "site": "THE CIRCUIT CSO 432UT",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 56,
+   "hours": 101.4,
+   "monitorUptimePct": 99.87
+  },
+  {
+   "id": "UUP01581",
+   "site": "PRINCES PRKWAY/M60 CSO 28051",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 20,
+   "hours": 100.4,
+   "monitorUptimePct": 99.36
+  },
+  {
+   "id": "UUP01822",
+   "site": "ST JOHNS WOOD CSO 272S9",
+   "receivingWater": "BIRKIN BROOK VIA SWS",
+   "waterBody": "Birkin Brook - Source to Mobberley Brook",
+   "spills": 39,
+   "hours": 97.6,
+   "monitorUptimePct": 93.99
+  },
+  {
+   "id": "UUP02090",
+   "site": "WESTMINSTER ROAD CSO",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (Source to Dean)",
+   "spills": 61,
+   "hours": 95,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00439",
+   "site": "CHANCEL LANE CSO 271I4",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (Source to Dean)",
+   "spills": 45,
+   "hours": 94.2,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP00177",
+   "site": "BANK LANE TINTWISTLE CSO",
+   "receivingWater": "RIVER ETHEROW",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "spills": 58,
+   "hours": 92.5,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01956",
+   "site": "TOWN LANE CIRCULAR ROAD CSO 44020",
+   "receivingWater": "DENTON BROOK TRIB RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 46,
+   "hours": 89.9,
+   "monitorUptimePct": 99.42
+  },
+  {
+   "id": "UUP01510",
+   "site": "BIRCH ROAD CSO (451ED)",
+   "receivingWater": "MANCHESTER SHIP CANAL VIA SWS",
+   "waterBody": "Mersey/ Manchester Ship Canal  (Irwell/Manchester Ship Canal to Bollin)",
+   "spills": 37,
+   "hours": 87.8,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP01965",
+   "site": "TRAVIS BROW/GEORGES ROAD CSO",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 56,
+   "hours": 86.4,
+   "monitorUptimePct": 99.83
+  },
+  {
+   "id": "UUP00341",
+   "site": "BROOK CLOSE CSO",
+   "receivingWater": "Timperley Brook",
+   "waterBody": "Timperley Brook",
+   "spills": 23,
+   "hours": 83.9,
+   "monitorUptimePct": 99.58
+  },
+  {
+   "id": "UUP00814",
+   "site": "GOLF ROAD PUMPING STATION",
+   "receivingWater": "TIMPERLEY BROOK",
+   "waterBody": "Timperley Brook",
+   "spills": 35,
+   "hours": 78.8,
+   "monitorUptimePct": 99.76
+  },
+  {
+   "id": "UUP01959",
+   "site": "TOWN STREET COMBINED SEWER OVERFLOW",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Sett to Etherow)",
+   "spills": 15,
+   "hours": 76.9,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00844",
+   "site": "GREAT UNDERBANK CSO 43200 STK0039",
+   "receivingWater": "CLVRT SECTION OF RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 39,
+   "hours": 75.2,
+   "monitorUptimePct": 69.5
+  },
+  {
+   "id": "UUP01209",
+   "site": "LUMB LANE (AUDENSHAW) CSO & DET TNK",
+   "receivingWater": "Culverted section of Gore Brook",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "spills": 9,
+   "hours": 73.3,
+   "monitorUptimePct": 99.88
+  },
+  {
+   "id": "UUP00279",
+   "site": "BONGS ROAD COMBINED SEWER OVERFLOW",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 35,
+   "hours": 72,
+   "monitorUptimePct": 99.57000000000001
+  },
+  {
+   "id": "UUP00193",
+   "site": "BARROW LANE CSO (451G7)",
+   "receivingWater": "TRIB OF RIVER BOLLIN",
+   "waterBody": "Bollin (River Dean to Ashley Mill)",
+   "spills": 52,
+   "hours": 70.5,
+   "monitorUptimePct": 96.05
+  },
+  {
+   "id": "UUP02229",
+   "site": "TBC",
+   "receivingWater": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 53,
+   "hours": 68.7,
+   "monitorUptimePct": 96.57
+  },
+  {
+   "id": "UUP00766",
+   "site": "FULSHAW CROSS CSO 271U4",
+   "receivingWater": "WHITEHALL BROOK VIA SWS",
+   "waterBody": "Mobberley Brook",
+   "spills": 37,
+   "hours": 68.6,
+   "monitorUptimePct": 91.32000000000001
+  },
+  {
+   "id": "UUP01263",
+   "site": "MAULDETH ROAD CSO",
+   "receivingWater": "CHORLTON BROOK",
+   "waterBody": "Chorlton Brook (Princess Parkway to Mersey)",
+   "spills": 31,
+   "hours": 64,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP00399",
+   "site": "CANAL BANK TRANSFORMER HSE CSO",
+   "receivingWater": "SWINESHAW BROOK TRIB RVR TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 33,
+   "hours": 63.4,
+   "monitorUptimePct": 87.38
+  },
+  {
+   "id": "UUP00504",
+   "site": "CLIFTON HOLMES CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "spills": 46,
+   "hours": 62.9,
+   "monitorUptimePct": 94.57
+  },
+  {
+   "id": "UUP01591",
+   "site": "QUARRY BANK MILL CSO 272M4",
+   "receivingWater": "TRIBUTARY OF RIVER BOLLIN",
+   "waterBody": "Bollin (River Dean to Ashley Mill)",
+   "spills": 15,
+   "hours": 61.2,
+   "monitorUptimePct": 99.32
+  },
+  {
+   "id": "UUP01440",
+   "site": "OFF GIBRALTER LANE CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 55,
+   "hours": 61,
+   "monitorUptimePct": 99.35000000000001
+  },
+  {
+   "id": "UUP01771",
+   "site": "SLEDMOOR ROAD CSO (MAN0387)",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 34,
+   "hours": 60,
+   "monitorUptimePct": 99.87
+  },
+  {
+   "id": "UUP00846",
+   "site": "GREEN DRAGON HOTEL CSO 481EC",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
+   "spills": 19,
+   "hours": 60,
+   "monitorUptimePct": 99.44
+  },
+  {
+   "id": "UUP00953",
+   "site": "HIBEL ROAD CSO 27075",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (Source to Dean)",
+   "spills": 18,
+   "hours": 56.2,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00240",
+   "site": "BILLY'S LANE CSO",
+   "receivingWater": "TURVES BROOK,TRIB MICKER BROOK",
+   "waterBody": "Micker Brook",
+   "spills": 26,
+   "hours": 55,
+   "monitorUptimePct": 99.19
+  },
+  {
+   "id": "UUP01715",
+   "site": "SANDLE BRIDGE WW NETWORK PS",
+   "receivingWater": "PEDLEY BROOK",
+   "waterBody": "Birkin Brook - Source to Mobberley Brook",
+   "spills": 7,
+   "hours": 53,
+   "monitorUptimePct": 96.56
+  },
+  {
+   "id": "UUP00628",
+   "site": "DELPH NEW ROAD/STATION APPROACH CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "spills": 14,
+   "hours": 52.1,
+   "monitorUptimePct": 96.22
+  },
+  {
+   "id": "UUP01010",
+   "site": "HYDE ROAD (DENTON) CSO",
+   "receivingWater": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 40,
+   "hours": 50.2,
+   "monitorUptimePct": 99.76
+  },
+  {
+   "id": "UUP01432",
+   "site": "OAKFIELD ST COMBINED SEWER OVERFLOW",
+   "receivingWater": "TIMPERLEY BROOK",
+   "waterBody": "Timperley Brook",
+   "spills": 26,
+   "hours": 48.2,
+   "monitorUptimePct": 98.81
+  },
+  {
+   "id": "UUP01644",
+   "site": "REEMAN COURT MANHOLE H4 CSO 272NY",
+   "receivingWater": "RIVER DEAN",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "spills": 9,
+   "hours": 47.7,
+   "monitorUptimePct": 99.45
+  },
+  {
+   "id": "UUP01264",
+   "site": "MAULDETH ROAD WEST CSO (28043)",
+   "receivingWater": "CHORLTON BROOK VIA CULVERT",
+   "waterBody": "Chorlton Brook (Princess Parkway to Mersey)",
+   "spills": 26,
+   "hours": 47.2,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP02059",
+   "site": "WATFORD BRIDGE CSO 212W1",
+   "receivingWater": "RIVER SETT",
+   "waterBody": "Sett",
+   "spills": 23,
+   "hours": 47.2,
+   "monitorUptimePct": 97.46000000000001
+  },
+  {
+   "id": "UUP01143",
+   "site": "LIME TREE CLOSE CSO",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 11,
+   "hours": 46.3,
+   "monitorUptimePct": 99.08
+  },
+  {
+   "id": "UUP00525",
+   "site": "COMMERCIAL BROW CSO",
+   "receivingWater": "WILSON BROOK",
+   "waterBody": "Wilson Brook",
+   "spills": 44,
+   "hours": 44.8,
+   "monitorUptimePct": 98.99
+  },
+  {
+   "id": "UUP01863",
+   "site": "STOCKPORT ROAD CSO",
+   "receivingWater": "COUNTY BROOK",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 4,
+   "hours": 43.9,
+   "monitorUptimePct": 85.71
+  },
+  {
+   "id": "UUP01680",
+   "site": "ROEWOODS OUTFALL SEWER",
+   "receivingWater": "UN-NAMED TRIB OF RIVER BOLLIN",
+   "waterBody": "Bollin (Source to Dean)",
+   "spills": 31,
+   "hours": 42.7,
+   "monitorUptimePct": 88.1
+  },
+  {
+   "id": "UUP00265",
+   "site": "BOLLIN WALK CSO 27074",
+   "receivingWater": "WHITFIELD BROOK",
+   "waterBody": "Bollin (Source to Dean)",
+   "spills": 21,
+   "hours": 41.7,
+   "monitorUptimePct": 96.44
+  },
+  {
+   "id": "UUP01909",
+   "site": "THE AVENUE SYPHON CSO 452UO",
+   "receivingWater": "STROMFORD BRK TRIB RVR MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 24,
+   "hours": 41.1,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP01490",
+   "site": "OUTSIDE 91 STYAL ROAD CSO",
+   "receivingWater": "GATLEY BROOK VIA SWS",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 7,
+   "hours": 41,
+   "monitorUptimePct": 99.09
+  },
+  {
+   "id": "UUP00608",
+   "site": "DANEFIELD ROAD CSO 45052",
+   "receivingWater": "RIVER MERSEY (UNDER M63)",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 16,
+   "hours": 40.9,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01580",
+   "site": "PRIMROSE LANE CSO",
+   "receivingWater": "LONG CLOUGH BROOK",
+   "waterBody": "Long Clough Brook",
+   "spills": 31,
+   "hours": 40.7,
+   "monitorUptimePct": 99.14
+  },
+  {
+   "id": "UUP01092",
+   "site": "KNUTSFORD MAIN PUMPING STATION",
+   "receivingWater": "MOOR POOL",
+   "waterBody": "Birkin Brook - Source to Mobberley Brook",
+   "spills": 9,
+   "hours": 40.4,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02257",
+   "site": "56 CROSS LANE CSO (STK0152)",
+   "receivingWater": "Un-named tributary of Marple Brook",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 2,
+   "hours": 40.3,
+   "monitorUptimePct": 95.09
+  },
+  {
+   "id": "UUP00822",
+   "site": "GOYT SIDE PUMPING STATION",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Randall Carr Brook to Sett)",
+   "spills": 27,
+   "hours": 39.3,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01787",
+   "site": "SOUTH OF PEEL TERRACE CSO",
+   "receivingWater": "RIV. MERSEY/KICKETY BROOK",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 10,
+   "hours": 38.8,
+   "monitorUptimePct": 99.94
+  },
+  {
+   "id": "UUP00693",
+   "site": "EDWARD STREET CSO",
+   "receivingWater": "TRIB OF RIVER TAME VIA SWS",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 27,
+   "hours": 37.9,
+   "monitorUptimePct": 99.7
+  },
+  {
+   "id": "UUP02001",
+   "site": "VICTORIA ST/ACRE ST CSO (442WA)",
+   "receivingWater": "DENTON BROOK VIA SWS",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 34,
+   "hours": 37.2,
+   "monitorUptimePct": 97.35000000000001
+  },
+  {
+   "id": "UUP01244",
+   "site": "MANOR AVENUE CARRINGTON LANE CSO",
+   "receivingWater": "STROMFORD BROOK",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 24,
+   "hours": 36.9,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP01465",
+   "site": "OPP 255 BUXTON ROAD",
+   "receivingWater": "HAZEL GROVE BROOK",
+   "waterBody": "Poise Brook",
+   "spills": 9,
+   "hours": 36.4,
+   "monitorUptimePct": 85.19
+  },
+  {
+   "id": "UUP01666",
+   "site": "ROACHES LOCK CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 24,
+   "hours": 36.3,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP02111",
+   "site": "WHITE HART INN CSO",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Randall Carr Brook to Sett)",
+   "spills": 7,
+   "hours": 36,
+   "monitorUptimePct": 99.22999999999999
+  },
+  {
+   "id": "UUP00830",
+   "site": "ARMIT RD (GRASSCROFT) CSO PS",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 9,
+   "hours": 35.6,
+   "monitorUptimePct": 96.45
+  },
+  {
+   "id": "UUP01861",
+   "site": "STOCKPORT RD ESSEX AVE CSO 432SK",
+   "receivingWater": "RIVER MERSEY ESTUARY VIA SWS",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 29,
+   "hours": 33.6,
+   "monitorUptimePct": 99.4
+  },
+  {
+   "id": "UUP00689",
+   "site": "EDGE LANE/WILBRAHAM CSO",
+   "receivingWater": "CHORLTON BROOK VIA SWS",
+   "waterBody": "Chorlton Brook (Princess Parkway to Mersey)",
+   "spills": 25,
+   "hours": 33.4,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP00386",
+   "site": "BUXTON RD ANDREW LN CSO 435GX",
+   "receivingWater": "UNNAMED BROOK",
+   "waterBody": "Poise Brook",
+   "spills": 28,
+   "hours": 32.9,
+   "monitorUptimePct": 99.67
+  },
+  {
+   "id": "UUP00457",
+   "site": "CHEETHAM HILL ROAD CSO",
+   "receivingWater": "JOHNSON BROOK",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 24,
+   "hours": 32.3,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01837",
+   "site": "STAMFORD ROAD CSO",
+   "receivingWater": "COUNTY BROOK",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 7,
+   "hours": 32.3,
+   "monitorUptimePct": 91.4
+  },
+  {
+   "id": "UUP01309",
+   "site": "MILL LANE CEMETERY CSO",
+   "receivingWater": "CHORLTON BROOK",
+   "waterBody": "Micker Brook",
+   "spills": 15,
+   "hours": 31.8,
+   "monitorUptimePct": 96.11
+  },
+  {
+   "id": "UUP02068",
+   "site": "WELL ROW CSO 442XK",
+   "receivingWater": "RIVER ETHEROW",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "spills": 21,
+   "hours": 31.2,
+   "monitorUptimePct": 89
+  },
+  {
+   "id": "UUP00526",
+   "site": "COMMERCIAL BROW CSO",
+   "receivingWater": "GODLEY BROOK",
+   "waterBody": "Wilson Brook",
+   "spills": 15,
+   "hours": 29.4,
+   "monitorUptimePct": 99.87
+  },
+  {
+   "id": "UUP01360",
+   "site": "MOUSLEY BOTTOM PS",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Sett to Etherow)",
+   "spills": 16,
+   "hours": 29.3,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP01453",
+   "site": "OFLOW 6000 WHALEY BRIDGE CSO 211EA",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Randall Carr Brook to Sett)",
+   "spills": 4,
+   "hours": 29.2,
+   "monitorUptimePct": 96.45
+  },
+  {
+   "id": "UUP01248",
+   "site": "MANOR ROAD PUMPING STATION",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 10,
+   "hours": 28.7,
+   "monitorUptimePct": 72.11
+  },
+  {
+   "id": "UUP01384",
+   "site": "NEWBRIDGE LANE CSO",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 2,
+   "hours": 27.9,
+   "monitorUptimePct": 83.6
+  },
+  {
+   "id": "UUP01836",
+   "site": "STAMFORD NEW ROAD CSO",
+   "receivingWater": "TIMPERLEY BROOK",
+   "waterBody": "Timperley Brook",
+   "spills": 28,
+   "hours": 27.1,
+   "monitorUptimePct": 99.8
+  },
+  {
+   "id": "UUP00161",
+   "site": "AVENUE ST BREWERY ST CSO",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 11,
+   "hours": 26.3,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP00307",
+   "site": "BREDBURY UID CSO TANK",
+   "receivingWater": "CROOKILLEY BROOK VIA A SWS",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 5,
+   "hours": 25.4,
+   "monitorUptimePct": 93.51
+  },
+  {
+   "id": "UUP01951",
+   "site": "TORKINGTON ROAD CSO",
+   "receivingWater": "TRIB OF OCHERLEY BROOK",
+   "waterBody": "Poise Brook",
+   "spills": 2,
+   "hours": 24.9,
+   "monitorUptimePct": 98.19
+  },
+  {
+   "id": "UUP00934",
+   "site": "HEATON MOOR CSO 431YX",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 17,
+   "hours": 24.6,
+   "monitorUptimePct": 97.11999999999999
+  },
+  {
+   "id": "UUP01056",
+   "site": "KENWORTHY LANE PS",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 9,
+   "hours": 24.1,
+   "monitorUptimePct": 93.49
+  },
+  {
+   "id": "UUP01517",
+   "site": "PARKGATE FARM (WARBURTON) CSO",
+   "receivingWater": "MANCHESTER SHIP CANAL",
+   "waterBody": "Mersey/ Manchester Ship Canal  (Irwell/Manchester Ship Canal to Bollin)",
+   "spills": 22,
+   "hours": 23.9,
+   "monitorUptimePct": 99.64
+  },
+  {
+   "id": "UUP00024",
+   "site": "258 COUNCILLOR LANE CSO",
+   "receivingWater": "MICKER BROOK",
+   "waterBody": "Micker Brook",
+   "spills": 6,
+   "hours": 23.4,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01931",
+   "site": "THORNLEY LANE SOUTH CSO 44019",
+   "receivingWater": "UNNAMED TRIB DENTON BRK SWS",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 10,
+   "hours": 21.7,
+   "monitorUptimePct": 99.75
+  },
+  {
+   "id": "UUP01357",
+   "site": "MOUNT ROAD COMBINED SEWER OVERFLOW",
+   "receivingWater": "GORE BROOK VIA SWS",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "spills": 10,
+   "hours": 21.6,
+   "monitorUptimePct": 99.9
+  },
+  {
+   "id": "UUP00189",
+   "site": "BARNABY RD CSO",
+   "receivingWater": "POYNTON BROOK VIA SWS",
+   "waterBody": "Poynton Brook",
+   "spills": 5,
+   "hours": 21.5,
+   "monitorUptimePct": 98.64
+  },
+  {
+   "id": "UUP00326",
+   "site": "BRIGHTON ROAD CSO",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 28,
+   "hours": 21.5,
+   "monitorUptimePct": 96.98
+  },
+  {
+   "id": "UUP01705",
+   "site": "SALE WWTW (SALEZ)",
+   "receivingWater": "STROMFORD BROOK",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 45,
+   "hours": 20.6,
+   "monitorUptimePct": 98.69
+  },
+  {
+   "id": "UUP01243",
+   "site": "MANOR AVENUE PS",
+   "receivingWater": "STROMFORD BROOK",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 8,
+   "hours": 20.4,
+   "monitorUptimePct": 94.05
+  },
+  {
+   "id": "UUP01441",
+   "site": "OFF GROVE ROAD CSO 44217",
+   "receivingWater": "CLVRT SECT SWINESHAW BROOK",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 9,
+   "hours": 19.6,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP00616",
+   "site": "DARK LANE CSO 441SH",
+   "receivingWater": "UNNAMED TRIB RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 7,
+   "hours": 19.1,
+   "monitorUptimePct": 97.34
+  },
+  {
+   "id": "UUP00302",
+   "site": "BRAMHALL ISLAND CSO",
+   "receivingWater": "Lady Brook",
+   "waterBody": "Micker Brook",
+   "spills": 12,
+   "hours": 19,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP01753",
+   "site": "SHOECROFT GARAGE SITE CSO",
+   "receivingWater": "DENTON BROOK VIA SWS",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 15,
+   "hours": 19,
+   "monitorUptimePct": 99.15
+  },
+  {
+   "id": "UUP02212",
+   "site": "TBC",
+   "receivingWater": "Chorlton Brook",
+   "waterBody": "Chorlton Brook (Princess Parkway to Mersey)",
+   "spills": 4,
+   "hours": 18.8,
+   "monitorUptimePct": 99.69
+  },
+  {
+   "id": "UUP00747",
+   "site": "FLIXTON ROAD CSO",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 9,
+   "hours": 17.9,
+   "monitorUptimePct": 98.37
+  },
+  {
+   "id": "UUP02038",
+   "site": "WATER STREET CSO",
+   "receivingWater": "RIVER DEAN",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "spills": 22,
+   "hours": 16.8,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01503",
+   "site": "PALMERSTON ST SHRIGLEY RD 272KZ",
+   "receivingWater": "HARROP BROOK",
+   "waterBody": "Harrop Brook",
+   "spills": 23,
+   "hours": 16.6,
+   "monitorUptimePct": 99.91
+  },
+  {
+   "id": "UUP01188",
+   "site": "LORDS STREET/LIVERPOOL ROAD CSO",
+   "receivingWater": "MANCHESTER SHIP CANAL",
+   "waterBody": "Mersey/ Manchester Ship Canal  (Irwell/Manchester Ship Canal to Bollin)",
+   "spills": 10,
+   "hours": 16.5,
+   "monitorUptimePct": 96.65
+  },
+  {
+   "id": "UUP00052",
+   "site": "59D TURVES ROAD CSO 432VY",
+   "receivingWater": "TURVES BROOK, TRIB MICKER BRK",
+   "waterBody": "Micker Brook",
+   "spills": 8,
+   "hours": 16.1,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00331",
+   "site": "BROADBOTTOM PUMPING STATION",
+   "receivingWater": "RIVER ETHEROW",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "spills": 3,
+   "hours": 15.5,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP00883",
+   "site": "HALL MOSS LANE PS",
+   "receivingWater": "SPATH BROOK",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "spills": 2,
+   "hours": 14.3,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00084",
+   "site": "ADLINGTON ROAD CSO (271A4)",
+   "receivingWater": "RIVER DEAN",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "spills": 7,
+   "hours": 14.2,
+   "monitorUptimePct": 96.3
+  },
+  {
+   "id": "UUP02141",
+   "site": "WINDMILL LANE CSO 44012",
+   "receivingWater": "DENTON BROOK VIA CLVR WCOURSE",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 9,
+   "hours": 13.9,
+   "monitorUptimePct": 97.98
+  },
+  {
+   "id": "UUP00643",
+   "site": "DOBCROSS NEW ROAD CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "spills": 4,
+   "hours": 13.5,
+   "monitorUptimePct": 99.87
+  },
+  {
+   "id": "UUP00327",
+   "site": "BRINKSWAY BRIDGE/GVILLE STREET CSO",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 2,
+   "hours": 13.1,
+   "monitorUptimePct": 99.45
+  },
+  {
+   "id": "UUP00328",
+   "site": "BRINNINGTON RISE CSO 431GD",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 4,
+   "hours": 12.3,
+   "monitorUptimePct": 99.38
+  },
+  {
+   "id": "UUP01788",
+   "site": "SOUTH OF PEEL TERRACE CSO",
+   "receivingWater": "River Mersey",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 3,
+   "hours": 12,
+   "monitorUptimePct": 98.49
+  },
+  {
+   "id": "UUP00412",
+   "site": "CARRINGTON ROAD BRIDGE CSO",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 11,
+   "hours": 12,
+   "monitorUptimePct": 99.61
+  },
+  {
+   "id": "UUP01396",
+   "site": "NEWSHAW LANE CSO",
+   "receivingWater": "TRIB GLOSSOP BROOK VIA SWS",
+   "waterBody": "Glossop Brook (Long Clough Brook to Etherow)",
+   "spills": 3,
+   "hours": 11.8,
+   "monitorUptimePct": 99.86
+  },
+  {
+   "id": "UUP01611",
+   "site": "RASSBOTTOM STREET CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 3,
+   "hours": 11.7,
+   "monitorUptimePct": 98.57000000000001
+  },
+  {
+   "id": "UUP01245",
+   "site": "MANOR AVENUE/FIRS ROAD CSO",
+   "receivingWater": "STROMFORD BROOK",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 6,
+   "hours": 11.4,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01347",
+   "site": "MOSS LANE ACRE LANE CSO 431AM",
+   "receivingWater": "CARR BROOK",
+   "waterBody": "Micker Brook",
+   "spills": 9,
+   "hours": 11.1,
+   "monitorUptimePct": 97.67
+  },
+  {
+   "id": "UUP00957",
+   "site": "HIGH HILL ROAD CSO",
+   "receivingWater": "CULVERTED TRIBUTARY RIVER SETT",
+   "waterBody": "Sett",
+   "spills": 4,
+   "hours": 10.7,
+   "monitorUptimePct": 99.9
+  },
+  {
+   "id": "UUP00929",
+   "site": "HAZELWOOD ROAD CSO 435GY",
+   "receivingWater": "POISE BROOK TRIB RVR GOYT",
+   "waterBody": "Poise Brook",
+   "spills": 7,
+   "hours": 10.7,
+   "monitorUptimePct": 84.02
+  },
+  {
+   "id": "UUP00073",
+   "site": "ABNEY HALL",
+   "receivingWater": "Micker Brook",
+   "waterBody": "Micker Brook",
+   "spills": 12,
+   "hours": 10.5,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP02135",
+   "site": "WILMSLOW PARK SOUTH CSO",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (Source to Dean)",
+   "spills": 2,
+   "hours": 9.9,
+   "monitorUptimePct": 99.05000000000001
+  },
+  {
+   "id": "UUP00212",
+   "site": "BEECH ROAD/CLAUDE RAOD CSO",
+   "receivingWater": "CHORLTON BROOK",
+   "waterBody": "Chorlton Brook (Princess Parkway to Mersey)",
+   "spills": 5,
+   "hours": 9.8,
+   "monitorUptimePct": 98.61
+  },
+  {
+   "id": "UUP00462",
+   "site": "CHESTERGATE CSO 431A3",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 6,
+   "hours": 9.7,
+   "monitorUptimePct": 99.8
+  },
+  {
+   "id": "UUP00049",
+   "site": "50 BRIDGE LANE BRAMHALL CSO",
+   "receivingWater": "LADY BROOK",
+   "waterBody": "Micker Brook",
+   "spills": 5,
+   "hours": 9.6,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP00964",
+   "site": "HIGHER BENTS LANE/NEWLYN DR CSO",
+   "receivingWater": "BREDBURY STREAM VIA SWS",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 7,
+   "hours": 9.3,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP00017",
+   "site": "20 ADLINGTON ROAD CSO",
+   "receivingWater": "RIVER DEAN",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "spills": 8,
+   "hours": 9.2,
+   "monitorUptimePct": 99.22
+  },
+  {
+   "id": "UUP00725",
+   "site": "FERN BANK CSO",
+   "receivingWater": "STOCKS BROOK",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 7,
+   "hours": 8.8,
+   "monitorUptimePct": 99.83999999999999
+  },
+  {
+   "id": "UUP01386",
+   "site": "NEWBRIDGE LN CROMER ST CSO 432HT",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 1,
+   "hours": 8.7,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP02005",
+   "site": "WAKELING RD/STOCKPORT RD",
+   "receivingWater": "TRIBUTARY OF RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 1,
+   "hours": 8.6,
+   "monitorUptimePct": 99.94
+  },
+  {
+   "id": "UUP00303",
+   "site": "BRAMHALL LN STH (NO 221)",
+   "receivingWater": "Micker Brook",
+   "waterBody": "Micker Brook",
+   "spills": 11,
+   "hours": 8.5,
+   "monitorUptimePct": 90.10000000000001
+  },
+  {
+   "id": "UUP00181",
+   "site": "BANKBOTTOM COMBINED SEWER OVERFLOW",
+   "receivingWater": "TRIBUTARY OF RIVER ETHEROW",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "spills": 3,
+   "hours": 8.4,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP01106",
+   "site": "LANGDALE ROAD CSO 432KA",
+   "receivingWater": "CARR BROOK",
+   "waterBody": "Micker Brook",
+   "spills": 10,
+   "hours": 8.4,
+   "monitorUptimePct": 99.33999999999999
+  },
+  {
+   "id": "UUP01913",
+   "site": "THE CARRS COMBINED SEWER OVERFLOW",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (Source to Dean)",
+   "spills": 2,
+   "hours": 8.4,
+   "monitorUptimePct": 95.23
+  },
+  {
+   "id": "UUP02209",
+   "site": "TBC",
+   "receivingWater": "SLITTEN BROOK",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 11,
+   "hours": 8.1,
+   "monitorUptimePct": 88.29
+  },
+  {
+   "id": "UUP02206",
+   "site": "TBC",
+   "receivingWater": "River Tame",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "spills": 2,
+   "hours": 8,
+   "monitorUptimePct": 98.33
+  },
+  {
+   "id": "UUP01210",
+   "site": "LUMB LANE CSO (432D0)",
+   "receivingWater": "CARR BROOK VIA SWS",
+   "waterBody": "Micker Brook",
+   "spills": 6,
+   "hours": 8,
+   "monitorUptimePct": 99.22
+  },
+  {
+   "id": "UUP01310",
+   "site": "MILL LANE COMBINED SEWER OVERFLOW",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 1,
+   "hours": 7.3,
+   "monitorUptimePct": 99.66000000000001
+  },
+  {
+   "id": "UUP01467",
+   "site": "OPP RIVER ST CSO (273BY)",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (Source to Dean)",
+   "spills": 3,
+   "hours": 7.2,
+   "monitorUptimePct": 99.46000000000001
+  },
+  {
+   "id": "UUP01445",
+   "site": "OFF MANOR ROAD CSO 442JF",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 6,
+   "hours": 7,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP00064",
+   "site": "95/97 CRAIG ROAD HEATON MERSEY CSO",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 5,
+   "hours": 6.9,
+   "monitorUptimePct": 99.88
+  },
+  {
+   "id": "UUP00241",
+   "site": "BINNS STREET CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 1,
+   "hours": 5.9,
+   "monitorUptimePct": 99.8
+  },
+  {
+   "id": "UUP00531",
+   "site": "COMPSTALL ROAD CSO",
+   "receivingWater": "RIVER ETHEROW",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "spills": 6,
+   "hours": 5.9,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP01484",
+   "site": "OUGHTRIGHTON LANE CSO 482KO",
+   "receivingWater": "BRIDGEWATER CANAL",
+   "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
+   "spills": 1,
+   "hours": 5.8,
+   "monitorUptimePct": 83.96000000000001
+  },
+  {
+   "id": "UUP00222",
+   "site": "BERESFORD ROAD CSO",
+   "receivingWater": "CLVRT SECTION OF GORE BROOK",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "spills": 3,
+   "hours": 5.8,
+   "monitorUptimePct": 98.76
+  },
+  {
+   "id": "UUP00112",
+   "site": "ALTRINCHAM WWTW HIGH LEVEL OVERFLOW",
+   "receivingWater": "SINDERLAND BROOK",
+   "waterBody": "Sinderland Brook",
+   "spills": 4,
+   "hours": 5.8,
+   "monitorUptimePct": 97.39
+  },
+  {
+   "id": "UUP01042",
+   "site": "JUNC STRINGER ST/NEW BRIDGE LN CSO",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 7,
+   "hours": 5.5,
+   "monitorUptimePct": 90.99000000000001
+  },
+  {
+   "id": "UUP00922",
+   "site": "HAWTHORN LANE CSO",
+   "receivingWater": "CLVRT'D TRIB OF RIVER BOLLIN",
+   "waterBody": "Bollin (Source to Dean)",
+   "spills": 9,
+   "hours": 5.4,
+   "monitorUptimePct": 99.49
+  },
+  {
+   "id": "UUP00997",
+   "site": "HUDDERSFIELD ROAD CSO (449BD)",
+   "receivingWater": "CULVERT TO RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 8,
+   "hours": 5.4,
+   "monitorUptimePct": 99.66000000000001
+  },
+  {
+   "id": "UUP00120",
+   "site": "APETHORN LANE",
+   "receivingWater": "TRIB RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 2,
+   "hours": 5.3,
+   "monitorUptimePct": 99.82
+  },
+  {
+   "id": "UUP00662",
+   "site": "DUKINFIELD OUTFALL SEWER CSO 441SM",
+   "receivingWater": "River Tame",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 5,
+   "hours": 5.2,
+   "monitorUptimePct": 86.38
+  },
+  {
+   "id": "UUP00594",
+   "site": "CUMBERLAND STREET CSO",
+   "receivingWater": "CULVERT TO THE RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 5,
+   "hours": 5.1,
+   "monitorUptimePct": 99.89
+  },
+  {
+   "id": "UUP00414",
+   "site": "CARRINGTON RD/OFFERTON ST",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 9,
+   "hours": 4.7,
+   "monitorUptimePct": 99.41
+  },
+  {
+   "id": "UUP01838",
+   "site": "STAMFORD ST CSO (442SC)",
+   "receivingWater": "SWINESHAW BROOK VIA SWS",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 2,
+   "hours": 4.5,
+   "monitorUptimePct": 95.43
+  },
+  {
+   "id": "UUP01553",
+   "site": "PLATT LANE COMBINED SEWER OVERFLOW",
+   "receivingWater": "PLATT BROOK VIA SWS",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "spills": 1,
+   "hours": 4.4,
+   "monitorUptimePct": 60.6
+  },
+  {
+   "id": "UUP01450",
+   "site": "OFF ST LAWRENCES ROAD CSO",
+   "receivingWater": "TRIB OF RIVER TAME VIA SWS",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 2,
+   "hours": 4.1,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01439",
+   "site": "OFF FOXHOLES ROAD CSO",
+   "receivingWater": "TRIB OF RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 10,
+   "hours": 3.7,
+   "monitorUptimePct": 99.82
+  },
+  {
+   "id": "UUP00663",
+   "site": "DUKINFIELD RD THROSTLE BANK ST CSO",
+   "receivingWater": "UNNAMED TRIB RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 2,
+   "hours": 3.2,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP01235",
+   "site": "MANCHESTER ROAD CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 18,
+   "hours": 3.2,
+   "monitorUptimePct": 99.67
+  },
+  {
+   "id": "UUP00416",
+   "site": "CARTMEL CLOSE CSO",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (Source to Dean)",
+   "spills": 9,
+   "hours": 3.2,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP01041",
+   "site": "JUNC STRINGER ST/NEW BRIDGE LN CSO",
+   "receivingWater": "RIVER GOYT VIA SWS",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 2,
+   "hours": 3,
+   "monitorUptimePct": 99.89
+  },
+  {
+   "id": "UUP01091",
+   "site": "KNOWLE STREET CSO 442BX",
+   "receivingWater": "THE RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 2,
+   "hours": 2.9,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP01251",
+   "site": "MANSHAW ROAD CSO",
+   "receivingWater": "MOSS BROOK VIA SWS",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "spills": 4,
+   "hours": 2.8,
+   "monitorUptimePct": 99.77000000000001
+  },
+  {
+   "id": "UUP00242",
+   "site": "BIRCH HALL LN THORESWAY RD CSO",
+   "receivingWater": "GORE BROOK VIA SWS",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "spills": 3,
+   "hours": 2.6,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00358",
+   "site": "BUCKTON VALE ROAD CSO",
+   "receivingWater": "A CULVERTED TRIB TO RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 1,
+   "hours": 2.6,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01330",
+   "site": "MOBBERLEY RD CSO",
+   "receivingWater": "BIRKIN BROOK",
+   "waterBody": "Birkin Brook - Source to Mobberley Brook",
+   "spills": 2,
+   "hours": 2.6,
+   "monitorUptimePct": 94.39
+  },
+  {
+   "id": "UUP00463",
+   "site": "CHESTERGATE/KING STREET WEST CSO",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 5,
+   "hours": 2.5,
+   "monitorUptimePct": 97.98
+  },
+  {
+   "id": "UUP01329",
+   "site": "MILVERTON AVENUE",
+   "receivingWater": "Wilson Brook",
+   "waterBody": "Wilson Brook",
+   "spills": 1,
+   "hours": 2.4,
+   "monitorUptimePct": 85.34
+  },
+  {
+   "id": "UUP00145",
+   "site": "ASHTON OLD RD MANSHAW ST CSO 281CD",
+   "receivingWater": "MOSS BROOK",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "spills": 5,
+   "hours": 2.2,
+   "monitorUptimePct": 99.46000000000001
+  },
+  {
+   "id": "UUP00176",
+   "site": "BANBURY CLOSE CSO",
+   "receivingWater": "SHORESCLOUGH BROOK",
+   "waterBody": "Bollin (Source to Dean)",
+   "spills": 5,
+   "hours": 2.2,
+   "monitorUptimePct": 99.2
+  },
+  {
+   "id": "UUP01442",
+   "site": "OFF HUDDERSFIELD ROAD CSO 442JA",
+   "receivingWater": "CLVRT SEC UNNAMED TRIB RVRTAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 2,
+   "hours": 2.2,
+   "monitorUptimePct": 96.05
+  },
+  {
+   "id": "UUP00170",
+   "site": "BALFOUR ROAD CSO",
+   "receivingWater": "TIMPERLEY BROOK",
+   "waterBody": "Timperley Brook",
+   "spills": 3,
+   "hours": 1.8,
+   "monitorUptimePct": 99.5
+  },
+  {
+   "id": "UUP02048",
+   "site": "WATERS GREEN (DAMS VALLEY) CSO",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (Source to Dean)",
+   "spills": 5,
+   "hours": 1.8,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP02246",
+   "site": "TBC",
+   "receivingWater": "River Tame",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 4,
+   "hours": 1.7,
+   "monitorUptimePct": 79.08
+  },
+  {
+   "id": "UUP02004",
+   "site": "WAGGON ROAD CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 2,
+   "hours": 1.6,
+   "monitorUptimePct": 92.63
+  },
+  {
+   "id": "UUP00187",
+   "site": "BARLOW MOOR RD/PALATINE RD CSO",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 1,
+   "hours": 1.5,
+   "monitorUptimePct": 58.51
+  },
+  {
+   "id": "UUP02083",
+   "site": "WESTERN ROAD CSO",
+   "receivingWater": "CARRS DITECH (CULVERT)",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 3,
+   "hours": 1.5,
+   "monitorUptimePct": 99.7
+  },
+  {
+   "id": "UUP01225",
+   "site": "MANC' ROAD (CHAPEL-EN-LE-FRITH) CSO",
+   "receivingWater": "COMBS RESERVOIR",
+   "waterBody": "Randall Carr Brook",
+   "spills": 5,
+   "hours": 1.4,
+   "monitorUptimePct": 57.91
+  },
+  {
+   "id": "UUP00102",
+   "site": "ALLEN ST/LORD ST CSO",
+   "receivingWater": "RIVER DEAN",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "spills": 2,
+   "hours": 1.3,
+   "monitorUptimePct": 91.86
+  },
+  {
+   "id": "UUP00908",
+   "site": "HARTSHEAD CLOSE/MANSHAW ROAD CSO",
+   "receivingWater": "CULVERTED SECTION MOSS BROOK",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "spills": 1,
+   "hours": 1.3,
+   "monitorUptimePct": 98.83999999999999
+  },
+  {
+   "id": "UUP01967",
+   "site": "TRINITY STREET/DEAN STREET CSO",
+   "receivingWater": "THE RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 3,
+   "hours": 1.1,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00110",
+   "site": "ALTRINCHAM RD WESTEND AVE CSO 431BS",
+   "receivingWater": "GATLEY BROOK VIA SWS",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 3,
+   "hours": 1.1,
+   "monitorUptimePct": 95.25
+  },
+  {
+   "id": "UUP00621",
+   "site": "DEAN ROAD CSO 278A2",
+   "receivingWater": "RIVER DEAN",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "spills": 2,
+   "hours": 1,
+   "monitorUptimePct": 99.62
+  },
+  {
+   "id": "UUP01102",
+   "site": "LANCASTER STREET CSO 432CD",
+   "receivingWater": "RIVER GOYT VIA SWS",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 1,
+   "hours": 1,
+   "monitorUptimePct": 89.1
+  },
+  {
+   "id": "UUP01825",
+   "site": "ST MARYS RD COMBINED SEWER OVERFLOW",
+   "receivingWater": "GLOSSOP BROOK",
+   "waterBody": "Glossop (Shelf) Brook (Source to Long Clough Brook)",
+   "spills": 3,
+   "hours": 1,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00445",
+   "site": "CHAPEL LANE",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (River Dean to Ashley Mill)",
+   "spills": 2,
+   "hours": 0.7,
+   "monitorUptimePct": 69.78
+  },
+  {
+   "id": "UUP01864",
+   "site": "STOCKPORT ROAD WEST CSO",
+   "receivingWater": "RIVER GOYT VIA SWS",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 3,
+   "hours": 0.5,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP00004",
+   "site": "103 BRINKSWAY/LARK HILL",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (upstream of Manchester Ship Canal)",
+   "spills": 5,
+   "hours": 0.4,
+   "monitorUptimePct": 99.72
+  },
+  {
+   "id": "UUP00432",
+   "site": "CECIL ROAD/ASHLEY ROAD CSO",
+   "receivingWater": "TRIB OF RIVER BOLLIN VIA SWS",
+   "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
+   "spills": 1,
+   "hours": 0.3,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01841",
+   "site": "STANDEDGE RD DIGGLE SSO",
+   "receivingWater": "DIGGLE BROOK",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "spills": 1,
+   "hours": 0.3,
+   "monitorUptimePct": 82.76
+  },
+  {
+   "id": "UUP02050",
+   "site": "WATERSIDE COMBINED SEWER OVERFLOW",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Sett to Etherow)",
+   "spills": 1,
+   "hours": 0.3,
+   "monitorUptimePct": 97.43
+  },
+  {
+   "id": "UUP01923",
+   "site": "THE OLD VICARAGE CSO",
+   "receivingWater": "RANDALL CARR BROOK",
+   "waterBody": "Randall Carr Brook",
+   "spills": 1,
+   "hours": 0.2,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01542",
+   "site": "PETER STREET CSO 212LL",
+   "receivingWater": "RIVER ETHEROW",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "spills": 1,
+   "hours": 0.2,
+   "monitorUptimePct": 99.91
+  },
+  {
+   "id": "UUP00202",
+   "site": "BATEMILL ROAD CSO",
+   "receivingWater": "RIVER SETT",
+   "waterBody": "Sett",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 95.71
+  },
+  {
+   "id": "UUP01169",
+   "site": "LOMBARD GR/LORNE RD",
+   "receivingWater": "CRINGLE BROOK",
+   "waterBody": "Fallowfield Brook",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 99.67
+  },
+  {
+   "id": "UUP02000",
+   "site": "VICTORIA ST CSO 212WG",
+   "receivingWater": "GLOSSOP BROOK",
+   "waterBody": "Glossop (Shelf) Brook (Source to Long Clough Brook)",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00209",
+   "site": "BEECH BRIDGE SOUTH CSO",
+   "receivingWater": "RIVER BOLLIN",
+   "waterBody": "Bollin (Source to Dean)",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 99.82
+  },
+  {
+   "id": "UUP00923",
+   "site": "HAWTHORN ROAD CSO 451YJ",
+   "receivingWater": "TIMPERLEY BROOK",
+   "waterBody": "Timperley Brook",
+   "spills": 2,
+   "hours": 0.1,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00022",
+   "site": "242 STOCKPORT RD WEST",
+   "receivingWater": "CROOKILLEY BROOK CULVERT",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 97.26
+  },
+  {
+   "id": "UUP00128",
+   "site": "ARGYL STREET",
+   "receivingWater": "COCK BROOK",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 88.79
+  },
+  {
+   "id": "UUP00895",
+   "site": "HANOVER STREET CSO",
+   "receivingWater": "CULVERT TO RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 98.89
+  },
+  {
+   "id": "UUP01014",
+   "site": "ILLINGWORTH AVENUE",
+   "receivingWater": "STOCKS BROOK",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 96.35000000000001
+  },
+  {
+   "id": "UUP01219",
+   "site": "MAD HATTER PUB",
+   "receivingWater": "GORE BROOK",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 67.99
+  },
+  {
+   "id": "UUP01253",
+   "site": "MARKET STREET/TRINITY STREET CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.51
+  },
+  {
+   "id": "UUP01277",
+   "site": "MELBOURNE STREET",
+   "receivingWater": "THE RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.38
+  },
+  {
+   "id": "UUP01385",
+   "site": "NEWBRIDGE LANE CSO",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 94.55
+  },
+  {
+   "id": "UUP01815",
+   "site": "ST GEORGE STREET/HANOVER STREET CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 98.05
+  },
+  {
+   "id": "UUP02136",
+   "site": "WILMSLOW RD/BROOK RD CSO",
+   "receivingWater": "LEIGH BROOK",
+   "waterBody": "Fallowfield Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 97.00999999999999
+  },
+  {
+   "id": "UUP02237",
+   "site": "TBC",
+   "receivingWater": "Dean Brook",
+   "waterBody": "Dean (Bollington to Bollin)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 57.79
+  },
+  {
+   "id": "UUP01833",
+   "site": "ST WERBURGHS RD CSO SITE 282T5",
+   "receivingWater": "CHORLTON BROOK",
+   "waterBody": "Chorlton Brook (Princess Parkway to Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP01865",
+   "site": "STOCKPORT ROAD/HILL TOP DRIVE CSO",
+   "receivingWater": "MARPLE BROOK VIA SWS",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP00674",
+   "site": "EAST GREENFIELD CSO",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00513",
+   "site": "CLOUGH END ROAD CSO 441KS",
+   "receivingWater": "HURST CLOUGH BROOK",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00993",
+   "site": "HOUGH HILL ROAD/GRASSCROFT ST CSO",
+   "receivingWater": "RIVER TAME VIA SWS",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01835",
+   "site": "STAMFORD GROVE CSO",
+   "receivingWater": "RIVER TAME VIA A CULVERT",
+   "waterBody": "Tame (Swineshaw Brook to Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.62
+  },
+  {
+   "id": "UUP00020",
+   "site": "212 MOTTRAM ROAD CSO",
+   "receivingWater": "TRIB OF ACRES BROOK VIA SWS",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.77000000000001
+  },
+  {
+   "id": "UUP00541",
+   "site": "CORFE CRESCENT CSO",
+   "receivingWater": "NORBURY BROOK VIA SWS",
+   "waterBody": "Micker (Norbury) Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.72999999999999
+  },
+  {
+   "id": "UUP01722",
+   "site": "SAWYER BROW/VICTORA STREET CSO",
+   "receivingWater": "TRIBUTARY OF WILSON BROOK",
+   "waterBody": "Wilson Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 83.44
+  },
+  {
+   "id": "UUP00988",
+   "site": "HOREST LANE COMBINED SEWER OVERFLOW",
+   "receivingWater": "RIVER TAME",
+   "waterBody": "Tame (Source to Chew Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 78.68
+  },
+  {
+   "id": "UUP01868",
+   "site": "STOCKS LANE CSO",
+   "receivingWater": "STOCKS BROOK",
+   "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP00014",
+   "site": "19 WOOD LANE CSO",
+   "receivingWater": "TRIB TORKINGTON BROOK VIA SWS",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00039",
+   "site": "36 HIBBERT LANE CSO 431Y7",
+   "receivingWater": "MARPLE BRK TRIB TORKINGTON BR",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 97.07000000000001
+  },
+  {
+   "id": "UUP00493",
+   "site": "CLARE RD/DAVENHILL RD CSO",
+   "receivingWater": "CRINGLE BECK",
+   "waterBody": "Fallowfield Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 96.07
+  },
+  {
+   "id": "UUP00009",
+   "site": "161 A DICKENSON ROAD CSO",
+   "receivingWater": "GORE BROOK",
+   "waterBody": "Platt Brook (Source to Fallowfield Bk)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP00688",
+   "site": "EDGE LANE/MANCHESTER ROAD/HIGH LANE",
+   "receivingWater": "TRIB CHORLETON BROOK VIA SWS",
+   "waterBody": "Chorlton Brook (Princess Parkway to Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP02054",
+   "site": "WATERSIDE MILL CSO 212ZY",
+   "receivingWater": "RIVER ETHEROW",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.9
+  },
+  {
+   "id": "UUP00437",
+   "site": "CHAIN BAR LANE CSO",
+   "receivingWater": "HURST CLOUGH BROOK",
+   "waterBody": "Etherow (Glossop Brook to Goyt)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 92.82000000000001
+  },
+  {
+   "id": "UUP01862",
+   "site": "STOCKPORT RD WEST/ASHTON RD CSO",
+   "receivingWater": "CROOKILLEY BROOK VIA SWS",
+   "waterBody": "Goyt (Etherow to Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.4
+  },
+  {
+   "id": "UUP01747",
+   "site": "SHAW LANE CSO 212Q4",
+   "receivingWater": "GLOSSOP BROOK",
+   "waterBody": "Glossop Brook (Long Clough Brook to Etherow)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01456",
+   "site": "OLD ROAD CSO",
+   "receivingWater": "SYKE CULVERT TO RIVER ETHEROW",
+   "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 98.27
+  },
+  {
+   "id": "UUP01886",
+   "site": "STRINES WWTW",
+   "receivingWater": "RIVER GOYT",
+   "waterBody": "Goyt (Sett to Etherow)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.9
+  },
+  {
+   "id": "UUP01256",
+   "site": "MARPLE ROAD CSO (432EV) (STK0096)",
+   "receivingWater": "POISE BROOK",
+   "waterBody": "Poise Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  }
+ ]
+}

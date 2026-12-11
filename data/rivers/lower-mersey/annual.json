@@ -1,0 +1,1931 @@
+{
+ "year": 2025,
+ "overflows": [
+  {
+   "id": "UUP01408",
+   "site": "NORTH WIRRAL WWTW",
+   "receivingWater": "River Birket",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 164,
+   "hours": 832.6,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02085",
+   "site": "WESTHOUGHTON WTW",
+   "receivingWater": "TRIB OF HALL LEE BROOK",
+   "waterBody": "Westleigh Brook",
+   "spills": 86,
+   "hours": 728.9,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01881",
+   "site": "STRANGEWAY NO.2 WW NTWK PS",
+   "receivingWater": "BORSDANE BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 74,
+   "hours": 677.9,
+   "monitorUptimePct": 79.61
+  },
+  {
+   "id": "UUP00609",
+   "site": "DANES AVENUE CSO",
+   "receivingWater": "BORSDANE BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 88,
+   "hours": 638.6,
+   "monitorUptimePct": 99.13
+  },
+  {
+   "id": "UUP01975",
+   "site": "TYLDESLEY STW",
+   "receivingWater": "MOSS BROOK",
+   "waterBody": "Astley Brook (Mersey)",
+   "spills": 50,
+   "hours": 605.3,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01819",
+   "site": "ST HELENS STW",
+   "receivingWater": "SANKEY BROOK",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 42,
+   "hours": 504.4,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01025",
+   "site": "IRLAM WASTEWATER TREATMENT WORKS",
+   "receivingWater": "RIVER GLAZE (GLAZE BROOK)",
+   "waterBody": "Glaze",
+   "spills": 63,
+   "hours": 488.5,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02076",
+   "site": "WEST END/ WHARF ROAD CSO 425F3",
+   "receivingWater": "SANKEY BROOK",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 35,
+   "hours": 485.8,
+   "monitorUptimePct": 95.33
+  },
+  {
+   "id": "UUP01131",
+   "site": "LEIGH WWTW",
+   "receivingWater": "PENNINGTON BROOK",
+   "waterBody": "Pennington Brook (Glaze)",
+   "spills": 47,
+   "hours": 454.7,
+   "monitorUptimePct": 85.99
+  },
+  {
+   "id": "UUP00802",
+   "site": "GLAZEBURY WWTW",
+   "receivingWater": "RIVER GLAZE",
+   "waterBody": "Glaze",
+   "spills": 50,
+   "hours": 441.2,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00948",
+   "site": "HEY SHOOT LINE CSO",
+   "receivingWater": "RIVER GLAZE",
+   "waterBody": "Glaze",
+   "spills": 47,
+   "hours": 345.6,
+   "monitorUptimePct": 99.67
+  },
+  {
+   "id": "UUP01008",
+   "site": "HUYTON WASTEWATER TREATMENT WORKS",
+   "receivingWater": "DITTON BROOK",
+   "waterBody": "Netherley Brook",
+   "spills": 28,
+   "hours": 320,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP00998",
+   "site": "HULTON LANE ENDS STW",
+   "receivingWater": "Cutacre Brook",
+   "waterBody": "Bedford Brook",
+   "spills": 62,
+   "hours": 300.7,
+   "monitorUptimePct": 99.82
+  },
+  {
+   "id": "UUP01474",
+   "site": "ORFORD PARK CSO 48087",
+   "receivingWater": "LONGFORD BROOK",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 29,
+   "hours": 278.9,
+   "monitorUptimePct": 99.76
+  },
+  {
+   "id": "UUP00237",
+   "site": "BILLINGE SOUTH PS",
+   "receivingWater": "TRIB BLACK BROOK",
+   "waterBody": "Black Brook (Mersey Estuary)",
+   "spills": 23,
+   "hours": 261,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP00987",
+   "site": "HOOTON ROAD CSO 181ZR",
+   "receivingWater": "DIBBINSDALE BROOK",
+   "waterBody": "Dibbinsdale Brook and Clatter Brook",
+   "spills": 37,
+   "hours": 258.4,
+   "monitorUptimePct": 99.81
+  },
+  {
+   "id": "UUP01625",
+   "site": "REAR OF 25 WHEATFIELD CLOSE CSO",
+   "receivingWater": "RIVER FENDER",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 47,
+   "hours": 258.1,
+   "monitorUptimePct": 98.00999999999999
+  },
+  {
+   "id": "UUP02176",
+   "site": "WORSLEY WWTW",
+   "receivingWater": "LITTLE HULTON STREAM",
+   "waterBody": "Astley Brook (Mersey)",
+   "spills": 72,
+   "hours": 248.8,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02177",
+   "site": "WORSLEY WWTW",
+   "receivingWater": "LITTLE HULTON STREAM",
+   "waterBody": "Astley Brook (Mersey)",
+   "spills": 31,
+   "hours": 244.2,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00245",
+   "site": "BIRKENHEAD WWTW BIRKE",
+   "receivingWater": "River Birket (Great Culvert - downstream length)",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 41,
+   "hours": 225.9,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00749",
+   "site": "FOLDS ROAD COMBINED SEWER OVERFLOW",
+   "receivingWater": "BLACK BROOK",
+   "waterBody": "Black Brook (Mersey Estuary)",
+   "spills": 68,
+   "hours": 216,
+   "monitorUptimePct": 99.49
+  },
+  {
+   "id": "UUP02174",
+   "site": "WOOLTON STW",
+   "receivingWater": "HALEWOOD BROOK",
+   "waterBody": "Ditton Brook (Halewood to Mersey Estuary)",
+   "spills": 18,
+   "hours": 206,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00972",
+   "site": "HINDLEY PUMPING STATION 50105 HINDL",
+   "receivingWater": "HEY BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 27,
+   "hours": 205.3,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02027",
+   "site": "WARRINGTON ROAD PS",
+   "receivingWater": "UNNAMED TRIBUTARY CROSS BROOK",
+   "waterBody": "Spittle Brook",
+   "spills": 18,
+   "hours": 197.4,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP01981",
+   "site": "UPTON STORM TANKS",
+   "receivingWater": "RIVER FENDER",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 19,
+   "hours": 193.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01178",
+   "site": "LONGFORD BARRAGE CSO 48008",
+   "receivingWater": "LONGFORD BROOK",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 17,
+   "hours": 189.1,
+   "monitorUptimePct": 99.82
+  },
+  {
+   "id": "UUP01508",
+   "site": "PARK LANE CSO 50098",
+   "receivingWater": "BEDFORD BROOK TRIB GLAZE BROOK",
+   "waterBody": "Bedford Brook",
+   "spills": 23,
+   "hours": 185.6,
+   "monitorUptimePct": 99.06
+  },
+  {
+   "id": "UUP02034",
+   "site": "WASTDALE DRIVE CSO",
+   "receivingWater": "ARROWE BROOK",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 35,
+   "hours": 178.2,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00801",
+   "site": "RAVENS BRIDGE PUMPING STATION",
+   "receivingWater": "RIVER GLAZE",
+   "waterBody": "Glaze",
+   "spills": 36,
+   "hours": 174,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01640",
+   "site": "RED BROW WOOD CSO (42076) (STH0071)",
+   "receivingWater": "SANKEY CANAL",
+   "waterBody": "Millingford (Newton) Brook",
+   "spills": 42,
+   "hours": 173.8,
+   "monitorUptimePct": 99.42
+  },
+  {
+   "id": "UUP02185",
+   "site": "YORK AVE/CRAWFORD AVENUE CSO",
+   "receivingWater": "HINDSFORD BROOK/SHAKERLEY BROO",
+   "waterBody": "Bedford Brook",
+   "spills": 35,
+   "hours": 167.4,
+   "monitorUptimePct": 70.32000000000001
+  },
+  {
+   "id": "UUP01994",
+   "site": "VICARS HALL LANE PS NO 2",
+   "receivingWater": "ELLEN BROOK",
+   "waterBody": "Shaw Brook",
+   "spills": 15,
+   "hours": 153.9,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00767",
+   "site": "FULWELL AVENUE CSO",
+   "receivingWater": "HINDSFORD BROOK",
+   "waterBody": "Bedford Brook",
+   "spills": 21,
+   "hours": 149.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00156",
+   "site": "ATHLONE ROAD CSO 48062",
+   "receivingWater": "LONGFORD BROOK",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 15,
+   "hours": 146.2,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01974",
+   "site": "TYLDESLEY CSO",
+   "receivingWater": "HINDSFORD BROOK",
+   "waterBody": "Bedford Brook",
+   "spills": 21,
+   "hours": 143.9,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00002",
+   "site": "10 WARWICK AVENUE CSO (42058)",
+   "receivingWater": "NEWTON BROOK",
+   "waterBody": "Millingford (Newton) Brook",
+   "spills": 40,
+   "hours": 136.8,
+   "monitorUptimePct": 96.36
+  },
+  {
+   "id": "UUP02086",
+   "site": "WESTHOUGHTON WTW",
+   "receivingWater": "TRIB OF HALL LEE BROOK",
+   "waterBody": "Westleigh Brook",
+   "spills": 45,
+   "hours": 136,
+   "monitorUptimePct": 99.11999999999999
+  },
+  {
+   "id": "UUP01071",
+   "site": "KINGSWAY COMBINED SEWER OVERFLOW",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (Bollin confluence to Howley Weir) including Padgate Brook.",
+   "spills": 70,
+   "hours": 133.7,
+   "monitorUptimePct": 99.81
+  },
+  {
+   "id": "UUP00230",
+   "site": "BICKERSHAW LANE PUMPING STATION",
+   "receivingWater": "HEY BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 19,
+   "hours": 129.2,
+   "monitorUptimePct": 99.82
+  },
+  {
+   "id": "UUP00135",
+   "site": "ARROWE BROOK LANE CSO",
+   "receivingWater": "Arrowe Brook a trib of the River Birket",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 36,
+   "hours": 128.3,
+   "monitorUptimePct": 98.72999999999999
+  },
+  {
+   "id": "UUP00956",
+   "site": "HIGH BRIDGE COMBINED SEWER OVERFLOW",
+   "receivingWater": "BEDFORD BROOK",
+   "waterBody": "Bedford Brook",
+   "spills": 49,
+   "hours": 127.2,
+   "monitorUptimePct": 99
+  },
+  {
+   "id": "UUP00903",
+   "site": "Harrington Avenue CSO",
+   "receivingWater": "Unnamed trib of Carr Drain a trib of the River Birket",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 32,
+   "hours": 124.9,
+   "monitorUptimePct": 97.11
+  },
+  {
+   "id": "UUP01180",
+   "site": "LONGSHAW STREET CSO (48066)",
+   "receivingWater": "SANKEY BROOK",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 12,
+   "hours": 124.6,
+   "monitorUptimePct": 83.93
+  },
+  {
+   "id": "UUP02105",
+   "site": "WHARF ROAD CSO 42077",
+   "receivingWater": "SANKEY BROOK",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 44,
+   "hours": 122.6,
+   "monitorUptimePct": 98.88
+  },
+  {
+   "id": "UUP00283",
+   "site": "BOOTHS BANK FARM CSO (379LU)",
+   "receivingWater": "SHAW BROOK",
+   "waterBody": "Shaw Brook",
+   "spills": 17,
+   "hours": 122.2,
+   "monitorUptimePct": 89.58
+  },
+  {
+   "id": "UUP02089",
+   "site": "WESTLEIGH PARK CSO 502ZF",
+   "receivingWater": "WESTLEIGH BROOK",
+   "waterBody": "Westleigh Brook",
+   "spills": 48,
+   "hours": 121.4,
+   "monitorUptimePct": 99.89
+  },
+  {
+   "id": "UUP01659",
+   "site": "RIVACRE VALLEY PARK CSO",
+   "receivingWater": "RIVACRE BROOK",
+   "waterBody": "Rivacre Brook",
+   "spills": 63,
+   "hours": 116.5,
+   "monitorUptimePct": 96.41
+  },
+  {
+   "id": "UUP00584",
+   "site": "CSO SOUTH OF ASHAWE GROVE",
+   "receivingWater": "TRIB OF HONKSFORD BROOK",
+   "waterBody": "Astley Brook (Mersey)",
+   "spills": 38,
+   "hours": 115.1,
+   "monitorUptimePct": 99.69
+  },
+  {
+   "id": "UUP01007",
+   "site": "HUYTON WASTEWATER TREATMENT WORKS",
+   "receivingWater": "DITTON BROOK",
+   "waterBody": "Netherley Brook",
+   "spills": 26,
+   "hours": 114.7,
+   "monitorUptimePct": 98.3
+  },
+  {
+   "id": "UUP02108",
+   "site": "WHISTON PARK (ECCLESTON PK) CSO",
+   "receivingWater": "LONGWOOD MILL BROOK",
+   "waterBody": "Prescot Brook (Logwood Mill Brook)",
+   "spills": 25,
+   "hours": 113.8,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02129",
+   "site": "DARBY LANE CSO",
+   "receivingWater": "HOCKERY BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 15,
+   "hours": 113.4,
+   "monitorUptimePct": 98.27
+  },
+  {
+   "id": "UUP00227",
+   "site": "BEWSEY BRIDGE PUMPING STATION",
+   "receivingWater": "Sankey Brook",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 9,
+   "hours": 112.4,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00191",
+   "site": "BARNSTON STORM TANK 51070",
+   "receivingWater": "PRENTON BROOK",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 18,
+   "hours": 108.8,
+   "monitorUptimePct": 99.94
+  },
+  {
+   "id": "UUP01204",
+   "site": "LOWER RD PS",
+   "receivingWater": "TRIB DITTON BROOK",
+   "waterBody": "Ditton Brook (Halewood to Mersey Estuary)",
+   "spills": 9,
+   "hours": 107.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01082",
+   "site": "KIRKHALL LANE CSO",
+   "receivingWater": "Westleigh Brook",
+   "waterBody": "Westleigh Brook",
+   "spills": 46,
+   "hours": 107.2,
+   "monitorUptimePct": 99.86
+  },
+  {
+   "id": "UUP01316",
+   "site": "MILL LANE/WINWICK RD CSO",
+   "receivingWater": "MILL BROOK",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 11,
+   "hours": 105.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01026",
+   "site": "IRLAM WASTEWATER TREATMENT WORKS",
+   "receivingWater": "RIVER GLAZE (GLAZE BROOK)",
+   "waterBody": "Glaze",
+   "spills": 33,
+   "hours": 103.9,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01307",
+   "site": "MILL HOUSE LANE CSO",
+   "receivingWater": "TRIB COCK SHOT BROOK",
+   "waterBody": "Spittle Brook",
+   "spills": 24,
+   "hours": 103.6,
+   "monitorUptimePct": 98.64
+  },
+  {
+   "id": "UUP01740",
+   "site": "SHAKERLEY ROAD NO2 CSO",
+   "receivingWater": "SHAKERLEY BROOK",
+   "waterBody": "Bedford Brook",
+   "spills": 19,
+   "hours": 99.6,
+   "monitorUptimePct": 99.55000000000001
+  },
+  {
+   "id": "UUP00139",
+   "site": "ASH LANE CSO",
+   "receivingWater": "DITTON BROOK",
+   "waterBody": "Ditton Brook (Halewood to Mersey Estuary)",
+   "spills": 9,
+   "hours": 98.1,
+   "monitorUptimePct": 94.34
+  },
+  {
+   "id": "UUP01820",
+   "site": "ST HELENS STW",
+   "receivingWater": "SANKEY BROOK",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 22,
+   "hours": 97.3,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01402",
+   "site": "NOCTORUM AVENUE CSO 512IB",
+   "receivingWater": "RIVER FENDER",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 58,
+   "hours": 95.1,
+   "monitorUptimePct": 99.91
+  },
+  {
+   "id": "UUP01165",
+   "site": "LODGE LANE PUMPING STATION",
+   "receivingWater": "ELLAMS BROOK,TRIB NEWTON BROOK",
+   "waterBody": "Millingford (Newton) Brook",
+   "spills": 13,
+   "hours": 94.2,
+   "monitorUptimePct": 99.86
+  },
+  {
+   "id": "UUP00996",
+   "site": "HOYLAKE ROAD/CHAPELHILL CSO",
+   "receivingWater": "RIVER FENDER",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 26,
+   "hours": 93.5,
+   "monitorUptimePct": 89.39
+  },
+  {
+   "id": "UUP01127",
+   "site": "LEASOWE ROAD CSO",
+   "receivingWater": "BIDSTON STREAM",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 53,
+   "hours": 91.4,
+   "monitorUptimePct": 99.68
+  },
+  {
+   "id": "UUP00286",
+   "site": "BORSDANE BROOK (HINDLEY) CSO",
+   "receivingWater": "BORSDANE BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 15,
+   "hours": 85.3,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP02055",
+   "site": "WATERY LANE (SUTTON)",
+   "receivingWater": "SUTTON MILL BROOK",
+   "waterBody": "Sutton Brook",
+   "spills": 13,
+   "hours": 84.8,
+   "monitorUptimePct": 97.77
+  },
+  {
+   "id": "UUP01166",
+   "site": "BEWSEY BRIDGE CSO (BEWSY)",
+   "receivingWater": "Sankey Brook",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 15,
+   "hours": 78.8,
+   "monitorUptimePct": 99.38
+  },
+  {
+   "id": "UUP02114",
+   "site": "WHITEBEAM WALK CSO 513PX",
+   "receivingWater": "GREASBY BROOK TRIB ARROW BROOK",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 33,
+   "hours": 77.7,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01882",
+   "site": "STRANGEWAYS CSO 50083",
+   "receivingWater": "BORSDANE BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 16,
+   "hours": 77.6,
+   "monitorUptimePct": 99.6
+  },
+  {
+   "id": "UUP01717",
+   "site": "SANDY LANE CSO",
+   "receivingWater": "Bidston Stream, a trib of the River Birket",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 61,
+   "hours": 77.5,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01976",
+   "site": "TYNESBANK CSO (37047)",
+   "receivingWater": "ELLEN BROOK CULVERT",
+   "waterBody": "Shaw Brook",
+   "spills": 26,
+   "hours": 76.6,
+   "monitorUptimePct": 99.4
+  },
+  {
+   "id": "UUP01934",
+   "site": "THORNTON PUMPING STATION THRTN",
+   "receivingWater": "Hunts Brook a tributary of the River Alt",
+   "waterBody": "Dibbinsdale Brook and Clatter Brook",
+   "spills": 12,
+   "hours": 76.1,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00053",
+   "site": "6 SANDY LANE WEST (LONGFORD) CSO",
+   "receivingWater": "MILL BROOK VIA SWS",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 6,
+   "hours": 75.5,
+   "monitorUptimePct": 96.13000000000001
+  },
+  {
+   "id": "UUP01859",
+   "site": "STIRLING CLOSE CSO 508NA",
+   "receivingWater": "COLLING LANE BROOK, PEN LEACH",
+   "waterBody": "Bedford Brook",
+   "spills": 13,
+   "hours": 73.9,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00408",
+   "site": "CARR MILL ROAD CSO",
+   "receivingWater": "BLACK BROOK VIA SWS",
+   "waterBody": "Black Brook (Mersey Estuary)",
+   "spills": 35,
+   "hours": 73.5,
+   "monitorUptimePct": 99.42
+  },
+  {
+   "id": "UUP02130",
+   "site": "WIGAN ROAD/SIDDELEY STREET CSO",
+   "receivingWater": "WESTLEIGH BROOK",
+   "waterBody": "Westleigh Brook",
+   "spills": 23,
+   "hours": 68.4,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP01348",
+   "site": "MOSS LANE COMBINED SEWER OVERFLOW",
+   "receivingWater": "GLAZE BROOK",
+   "waterBody": "Glaze",
+   "spills": 15,
+   "hours": 68.3,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01660",
+   "site": "RIVACRE VALLEY PARK CSO",
+   "receivingWater": "RIVACRE BROOK",
+   "waterBody": "Rivacre Brook",
+   "spills": 28,
+   "hours": 68.2,
+   "monitorUptimePct": 98.97
+  },
+  {
+   "id": "UUP01224",
+   "site": "MALVERN ROAD CSO (42052)",
+   "receivingWater": "SANKEY BROOK",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 29,
+   "hours": 67,
+   "monitorUptimePct": 99.83999999999999
+  },
+  {
+   "id": "UUP00075",
+   "site": "ABRAM HALL PUMPING STATION",
+   "receivingWater": "HEY BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 13,
+   "hours": 66.9,
+   "monitorUptimePct": 99.5
+  },
+  {
+   "id": "UUP01500",
+   "site": "PADDINGTON PS 48028",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (Bollin confluence to Howley Weir) including Padgate Brook.",
+   "spills": 29,
+   "hours": 64.2,
+   "monitorUptimePct": 95.96000000000001
+  },
+  {
+   "id": "UUP00175",
+   "site": "BAMFURLONG PUMPING STATION",
+   "receivingWater": "HEY BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 11,
+   "hours": 62.8,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00778",
+   "site": "GASKELL STREET CSO",
+   "receivingWater": "SUTTON BROOK TRIB SANKEY BROOK",
+   "waterBody": "Sutton Brook",
+   "spills": 38,
+   "hours": 62.4,
+   "monitorUptimePct": 99.35000000000001
+  },
+  {
+   "id": "UUP02033",
+   "site": "WASHWAY LANE CSO (42081)",
+   "receivingWater": "RAINFORD BROOK",
+   "waterBody": "Rainford Brook",
+   "spills": 31,
+   "hours": 62,
+   "monitorUptimePct": 99.8
+  },
+  {
+   "id": "UUP01668",
+   "site": "ROBIN HOOD (LEIGH) PUMPING STATION",
+   "receivingWater": "Hey Brook",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 36,
+   "hours": 59.2,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01083",
+   "site": "KIRKHALL LANE/VICTORIA STREET CSO",
+   "receivingWater": "WESTLEIGH BROOK",
+   "waterBody": "Westleigh Brook",
+   "spills": 41,
+   "hours": 58.9,
+   "monitorUptimePct": 99.91
+  },
+  {
+   "id": "UUP02007",
+   "site": "WALLACRE ROAD CSO",
+   "receivingWater": "Bidston Stream a trib of the River Birket",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 31,
+   "hours": 56.4,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00499",
+   "site": "CLEVELAND DRIVE CSO",
+   "receivingWater": "MILLINGFORD BROOK",
+   "waterBody": "Millingford (Newton) Brook",
+   "spills": 35,
+   "hours": 55.7,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01201",
+   "site": "LOWE MILL LANE (HINDLEY) CSO",
+   "receivingWater": "BORSDANE BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 39,
+   "hours": 52.6,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP00677",
+   "site": "EASTHAM RAKE CSO",
+   "receivingWater": "DIBBINSDALE BROOK",
+   "waterBody": "Dibbinsdale Brook and Clatter Brook",
+   "spills": 9,
+   "hours": 51.6,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02088",
+   "site": "WESTLEIGH ETHERSTONE MD CSO 508AP",
+   "receivingWater": "WESTLEIGH BROOK",
+   "waterBody": "Westleigh Brook",
+   "spills": 13,
+   "hours": 51,
+   "monitorUptimePct": 92.19000000000001
+  },
+  {
+   "id": "UUP01393",
+   "site": "NEWEARTH ROAD CSO",
+   "receivingWater": "TRIBUTARY OF ELLEN BROOK",
+   "waterBody": "Shaw Brook",
+   "spills": 26,
+   "hours": 51,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01232",
+   "site": "MANCHESTER RD/PARK LANE CSO",
+   "receivingWater": "BEDFORD BROOK",
+   "waterBody": "Bedford Brook",
+   "spills": 23,
+   "hours": 50.4,
+   "monitorUptimePct": 99.9
+  },
+  {
+   "id": "UUP01333",
+   "site": "MOLYNEUX DRIVE CSO 24009",
+   "receivingWater": "PRESCOT BROOK",
+   "waterBody": "Prescot Brook (Logwood Mill Brook)",
+   "spills": 38,
+   "hours": 47.5,
+   "monitorUptimePct": 99.82
+  },
+  {
+   "id": "UUP00234",
+   "site": "BIDSTON BY-PASS CSO",
+   "receivingWater": "River Birket",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 13,
+   "hours": 47.4,
+   "monitorUptimePct": 72.39999999999999
+  },
+  {
+   "id": "UUP00224",
+   "site": "BERRYS LANE COMBINED SEWER OVERFLOW",
+   "receivingWater": "SUTTON BROOK VIA SWS",
+   "waterBody": "Sutton Brook",
+   "spills": 11,
+   "hours": 44,
+   "monitorUptimePct": 97.38
+  },
+  {
+   "id": "UUP00144",
+   "site": "ASHGROVE/SOUTHFIELD DR CSO",
+   "receivingWater": "CULVERTED TRIB CUNNINGHAM BRK",
+   "waterBody": "Westleigh Brook",
+   "spills": 21,
+   "hours": 43.5,
+   "monitorUptimePct": 99.88
+  },
+  {
+   "id": "UUP01980",
+   "site": "UPTON ROAD CSO 513N8",
+   "receivingWater": "RIVER FENDER",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 28,
+   "hours": 42.1,
+   "monitorUptimePct": 98.8
+  },
+  {
+   "id": "UUP00045",
+   "site": "4 TAVLIN AVENUE CSO",
+   "receivingWater": "DALLAM BROOK VIA SWS",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 6,
+   "hours": 39.1,
+   "monitorUptimePct": 99.11
+  },
+  {
+   "id": "UUP01583",
+   "site": "PRINCESS RD (PETER ST) CSO (50006)",
+   "receivingWater": "MILLINGFORD BROOK",
+   "waterBody": "Millingford (Newton) Brook",
+   "spills": 18,
+   "hours": 38.7,
+   "monitorUptimePct": 98.74000000000001
+  },
+  {
+   "id": "UUP01720",
+   "site": "SAUGHALL MASSIE RD/DEVONSHIRE RDCSO",
+   "receivingWater": "ARROWE BROOK",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 12,
+   "hours": 38.6,
+   "monitorUptimePct": 98.42
+  },
+  {
+   "id": "UUP01489",
+   "site": "OUTSIDE 81 WODLANE CSO 513OI",
+   "receivingWater": "ARROWE BROOK",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 24,
+   "hours": 37.8,
+   "monitorUptimePct": 99.56
+  },
+  {
+   "id": "UUP01064",
+   "site": "KING GEORGE PRESCOT CSO",
+   "receivingWater": "PRESCOT BROOK TRIB DITTON BRK",
+   "waterBody": "Prescot Brook (Logwood Mill Brook)",
+   "spills": 30,
+   "hours": 34.8,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP01992",
+   "site": "VICARAGE ROAD",
+   "receivingWater": "Clipsley Brook",
+   "waterBody": "Black Brook (Mersey Estuary)",
+   "spills": 5,
+   "hours": 34.2,
+   "monitorUptimePct": 95.30999999999999
+  },
+  {
+   "id": "UUP02020",
+   "site": "WARRINGTON NEW ROAD (42060)",
+   "receivingWater": "HARDSHAW BROOK",
+   "waterBody": "Hardshaw (Windle) Brook",
+   "spills": 18,
+   "hours": 34.1,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00819",
+   "site": "GOUGH AVENUE/SANDY LANE WEST CSO",
+   "receivingWater": "MILL BROOK VIA SWS",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 11,
+   "hours": 32.8,
+   "monitorUptimePct": 99.91
+  },
+  {
+   "id": "UUP00902",
+   "site": "HARESFINCH ROAD CSO (421X4)",
+   "receivingWater": "RAINFORD BROOK",
+   "waterBody": "Rainford Brook",
+   "spills": 21,
+   "hours": 32.8,
+   "monitorUptimePct": 97.84
+  },
+  {
+   "id": "UUP01893",
+   "site": "SWAN LANE HINDLEY CSO 503J8",
+   "receivingWater": "MARSH BROOK",
+   "waterBody": "Westleigh Brook",
+   "spills": 21,
+   "hours": 32.3,
+   "monitorUptimePct": 99.94
+  },
+  {
+   "id": "UUP01818",
+   "site": "ST HELENS ROAD CSO 422SZ",
+   "receivingWater": "UNNAMED TRIB OF ECCLESTON MERE",
+   "waterBody": "Hardshaw (Windle) Brook",
+   "spills": 35,
+   "hours": 31.4,
+   "monitorUptimePct": 99.27
+  },
+  {
+   "id": "UUP00675",
+   "site": "EAST LANCASHIRE RD PUMPING STATION",
+   "receivingWater": "ASTLEY BROOK",
+   "waterBody": "Astley Brook (Mersey)",
+   "spills": 17,
+   "hours": 31,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00785",
+   "site": "GEORGE ST CSO",
+   "receivingWater": "DOG POOL BK,TRB OF BORSDANE BK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 25,
+   "hours": 29.8,
+   "monitorUptimePct": 99.88
+  },
+  {
+   "id": "UUP01845",
+   "site": "STANTON ROAD PS",
+   "receivingWater": "BOARDMAN BROOK",
+   "waterBody": "Dibbinsdale Brook and Clatter Brook",
+   "spills": 4,
+   "hours": 28,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00758",
+   "site": "FRANKBY CLOSE CSO 513MM",
+   "receivingWater": "GREASBY BROOK",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 20,
+   "hours": 27.8,
+   "monitorUptimePct": 97.39
+  },
+  {
+   "id": "UUP01695",
+   "site": "RUDD AVENUE CSO",
+   "receivingWater": "SANKEY BROOK",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 5,
+   "hours": 27,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP00810",
+   "site": "GLOUCESTER ST CSO",
+   "receivingWater": "COLLIER BROOK",
+   "waterBody": "Bedford Brook",
+   "spills": 3,
+   "hours": 26.8,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01719",
+   "site": "SANKEY BROOK (ST HELENS) CSO",
+   "receivingWater": "RAINFORD BROOK",
+   "waterBody": "Rainford Brook",
+   "spills": 16,
+   "hours": 25.9,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00966",
+   "site": "HIGHFIELD AVENUE CSO",
+   "receivingWater": "TRIB WHITTLE BROOK VIA SWS",
+   "waterBody": "Whittle Brook (Mersey Estuary)",
+   "spills": 6,
+   "hours": 25.8,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00356",
+   "site": "BRYN ROAD",
+   "receivingWater": "MILLINGFORD BROOK",
+   "waterBody": "Millingford (Newton) Brook",
+   "spills": 32,
+   "hours": 25,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP01038",
+   "site": "JUNC ALDER LANE/NORTH AVE CSO",
+   "receivingWater": "LONGFORD BROOK VIA SWS",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 5,
+   "hours": 23.8,
+   "monitorUptimePct": 98.95
+  },
+  {
+   "id": "UUP00833",
+   "site": "GREASBY ROAD/CORTSWAY CSO 511WQ",
+   "receivingWater": "ARROWE BROOK",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 7,
+   "hours": 23.8,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP02106",
+   "site": "WHARF STREET CSO",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (Bollin confluence to Howley Weir) including Padgate Brook.",
+   "spills": 2,
+   "hours": 23.6,
+   "monitorUptimePct": 79.60000000000001
+  },
+  {
+   "id": "UUP01030",
+   "site": "JACKSON STREET CSO",
+   "receivingWater": "HARDSHAW BROOK",
+   "waterBody": "Hardshaw (Windle) Brook",
+   "spills": 13,
+   "hours": 23,
+   "monitorUptimePct": 99.53999999999999
+  },
+  {
+   "id": "UUP01907",
+   "site": "TEMPLETON ROAD WW NETWORK PS",
+   "receivingWater": "HEY BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 33,
+   "hours": 22.2,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01314",
+   "site": "MILL LANE LEIGH CSO 50079",
+   "receivingWater": "BEDFORD BROOK",
+   "waterBody": "Bedford Brook",
+   "spills": 15,
+   "hours": 22,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01531",
+   "site": "PENNINGTON MILL BRIDGE CSO",
+   "receivingWater": "Pennington Brook (Glaze)",
+   "waterBody": "Pennington Brook (Glaze)",
+   "spills": 12,
+   "hours": 21.2,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP02186",
+   "site": "YORK AVE/CRAWFORD AVENUE CSO",
+   "receivingWater": "HINDSFORD BROOK/SHAKERLEY BROO",
+   "waterBody": "Bedford Brook",
+   "spills": 17,
+   "hours": 21.1,
+   "monitorUptimePct": 99.61
+  },
+  {
+   "id": "UUP01933",
+   "site": "THORNTON HOUGH PUMPING STATION",
+   "receivingWater": "THORNTON HOUGH,TRIB OF CLATTER",
+   "waterBody": "Dibbinsdale Brook and Clatter Brook",
+   "spills": 22,
+   "hours": 21,
+   "monitorUptimePct": 99.76
+  },
+  {
+   "id": "UUP02026",
+   "site": "WARRINGTON ROAD CSO",
+   "receivingWater": "Pennington Brook via surface water sewer",
+   "waterBody": "Pennington Brook (Glaze)",
+   "spills": 1,
+   "hours": 20,
+   "monitorUptimePct": 97.27
+  },
+  {
+   "id": "UUP01669",
+   "site": "ROBIN HOOD (LEIGH) PUMPING STATION",
+   "receivingWater": "Landside Brook via surface water sewer",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 7,
+   "hours": 18.9,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00700",
+   "site": "ELLESMERE STREET CSO",
+   "receivingWater": "SHAKERLEY BROOK",
+   "waterBody": "Bedford Brook",
+   "spills": 13,
+   "hours": 18.8,
+   "monitorUptimePct": 81.76
+  },
+  {
+   "id": "UUP00074",
+   "site": "ABRAM HALL COMBINED SEWER OVERFLOW",
+   "receivingWater": "HEY BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 5,
+   "hours": 18.7,
+   "monitorUptimePct": 99.56
+  },
+  {
+   "id": "UUP00041",
+   "site": "389 HOYLAKE ROAD CSO",
+   "receivingWater": "Arrowe Brook a trib of the River Birket",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 6,
+   "hours": 18.4,
+   "monitorUptimePct": 99.82
+  },
+  {
+   "id": "UUP01817",
+   "site": "ST HELENS CLOSE CSO",
+   "receivingWater": "RIVER GLAZE VIA SWS",
+   "waterBody": "Glaze",
+   "spills": 8,
+   "hours": 17.9,
+   "monitorUptimePct": 99.13
+  },
+  {
+   "id": "UUP01528",
+   "site": "PENKFORD BRIDGE STORM OVERFLOW",
+   "receivingWater": "Sankey Brook",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 21,
+   "hours": 17.5,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP01129",
+   "site": "LEIGH SSO",
+   "receivingWater": "PEN LEACH BROOK",
+   "waterBody": "Bedford Brook",
+   "spills": 8,
+   "hours": 16,
+   "monitorUptimePct": 79.58
+  },
+  {
+   "id": "UUP00155",
+   "site": "ATHERTON RD DETENTION TANK",
+   "receivingWater": "DOG POOL BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 5,
+   "hours": 14.6,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01519",
+   "site": "PARR BRIDGE/MOSLEY COMMON RD CSO",
+   "receivingWater": "HONKSFORD BROOK",
+   "waterBody": "Astley Brook (Mersey)",
+   "spills": 8,
+   "hours": 14.2,
+   "monitorUptimePct": 89.83
+  },
+  {
+   "id": "UUP01600",
+   "site": "HIGHER FOLDS (QUEENSWAY) PS (50029)",
+   "receivingWater": "PEN LEACH BROOK",
+   "waterBody": "Bedford Brook",
+   "spills": 12,
+   "hours": 13.9,
+   "monitorUptimePct": 99.85000000000001
+  },
+  {
+   "id": "UUP00066",
+   "site": "97 WOOD LANE CSO",
+   "receivingWater": "ARROWE BROOK TRIB R. BIRKETT",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 15,
+   "hours": 12.9,
+   "monitorUptimePct": 82.56
+  },
+  {
+   "id": "UUP00229",
+   "site": "BICKERSHAW LANE CSO 501D5",
+   "receivingWater": "TRIB BROOKSIDE BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 8,
+   "hours": 12,
+   "monitorUptimePct": 99.87
+  },
+  {
+   "id": "UUP01589",
+   "site": "PS AT BRYN GATES",
+   "receivingWater": "Hey/Borsdane Brook",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 2,
+   "hours": 11.3,
+   "monitorUptimePct": 93.66
+  },
+  {
+   "id": "UUP02095",
+   "site": "WESTY FLUMES 1 SOUTH CSO 489CB",
+   "receivingWater": "RIVER MERSEY",
+   "waterBody": "Mersey (Bollin confluence to Howley Weir) including Padgate Brook.",
+   "spills": 8,
+   "hours": 10.5,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP01455",
+   "site": "OLD FOLD ROAD CSO",
+   "receivingWater": "BORSDANE BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 2,
+   "hours": 10,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP01187",
+   "site": "LORDS STREET/FIR STREET CSO",
+   "receivingWater": "RIVER GLAZE",
+   "waterBody": "Glaze",
+   "spills": 2,
+   "hours": 9.8,
+   "monitorUptimePct": 41.68
+  },
+  {
+   "id": "UUP00046",
+   "site": "42 BRIDGE STREET CSO",
+   "receivingWater": "BORSDANE BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 2,
+   "hours": 9.6,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01530",
+   "site": "PENNINGTON LANE CSO",
+   "receivingWater": "SANKEY BROOK",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 3,
+   "hours": 9.3,
+   "monitorUptimePct": 99.86
+  },
+  {
+   "id": "UUP01416",
+   "site": "NR FOOTBRIDGE OVER BRK",
+   "receivingWater": "Millingford (Newton) Brook",
+   "waterBody": "Millingford (Newton) Brook",
+   "spills": 1,
+   "hours": 8.2,
+   "monitorUptimePct": 87.82
+  },
+  {
+   "id": "UUP02238",
+   "site": "TBC",
+   "receivingWater": "Sankey Brook",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 4,
+   "hours": 7.6,
+   "monitorUptimePct": 60.160000000000004
+  },
+  {
+   "id": "UUP00613",
+   "site": "DARBY LANE CSO",
+   "receivingWater": "HOCKERY BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 2,
+   "hours": 6.9,
+   "monitorUptimePct": 97.66
+  },
+  {
+   "id": "UUP01072",
+   "site": "KIRIBATI WAY CSO",
+   "receivingWater": "WESTLEIGH BROOK",
+   "waterBody": "Westleigh Brook",
+   "spills": 3,
+   "hours": 6.8,
+   "monitorUptimePct": 99.89
+  },
+  {
+   "id": "UUP00773",
+   "site": "GARRICK AVENUE CSO",
+   "receivingWater": "ARROWE BROOK",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 3,
+   "hours": 5.9,
+   "monitorUptimePct": 99.39
+  },
+  {
+   "id": "UUP00078",
+   "site": "ACTON LANE COMBINED SEWER OVERFLOW",
+   "receivingWater": "Arrowe Brook a trib of the River Birket",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 3,
+   "hours": 5.6,
+   "monitorUptimePct": 90.4
+  },
+  {
+   "id": "UUP01158",
+   "site": "LIVERPOOL ROAD (HINDLEY) CSO",
+   "receivingWater": "TRIBUTARY OF HEY BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 1,
+   "hours": 5.1,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00585",
+   "site": "CSO SOUTH OF ASHAWE GROVE",
+   "receivingWater": "TRIBUTARY OF HONKSFORD BROOK",
+   "waterBody": "Astley Brook (Mersey)",
+   "spills": 2,
+   "hours": 4.8,
+   "monitorUptimePct": 99.74
+  },
+  {
+   "id": "UUP00560",
+   "site": "CRANKWOOD ROAD PUMPING STATION",
+   "receivingWater": "TRIBUTARY OF HEY BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 2,
+   "hours": 4.8,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP01193",
+   "site": "LOVERS LANE/LEIGH ROAD CSO (50080)",
+   "receivingWater": "COLLIER BROOK",
+   "waterBody": "Bedford Brook",
+   "spills": 5,
+   "hours": 4.5,
+   "monitorUptimePct": 99.87
+  },
+  {
+   "id": "UUP01986",
+   "site": "VALLEY DRIVE CSO",
+   "receivingWater": "RIVACRE BROOK",
+   "waterBody": "Rivacre Brook",
+   "spills": 6,
+   "hours": 4.4,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00436",
+   "site": "CENTRAL PUMPING STATION",
+   "receivingWater": "BEDFORD BROOK",
+   "waterBody": "Bedford Brook",
+   "spills": 12,
+   "hours": 4.4,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00329",
+   "site": "BRISCOE DRIVE CSO 511G9",
+   "receivingWater": "RIVER FENDER",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 7,
+   "hours": 4.3,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP00044",
+   "site": "396 ATHERTON ROAD CSO",
+   "receivingWater": "DOG POOL BROOK VIA SWS",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 2,
+   "hours": 4.2,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP02024",
+   "site": "WARRINGTON RD/WITHINGTON",
+   "receivingWater": "Glaze",
+   "waterBody": "Glaze",
+   "spills": 1,
+   "hours": 4,
+   "monitorUptimePct": 99.4
+  },
+  {
+   "id": "UUP01849",
+   "site": "STATION RD COMBINED SEWER OVERFLOW",
+   "receivingWater": "BIDSTON STREAM",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 6,
+   "hours": 3.9,
+   "monitorUptimePct": 99.44
+  },
+  {
+   "id": "UUP01973",
+   "site": "TWIST LANE/WESTLEIGH BRIDGE CSO",
+   "receivingWater": "WESTLEIGH BROOK",
+   "waterBody": "Westleigh Brook",
+   "spills": 3,
+   "hours": 3.8,
+   "monitorUptimePct": 87.4
+  },
+  {
+   "id": "UUP02173",
+   "site": "WOOLTON STW",
+   "receivingWater": "HALEWOOD BROOK",
+   "waterBody": "Ditton Brook (Halewood to Mersey Estuary)",
+   "spills": 5,
+   "hours": 3.5,
+   "monitorUptimePct": 74.05000000000001
+  },
+  {
+   "id": "UUP02028",
+   "site": "WARRINGTON ROAD WA5 2JL CSO",
+   "receivingWater": "WHITTLE BROOK",
+   "waterBody": "Whittle Brook (Mersey Estuary)",
+   "spills": 1,
+   "hours": 3.1,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02178",
+   "site": "WORSLEY WWTW",
+   "receivingWater": "LITTLE HULTON STREAM",
+   "waterBody": "Astley Brook (Mersey)",
+   "spills": 12,
+   "hours": 2.8,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01631",
+   "site": "REAR OF 65 FULTON AVE CSO 5130R",
+   "receivingWater": "NEWTON BROOK",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 3,
+   "hours": 2.8,
+   "monitorUptimePct": 99.8
+  },
+  {
+   "id": "UUP02008",
+   "site": "WALLACRE ROAD/BEAUFORT DRIVE CSO",
+   "receivingWater": "Bidston Stream, a trib of the River Birket",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 4,
+   "hours": 2.7,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP02021",
+   "site": "WARRINGTON NEW ROAD CSO",
+   "receivingWater": "HARDSHAW BROOK",
+   "waterBody": "Hardshaw (Windle) Brook",
+   "spills": 6,
+   "hours": 2.4,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01125",
+   "site": "LEACH LANE ST HELENS CSO",
+   "receivingWater": "SUTTON MILL BROOK",
+   "waterBody": "Sutton Brook",
+   "spills": 1,
+   "hours": 1.6,
+   "monitorUptimePct": 84.15
+  },
+  {
+   "id": "UUP00736",
+   "site": "FIR TREE AVENUE PUMPING STATION",
+   "receivingWater": "SNIGGLEY DITCH",
+   "waterBody": "Shaw Brook",
+   "spills": 2,
+   "hours": 1.5,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00210",
+   "site": "BEECH GROVE CSO",
+   "receivingWater": "TRIB HONKSFORD BROOK VIA SWS",
+   "waterBody": "Astley Brook (Mersey)",
+   "spills": 2,
+   "hours": 1,
+   "monitorUptimePct": 99.41
+  },
+  {
+   "id": "UUP02018",
+   "site": "WARGRAVE ROAD CSO",
+   "receivingWater": "NEWTON BROOK",
+   "waterBody": "Millingford (Newton) Brook",
+   "spills": 5,
+   "hours": 1,
+   "monitorUptimePct": 85.00999999999999
+  },
+  {
+   "id": "UUP01150",
+   "site": "LINK ROAD COMBINED SEWER OVERFLOW",
+   "receivingWater": "LOGWOOD MILL BROOK VIA SWS",
+   "waterBody": "Prescot Brook (Logwood Mill Brook)",
+   "spills": 3,
+   "hours": 0.9,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01186",
+   "site": "LORD STREET",
+   "receivingWater": "BORSDANE BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 1,
+   "hours": 0.7,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01262",
+   "site": "MATHER LANE",
+   "receivingWater": "PENNINGTON BROOK",
+   "waterBody": "Pennington Brook (Glaze)",
+   "spills": 2,
+   "hours": 0.7,
+   "monitorUptimePct": 99.62
+  },
+  {
+   "id": "UUP00737",
+   "site": "FIRS LANE/URMSTON STREET CSO",
+   "receivingWater": "WESTLEIGH BROOK",
+   "waterBody": "Westleigh Brook",
+   "spills": 2,
+   "hours": 0.7,
+   "monitorUptimePct": 99.86
+  },
+  {
+   "id": "UUP01068",
+   "site": "KINGFISHER WAY CSO",
+   "receivingWater": "ARROWE BROOK",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 1,
+   "hours": 0.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01842",
+   "site": "STANLEY AVENUE/GREEN LANE CSO",
+   "receivingWater": "Bidston Stream a trib of the River Birket",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 3,
+   "hours": 0.7,
+   "monitorUptimePct": 99.18
+  },
+  {
+   "id": "UUP00213",
+   "site": "BEECHWOOD AVENUE CSO",
+   "receivingWater": "BIDSTON STREAM",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 1,
+   "hours": 0.5,
+   "monitorUptimePct": 99.24
+  },
+  {
+   "id": "UUP00572",
+   "site": "CROSS STREET CSO",
+   "receivingWater": "CULVRTD SECTION HOCKERY BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 1,
+   "hours": 0.4,
+   "monitorUptimePct": 98.67
+  },
+  {
+   "id": "UUP00248",
+   "site": "BLACK HORSE HILL CSO 511EV",
+   "receivingWater": "Via a surface water sewer to Newton Brook, a tributary of River Birket",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 1,
+   "hours": 0.3,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00441",
+   "site": "CHAPEL GREEN ROAD/BRIDGEWATER ST",
+   "receivingWater": "BORSDANE BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 1,
+   "hours": 0.3,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP02133",
+   "site": "WILLASTON RELIEF SEWER",
+   "receivingWater": "TRIB DIBBINSDALE BROOK",
+   "waterBody": "Dibbinsdale Brook and Clatter Brook",
+   "spills": 1,
+   "hours": 0.3,
+   "monitorUptimePct": 85.09
+  },
+  {
+   "id": "UUP01315",
+   "site": "95 MILL LANE (ST. HELENS) CSO",
+   "receivingWater": "Sutton Mill Brook via Surface water sewer",
+   "waterBody": "Sutton Brook",
+   "spills": 1,
+   "hours": 0.3,
+   "monitorUptimePct": 71.74000000000001
+  },
+  {
+   "id": "UUP01394",
+   "site": "NEWLANDS ROAD CSO",
+   "receivingWater": "PENNINGTON BROOK VIA SWS",
+   "waterBody": "Pennington Brook (Glaze)",
+   "spills": 1,
+   "hours": 0.3,
+   "monitorUptimePct": 99.8
+  },
+  {
+   "id": "UUP00828",
+   "site": "GRANGE VALLEY CSO (42003)",
+   "receivingWater": "FRESHWATER STTEAM",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 1,
+   "hours": 0.3,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00448",
+   "site": "CHAPELGREEN/ARUNDEL ST",
+   "receivingWater": "BORSDANE BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 1,
+   "hours": 0.2,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00705",
+   "site": "ENNISDALE DRIVE CSO",
+   "receivingWater": "NEWTON BROOK",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 2,
+   "hours": 0.2,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00238",
+   "site": "BILLINGE SOUTH PS",
+   "receivingWater": "TRIB BLACK BROOK",
+   "waterBody": "Black Brook (Mersey Estuary)",
+   "spills": 2,
+   "hours": 0.2,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP00555",
+   "site": "CRAB ST/DUKE ST",
+   "receivingWater": "Hardshaw Brook",
+   "waterBody": "Hardshaw (Windle) Brook",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 86.47
+  },
+  {
+   "id": "UUP01564",
+   "site": "PORT CAUSEWAY/CROSSWAY CSO",
+   "receivingWater": "BROMBOROUGH POOL",
+   "waterBody": "Dibbinsdale Brook and Clatter Brook",
+   "spills": 2,
+   "hours": 0.1,
+   "monitorUptimePct": 98.76
+  },
+  {
+   "id": "UUP00442",
+   "site": "CHAPEL GREEN ROAD/ROMFORD ST CSO",
+   "receivingWater": "BORSDANE BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00440",
+   "site": "CHAPEL GREEN ROAD",
+   "receivingWater": "BORSDANE BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00811",
+   "site": "GLOUCESTER STREET",
+   "receivingWater": "SANKEY BROOK",
+   "waterBody": "Sankey Brook (Hardshaw Brook to Rainford Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 96.34
+  },
+  {
+   "id": "UUP01130",
+   "site": "LEIGH WWTW",
+   "receivingWater": "PENNINGTON BROOK",
+   "waterBody": "Pennington Brook (Glaze)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 85.99
+  },
+  {
+   "id": "UUP01154",
+   "site": "LITTLE HULTON CSO",
+   "receivingWater": "ASTLEY BROOK",
+   "waterBody": "Astley Brook (Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.6
+  },
+  {
+   "id": "UUP01514",
+   "site": "PARK ROAD NORTH",
+   "receivingWater": "Millingford (Newton) Brook",
+   "waterBody": "Millingford (Newton) Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 83.58
+  },
+  {
+   "id": "UUP02159",
+   "site": "WOOD LANE/GLENTREE CLOSE CSO",
+   "receivingWater": "ARROWE BROOK TRIB R. BIRKETT",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 72.6
+  },
+  {
+   "id": "UUP02191",
+   "site": "Primrose Street/Ellesmere Street CSO",
+   "receivingWater": "SHAKERLEY BROOK",
+   "waterBody": "Bedford Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP02210",
+   "site": "TBC",
+   "receivingWater": "Ditton Brook",
+   "waterBody": "Ditton Brook (Halewood to Mersey Estuary)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 98.29
+  },
+  {
+   "id": "UUP02219",
+   "site": "TBC",
+   "receivingWater": "Hardshaw Brook",
+   "waterBody": "Hardshaw (Windle) Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP02234",
+   "site": "TBC",
+   "receivingWater": "RIVER FENDER",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 82.31
+  },
+  {
+   "id": "UUP02287",
+   "site": "TBC",
+   "receivingWater": "River Mersey",
+   "waterBody": "Mersey (Bollin confluence to Howley Weir) including Padgate Brook.",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 95.63000000000001
+  },
+  {
+   "id": "UUP00973",
+   "site": "HM BORSTAL HINDLEY  CSO (508NB)",
+   "receivingWater": "BROOKSIDE BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01968",
+   "site": "TROUTBECK ROAD CSO 508B3",
+   "receivingWater": "MILLINGFORD BROOK",
+   "waterBody": "Millingford (Newton) Brook",
+   "spills": 2,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01848",
+   "site": "POW BRIDGE/STATION ROAD CSO",
+   "receivingWater": "POW BECK",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 86.8
+  },
+  {
+   "id": "UUP02104",
+   "site": "WHARF ROAD CSO",
+   "receivingWater": "SANKEY BROOK",
+   "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.05000000000001
+  },
+  {
+   "id": "UUP01259",
+   "site": "MARYLAND LANE CSO",
+   "receivingWater": "ARROWE BROOK",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 95.52000000000001
+  },
+  {
+   "id": "UUP00712",
+   "site": "FACTORY ST/CHARLES ST CSO",
+   "receivingWater": "HINDSFORD BROOK",
+   "waterBody": "Bedford Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 91.8
+  },
+  {
+   "id": "UUP00800",
+   "site": "GLAZEBROOK LANE CSO IN FIELD",
+   "receivingWater": "GLAZE BROOK",
+   "waterBody": "Glaze",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP00244",
+   "site": "BIRKENHEAD WWTW BIRKE",
+   "receivingWater": "River Birket (Great Culvert -downstream length) / Mersey Estuary",
+   "waterBody": "The Birket including Arrowe Brook and Fender",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01880",
+   "site": "STRANGEWAY NO.1 WW NTWK PS",
+   "receivingWater": "BORSDANE BROOK",
+   "waterBody": "Hey/Borsdane Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  }
+ ]
+}

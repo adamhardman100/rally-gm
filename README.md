@@ -1,6 +1,6 @@
-# Rally GM dashboard
+# Rally dashboard (Greater Manchester branch)
 
-A public, mobile-friendly dashboard for Rally GM, the union for passengers, bill payers and residents in
+A public, mobile-friendly dashboard for Rally, the union for passengers, bill payers and residents in
 Greater Manchester. It shows how local services are doing, using open data only, and puts an action next to
 every number.
 

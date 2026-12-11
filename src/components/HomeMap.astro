@@ -31,7 +31,8 @@ export interface HomeData {
   trains: { periodName: string; note: string; delayRepayUrl: string } | null;
   overflows: MarkerRow[];
   riverLines: string[]; // URLs of river line files
-  river: { name: string; href: string; company: string; companyContact: string } | null;
+  overflowRiver: number[]; // for each overflow, its index in `rivers`
+  rivers: { name: string; href: string; company: string; companyContact: string }[];
   liveNote: string; // source and freshness of the live spill data
   streetsNote: string;
   boroughs: Record<string, BoroughInfo>; // keyed by ONS code
@@ -106,6 +107,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
   let selectedBorough: string | null = null;
   let selectedPin: HTMLElement | null = null;
 
+  const riverOf = new Map(data.overflows.map((row, i) => [row, data.rivers[data.overflowRiver[i]]]));
   const sorted = [...data.overflows].sort((a, b) => DRAW_ORDER.indexOf(a[2]) - DRAW_ORDER.indexOf(b[2]));
   for (const row of sorted) {
     const state = row[2];
@@ -245,7 +247,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
 
   function nearbyBlock(lat: number, lon: number) {
     const block = h('div', {}, h('h3', {}, `Sewage overflows within ${NEARBY_KM} km`));
-    if (data.overflows.length === 0 || !data.river) {
+    if (data.overflows.length === 0) {
       block.append(h('p', { class: 'unavailable' }, 'Live spill data unavailable.'));
       return block;
     }
@@ -254,7 +256,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
       .filter((x) => x.km <= NEARBY_KM)
       .sort((a, b) => DRAW_ORDER.indexOf(b.row[2]) - DRAW_ORDER.indexOf(a.row[2]) || a.km - b.km);
     if (near.length === 0) {
-      block.append(h('p', {}, `None that we monitor. So far we cover the ${data.river.name} and its tributaries.`));
+      block.append(h('p', {}, `None that we monitor. We cover ${data.rivers.map((r) => r.name).join(', ')}, with their tributaries.`));
       return block;
     }
     const now = near.filter((x) => x.row[2] === 'spilling').length;
@@ -353,6 +355,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
 
   function showOverflow(row: MarkerRow) {
     const [lat, lon, state, name, watercourse, text] = row;
+    const river = riverOf.get(row);
     deselect();
     const layer = overflowLayers.get(row);
     if (layer instanceof L.Marker) {
@@ -363,13 +366,13 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     }
     const content: Node[] = [
       h('h2', {}, name),
-      h('div', { class: 'chips' }, chip('Storm overflow', true), ...(data.river ? [chip(data.river.company)] : []), h('span', { class: 'chip' }, h('span', { class: `dot ${state}` }), STATE_LABEL[state])),
+      h('div', { class: 'chips' }, chip('Storm overflow', true), ...(river ? [chip(river.name), chip(river.company)] : []), h('span', { class: 'chip' }, h('span', { class: `dot ${state}` }), STATE_LABEL[state])),
     ];
     if (watercourse) content.push(h('p', { class: 'meta' }, `Spills into: ${watercourse}`));
     content.push(h('p', {}, text), h('p', { class: 'source' }, data.liveNote));
     const actions = h('div', { class: 'btn-stack' }, button('Report pollution: 0800 80 70 60', 'tel:0800807060'));
-    if (data.river) {
-      actions.append(button(`Complain to ${data.river.company}`, data.river.companyContact, true), button(`${data.river.name}: the full picture`, data.river.href, true));
+    if (river) {
+      actions.append(button(`Complain to ${river.company}`, river.companyContact, true), button(`${river.name}: the full picture`, river.href, true));
     }
     content.push(actions);
     open(...content);
