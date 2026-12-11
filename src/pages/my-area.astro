@@ -1,0 +1,233 @@
+---
+// A personal dashboard: the visitor's own station, nearby overflows and council.
+// Their postcode and choices are kept in their browser only. Nothing is sent to us.
+import Layout from '../layouts/Layout.astro';
+import { buildHomeData } from '../lib/home-data.ts';
+
+const { config, data } = buildHomeData(Date.now());
+---
+<Layout
+  title="My area"
+  description={`Your station, the sewage overflows near you and your council's record, on one page. Set up in seconds, saved on your device only.`}
+>
+  <h1>My area</h1>
+
+  <section id="setup" class="setup" hidden>
+    <p>
+      Enter your postcode once to get your own page: your station, the sewage overflows near you and your council's
+      record. It is saved on this device only. {config.site.name} never receives it.
+    </p>
+    <form id="find-form" novalidate>
+      <label for="mine-postcode">Your postcode</label>
+      <div class="row">
+        <input id="mine-postcode" type="text" autocomplete="postal-code" placeholder="Like M1 1AE" spellcheck="false" />
+        <button class="btn" type="submit">Find</button>
+      </div>
+    </form>
+    <p id="setup-status" class="search-status" role="status" aria-live="polite"></p>
+    <form id="save-form" hidden>
+      <label for="home-station">Your home station</label>
+      <select id="home-station"></select>
+      <label for="other-station">A second station, such as work (optional)</label>
+      <select id="other-station"></select>
+      <button class="btn" type="submit">Save my area</button>
+    </form>
+    <p class="muted small">Your postcode is looked up with postcodes.io to find where it is.</p>
+  </section>
+
+  <section id="mine" hidden>
+    <div class="mine-head">
+      <h2 id="mine-title"></h2>
+      <button type="button" id="change">Change</button>
+      <button type="button" id="forget">Forget my area</button>
+    </div>
+    <div id="mine-grid" class="mine-grid"></div>
+    <p class="muted small">Saved on this device only. Set it up again on any other phone or computer you use.</p>
+  </section>
+
+  <noscript><p class="notice">This page needs JavaScript. The <a href="/">map</a> and every other page work without saving anything.</p></noscript>
+  <script type="application/json" id="home-data" set:html={JSON.stringify(data)} />
+</Layout>
+
+<script>
+  import { h, kmBetween, cleanPostcode, loadArea, saveArea } from '../lib/dom.ts';
+  import type { SavedArea } from '../lib/dom.ts';
+  import type { HomeData, StationInfo } from '../components/HomeMap.astro';
+
+  const data: HomeData = JSON.parse(document.getElementById('home-data')!.textContent!);
+  const NEARBY_KM = 2;
+  const ORDER = ['spilling', 'recent', 'offline', 'quiet'];
+  const $ = (id: string) => document.getElementById(id)!;
+  const n = (v: number) => v.toLocaleString('en-GB');
+  const pct = (v: number | null) => (v === null ? 'No data' : `${v.toFixed(1)}%`);
+  const figure = (value: string, label: string) => h('div', { class: 'figure' }, h('b', {}, value), h('span', {}, label));
+  const button = (label: string, href: string, secondary = false) => h('a', { class: secondary ? 'btn secondary' : 'btn', href }, label);
+  const card = (kicker: string, title: string, ...content: (Node | string)[]) =>
+    h('section', { class: 'card' }, h('p', { class: 'kicker' }, kicker), h('h3', {}, title), ...content);
+
+  // ---- Setup ----------------------------------------------------------------
+  let found: Omit<SavedArea, 'stations'> | null = null;
+  const status = $('setup-status');
+  const homeSel = $('home-station') as HTMLSelectElement;
+  const otherSel = $('other-station') as HTMLSelectElement;
+
+  function fillStations(lat: number, lon: number, chosen: string[]) {
+    const near = data.stations.map((s) => ({ s, km: kmBetween(lat, lon, s.lat, s.lon) })).sort((a, b) => a.km - b.km);
+    const options = () => near.map(({ s, km }) => h('option', { value: s.id }, `${s.name} (${km.toFixed(1)} km)`));
+    homeSel.replaceChildren(...options());
+    otherSel.replaceChildren(h('option', { value: '' }, 'None'), ...options());
+    homeSel.value = chosen[0] ?? near[0]?.s.id ?? '';
+    otherSel.value = chosen[1] ?? '';
+  }
+
+  $('find-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const postcode = cleanPostcode(($('mine-postcode') as HTMLInputElement).value);
+    $('save-form').hidden = true;
+    if (!postcode) {
+      status.textContent = 'Enter a full UK postcode, like M1 1AE.';
+      return;
+    }
+    status.textContent = 'Looking up…';
+    try {
+      const res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(postcode)}`);
+      if (res.status === 404) {
+        status.textContent = "We couldn't find that postcode. Check it and try again.";
+        return;
+      }
+      if (!res.ok) throw new Error(String(res.status));
+      const { result: r } = await res.json();
+      const code = r?.codes?.admin_district as string | undefined;
+      if (!code || !data.boroughs[code] || typeof r.latitude !== 'number') {
+        status.textContent = `${r?.admin_district ?? 'That postcode'} is outside the area this branch covers. Rally will grow as local groups form.`;
+        return;
+      }
+      found = { postcode: r.postcode, lat: r.latitude, lon: r.longitude, code };
+      status.textContent = `${r.postcode} is in ${data.boroughs[code].name}.`;
+      if (data.stations.length === 0) return finish([]);
+      fillStations(found.lat, found.lon, []);
+      $('save-form').hidden = false;
+    } catch {
+      status.textContent = 'The postcode lookup is not responding. Try again in a minute.';
+    }
+  });
+
+  $('save-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    finish([homeSel.value, otherSel.value].filter((id, i, all) => id && all.indexOf(id) === i));
+  });
+
+  function finish(stations: string[]) {
+    if (!found) return;
+    const area: SavedArea = { ...found, stations };
+    if (!saveArea(area)) status.textContent = 'This browser would not save your area, so it will only last until you close the page.';
+    show(area);
+  }
+
+  function showSetup(area: SavedArea | null) {
+    $('mine').hidden = true;
+    $('setup').hidden = false;
+    $('save-form').hidden = true;
+    status.textContent = '';
+    if (area) {
+      ($('mine-postcode') as HTMLInputElement).value = area.postcode;
+      found = { postcode: area.postcode, lat: area.lat, lon: area.lon, code: area.code };
+      if (data.stations.length) {
+        fillStations(area.lat, area.lon, area.stations);
+        $('save-form').hidden = false;
+      }
+    }
+  }
+
+  // ---- The dashboard --------------------------------------------------------
+  function trainCard(s: StationInfo, kicker: string) {
+    const t = data.trains!;
+    const c = card(kicker, s.name);
+    c.append(
+      h('div', { class: 'figures' }, figure(pct(s.cancelled), 'of trains cancelled'), figure(pct(s.onTime), 'on time, within 3 minutes')),
+      h('p', {}, `Across the area: ${pct(t.cancelled)} cancelled, ${pct(t.onTime)} on time.`),
+    );
+    if (s.cancelled !== null && t.cancelled !== null) {
+      const gap = s.cancelled - t.cancelled;
+      c.append(h('p', {}, Math.abs(gap) < 0.5 ? 'About the same as the area average for cancellations.' : `${Math.abs(gap).toFixed(1)} points ${gap > 0 ? 'worse' : 'better'} than the area average for cancellations.`));
+    }
+    c.append(
+      h('p', { class: 'source' }, `In ${t.periodName}. ${t.note}`),
+      h('div', { class: 'btn-stack' }, button('Claim Delay Repay', t.delayRepayUrl), button('See it on the map', `/#station/${s.id}`, true)),
+    );
+    return c;
+  }
+
+  function riverCard(area: SavedArea) {
+    const c = card('Rivers', `Sewage overflows within ${NEARBY_KM} km`);
+    if (data.overflows.length === 0) {
+      c.append(h('p', { class: 'unavailable' }, 'Live spill data unavailable.'));
+      return c;
+    }
+    const near = data.overflows
+      .map((row, i) => ({ row, id: data.overflowIds[i], km: kmBetween(area.lat, area.lon, row[0], row[1]) }))
+      .filter((x) => x.km <= NEARBY_KM)
+      .sort((a, b) => ORDER.indexOf(a.row[2]) - ORDER.indexOf(b.row[2]) || a.km - b.km);
+    if (near.length === 0) {
+      c.append(h('p', {}, `None that we monitor. We cover ${data.rivers.map((r) => r.name).join(', ')}, with their tributaries.`));
+      return c;
+    }
+    const count = (s: string) => near.filter((x) => x.row[2] === s).length;
+    c.append(h('div', { class: 'figures' }, figure(n(count('spilling')), 'spilling now'), figure(n(count('spilling') + count('recent')), `of ${n(near.length)} spilled in the last 7 days`)));
+    const active = near.filter((x) => x.row[2] === 'spilling' || x.row[2] === 'recent').slice(0, 5);
+    if (active.length) {
+      const list = h('ul', { class: 'plain' });
+      for (const x of active) list.append(h('li', {}, h('span', { class: `dot ${x.row[2]}` }), h('a', { href: `/#overflow/${x.id}` }, x.row[3]), ` ${x.km.toFixed(1)} km`));
+      c.append(list);
+    } else c.append(h('p', {}, 'None of them has spilled in the last 7 days.'));
+    c.append(
+      h('p', { class: 'source' }, data.liveNote),
+      h('div', { class: 'btn-stack' }, button('Report pollution: 0800 80 70 60', 'tel:0800807060'), button('Compare the rivers', '/rivers/', true)),
+    );
+    return c;
+  }
+
+  function streetCard(area: SavedArea) {
+    const b = data.boroughs[area.code];
+    const c = card('Streets', `${b.name} Council`);
+    if (b.incidents === null) c.append(h('p', { class: 'unavailable' }, 'Fly-tipping figures unavailable.'));
+    else {
+      const change = b.changePct ? `, ${b.changePct > 0 ? 'up' : 'down'} ${Math.abs(b.changePct)}% on the year before` : '';
+      const figs = h('div', { class: 'figures' }, figure(n(b.incidents), `fly-tipping incidents${change}`));
+      if (b.fixedPenalties !== null) figs.append(figure(n(b.fixedPenalties), b.incidentsPerPenalty ? `fines, one per ${n(b.incidentsPerPenalty)} incidents` : 'fixed penalty fines'));
+      c.append(figs, h('p', {}, 'Fly-tipping is only published for whole councils, so this is your council, not your street.'), h('p', { class: 'source' }, `${b.year}. ${data.streetsNote}`));
+    }
+    c.append(h('div', { class: 'btn-stack' }, button('Report a problem', b.fixMyStreet), button(`${b.name}'s five-year record`, `/streets/${b.id}/`, true)));
+    return c;
+  }
+
+  function show(area: SavedArea) {
+    const b = data.boroughs[area.code];
+    if (!b) return showSetup(null); // saved for a borough this site no longer covers
+    $('setup').hidden = true;
+    $('mine').hidden = false;
+    $('mine-title').textContent = `${area.postcode}, ${b.name}`;
+    const cards: Node[] = [];
+    if (data.trains) {
+      area.stations.forEach((id, i) => {
+        const s = data.stations.find((x) => x.id === id);
+        if (s) cards.push(trainCard(s, i === 0 ? 'Your home station' : 'Your second station'));
+      });
+    } else cards.push(card('Trains', 'Your station', h('p', { class: 'unavailable' }, 'Train performance figures unavailable.')));
+    cards.push(riverCard(area), streetCard(area));
+    if (data.billsLine) cards.push(card('Bills', 'Energy price cap', h('p', {}, data.billsLine), h('div', { class: 'btn-stack' }, button('What you can do', '/bills/', true))));
+    $('mine-grid').replaceChildren(...cards);
+  }
+
+  $('change').addEventListener('click', () => showSetup(loadArea()));
+  $('forget').addEventListener('click', () => {
+    saveArea(null);
+    found = null;
+    ($('mine-postcode') as HTMLInputElement).value = '';
+    showSetup(null);
+  });
+
+  const saved = loadArea();
+  if (saved) show(saved);
+  else showSetup(null);
+</script>

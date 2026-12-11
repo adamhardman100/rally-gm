@@ -29,7 +29,7 @@ export interface StationInfo {
 }
 export interface HomeData {
   stations: StationInfo[];
-  trains: { periodName: string; note: string; delayRepayUrl: string } | null;
+  trains: { periodName: string; note: string; delayRepayUrl: string; cancelled: number | null; onTime: number | null } | null; // cancelled and onTime are the area averages
   overflows: MarkerRow[];
   riverLines: string[]; // URLs of river line files
   overflowIds: string[]; // for each overflow, its id, used in shareable links
@@ -87,6 +87,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     TILES, PINNED, DRAW_ORDER, DOT_STYLE, RIVER_STYLE, BOROUGH_STYLE, BOROUGH_HOVER, BOROUGH_SELECTED,
     STATE_LABEL, MAP_INK, pinSvg, stationSvg,
   } from '../lib/map-style.ts';
+  import { h, kmBetween, cleanPostcode, loadArea } from '../lib/dom.ts';
   import type { HomeData, BoroughInfo, StationInfo } from './HomeMap.astro';
   import type { MarkerRow, MarkerState } from '../lib/rivers.ts';
 
@@ -214,13 +215,6 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
   const welcome = document.getElementById('welcome')!;
   const status = document.getElementById('search-status')!;
 
-  /** Builds an element. Text only ever goes in as text, never as HTML. */
-  function h(tag: string, attrs: Record<string, string> = {}, ...children: (Node | string)[]) {
-    const el = document.createElement(tag);
-    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-    el.append(...children);
-    return el;
-  }
   const button = (label: string, href: string, secondary = false) =>
     h('a', { class: secondary ? 'btn secondary' : 'btn', href }, label);
   const chip = (label: string, solid = false) => h('span', { class: solid ? 'chip solid' : 'chip' }, label);
@@ -286,13 +280,6 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     result.replaceChildren();
     welcome.hidden = false;
     status.textContent = '';
-  }
-
-  function kmBetween(aLat: number, aLon: number, bLat: number, bLon: number) {
-    const rad = Math.PI / 180;
-    const x = (bLon - aLon) * rad * Math.cos(((aLat + bLat) / 2) * rad);
-    const y = (bLat - aLat) * rad;
-    return Math.sqrt(x * x + y * y) * 6371;
   }
 
   function streetsBlock(b: BoroughInfo) {
@@ -466,14 +453,19 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
   }
   addEventListener('hashchange', openFromLink);
 
+  // Returning visitors who saved an area get a shortcut to their own dashboard.
+  const saved = loadArea();
+  const mine = document.getElementById('my-area-link');
+  if (saved && mine) mine.textContent = `My area: ${saved.postcode}`;
+
   // ---- Postcode search ------------------------------------------------------
   // The postcode goes to postcodes.io to be turned into a location. We don't store it.
   const form = document.getElementById('postcode-form') as HTMLFormElement;
   const input = document.getElementById('postcode') as HTMLInputElement;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const postcode = input.value.trim().toUpperCase().replace(/\s+/g, '');
-    if (!/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(postcode)) {
+    const postcode = cleanPostcode(input.value);
+    if (!postcode) {
       status.textContent = 'Enter a full UK postcode, like M1 1AE.';
       return;
     }

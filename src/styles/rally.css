@@ -188,6 +188,30 @@ summary { cursor: pointer; color: var(--link); font-size: 0.875rem; }
 .theme .source { margin: 0.25rem 0 0.5rem; color: var(--ink); opacity: 0.75; }
 .panel-foot { margin-top: 1.25rem; }
 
+/* My area */
+.my-area-link { margin-top: 0.75rem; }
+.mine-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin-bottom: 0.5rem; }
+.mine-head h2 { margin: 0; }
+.mine-head button { font: inherit; font-size: 0.9375rem; background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline; cursor: pointer; }
+.mine-grid { display: grid; gap: 0.875rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin: 1rem 0; align-items: start; }
+.mine-grid .card h3 { font-family: var(--display); font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.01em; margin-bottom: 0.125rem; }
+.mine-grid .kicker { font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-2); margin: 0; }
+.mine-grid .figures { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0.75rem 0 0.5rem; }
+.mine-grid .figure b { display: block; font-family: var(--display); font-size: 2.25rem; line-height: 1; }
+.mine-grid .figure span { font-size: 0.875rem; color: var(--ink-2); }
+.mine-grid ul.plain { list-style: none; padding: 0; margin: 0.5rem 0; font-size: 0.9375rem; }
+.mine-grid ul.plain li { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.3125rem 0; border-bottom: 1px solid var(--line); }
+.mine-grid ul.plain .dot { align-self: center; }
+.mine-grid .card .btn.secondary { box-shadow: none; border: 1.5px solid var(--ink); }
+.setup { max-width: 34rem; }
+.setup label { display: block; font-weight: 600; margin: 0.875rem 0 0.25rem; }
+.setup input, .setup select { font: inherit; width: 100%; padding: 0.625rem 0.75rem; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); }
+.setup .row { display: flex; gap: 0.5rem; }
+.setup .row input { flex: 1; min-width: 0; }
+.setup .btn { margin-top: 1rem; }
+.setup .row .btn { margin-top: 0; flex: none; }
+[hidden] { display: none !important; }
+
 /* Detail view in the panel (a borough, an overflow or a postcode) */
 .area-result[hidden], #welcome[hidden] { display: none; }
 .area-result h2 { font-size: 1.625rem; margin: 0 0 0.5rem; }
