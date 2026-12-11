@@ -117,6 +117,24 @@ export async function findOverflow(id: string): Promise<OverflowRow | null> {
   return (await loadOverflowTile(tile)).find((row) => row[0] === id) ?? null;
 }
 
+// ---- MPs ----------------------------------------------------------------------
+/** Makes two spellings of a place name compare equal: "Weston-super-Mare" and "Weston-Super-Mare". */
+export const placeKey = (name: string) => name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '');
+export type MpFile = Record<string, [name: string, party: string, id: number]>;
+export interface MpInfo {
+  name: string;
+  party: string;
+  contactUrl: string;
+}
+
+let mps: Promise<MpFile | null> | undefined;
+/** The MP for a constituency, or null if the seat is vacant or the list can't be loaded. */
+export async function findMp(constituency: string): Promise<MpInfo | null> {
+  mps ??= getJson<MpFile>('/data/mps.json');
+  const found = (await mps)?.[placeKey(constituency)];
+  return found ? { name: found[0], party: found[1], contactUrl: `https://members.parliament.uk/member/${found[2]}/contact` } : null;
+}
+
 let operators: Promise<OperatorFile | null> | undefined;
 /** The train companies at one station, busiest first. Loaded the first time a station is opened. */
 export async function loadOperators(stationId: string): Promise<OperatorInfo[]> {

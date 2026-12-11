@@ -29,6 +29,8 @@ export interface SavedArea {
   lon: number;
   code: string; // ONS code of the borough
   stations: string[]; // station ids, home first
+  constituency?: string; // parliamentary constituency; missing on areas saved before this was added
+  ward?: string;
 }
 const KEY = 'rally.area';
 export function loadArea(): SavedArea | null {

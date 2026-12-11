@@ -32,8 +32,14 @@ const companies = config.overflowCompanies;
                 <tr>
                   <th scope="row">Last updated{a && ` (${a.name})`}</th>
                   <td>
-                    {st.lastSuccess ? formatDateTime(st.lastSuccess) : 'Not yet fetched'}
-                    {!st.ok && <strong> (currently unavailable on the site)</strong>}
+                    {s.live ? (
+                      'Looked up from the publisher by your browser each time, so always their latest.'
+                    ) : (
+                      <>
+                        {st.lastSuccess ? formatDateTime(st.lastSuccess) : 'Not yet fetched'}
+                        {!st.ok && <strong> (currently unavailable on the site)</strong>}
+                      </>
+                    )}
                   </td>
                 </tr>
               );

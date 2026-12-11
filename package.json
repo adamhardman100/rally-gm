@@ -20,6 +20,7 @@
     "import:annual": "node pipeline/import-annual.ts",
     "import:flytipping": "node pipeline/import-flytipping.ts",
     "import:trains": "node pipeline/import-trains.ts",
+    "import:mps": "node pipeline/import-mps.ts",
     "import:pricecap": "node pipeline/import-pricecap.ts"
   },
   "dependencies": {

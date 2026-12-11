@@ -17,6 +17,7 @@ export interface HomeData {
   liveNote: string; // source and freshness of the live spill data
   streetsNote: string;
   billsLine: string | null;
+  forcesWithoutCrimeData: Record<string, string>; // police forces that send no street-level crime: id -> name
 }
 interface Props {
   data: HomeData;
@@ -69,6 +70,7 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
   import { loadAreaData, loadOperators, tilesIn, loadOverflowTile, overflowsNear, findOverflow } from '../lib/area-data.ts';
   import type { BoroughInfo, StationInfo, OverflowRow } from '../lib/area-data.ts';
   import type { HomeData } from './HomeMap.astro';
+  import { loadSafety } from '../lib/safety.ts';
 
   const data: HomeData = JSON.parse(document.getElementById('home-data')!.textContent!);
   const NEARBY_KM = 2;
@@ -375,6 +377,42 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
     return block;
   }
 
+  /** Crime and antisocial behaviour reported within a mile, looked up from Police.uk. */
+  function safetyBlock(lat: number, lon: number) {
+    const block = h('div', {}, h('h3', {}, 'Crime reported within a mile'));
+    const loading = h('p', { class: 'source' }, 'Loading…');
+    block.append(loading);
+    loadSafety(lat, lon, data.forcesWithoutCrimeData).then((s) => {
+      if (s.status === 'nodata') {
+        loading.replaceWith(
+          h('p', {}, `${s.force} does not publish street-level crime figures. Every other force in England does.`),
+          h('div', { class: 'btn-stack' }, button('Report antisocial behaviour: 101', 'tel:101', true)),
+        );
+        return;
+      }
+      if (s.status === 'error') {
+        loading.replaceWith(h('p', { class: 'unavailable' }, 'Crime figures unavailable just now.'));
+        return;
+      }
+      const list = h('ul', { class: 'nearby tally' });
+      for (const c of s.categories.slice(0, 4)) list.append(h('li', {}, h('b', {}, n(c.count)), c.name));
+      const worst = s.streets[0];
+      loading.replaceWith(
+        h('div', { class: 'figures' }, figure(n(s.total), `crimes reported in ${s.month}`), figure(n(s.antisocial), 'of them antisocial behaviour')),
+        list,
+        h('p', {}, `Most reports on or near: ${worst.name} (${n(worst.count)}). Grey circles on the map show where; bigger means more.`),
+        h('p', { class: 'source' }, 'Reported crime only, placed at an anonymised point nearby. Source: Police.uk. About two months behind.'),
+        h('div', { class: 'btn-stack' }, button('Report antisocial behaviour: 101', 'tel:101', true)),
+      );
+      // Only draw the circles if this postcode is still the one on screen.
+      if (!block.isConnected) return;
+      for (const p of s.points) {
+        L.circleMarker([p.lat, p.lon], { radius: Math.min(18, 2 + Math.sqrt(p.count) * 1.6), stroke: false, fillColor: MAP_INK, fillOpacity: 0.3, interactive: false }).addTo(pin);
+      }
+    });
+    return block;
+  }
+
   function showArea(code: string, at: { lat: number; lon: number; postcode: string } | null) {
     const b = councils[code];
     if (!b) return;
@@ -399,6 +437,7 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
         content.push(h('h3', {}, 'Nearest station'), h('ul', { class: 'nearby' }, h('li', {}, item)));
       }
       content.push(nearbyBlock(at.lat, at.lon));
+      content.push(safetyBlock(at.lat, at.lon));
     }
     if (data.billsLine) {
       content.push(h('h3', {}, 'Bills'), h('p', {}, data.billsLine), h('div', { class: 'btn-stack' }, button('What you can do', '/bills/', true)));

@@ -12,6 +12,7 @@ export interface Source {
   gives: string;
   refresh: string;
   staleAfterHours: number | null; // null = imported by hand, never auto-stale
+  live?: boolean; // true = looked up by the visitor's browser when they search, not fetched by us
   licence: string;
   attribution: string;
   caveat?: string;
@@ -148,6 +149,34 @@ export const SOURCES: Source[] = [
     staleAfterHours: null,
     licence: 'Open Government Licence v3.0',
     attribution: 'Contains public sector information from the Department for Transport, licensed under the Open Government Licence v3.0.',
+  },
+  {
+    key: 'parliament-mps',
+    scope: 'all',
+    name: 'Members of Parliament',
+    publisher: 'UK Parliament',
+    url: 'https://members.parliament.uk/',
+    gives: 'Each MP, their party and their constituency, for "Who represents you".',
+    refresh: 'Weekly',
+    staleAfterHours: 24 * 21,
+    licence: 'Open Parliament Licence v3.0',
+    attribution: 'Contains Parliamentary information licensed under the Open Parliament Licence v3.0.',
+    caveat: 'A seat can be vacant for a few weeks before a by-election. Councillors are not listed because there is no single open list for England.',
+  },
+  {
+    key: 'police-uk',
+    scope: 'all',
+    name: 'Street-level crime and antisocial behaviour',
+    publisher: 'Police.uk (Home Office)',
+    url: 'https://data.police.uk/',
+    gives: 'Crimes and antisocial behaviour reported within a mile of a postcode, for the latest month published.',
+    refresh: 'Monthly by the police; looked up when you search',
+    staleAfterHours: null,
+    live: true,
+    licence: 'Open Government Licence v3.0',
+    attribution: 'Contains public sector information from Police.uk licensed under the Open Government Licence v3.0.',
+    caveat:
+      'Only crimes reported to the police. Locations are moved to a nearby anonymised point, so counts for one street are approximate. Greater Manchester Police does not supply street-level figures. Published about two months in arrears.',
   },
   {
     key: 'ofgem-price-cap',

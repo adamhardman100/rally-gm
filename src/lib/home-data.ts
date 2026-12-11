@@ -47,6 +47,7 @@ export function buildHomeData(now: number) {
     liveNote,
     streetsNote: note(streets.source),
     billsLine,
+    forcesWithoutCrimeData: config.safety.forcesWithoutStreetData,
   };
   return { config, data, rivers, overflows, liveNote, streets, cap, capSource, trains, trainSource };
 }

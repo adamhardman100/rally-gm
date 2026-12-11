@@ -213,7 +213,13 @@ summary { cursor: pointer; color: var(--link); font-size: 0.875rem; }
 .mine-grid .figure span { font-size: 0.875rem; color: var(--ink-2); }
 .mine-grid ul.plain { list-style: none; padding: 0; margin: 0.5rem 0; font-size: 0.9375rem; }
 .mine-grid ul.plain li { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.3125rem 0; border-bottom: 1px solid var(--line); }
+.nearby.tally li { display: flex; gap: 0.5rem; padding: 0.25rem 0; }
+.nearby.tally b { flex: none; min-width: 2.5rem; }
 .mine-grid ul.plain .dot { align-self: center; }
+.mine-grid ul.plain b { flex: none; min-width: 2.5rem; }
+.mine-grid ul.people b { min-width: 6.5rem; }
+.mine-grid .kicker + ul.plain { margin-top: 0.125rem; }
+.mine-grid .figures + .kicker, .mine-grid ul.plain + .kicker { margin-top: 0.75rem; }
 .setup { max-width: 34rem; }
 .setup label { display: block; font-weight: 600; margin: 0.875rem 0 0.25rem; }
 .setup input, .setup select { font: inherit; width: 100%; padding: 0.625rem 0.75rem; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); }

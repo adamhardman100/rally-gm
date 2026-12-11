@@ -195,5 +195,10 @@
     "operatorTableCsv": "https://dataportal.orr.gov.uk/umbraco/api/databricksreport/downloadcsv?contentId=5161",
     "stationLocationsCsv": "https://naptan.api.dft.gov.uk/v1/access-nodes?dataFormat=csv&atcoAreaCodes=910",
     "delayRepayUrl": "https://www.nationalrail.co.uk/help-and-assistance/compensation/"
+  },
+  "safety": {
+    "forcesWithoutStreetData": {
+      "greater-manchester": "Greater Manchester Police"
+    }
   }
 }
