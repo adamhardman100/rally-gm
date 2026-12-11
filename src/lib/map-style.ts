@@ -11,10 +11,10 @@ export const TILES = {
   },
 };
 
-const INK = '#0c2b26';
-const BRAND = '#2ed3a5';
+const INK = '#1c1917';
+const BRAND = '#dc241f';
 export const STATE_COLOR: Record<MarkerState, string> = {
-  spilling: '#dc3c3d',
+  spilling: '#c81e1a',
   recent: '#f18a59',
   quiet: '#7d8c89',
   offline: '#ffffff',
@@ -46,8 +46,8 @@ export const DOT_STYLE: Record<'quiet' | 'offline', Record<string, string | numb
 export const RIVER_STYLE = { color: '#257de0', weight: 2, opacity: 0.6 };
 export const MAP_INK = INK;
 export const BOROUGH_STYLE = { color: INK, weight: 1.5, opacity: 0.55, fillColor: BRAND, fillOpacity: 0 };
-export const BOROUGH_HOVER = { weight: 2.5, opacity: 1, fillColor: BRAND, fillOpacity: 0.3 };
-export const BOROUGH_SELECTED = { weight: 3, opacity: 1, fillColor: BRAND, fillOpacity: 0.4 };
+export const BOROUGH_HOVER = { weight: 2.5, opacity: 1, fillColor: BRAND, fillOpacity: 0.14 };
+export const BOROUGH_SELECTED = { weight: 3, opacity: 1, color: BRAND, fillColor: BRAND, fillOpacity: 0.2 };
 
 export const esc = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);

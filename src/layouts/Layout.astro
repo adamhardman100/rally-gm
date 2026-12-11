@@ -19,6 +19,9 @@ const config = loadConfig();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | {config.site.name}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#dc241f" />
+    <link rel="icon" type="image/png" href="/logo-white-on-red.png" />
+    <link rel="apple-touch-icon" href="/logo-white-on-red.png" />
   </head>
   <body data-built={Date.now()}>
     {map ? (
@@ -27,7 +30,7 @@ const config = loadConfig();
       <>
         <header class="site-header">
           <div class="wrap">
-            <a class="wordmark" href="/">{config.site.name} <span class="branch">{config.site.branch}</span></a>
+            <a class="wordmark" href="/"><img src="/logo-white-on-red.png" alt="" width="481" height="565" />{config.site.name} <span class="branch">{config.site.branch}</span></a>
             <span class="muted small">{config.site.descriptor}</span>
             <SiteNav />
           </div>
