@@ -14,6 +14,8 @@
     "fetch:boundary": "node pipeline/fetch-boundary.ts",
     "fetch:councils": "node pipeline/fetch-councils.ts",
     "fetch:overflows": "node pipeline/fetch-overflows.ts",
+    "fetch:overflows-all": "node pipeline/fetch-overflows-all.ts",
+    "import:overflow-names": "node pipeline/import-overflow-names.ts",
     "fetch:rainfall": "node pipeline/fetch-rainfall.ts",
     "import:annual": "node pipeline/import-annual.ts",
     "import:flytipping": "node pipeline/import-flytipping.ts",

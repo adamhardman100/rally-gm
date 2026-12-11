@@ -4,7 +4,8 @@
 import type { HomeData } from '../components/HomeMap.astro';
 import { loadConfig } from '../../pipeline/lib/io.ts';
 import { formatDay, formatDateTime } from '../../pipeline/lib/time.ts';
-import { summariseRiver, markerRows } from './rivers.ts';
+import { summariseRiver } from './rivers.ts';
+import { allOverflows } from './overflows.ts';
 import { summariseStreets, yearName, councils as councilList } from './streets.ts';
 import type { MapFile, OperatorFile } from './area-data.ts';
 import { summariseBills } from './bills.ts';
@@ -30,35 +31,24 @@ export function buildHomeData(now: number) {
       ? `The maximum price of electricity goes ${rise > 0 ? 'up' : 'down'} ${Math.abs(rise)}% on ${longDate(cap.next.start)}.`
       : null;
 
-  const liveRivers = rivers.filter((r) => r.live);
-  const riverTotals = {
-    week: liveRivers.reduce((s, r) => s + r.live!.week.overflows, 0),
-    now: liveRivers.reduce((s, r) => s + r.live!.spillingNow, 0),
-    incomplete: liveRivers.some((r) => r.live!.weekIncomplete),
-  };
-  // Overflow rows for the map, each tagged with the river it belongs to.
-  const overflowRiver: number[] = [];
-  const overflowIds: string[] = [];
-  const overflows = rivers.flatMap((r, i) => {
-    const rows = r.live ? markerRows(r.live.markers) : [];
-    rows.forEach(() => overflowRiver.push(i));
-    if (r.live) overflowIds.push(...r.live.markers.map((m) => m.id));
-    return rows;
-  });
+  const overflows = allOverflows(now);
+  const lateCompanies = overflows.companies.filter((c) => !c.ok).map((c) => c.name);
+  const liveNote = overflows.oldestSnapshot
+    ? `Unvalidated live data. Source: water companies via Stream. Updated ${formatDateTime(overflows.oldestSnapshot)}.${lateCompanies.length ? ` No current data from ${lateCompanies.join(', ')}.` : ''}`
+    : '';
   const data: HomeData = {
     trains: trains
       ? { periodName: trains.periodName, note: note(trainSource), delayRepayUrl: config.trains.delayRepayUrl, cancelled: trains.cancelled, onTime: trains.onTime }
       : null,
-    overflows,
-    overflowIds,
-    overflowRiver,
+    overflows: overflows.total > 0 ? { totals: overflows.totals, total: overflows.total, cells: overflows.cells, tiles: [...overflows.tiles.keys()] } : null,
+    companies: overflows.companies.map((c) => ({ name: c.name, contact: c.contact })),
     riverLines: config.catchments.map((c) => `/geo/${c.id}-rivers.json`),
     rivers: config.catchments.map((c) => ({ name: c.name, href: `/rivers/${c.id}/`, company: c.company, companyContact: c.companyContactUrl })),
-    liveNote: rivers[0] ? note(rivers[0].sources.live, 'Unvalidated live data. ') : '',
+    liveNote,
     streetsNote: note(streets.source),
     billsLine,
   };
-  return { config, data, rivers, liveRivers, riverTotals, streets, cap, capSource, trains, trainSource };
+  return { config, data, rivers, overflows, liveNote, streets, cap, capSource, trains, trainSource };
 }
 
 /** Every council and station, as plain rows. Read in the browser by src/lib/area-data.ts. */

@@ -129,7 +129,7 @@ export function summariseRiver(c: Catchment, now: number) {
 export type RiverSummary = ReturnType<typeof summariseRiver>;
 
 /** "ROCHDALE WWTW" -> "Rochdale WwTW"; keeps the industry abbreviations readable. */
-function tidyName(raw: string): string {
+export function tidyName(raw: string): string {
   const keep: Record<string, string> = { wwtw: 'WwTW', cso: 'CSO', stw: 'STW', ps: 'PS', sso: 'SSO', so: 'SO', sps: 'SPS' };
   return raw
     .toLowerCase()

@@ -1,19 +1,19 @@
 ---
-// The Home map: borough outlines (streets) and storm overflow pins (rivers), with
+// The Home map: council outlines (streets), stations (trains) and storm overflow pins (rivers), with
 // theme filters and a postcode search. Picking anything on the map opens its
 // details and actions in the side panel. Everything is also reachable from the
 // panel's links, for anyone who can't use a map.
 import 'leaflet/dist/leaflet.css';
-import type { MarkerRow } from '../lib/rivers.ts';
+import type { OverflowState, OverflowCell } from '../lib/area-data.ts';
 
 // What goes inside the page. Stations and councils are loaded separately: see src/lib/area-data.ts.
 export interface HomeData {
-  trains: { periodName: string; note: string; delayRepayUrl: string; cancelled: number | null; onTime: number | null } | null; // cancelled and onTime are the area averages
-  overflows: MarkerRow[];
+  trains: { periodName: string; note: string; delayRepayUrl: string; cancelled: number | null; onTime: number | null } | null; // cancelled and onTime are the England averages
+  // Storm overflows: totals and coarse cells for the zoomed-out map, and which tile files exist.
+  overflows: { totals: Record<OverflowState, number>; total: number; cells: OverflowCell[]; tiles: string[] } | null;
+  companies: { name: string; contact: string }[]; // water companies, in the order overflow rows refer to them
   riverLines: string[]; // URLs of river line files
-  overflowIds: string[]; // for each overflow, its id, used in shareable links
-  overflowRiver: number[]; // for each overflow, its index in `rivers`
-  rivers: { name: string; href: string; company: string; companyContact: string }[];
+  rivers: { name: string; href: string }[]; // rivers with their own page
   liveNote: string; // source and freshness of the live spill data
   streetsNote: string;
   billsLine: string | null;
@@ -22,7 +22,7 @@ interface Props {
   data: HomeData;
 }
 const { data } = Astro.props;
-const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
+const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleString('en-GB');
 ---
 <div class="map-wrap">
   <div class="map-filters" role="group" aria-label="Show on the map">
@@ -42,7 +42,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
   </div>
   <div id="home-map" aria-label="Map of England"></div>
   <ul class="legend map-legend">
-    {data.overflows.length > 0 ? (
+    {data.overflows ? (
       <>
         <li data-theme="rivers"><span class="dot spilling"></span> Spilling now ({count('spilling')})</li>
         <li data-theme="rivers"><span class="dot recent"></span> Spilled in the last 7 days ({count('recent')})</li>
@@ -52,7 +52,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     ) : (
       <li data-theme="rivers">Live spill data unavailable</li>
     )}
-    {data.overflows.length > 0 && <li data-theme="rivers"><span class="dot cluster-key"></span> A number is a group: zoom in</li>}
+    {data.overflows && <li data-theme="rivers"><span class="dot cluster-key"></span> A number is a group: zoom in</li>}
     {data.trains && <li data-theme="trains"><span class="dot station"></span> Railway station<span id="station-count"></span></li>}
   </ul>
 </div>
@@ -66,13 +66,13 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     STATE_LABEL, MAP_INK, pinSvg, stationSvg,
   } from '../lib/map-style.ts';
   import { h, kmBetween, cleanPostcode, loadArea } from '../lib/dom.ts';
-  import { loadAreaData, loadOperators } from '../lib/area-data.ts';
-  import type { BoroughInfo, StationInfo } from '../lib/area-data.ts';
+  import { loadAreaData, loadOperators, tilesIn, loadOverflowTile, overflowsNear, findOverflow } from '../lib/area-data.ts';
+  import type { BoroughInfo, StationInfo, OverflowRow } from '../lib/area-data.ts';
   import type { HomeData } from './HomeMap.astro';
-  import type { MarkerRow, MarkerState } from '../lib/rivers.ts';
 
   const data: HomeData = JSON.parse(document.getElementById('home-data')!.textContent!);
   const NEARBY_KM = 2;
+  const DETAIL_ZOOM = 10; // from this zoom in, the overflows in view are fetched and shown
   const UNCLUSTER_ZOOM = 13; // from this zoom in, every overflow is shown on its own
   const STATION_UNCLUSTER_ZOOM = 11;
   const ENGLAND: L.LatLngBoundsExpression = [[49.9, -5.8], [55.8, 1.8]];
@@ -106,54 +106,97 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     },
     clusterLabel: (cluster) => `${cluster.getChildCount()} stations. Zoom in to see them.`,
   }).addTo(map);
-  // Nearby overflows merge into one numbered bubble until you zoom in. The bubble takes the
-  // colour of the worst overflow inside it.
-  const stateOf = (m: L.Layer) => (m.options as { state?: MarkerState }).state ?? 'quiet';
-  const overflows = new MarkerClusterGroup<L.Marker>({
-    maxClusterRadius: 46,
-    disableClusteringAtZoom: UNCLUSTER_ZOOM,
+  // Overflows. Zoomed out, the map shows bubbles built from coarse cells that come inside the
+  // page. From DETAIL_ZOOM in, it fetches the tiles in view and shows every overflow, merged
+  // into bubbles until UNCLUSTER_ZOOM. A bubble takes the colour of the worst overflow inside it.
+  type Counts = { n: number; spilling: number; recent: number };
+  const countsOf = (m: L.Layer) => (m.options as { counts?: Counts }).counts ?? { n: 1, spilling: 0, recent: 0 };
+  const sum = (kids: L.Layer[]) =>
+    kids.reduce<Counts>((t, k) => {
+      const c = countsOf(k);
+      return { n: t.n + c.n, spilling: t.spilling + c.spilling, recent: t.recent + c.recent };
+    }, { n: 0, spilling: 0, recent: 0 });
+  const bubble = (c: Counts) => {
+    const worst = c.spilling ? 'spilling' : c.recent ? 'recent' : 'quiet';
+    const size = c.n >= 1000 ? 54 : c.n >= 100 ? 46 : c.n >= 20 ? 40 : 34;
+    return L.divIcon({ className: `cluster ${worst}`, html: `<span>${n(c.n)}</span>`, iconSize: [size, size] });
+  };
+  const bubbleLabel = (c: Counts) => `${n(c.n)} overflows: ${n(c.spilling)} spilling now, ${n(c.recent)} spilled in the last 7 days. Zoom in to see them.`;
+  const bubbles = {
     showCoverageOnHover: false,
     spiderfyOnMaxZoom: false,
     chunkedLoading: true,
-    iconCreateFunction(cluster) {
-      const kids = cluster.getAllChildMarkers();
-      const count = (s: MarkerState) => kids.filter((k) => stateOf(k) === s).length;
-      const [now, recent] = [count('spilling'), count('recent')];
-      const worst = now ? 'spilling' : recent ? 'recent' : 'quiet';
-      const size = kids.length >= 100 ? 46 : kids.length >= 20 ? 40 : 34;
-      return L.divIcon({ className: `cluster ${worst}`, html: `<span>${kids.length}</span>`, iconSize: [size, size] });
-    },
-    clusterLabel(cluster) {
-      const kids = cluster.getAllChildMarkers();
-      const count = (s: MarkerState) => kids.filter((k) => stateOf(k) === s).length;
-      return `${kids.length} overflows: ${count('spilling')} spilling now, ${count('recent')} spilled in the last 7 days. Zoom in to see them.`;
-    },
-  }).addTo(map);
+    iconCreateFunction: (cluster: { getAllChildMarkers(): L.Layer[] }) => bubble(sum(cluster.getAllChildMarkers())),
+    clusterLabel: (cluster: { getAllChildMarkers(): L.Layer[] }) => bubbleLabel(sum(cluster.getAllChildMarkers())),
+  };
+  const overview = new MarkerClusterGroup<L.Marker>({ ...bubbles, maxClusterRadius: 58 });
+  const overflows = new MarkerClusterGroup<L.Marker>({ ...bubbles, maxClusterRadius: 46, disableClusteringAtZoom: UNCLUSTER_ZOOM });
   const stationLayers = new Map<StationInfo, L.Marker>();
   const pin = L.layerGroup().addTo(map);
   const boroughLayers = new Map<string, L.Path>(); // ONS code -> outline
-  const overflowLayers = new Map<MarkerRow, L.Layer>();
+  const overflowLayers = new Map<string, L.Layer>(); // overflow id -> pin or dot
   let selectedBorough: string | null = null;
   let selectedMarker: L.Marker | null = null;
   const markSelected = () => selectedMarker?.getElement()?.classList.add('is-selected');
   map.on('zoomend moveend', markSelected); // clustering redraws pins, so re-apply the highlight
 
-  const idOf = new Map(data.overflows.map((row, i) => [row, data.overflowIds[i]]));
-  const riverOf = new Map(data.overflows.map((row, i) => [row, data.rivers[data.overflowRiver[i]]]));
-  const sorted = [...data.overflows].sort((a, b) => DRAW_ORDER.indexOf(a[2]) - DRAW_ORDER.indexOf(b[2]));
-  for (const row of sorted) {
-    const state = row[2];
-    const layer = PINNED.includes(state)
-      ? L.marker([row[0], row[1]], {
-          icon: L.divIcon({ className: 'pin', html: pinSvg(state), iconSize: [22, 30], iconAnchor: [11, 30] }),
-          title: row[3],
-          zIndexOffset: state === 'spilling' ? 500 : 0,
-          state,
-        } as L.MarkerOptions)
-      : L.circleMarker([row[0], row[1]], { ...DOT_STYLE[state as 'quiet' | 'offline'], state } as L.CircleMarkerOptions);
-    layer.on('click', () => showOverflow(row)).addTo(overflows);
-    overflowLayers.set(row, layer);
+  overview.addLayers(
+    (data.overflows?.cells ?? []).map(([lat, lon, count, spilling, recent]) => {
+      const counts = { n: count, spilling, recent };
+      return L.marker([lat, lon], { icon: bubble(counts), title: bubbleLabel(counts), counts } as L.MarkerOptions).on('click', () =>
+        map.setView([lat, lon], DETAIL_ZOOM + 1),
+      );
+    }),
+  );
+
+  const tileSet = new Set(data.overflows?.tiles ?? []);
+  const tilesShown = new Set<string>();
+  const dotsToFront = () => overflows.eachLayer((m) => m instanceof L.CircleMarker && m.bringToFront());
+
+  /** Puts overflows on the map, skipping any that are already there. */
+  function addRows(rows: OverflowRow[]) {
+    const fresh = rows.filter((row) => !overflowLayers.has(row[0])).sort((a, b) => DRAW_ORDER.indexOf(a[3]) - DRAW_ORDER.indexOf(b[3]));
+    if (fresh.length === 0) return;
+    const layers = fresh.map((row) => {
+      const [id, lat, lon, state, name] = row;
+      const counts = { n: 1, spilling: state === 'spilling' ? 1 : 0, recent: state === 'recent' ? 1 : 0 };
+      const layer = PINNED.includes(state)
+        ? L.marker([lat, lon], {
+            icon: L.divIcon({ className: 'pin', html: pinSvg(state), iconSize: [22, 30], iconAnchor: [11, 30] }),
+            title: name,
+            zIndexOffset: state === 'spilling' ? 500 : 0,
+            counts,
+          } as L.MarkerOptions)
+        : L.circleMarker([lat, lon], { ...DOT_STYLE[state as 'quiet' | 'offline'], counts } as L.CircleMarkerOptions);
+      layer.on('click', () => showOverflow(row));
+      overflowLayers.set(id, layer);
+      return layer;
+    });
+    overflows.addLayers(layers as L.Marker[]);
+    dotsToFront();
+    // New pins can redraw the bubbles around the selected one, so highlight it again once they settle.
+    setTimeout(markSelected, 0);
+    setTimeout(markSelected, 400);
   }
+
+  let riversOn = true;
+  /** Shows the bubbles or the pins, whichever suits the zoom, and fetches the tiles in view. */
+  function syncOverflows() {
+    const detail = map.getZoom() >= DETAIL_ZOOM;
+    if (riversOn && !detail) overview.addTo(map);
+    else overview.remove();
+    if (riversOn && detail) {
+      overflows.addTo(map);
+      const b = map.getBounds().pad(0.15);
+      for (const key of tilesIn(b.getSouth(), b.getWest(), b.getNorth(), b.getEast(), tileSet)) {
+        if (tilesShown.has(key)) continue;
+        tilesShown.add(key);
+        loadOverflowTile(key).then(addRows);
+      }
+    } else overflows.remove();
+  }
+  map.on('zoomend moveend', syncOverflows);
+  syncOverflows();
 
   function addStations() {
     const markers = stationList.map((s) => {
@@ -197,7 +240,6 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     dotsToFront();
     openFromLink();
   });
-  const dotsToFront = () => overflows.eachLayer((m) => m instanceof L.CircleMarker && m.bringToFront());
 
   // ---- Theme filters --------------------------------------------------------
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('.map-filters button')];
@@ -206,11 +248,12 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     const rivers = filter === 'all' || filter === 'rivers';
     const streets = filter === 'all' || filter === 'streets';
     const trains = filter === 'all' || filter === 'trains';
-    for (const [layer, on] of [[overflows, rivers], [riverLines, rivers], [boroughs, streets], [stations, trains]] as const) {
+    riversOn = rivers;
+    syncOverflows();
+    for (const [layer, on] of [[riverLines, rivers], [boroughs, streets], [stations, trains]] as const) {
       if (on) layer.addTo(map);
       else layer.remove();
     }
-    if (rivers) dotsToFront();
     let shown = 0;
     for (const li of legend.querySelectorAll<HTMLElement>('li')) {
       li.hidden = !(li.dataset.theme === 'trains' ? trains : rivers);
@@ -305,28 +348,30 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
 
   function nearbyBlock(lat: number, lon: number) {
     const block = h('div', {}, h('h3', {}, `Sewage overflows within ${NEARBY_KM} km`));
-    if (data.overflows.length === 0) {
+    if (!data.overflows) {
       block.append(h('p', { class: 'unavailable' }, 'Live spill data unavailable.'));
       return block;
     }
-    const near = data.overflows
-      .map((row) => ({ row, km: kmBetween(lat, lon, row[0], row[1]) }))
-      .filter((x) => x.km <= NEARBY_KM)
-      .sort((a, b) => DRAW_ORDER.indexOf(b.row[2]) - DRAW_ORDER.indexOf(a.row[2]) || a.km - b.km);
-    if (near.length === 0) {
-      block.append(h('p', {}, `None that we monitor yet. So far we cover ${data.rivers.map((r) => r.name).join(', ')}, with their tributaries. Rivers in the rest of England are being added.`));
-      return block;
-    }
-    const now = near.filter((x) => x.row[2] === 'spilling').length;
-    const recent = near.filter((x) => x.row[2] === 'recent').length;
-    block.append(h('p', {}, `${near.length} overflows: ${now} spilling now, ${recent} spilled in the last 7 days.`));
-    const list = h('ul', { class: 'nearby' });
-    for (const x of near.slice(0, 4)) {
-      const item = h('button', { type: 'button' }, h('span', { class: `dot ${x.row[2]}` }), `${x.row[3]} · ${x.km.toFixed(1)} km`);
-      item.addEventListener('click', () => showOverflow(x.row));
-      list.append(h('li', {}, item));
-    }
-    block.append(list, h('p', { class: 'source' }, data.liveNote));
+    // The overflows near here come from a separate file, so they appear a moment after the rest.
+    const loading = h('p', { class: 'source' }, 'Loading…');
+    block.append(loading);
+    overflowsNear(lat, lon, NEARBY_KM, tileSet).then((found) => {
+      const near = found.sort((a, b) => DRAW_ORDER.indexOf(b.row[3]) - DRAW_ORDER.indexOf(a.row[3]) || a.km - b.km);
+      if (near.length === 0) {
+        loading.replaceWith(h('p', {}, 'None that the water companies monitor.'));
+        return;
+      }
+      addRows(near.map((x) => x.row));
+      const now = near.filter((x) => x.row[3] === 'spilling').length;
+      const recent = near.filter((x) => x.row[3] === 'recent').length;
+      const list = h('ul', { class: 'nearby' });
+      for (const x of near.slice(0, 4)) {
+        const item = h('button', { type: 'button' }, h('span', { class: `dot ${x.row[3]}` }), `${x.row[4]} · ${x.km.toFixed(1)} km`);
+        item.addEventListener('click', () => showOverflow(x.row));
+        list.append(h('li', {}, item));
+      }
+      loading.replaceWith(h('p', {}, `${near.length} overflows: ${now} spilling now, ${recent} spilled in the last 7 days.`), list, h('p', { class: 'source' }, data.liveNote));
+    });
     return block;
   }
 
@@ -421,30 +466,31 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     } else if (!map.getBounds().pad(-0.1).contains([s.lat, s.lon])) map.panTo([s.lat, s.lon]);
   }
 
-  function showOverflow(row: MarkerRow) {
-    const [lat, lon, state, name, watercourse, text] = row;
-    const river = riverOf.get(row);
+  function showOverflow(row: OverflowRow) {
+    const [id, lat, lon, state, name, watercourse, text, companyAt, riverAt] = row;
+    const company = data.companies[companyAt];
+    const river = data.rivers[riverAt]; // only rivers with their own page
     deselect();
-    const layer = overflowLayers.get(row);
-    if (!map.hasLayer(overflows)) setFilter('all');
+    addRows([row]);
+    const layer = overflowLayers.get(id);
+    if (!riversOn) setFilter('all');
     if (layer instanceof L.Marker) selectedMarker = layer;
     else {
       L.circleMarker([lat, lon], { radius: 10, color: MAP_INK, weight: 3, fill: false, interactive: false }).addTo(pin);
     }
     const content: Node[] = [
       h('h2', {}, name),
-      h('div', { class: 'chips' }, chip('Storm overflow', true), ...(river ? [chip(river.name), chip(river.company)] : []), h('span', { class: 'chip' }, h('span', { class: `dot ${state}` }), STATE_LABEL[state])),
+      h('div', { class: 'chips' }, chip('Storm overflow', true), ...(river ? [chip(river.name)] : []), ...(company ? [chip(company.name)] : []), h('span', { class: 'chip' }, h('span', { class: `dot ${state}` }), STATE_LABEL[state])),
     ];
     if (watercourse) content.push(h('p', { class: 'meta' }, `Spills into: ${watercourse}`));
     content.push(h('p', {}, text), h('p', { class: 'source' }, data.liveNote));
     const actions = h('div', { class: 'btn-stack' }, button('Report pollution: 0800 80 70 60', 'tel:0800807060'));
-    if (river) {
-      actions.append(button(`Complain to ${river.company}`, river.companyContact, true), button(`${river.name}: the full picture`, river.href, true));
-    }
+    if (company) actions.append(button(`Complain to ${company.name}`, company.contact, true));
+    if (river) actions.append(button(`${river.name}: the full picture`, river.href, true));
     content.push(actions);
-    open(`overflow/${idOf.get(row)}`, name, ...content);
+    open(`overflow/${id}`, name, ...content);
     // If the overflow is inside a bubble, jump in to where bubbles split apart.
-    const hidden = overflows.getVisibleParent(layer as L.Marker) !== layer;
+    const hidden = !map.hasLayer(overflows) || overflows.getVisibleParent(layer as L.Marker) !== layer;
     if (hidden) map.setView([lat, lon], Math.max(map.getZoom(), UNCLUSTER_ZOOM + 1), { animate: false });
     markSelected();
     if (isPhone()) {
@@ -460,8 +506,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     const [kind, id] = decodeURIComponent(location.hash.slice(1)).split('/');
     if (!kind || !id) return;
     if (kind === 'overflow') {
-      const i = data.overflowIds.indexOf(id);
-      if (i >= 0) showOverflow(data.overflows[i]);
+      findOverflow(id).then((row) => row && showOverflow(row));
     } else if (kind === 'station') {
       const s = stationList.find((x) => x.id === id);
       if (s) showStation(s);

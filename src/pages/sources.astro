@@ -5,7 +5,9 @@ import { formatDateTime } from '../../pipeline/lib/time.ts';
 import { SOURCES, sourceState } from '../lib/sources.ts';
 
 const now = Date.now();
-const areas = loadConfig().catchments;
+const config = loadConfig();
+const areas = config.catchments;
+const companies = config.overflowCompanies;
 ---
 <Layout title="Sources" description="Every dataset this site uses, its licence, and when it was last updated.">
   <h1>Sources</h1>
@@ -24,7 +26,7 @@ const areas = loadConfig().catchments;
           <tbody>
             <tr><th scope="row">Publisher</th><td>{s.publisher}</td></tr>
             <tr><th scope="row">We refresh it</th><td>{s.refresh}</td></tr>
-            {(s.scope === 'catchment' ? areas : [null]).map((a) => {
+            {(s.scope === 'catchment' ? areas : s.scope === 'company' ? companies : [null]).map((a) => {
               const st = sourceState(s.key, a?.id ?? null, now);
               return (
                 <tr>

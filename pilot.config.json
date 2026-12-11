@@ -58,6 +58,62 @@
       "companyContactUrl": "https://www.unitedutilities.com/help-and-support/contact-us/"
     }
   ],
+  "overflowCompanies": [
+    {
+      "id": "anglian",
+      "name": "Anglian Water",
+      "feedUrl": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0",
+      "contactUrl": "https://www.anglianwater.co.uk/"
+    },
+    {
+      "id": "northumbrian",
+      "name": "Northumbrian Water",
+      "feedUrl": "https://services-eu1.arcgis.com/MSNNjkZ51iVh8yBj/arcgis/rest/services/Northumbrian_Water_Storm_Overflow_Activity_2_view/FeatureServer/0",
+      "contactUrl": "https://www.nwl.co.uk/"
+    },
+    {
+      "id": "severn-trent",
+      "name": "Severn Trent",
+      "feedUrl": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0",
+      "contactUrl": "https://www.stwater.co.uk/"
+    },
+    {
+      "id": "southern",
+      "name": "Southern Water",
+      "feedUrl": "https://services-eu1.arcgis.com/6qJmARkS2dt2IjVA/arcgis/rest/services/SouthernWater_StormOverflowActivity_PROD_view/FeatureServer/0",
+      "contactUrl": "https://www.southernwater.co.uk/"
+    },
+    {
+      "id": "south-west",
+      "name": "South West Water",
+      "feedUrl": "https://services-eu1.arcgis.com/OMdMOtfhATJPcHe3/arcgis/rest/services/NEH_outlets_PROD/FeatureServer/0",
+      "contactUrl": "https://www.southwestwater.co.uk/"
+    },
+    {
+      "id": "thames",
+      "name": "Thames Water",
+      "feedUrl": "https://services2.arcgis.com/g6o32ZDQ33GpCIu3/arcgis/rest/services/Thames_Water_Storm_Overflow_Activity_(Production)_view/FeatureServer/0",
+      "contactUrl": "https://www.thameswater.co.uk/"
+    },
+    {
+      "id": "united-utilities",
+      "name": "United Utilities",
+      "feedUrl": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0",
+      "contactUrl": "https://www.unitedutilities.com/help-and-support/contact-us/"
+    },
+    {
+      "id": "wessex",
+      "name": "Wessex Water",
+      "feedUrl": "https://services.arcgis.com/3SZ6e0uCvPROr4mS/arcgis/rest/services/Wessex_Water_Storm_Overflow_Activity/FeatureServer/0",
+      "contactUrl": "https://www.wessexwater.co.uk/"
+    },
+    {
+      "id": "yorkshire",
+      "name": "Yorkshire Water",
+      "feedUrl": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0",
+      "contactUrl": "https://www.yorkshirewater.com/"
+    }
+  ],
   "lines": [],
   "boroughs": [
     {

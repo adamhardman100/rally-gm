@@ -63,6 +63,60 @@ export function loadAreaData(): Promise<AreaData | null> {
   return area;
 }
 
+// ---- Storm overflows --------------------------------------------------------
+// There are about 14,000, so they are split into map tiles half a degree tall and one degree
+// wide (roughly 55 by 65 km). Only the tiles someone is looking at are fetched.
+
+export type OverflowState = 'spilling' | 'recent' | 'quiet' | 'offline';
+/** One overflow: `company` and `river` are positions in the lists inside the page (river is -1 for none). */
+export type OverflowRow = [id: string, lat: number, lon: number, state: OverflowState, name: string, watercourse: string, text: string, company: number, river: number];
+/** A patch of the zoomed-out map: [lat, lon, overflows, spilling now, spilled this week]. */
+export type OverflowCell = [lat: number, lon: number, count: number, spilling: number, recent: number];
+
+export const tileKey = (lat: number, lon: number) => `${Math.floor(lat * 2)}_${Math.floor(lon)}`;
+
+/** The tiles that touch a box, keeping only ones that exist. */
+export function tilesIn(south: number, west: number, north: number, east: number, existing: Set<string>): string[] {
+  const keys: string[] = [];
+  for (let y = Math.floor(south * 2); y <= Math.floor(north * 2); y++) {
+    for (let x = Math.floor(west); x <= Math.floor(east); x++) if (existing.has(`${y}_${x}`)) keys.push(`${y}_${x}`);
+  }
+  return keys;
+}
+
+const tileCache = new Map<string, Promise<OverflowRow[]>>();
+export function loadOverflowTile(key: string): Promise<OverflowRow[]> {
+  if (!tileCache.has(key)) tileCache.set(key, getJson<OverflowRow[]>(`/data/overflows/${key}.json`).then((rows) => rows ?? []));
+  return tileCache.get(key)!;
+}
+
+/** Every overflow within `km` of a point, nearest first. */
+export async function overflowsNear(lat: number, lon: number, km: number, existing: Set<string>) {
+  const dLat = km / 111;
+  const dLon = km / (111 * Math.cos((lat * Math.PI) / 180));
+  const tiles = await Promise.all(tilesIn(lat - dLat, lon - dLon, lat + dLat, lon + dLon, existing).map(loadOverflowTile));
+  const rad = Math.PI / 180;
+  return tiles
+    .flat()
+    .map((row) => {
+      const x = (row[2] - lon) * rad * Math.cos(((lat + row[1]) / 2) * rad);
+      const y = (row[1] - lat) * rad;
+      return { row, km: Math.sqrt(x * x + y * y) * 6371 };
+    })
+    .filter((x) => x.km <= km)
+    .sort((a, b) => a.km - b.km);
+}
+
+let overflowIndex: Promise<Record<string, string> | null> | undefined;
+/** Finds one overflow by its id, for shared links. Loads a list of which tile each id is in. */
+export async function findOverflow(id: string): Promise<OverflowRow | null> {
+  overflowIndex ??= getJson<Record<string, string>>('/data/overflow-index.json');
+  const index = await overflowIndex;
+  const tile = index && Object.keys(index).find((key) => `,${index[key]},`.includes(`,${id},`));
+  if (!tile) return null;
+  return (await loadOverflowTile(tile)).find((row) => row[0] === id) ?? null;
+}
+
 let operators: Promise<OperatorFile | null> | undefined;
 /** The train companies at one station, busiest first. Loaded the first time a station is opened. */
 export async function loadOperators(stationId: string): Promise<OperatorInfo[]> {

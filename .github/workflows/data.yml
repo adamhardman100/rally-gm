@@ -42,6 +42,12 @@ jobs:
         continue-on-error: true
         run: npm run fetch:overflows
 
+      - name: Storm overflows across England
+        id: overflowsall
+        if: github.event.schedule == '7 * * * *' || inputs.job == 'hourly'
+        continue-on-error: true
+        run: npm run fetch:overflows-all
+
       - name: Rainfall
         id: rainfall
         if: github.event.schedule == '25 5 * * *' || inputs.job == 'daily'
@@ -72,6 +78,12 @@ jobs:
         continue-on-error: true
         run: npm run import:annual
 
+      - name: Overflow names from the annual return
+        id: names
+        if: inputs.job == 'annual'
+        continue-on-error: true
+        run: npm run import:overflow-names
+
       # Commit even when a fetch failed: data/source-meta.json records the failure,
       # which is what makes the site show "data unavailable".
       - name: Commit data
@@ -84,5 +96,5 @@ jobs:
           git push
 
       - name: Fail the run if any fetch failed
-        if: steps.overflows.outcome == 'failure' || steps.rainfall.outcome == 'failure' || steps.pricecap.outcome == 'failure' || steps.trains.outcome == 'failure' || steps.flytipping.outcome == 'failure' || steps.annual.outcome == 'failure'
+        if: steps.overflows.outcome == 'failure' || steps.overflowsall.outcome == 'failure' || steps.names.outcome == 'failure' || steps.rainfall.outcome == 'failure' || steps.pricecap.outcome == 'failure' || steps.trains.outcome == 'failure' || steps.flytipping.outcome == 'failure' || steps.annual.outcome == 'failure'
         run: exit 1

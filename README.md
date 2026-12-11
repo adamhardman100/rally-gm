@@ -34,6 +34,8 @@ To refresh the data yourself:
 | Command | What it does | Normally runs |
 | --- | --- | --- |
 | `npm run fetch:overflows` | Snapshots which storm overflows are spilling and updates the spill history | Hourly |
+| `npm run fetch:overflows-all` | Snapshots every English water company's storm overflows for the map | Hourly |
+| `npm run import:overflow-names` | Reads each overflow's name from the Environment Agency's annual return | Yearly |
 | `npm run fetch:rainfall` | Daily rainfall across the catchment's gauges | Daily |
 | `npm run import:pricecap` | Ofgem's energy price cap rates for the North West | Weekly |
 | `npm run import:flytipping` | Defra's fly-tipping figures for each council | Monthly |

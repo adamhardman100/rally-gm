@@ -18,6 +18,10 @@ const companies = [...new Set(config.catchments.map((c) => c.company))].join(' a
   description={`Which storm overflows are spilling into the rivers of ${config.site.branch}, how often, and what you can do about it.`}
 >
   <h1>Rivers</h1>
+  <p class="notice">
+    The <a href="/">map</a> shows live storm overflows for all of England. These four North West rivers also have their
+    own pages, with spill history, rainfall and the yearly figures. More rivers will follow.
+  </p>
   <p>
     Storm overflows release untreated sewage mixed with rainwater into rivers. {companies} runs the ones here. Pick a
     river to see its worst overflows and what you can do. Each river is counted with its tributaries, so some

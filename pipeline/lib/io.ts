@@ -64,9 +64,18 @@ export interface Borough {
   fixMyStreetSlug: string;
 }
 
+/** A water company that publishes a live storm overflow feed. */
+export interface OverflowCompany {
+  id: string;
+  name: string;
+  feedUrl: string;
+  contactUrl: string;
+}
+
 export interface PilotConfig {
   site: { name: string; branch: string; descriptor: string }; // one union, many branches: the site covers England, `branch` is where members organise first
-  catchments: Catchment[];
+  catchments: Catchment[]; // rivers with their own page and spill history
+  overflowCompanies: OverflowCompany[]; // every company whose overflows are on the map
   lines: unknown[];
   boroughs: Borough[]; // the councils in the first branch
   streets: { flytippingContentApi: string; boundaryService: string; boundaryCodeField: string; boundaryNameField: string; boundaryWhere: string };

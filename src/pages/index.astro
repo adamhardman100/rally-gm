@@ -5,12 +5,12 @@ import HomeMap from '../components/HomeMap.astro';
 import { yearName } from '../lib/streets.ts';
 import { buildHomeData, n, longDate, note } from '../lib/home-data.ts';
 
-const { config, data, liveRivers, riverTotals, streets, cap, capSource, trains, trainSource } = buildHomeData(Date.now());
+const { config, data, overflows, liveNote, streets, cap, capSource, trains, trainSource } = buildHomeData(Date.now());
 ---
 <Layout
   map
   title="How your trains, rivers and streets are doing"
-  description="A map of train cancellations, fly-tipping, sewage spills and bills across England, built from open data, with what you can do about each."
+  description="A live map of sewage spills, train cancellations, fly-tipping and bills across England, built from open data, with what you can do about each."
 >
   <div class="home">
     <div class="panel">
@@ -55,20 +55,19 @@ const { config, data, liveRivers, riverTotals, streets, cap, capSource, trains, 
 
           <section class="theme">
             <h2>Rivers</h2>
-            {liveRivers.length > 0 ? (
+            {overflows.total > 0 ? (
               <>
                 <p>
-                  <span class="big">{n(riverTotals.week)}</span>
-                  sewage overflows on {liveRivers.length === 1 ? `the ${liveRivers[0].catchment.name}` : `${liveRivers.length} North West rivers`} spilled
-                  in the last 7 days{riverTotals.incomplete && ', at least'}. {n(riverTotals.now)}{' '}
-                  {riverTotals.now === 1 ? 'is' : 'are'} spilling now.
+                  <span class="big">{n(overflows.totals.spilling)}</span>
+                  sewage overflows in England are spilling now. {n(overflows.totals.spilling + overflows.totals.recent)} of the{' '}
+                  {n(overflows.total)} with monitors have spilled in the last 7 days.
                 </p>
-                <p class="source">{note(liveRivers[0].sources.live, 'Unvalidated live data. ')} Rivers in the rest of England are being added.</p>
+                <p class="source">{liveNote}</p>
               </>
             ) : (
               <p class="unavailable">Live spill data unavailable.</p>
             )}
-            <a class="btn secondary" href="/rivers/">See the worst overflows</a>
+            <a class="btn secondary" href="/rivers/">See four rivers in detail</a>
           </section>
 
           <section class="theme">

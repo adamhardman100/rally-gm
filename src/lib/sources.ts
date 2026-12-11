@@ -5,7 +5,7 @@ import { HOUR } from '../../pipeline/lib/time.ts';
 
 export interface Source {
   key: string; // matches the prefix the fetcher records under in data/source-meta.json
-  scope: 'catchment' | 'all'; // fetched once per river catchment, or once for the whole site
+  scope: 'catchment' | 'company' | 'all'; // fetched once per river catchment, per water company, or once for the whole site
   name: string;
   publisher: string;
   url: string;
@@ -31,6 +31,32 @@ export const SOURCES: Source[] = [
     attribution: 'Storm overflow data from United Utilities via Stream.',
     caveat:
       'Unvalidated. Monitors can misreport, and a reported spill is not always sewage reaching the river. We check hourly, so short spills between checks can be missed.',
+  },
+  {
+    key: 'overflows-all',
+    scope: 'company',
+    name: 'Storm overflow activity across England (near real time)',
+    publisher: 'The nine English water and sewerage companies, via the Stream water data portal',
+    url: 'https://www.streamwaterdata.co.uk/',
+    gives: 'Whether each storm overflow in England is spilling now, and when it last started and stopped. Used for the map.',
+    refresh: 'Hourly',
+    staleAfterHours: 3,
+    licence: 'Open data published through Stream. Licence terms to be confirmed before public launch.',
+    attribution: 'Storm overflow data from Anglian Water, Northumbrian Water, Severn Trent, Southern Water, South West Water, Thames Water, United Utilities, Wessex Water and Yorkshire Water via Stream.',
+    caveat:
+      'Unvalidated. Monitors can misreport, and a reported spill is not always sewage reaching the river. We check hourly. "Spilled in the last 7 days" uses the latest spill each company reports for an overflow.',
+  },
+  {
+    key: 'ea-edm-names',
+    scope: 'all',
+    name: 'Storm overflow names from the annual return',
+    publisher: 'Environment Agency',
+    url: 'https://www.data.gov.uk/dataset/event-duration-monitoring-storm-overflows-annual-returns',
+    gives: 'The name of each storm overflow, matched to the live feeds by its id.',
+    refresh: 'Yearly, each spring',
+    staleAfterHours: null,
+    licence: 'Open Government Licence v3.0',
+    attribution: 'Contains Environment Agency information licensed under the Open Government Licence v3.0.',
   },
   {
     key: 'ea-edm-annual',

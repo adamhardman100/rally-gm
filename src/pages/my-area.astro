@@ -52,7 +52,7 @@ const { config, data } = buildHomeData(Date.now());
 <script>
   import { h, kmBetween, cleanPostcode, loadArea, saveArea } from '../lib/dom.ts';
   import type { SavedArea } from '../lib/dom.ts';
-  import { loadAreaData } from '../lib/area-data.ts';
+  import { loadAreaData, overflowsNear } from '../lib/area-data.ts';
   import type { StationInfo, BoroughInfo } from '../lib/area-data.ts';
   import type { HomeData } from '../components/HomeMap.astro';
 
@@ -163,32 +163,38 @@ const { config, data } = buildHomeData(Date.now());
     return c;
   }
 
+  const tileSet = new Set(data.overflows?.tiles ?? []);
   function riverCard(area: SavedArea) {
     const c = card('Rivers', `Sewage overflows within ${NEARBY_KM} km`);
-    if (data.overflows.length === 0) {
+    if (!data.overflows) {
       c.append(h('p', { class: 'unavailable' }, 'Live spill data unavailable.'));
       return c;
     }
-    const near = data.overflows
-      .map((row, i) => ({ row, id: data.overflowIds[i], km: kmBetween(area.lat, area.lon, row[0], row[1]) }))
-      .filter((x) => x.km <= NEARBY_KM)
-      .sort((a, b) => ORDER.indexOf(a.row[2]) - ORDER.indexOf(b.row[2]) || a.km - b.km);
-    if (near.length === 0) {
-      c.append(h('p', {}, `None that we monitor yet. So far we cover ${data.rivers.map((r) => r.name).join(', ')}, with their tributaries. Rivers in the rest of England are being added.`));
-      return c;
-    }
-    const count = (s: string) => near.filter((x) => x.row[2] === s).length;
-    c.append(h('div', { class: 'figures' }, figure(n(count('spilling')), 'spilling now'), figure(n(count('spilling') + count('recent')), `of ${n(near.length)} spilled in the last 7 days`)));
-    const active = near.filter((x) => x.row[2] === 'spilling' || x.row[2] === 'recent').slice(0, 5);
-    if (active.length) {
-      const list = h('ul', { class: 'plain' });
-      for (const x of active) list.append(h('li', {}, h('span', { class: `dot ${x.row[2]}` }), h('a', { href: `/#overflow/${x.id}` }, x.row[3]), ` ${x.km.toFixed(1)} km`));
-      c.append(list);
-    } else c.append(h('p', {}, 'None of them has spilled in the last 7 days.'));
-    c.append(
-      h('p', { class: 'source' }, data.liveNote),
-      h('div', { class: 'btn-stack' }, button('Report pollution: 0800 80 70 60', 'tel:0800807060'), button('Compare the rivers', '/rivers/', true)),
-    );
+    // The overflows near here come from a separate file, so they appear a moment after the rest.
+    const loading = h('p', { class: 'source' }, 'Loading…');
+    c.append(loading);
+    overflowsNear(area.lat, area.lon, NEARBY_KM, tileSet).then((found) => {
+      const near = found.sort((a, b) => ORDER.indexOf(a.row[3]) - ORDER.indexOf(b.row[3]) || a.km - b.km);
+      if (near.length === 0) {
+        loading.replaceWith(h('p', {}, 'None that the water companies monitor.'));
+        return;
+      }
+      const count = (s: string) => near.filter((x) => x.row[3] === s).length;
+      const content: Node[] = [
+        h('div', { class: 'figures' }, figure(n(count('spilling')), 'spilling now'), figure(n(count('spilling') + count('recent')), `of ${n(near.length)} spilled in the last 7 days`)),
+      ];
+      const active = near.filter((x) => x.row[3] === 'spilling' || x.row[3] === 'recent').slice(0, 5);
+      if (active.length) {
+        const list = h('ul', { class: 'plain' });
+        for (const x of active) list.append(h('li', {}, h('span', { class: `dot ${x.row[3]}` }), h('a', { href: `/#overflow/${x.row[0]}` }, x.row[4]), ` ${x.km.toFixed(1)} km`));
+        content.push(list);
+      } else content.push(h('p', {}, 'None of them has spilled in the last 7 days.'));
+      const company = data.companies[near[0].row[7]];
+      const buttons = h('div', { class: 'btn-stack' }, button('Report pollution: 0800 80 70 60', 'tel:0800807060'));
+      if (company) buttons.append(button(`Complain to ${company.name}`, company.contact, true));
+      content.push(h('p', { class: 'source' }, data.liveNote), buttons);
+      loading.replaceWith(...content);
+    });
     return c;
   }
 
