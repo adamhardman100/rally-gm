@@ -1,0 +1,16 @@
+---
+import { loadConfig } from '../../pipeline/lib/io.ts';
+
+const here = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Map' },
+  ...loadConfig().catchments.map((c) => ({ href: `/rivers/${c.id}/`, label: c.name })),
+  { href: '/streets/', label: 'Streets' },
+  { href: '/bills/', label: 'Bills' },
+  { href: '/sources/', label: 'Sources' },
+];
+const current = (href: string) => (href === '/' ? here === '/' : here.startsWith(href));
+---
+<nav aria-label="Main">
+  {nav.map((n) => <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a>)}
+</nav>

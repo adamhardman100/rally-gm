@@ -6,12 +6,13 @@ import { formatDateTime } from '../../pipeline/lib/time.ts';
 interface Props {
   state: SourceState;
   status?: 'Unvalidated' | 'Validated';
+  compact?: boolean; // leave out the caveat where space is tight; the full note is on the theme's own page
 }
-const { state, status } = Astro.props;
+const { state, status, compact = false } = Astro.props;
 ---
 <p class="source">
   {status && <span class="tag">{status}</span>}{' '}
   Source: <a href={state.source.url}>{state.source.name}</a>, {state.source.publisher}.{' '}
   {state.lastSuccess ? `Last updated ${formatDateTime(state.lastSuccess)}.` : 'Not yet fetched.'}{' '}
-  {state.source.caveat}
+  {!compact && state.source.caveat}
 </p>

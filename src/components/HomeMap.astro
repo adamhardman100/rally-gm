@@ -1,0 +1,319 @@
+---
+// The Home map: borough outlines (streets) and storm overflow pins (rivers), with
+// theme filters and a postcode search. Picking anything on the map opens its
+// details and actions in the side panel. Everything is also reachable from the
+// panel's links, for anyone who can't use a map.
+import 'leaflet/dist/leaflet.css';
+import type { MarkerRow } from '../lib/rivers.ts';
+
+export interface BoroughInfo {
+  id: string;
+  name: string;
+  year: string; // e.g. "2024 to 2025"
+  incidents: number | null;
+  changePct: number | null;
+  fixedPenalties: number | null;
+  incidentsPerPenalty: number | null;
+  fixMyStreet: string;
+}
+export interface HomeData {
+  overflows: MarkerRow[];
+  riverLines: string[]; // URLs of river line files
+  river: { name: string; href: string; company: string; companyContact: string } | null;
+  liveNote: string; // source and freshness of the live spill data
+  streetsNote: string;
+  boroughs: Record<string, BoroughInfo>; // keyed by ONS code
+  billsLine: string | null;
+}
+interface Props {
+  data: HomeData;
+}
+const { data } = Astro.props;
+const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
+---
+<div class="map-wrap">
+  <div class="map-filters" role="group" aria-label="Show on the map">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="rivers" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c-3.700 5-6.5 8.400-6.5 12a6.5 6.5 0 0 0 13 0c0-3.600-2.800-7-6.5-12z"/></svg>
+      Rivers
+    </button>
+    <button type="button" data-filter="streets" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3h4l1.2 5H8.8L10 3zM8.3 10h7.400l1.2 5H7.1l1.2-5zM4 17h16a1 1 0 0 1 1 1v2H3v-2a1 1 0 0 1 1-1z"/></svg>
+      Streets
+    </button>
+  </div>
+  <div id="home-map" aria-label="Map of Greater Manchester"></div>
+  <ul class="legend map-legend">
+    {data.overflows.length > 0 ? (
+      <>
+        <li><span class="dot spilling"></span> Spilling now ({count('spilling')})</li>
+        <li><span class="dot recent"></span> Spilled in the last 7 days ({count('recent')})</li>
+        <li><span class="dot quiet"></span> No recent spill ({count('quiet')})</li>
+        <li><span class="dot offline"></span> Monitor offline ({count('offline')})</li>
+      </>
+    ) : (
+      <li>Live spill data unavailable</li>
+    )}
+  </ul>
+</div>
+<script type="application/json" id="home-data" set:html={JSON.stringify(data)} />
+
+<script>
+  import L from 'leaflet';
+  import {
+    TILES, PINNED, DRAW_ORDER, DOT_STYLE, RIVER_STYLE, BOROUGH_STYLE, BOROUGH_HOVER, BOROUGH_SELECTED,
+    STATE_LABEL, MAP_INK, pinSvg,
+  } from '../lib/map-style.ts';
+  import type { HomeData, BoroughInfo } from './HomeMap.astro';
+  import type { MarkerRow } from '../lib/rivers.ts';
+
+  const data: HomeData = JSON.parse(document.getElementById('home-data')!.textContent!);
+  const NEARBY_KM = 2;
+  const n = (v: number) => v.toLocaleString('en-GB');
+  const isPhone = () => matchMedia('(max-width: 800px)').matches;
+
+  // ---- Map and layers -------------------------------------------------------
+  const map = L.map('home-map', { zoomControl: false, minZoom: 8 }).setView([53.51, -2.28], 10);
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
+  L.tileLayer(TILES.url, TILES.options).addTo(map);
+
+  const riverLines = L.layerGroup().addTo(map);
+  const boroughs = L.layerGroup().addTo(map);
+  const overflows = L.layerGroup().addTo(map);
+  const pin = L.layerGroup().addTo(map);
+  const boroughLayers = new Map<string, L.Path>(); // ONS code -> outline
+  const overflowLayers = new Map<MarkerRow, L.Layer>();
+  let selectedBorough: string | null = null;
+  let selectedPin: HTMLElement | null = null;
+
+  const sorted = [...data.overflows].sort((a, b) => DRAW_ORDER.indexOf(a[2]) - DRAW_ORDER.indexOf(b[2]));
+  for (const row of sorted) {
+    const state = row[2];
+    const layer = PINNED.includes(state)
+      ? L.marker([row[0], row[1]], {
+          icon: L.divIcon({ className: 'pin', html: pinSvg(state), iconSize: [22, 30], iconAnchor: [11, 30] }),
+          title: row[3],
+          zIndexOffset: state === 'spilling' ? 500 : 0,
+        })
+      : L.circleMarker([row[0], row[1]], DOT_STYLE[state as 'quiet' | 'offline']);
+    layer.on('click', () => showOverflow(row)).addTo(overflows);
+    overflowLayers.set(row, layer);
+  }
+
+  const getJson = (url: string) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  for (const url of data.riverLines) {
+    getJson(url).then((geo) => geo && L.geoJSON(geo, { style: RIVER_STYLE, interactive: false }).addTo(riverLines));
+  }
+  getJson('/geo/boroughs.json').then((geo) => {
+    if (!geo) return;
+    const layer = L.geoJSON(geo, {
+      style: BOROUGH_STYLE,
+      onEachFeature(feature, l) {
+        const code = feature.properties.code as string;
+        const path = l as L.Path;
+        boroughLayers.set(code, path);
+        path.bindTooltip(feature.properties.name, { direction: 'center', className: 'borough-label' });
+        path.on('mouseover', () => code !== selectedBorough && path.setStyle(BOROUGH_HOVER));
+        path.on('mouseout', () => code !== selectedBorough && path.setStyle(BOROUGH_STYLE));
+        path.on('click', () => showArea(code, null));
+      },
+    }).addTo(boroughs);
+    map.fitBounds(layer.getBounds(), { padding: [12, 12] });
+    dotsToFront();
+  });
+  const dotsToFront = () => overflows.eachLayer((m) => m instanceof L.CircleMarker && m.bringToFront());
+
+  // ---- Theme filters --------------------------------------------------------
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.map-filters button')];
+  const legend = document.querySelector<HTMLElement>('.map-legend')!;
+  function setFilter(filter: string) {
+    const rivers = filter !== 'streets';
+    const streets = filter !== 'rivers';
+    for (const [layer, on] of [[overflows, rivers], [riverLines, rivers], [boroughs, streets]] as const) {
+      if (on) layer.addTo(map);
+      else layer.remove();
+    }
+    if (rivers) dotsToFront();
+    legend.hidden = !rivers;
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+  }
+  for (const b of buttons) b.addEventListener('click', () => setFilter(b.dataset.filter!));
+
+  // ---- Detail view in the side panel ----------------------------------------
+  const result = document.getElementById('area-result')!;
+  const welcome = document.getElementById('welcome')!;
+  const status = document.getElementById('search-status')!;
+
+  /** Builds an element. Text only ever goes in as text, never as HTML. */
+  function h(tag: string, attrs: Record<string, string> = {}, ...children: (Node | string)[]) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    el.append(...children);
+    return el;
+  }
+  const button = (label: string, href: string, secondary = false) =>
+    h('a', { class: secondary ? 'btn secondary' : 'btn', href }, label);
+  const chip = (label: string, solid = false) => h('span', { class: solid ? 'chip solid' : 'chip' }, label);
+  const figure = (value: string, label: string) => h('div', { class: 'figure' }, h('b', {}, value), h('span', {}, label));
+
+  function open(...content: Node[]) {
+    const back = h('button', { type: 'button', class: 'back' }, '← Back to overview');
+    back.addEventListener('click', clearSelection);
+    result.replaceChildren(back, ...content);
+    result.hidden = false;
+    welcome.hidden = true;
+    status.textContent = '';
+    if (isPhone()) result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else result.closest('.panel')?.scrollTo({ top: 0 });
+  }
+
+  function deselect() {
+    if (selectedBorough) boroughLayers.get(selectedBorough)?.setStyle(BOROUGH_STYLE);
+    selectedBorough = null;
+    selectedPin?.classList.remove('is-selected');
+    selectedPin = null;
+    pin.clearLayers();
+  }
+
+  function clearSelection() {
+    deselect();
+    result.hidden = true;
+    result.replaceChildren();
+    welcome.hidden = false;
+    status.textContent = '';
+  }
+
+  function kmBetween(aLat: number, aLon: number, bLat: number, bLon: number) {
+    const rad = Math.PI / 180;
+    const x = (bLon - aLon) * rad * Math.cos(((aLat + bLat) / 2) * rad);
+    const y = (bLat - aLat) * rad;
+    return Math.sqrt(x * x + y * y) * 6371;
+  }
+
+  function streetsBlock(b: BoroughInfo) {
+    if (b.incidents === null) return [h('p', { class: 'unavailable' }, 'Fly-tipping figures unavailable.')];
+    const change = b.changePct ? `, ${b.changePct > 0 ? 'up' : 'down'} ${Math.abs(b.changePct)}%` : '';
+    const figures = h('div', { class: 'figures' }, figure(n(b.incidents), `fly-tipping incidents${change}`));
+    if (b.fixedPenalties !== null) {
+      figures.append(figure(n(b.fixedPenalties), b.incidentsPerPenalty ? `fines, one per ${n(b.incidentsPerPenalty)} incidents` : 'fixed penalty fines'));
+    }
+    return [figures, h('p', { class: 'source' }, `${b.year}. ${data.streetsNote}`)];
+  }
+
+  function nearbyBlock(lat: number, lon: number) {
+    const block = h('div', {}, h('h3', {}, `Sewage overflows within ${NEARBY_KM} km`));
+    if (data.overflows.length === 0 || !data.river) {
+      block.append(h('p', { class: 'unavailable' }, 'Live spill data unavailable.'));
+      return block;
+    }
+    const near = data.overflows
+      .map((row) => ({ row, km: kmBetween(lat, lon, row[0], row[1]) }))
+      .filter((x) => x.km <= NEARBY_KM)
+      .sort((a, b) => DRAW_ORDER.indexOf(b.row[2]) - DRAW_ORDER.indexOf(a.row[2]) || a.km - b.km);
+    if (near.length === 0) {
+      block.append(h('p', {}, `None that we monitor. So far we cover the ${data.river.name} and its tributaries.`));
+      return block;
+    }
+    const now = near.filter((x) => x.row[2] === 'spilling').length;
+    const recent = near.filter((x) => x.row[2] === 'recent').length;
+    block.append(h('p', {}, `${near.length} overflows: ${now} spilling now, ${recent} spilled in the last 7 days.`));
+    const list = h('ul', { class: 'nearby' });
+    for (const x of near.slice(0, 4)) {
+      const item = h('button', { type: 'button' }, h('span', { class: `dot ${x.row[2]}` }), `${x.row[3]} · ${x.km.toFixed(1)} km`);
+      item.addEventListener('click', () => showOverflow(x.row));
+      list.append(h('li', {}, item));
+    }
+    block.append(list, h('p', { class: 'source' }, data.liveNote));
+    return block;
+  }
+
+  function showArea(code: string, at: { lat: number; lon: number; postcode: string } | null) {
+    const b = data.boroughs[code];
+    if (!b) return;
+    deselect();
+    selectedBorough = code;
+    boroughLayers.get(code)?.setStyle(BOROUGH_SELECTED);
+
+    const content: Node[] = [
+      h('h2', {}, at ? at.postcode : b.name),
+      h('div', { class: 'chips' }, chip(at ? b.name : 'Borough', true), chip(`${b.name} Council`)),
+      ...streetsBlock(b),
+      h('div', { class: 'btn-stack' },
+        button('Report a problem', b.fixMyStreet),
+        button(`${b.name}'s five-year record`, `/streets/${b.id}/`, true),
+      ),
+    ];
+    if (at) content.push(nearbyBlock(at.lat, at.lon));
+    if (data.billsLine) {
+      content.push(h('h3', {}, 'Bills'), h('p', {}, data.billsLine), h('div', { class: 'btn-stack' }, button('What you can do', '/bills/', true)));
+    }
+    open(...content);
+
+    if (at) {
+      L.circleMarker([at.lat, at.lon], { radius: 8, color: MAP_INK, weight: 3, fillColor: '#ffffff', fillOpacity: 1, interactive: false }).addTo(pin);
+      L.circle([at.lat, at.lon], { radius: NEARBY_KM * 1000, color: MAP_INK, weight: 1.5, dashArray: '4 4', fill: false, interactive: false }).addTo(pin);
+      map.fitBounds(L.latLng(at.lat, at.lon).toBounds(NEARBY_KM * 2400));
+    } else {
+      const layer = boroughLayers.get(code) as (L.Path & { getBounds?: () => L.LatLngBounds }) | undefined;
+      if (layer?.getBounds) map.fitBounds(layer.getBounds(), { padding: [12, 12] });
+    }
+  }
+
+  function showOverflow(row: MarkerRow) {
+    const [lat, lon, state, name, watercourse, text] = row;
+    deselect();
+    const layer = overflowLayers.get(row);
+    if (layer instanceof L.Marker) {
+      selectedPin = layer.getElement() ?? null;
+      selectedPin?.classList.add('is-selected');
+    } else {
+      L.circleMarker([lat, lon], { radius: 10, color: MAP_INK, weight: 3, fill: false, interactive: false }).addTo(pin);
+    }
+    const content: Node[] = [
+      h('h2', {}, name),
+      h('div', { class: 'chips' }, chip('Storm overflow', true), ...(data.river ? [chip(data.river.company)] : []), h('span', { class: 'chip' }, h('span', { class: `dot ${state}` }), STATE_LABEL[state])),
+    ];
+    if (watercourse) content.push(h('p', { class: 'meta' }, `Spills into: ${watercourse}`));
+    content.push(h('p', {}, text), h('p', { class: 'source' }, data.liveNote));
+    const actions = h('div', { class: 'btn-stack' }, button('Report pollution: 0800 80 70 60', 'tel:0800807060'));
+    if (data.river) {
+      actions.append(button(`Complain to ${data.river.company}`, data.river.companyContact, true), button(`${data.river.name}: the full picture`, data.river.href, true));
+    }
+    content.push(actions);
+    open(...content);
+    if (!map.getBounds().pad(-0.1).contains([lat, lon])) map.panTo([lat, lon]);
+  }
+
+  // ---- Postcode search ------------------------------------------------------
+  // The postcode goes to postcodes.io to be turned into a location. We don't store it.
+  const form = document.getElementById('postcode-form') as HTMLFormElement;
+  const input = document.getElementById('postcode') as HTMLInputElement;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const postcode = input.value.trim().toUpperCase().replace(/\s+/g, '');
+    if (!/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(postcode)) {
+      status.textContent = 'Enter a full UK postcode, like M1 1AE.';
+      return;
+    }
+    status.textContent = 'Looking up…';
+    try {
+      const res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(postcode)}`);
+      if (res.status === 404) {
+        status.textContent = "We couldn't find that postcode. Check it and try again.";
+        return;
+      }
+      if (!res.ok) throw new Error(String(res.status));
+      const { result: r } = await res.json();
+      const code = r?.codes?.admin_district as string | undefined;
+      if (!code || !data.boroughs[code] || typeof r.latitude !== 'number') {
+        clearSelection();
+        status.textContent = `${r?.admin_district ?? 'That postcode'} is outside Greater Manchester. Rally is starting here and will grow as local groups form.`;
+        return;
+      }
+      showArea(code, { lat: r.latitude, lon: r.longitude, postcode: r.postcode });
+    } catch {
+      status.textContent = 'The postcode lookup is not responding. Try again, or pick your borough on the map.';
+    }
+  });
+</script>

@@ -39,6 +39,7 @@ To refresh the data yourself:
 | `npm run import:flytipping` | Defra's fly-tipping figures for each council | Monthly |
 | `npm run import:annual` | Imports the Environment Agency's validated annual return | By hand, each spring |
 | `npm run fetch:boundary` | Downloads catchment boundaries and river lines | Once per catchment |
+| `npm run fetch:boroughs` | Downloads borough outlines for the map | Once, or when boroughs change |
 | `npm test` | Runs the tests for the spill history logic | On every change |
 | `npm run build` | Builds the site into `dist/` | On every push |
 
@@ -52,6 +53,8 @@ To refresh the data yourself:
 | `data/source-meta.json` | When each source last worked. Drives "data unavailable" on the site |
 | `src/lib/sources.ts` | Every dataset with its licence and attribution. Shown on the Sources page |
 | `src/lib/rivers.ts`, `streets.ts`, `bills.ts` | Turn the data files into the figures on each page |
+| `src/components/HomeMap.astro` | The Home map: layers, theme filters and postcode search |
+| `src/lib/map-style.ts` | Marker and outline styles shared by every map |
 | `src/pages/` | The pages. `data/rivers/[id].json.ts` publishes the summaries as JSON |
 | `.github/workflows/` | The schedules (`data.yml`) and the checks on each change (`ci.yml`) |
 
@@ -62,7 +65,8 @@ To refresh the data yourself:
 2. **Every number names its source and when it was last updated.** Use the `SourceNote` component.
 3. **Label validation.** Live storm overflow data is marked "Unvalidated"; annual returns are "Validated".
 4. **Every page has an action next to its data.**
-5. **No personal data.** Nothing here stores anything about a person.
+5. **No personal data.** Nothing here stores anything about a person. The postcode search sends the
+   postcode from the visitor's browser to postcodes.io to find its location; we never see or keep it.
 
 ## Things to know about the spill data
 

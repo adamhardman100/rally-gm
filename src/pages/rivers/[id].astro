@@ -87,7 +87,7 @@ const dayBars = (pick: (d: (typeof days)[number]) => number | null) =>
       <li>
         <strong>Complain to {catchment.company}.</strong> Name the overflow and the dates from this page and ask
         what caused the spill and what is being done.{' '}
-        <a href="https://www.unitedutilities.com/help-and-support/contact-us/">Contact {catchment.company}</a>.
+        <a href={catchment.companyContactUrl}>Contact {catchment.company}</a>.
         If the reply doesn't satisfy you, the{' '}<a href="https://www.ccw.org.uk/">Consumer Council for Water</a> can take it up.
       </li>
       <li>

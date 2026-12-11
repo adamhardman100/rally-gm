@@ -5,7 +5,7 @@ import { readJson } from '../../pipeline/lib/io.ts';
 import type { Catchment } from '../../pipeline/lib/io.ts';
 import { hoursWithin } from '../../pipeline/lib/events.ts';
 import type { SpillEvent } from '../../pipeline/lib/events.ts';
-import { addDays, londonDate, londonDayStart, DAY } from '../../pipeline/lib/time.ts';
+import { addDays, londonDate, londonDayStart, formatDateTime, DAY } from '../../pipeline/lib/time.ts';
 import type { OverflowState } from '../../pipeline/fetch-overflows.ts';
 import type { RainDay } from '../../pipeline/fetch-rainfall.ts';
 import type { AnnualReturn } from '../../pipeline/import-annual.ts';
@@ -25,6 +25,24 @@ export interface Marker {
   lastStart: number | null;
   lastEnd: number | null;
 }
+
+/** One sentence on an overflow's status, for map popups. */
+export function describeMarker(m: Marker): string {
+  const last =
+    m.lastStart === null
+      ? 'No spill on record.'
+      : m.lastEnd === null
+        ? `Started ${formatDateTime(m.lastStart)}.`
+        : `Last spill: ${formatDateTime(m.lastStart)} to ${formatDateTime(m.lastEnd)}.`;
+  if (m.state === 'spilling') return `Spilling now. ${last}`;
+  if (m.state === 'offline') return `Monitor offline${m.since ? ` since ${formatDateTime(m.since)}` : ''}. ${last}`;
+  return `Not spilling. ${last}`;
+}
+
+/** Compact rows sent to the browser: [lat, lon, state, name, watercourse, status text]. */
+export type MarkerRow = [number, number, MarkerState, string, string, string];
+export const markerRows = (markers: Marker[]): MarkerRow[] =>
+  markers.map((m) => [m.lat, m.lon, m.state, m.name, m.watercourse ?? '', describeMarker(m)]);
 
 export function summariseRiver(c: Catchment, now: number) {
   const liveSrc = sourceState('overflows-live', c.id, now);

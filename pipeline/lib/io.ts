@@ -49,6 +49,7 @@ export interface Catchment {
   name: string;
   eaManagementCatchmentId: number;
   company: string;
+  companyContactUrl: string;
   overflowFeedUrl: string;
   annualReturn: { year: number; sheetPrefix: string; zipUrl: string };
 }
@@ -65,7 +66,7 @@ export interface PilotConfig {
   catchments: Catchment[];
   lines: unknown[];
   boroughs: Borough[];
-  streets: { flytippingContentApi: string };
+  streets: { flytippingContentApi: string; boundaryService: string; boundaryCodeField: string };
   bills: { energyRegion: string; energyRegionLabel: string; priceCapUrl: string; waterCompany: string };
 }
 

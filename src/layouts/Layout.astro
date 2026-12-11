@@ -1,20 +1,16 @@
 ---
-import '../styles/site.css';
+import '@fontsource/oswald/latin-700.css';
+import '../styles/rally.css';
+import SiteNav from '../components/SiteNav.astro';
 import { loadConfig } from '../../pipeline/lib/io.ts';
 
 interface Props {
   title: string;
   description: string;
+  map?: boolean; // full-screen map page: the page supplies its own header and footer
 }
-const { title, description } = Astro.props;
+const { title, description, map = false } = Astro.props;
 const config = loadConfig();
-const here = Astro.url.pathname;
-const nav = [
-  ...config.catchments.map((c) => ({ href: `/rivers/${c.id}/`, label: c.name })),
-  { href: '/streets/', label: 'Streets' },
-  { href: '/bills/', label: 'Bills' },
-  { href: '/sources/', label: 'Sources' },
-];
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -25,34 +21,39 @@ const nav = [
     <meta name="description" content={description} />
   </head>
   <body data-built={Date.now()}>
-    <header class="site-header">
-      <div class="wrap">
-        <a class="wordmark" href="/">{config.site.name}</a>
-        <span class="muted small">{config.site.descriptor}</span>
-        <nav aria-label="Main">
-          {nav.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
-        </nav>
-      </div>
-    </header>
-    <main class="wrap">
-      <div class="notice stale-banner" hidden>
-        <p>This page has not refreshed for more than three hours, so live figures may be out of date.</p>
-      </div>
+    {map ? (
       <slot />
-    </main>
-    <footer class="site-footer">
-      <div class="wrap">
-        <p>
-          {config.site.name} is independent and run by its members. This is not an official service of any
-          council, train operator or water company.
-        </p>
-        <p>Every figure comes from open data. <a href="/sources/">See the sources, licences and when each was last updated</a>.</p>
-      </div>
-    </footer>
+    ) : (
+      <>
+        <header class="site-header">
+          <div class="wrap">
+            <a class="wordmark" href="/">{config.site.name}</a>
+            <span class="muted small">{config.site.descriptor}</span>
+            <SiteNav />
+          </div>
+        </header>
+        <main class="wrap">
+          <div class="notice stale-banner" hidden>
+            <p>This page has not refreshed for more than three hours, so live figures may be out of date.</p>
+          </div>
+          <slot />
+        </main>
+        <footer class="site-footer">
+          <div class="wrap">
+            <p>
+              {config.site.name} is independent and run by its members. This is not an official service of any
+              council, train operator or water company.
+            </p>
+            <p>Every figure comes from open data. <a href="/sources/">See the sources, licences and when each was last updated</a>.</p>
+          </div>
+        </footer>
+      </>
+    )}
     <script is:inline>
       // The site is rebuilt hourly. If the copy in front of you is older than that, say so.
       if (Date.now() - Number(document.body.dataset.built) > 3 * 3600 * 1000) {
-        document.querySelector('.stale-banner').hidden = false;
+        const banner = document.querySelector('.stale-banner');
+        if (banner) banner.hidden = false;
       }
     </script>
   </body>

@@ -71,6 +71,19 @@ export const SOURCES: Source[] = [
     attribution: 'Contains Environment Agency information licensed under the Open Government Licence v3.0.',
   },
   {
+    key: 'ons-boundaries',
+    scope: 'all',
+    name: 'Local authority district boundaries',
+    publisher: 'Office for National Statistics',
+    url: 'https://geoportal.statistics.gov.uk/',
+    gives: 'The outline of each borough on the map.',
+    refresh: 'When boundaries change',
+    staleAfterHours: null,
+    licence: 'Open Government Licence v3.0',
+    attribution:
+      'Source: Office for National Statistics licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2024.',
+  },
+  {
     key: 'defra-flytipping',
     scope: 'all',
     name: 'Fly-tipping statistics for England',

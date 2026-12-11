@@ -2,8 +2,8 @@
 // Live status map. Markers are drawn in the browser with Leaflet; the same
 // information is in the legend counts and tables for anyone who can't use a map.
 import 'leaflet/dist/leaflet.css';
+import { markerRows } from '../lib/rivers.ts';
 import type { Marker } from '../lib/rivers.ts';
-import { formatDateTime } from '../../pipeline/lib/time.ts';
 
 interface Props {
   markers: Marker[];
@@ -11,19 +11,7 @@ interface Props {
 }
 const { markers, riversUrl } = Astro.props;
 
-const describe = (m: Marker) => {
-  const last =
-    m.lastStart === null
-      ? 'No spill on record.'
-      : m.lastEnd === null
-        ? `Started ${formatDateTime(m.lastStart)}.`
-        : `Last spill: ${formatDateTime(m.lastStart)} to ${formatDateTime(m.lastEnd)}.`;
-  if (m.state === 'spilling') return `Spilling now. ${last}`;
-  if (m.state === 'offline') return `Monitor offline${m.since ? ` since ${formatDateTime(m.since)}` : ''}. ${last}`;
-  return `Not spilling. ${last}`;
-};
-// Compact rows: [lat, lon, state, name, watercourse, status text]
-const rows = markers.map((m) => [m.lat, m.lon, m.state, m.name, m.watercourse ?? '', describe(m)]);
+const rows = markerRows(markers);
 const count = (s: Marker['state']) => markers.filter((m) => m.state === s).length;
 ---
 <div class="map" id="spill-map" data-rows={JSON.stringify(rows)} data-rivers={riversUrl}></div>
@@ -36,32 +24,26 @@ const count = (s: Marker['state']) => markers.filter((m) => m.state === s).lengt
 
 <script>
   import L from 'leaflet';
-
-  type Row = [number, number, 'spilling' | 'recent' | 'quiet' | 'offline', string, string, string];
+  import { TILES, PINNED, DRAW_ORDER, DOT_STYLE, RIVER_STYLE, pinSvg, popupHtml } from '../lib/map-style.ts';
+  import type { MarkerRow as Row } from '../lib/rivers.ts';
   const el = document.getElementById('spill-map')!;
   const rows: Row[] = JSON.parse(el.dataset.rows!);
 
   const map = L.map(el, { scrollWheelZoom: false });
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 18,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  }).addTo(map);
-
-  const style = {
-    spilling: { radius: 9, color: '#191919', weight: 1.5, fillColor: '#dc3c3d', fillOpacity: 1 },
-    recent: { radius: 7, color: '#191919', weight: 1.5, fillColor: '#f18a59', fillOpacity: 1 },
-    quiet: { radius: 4, color: '#ffffff', weight: 1, fillColor: '#6b6b6b', fillOpacity: 0.9 },
-    offline: { radius: 5, color: '#191919', weight: 1.5, dashArray: '2 3', fillColor: '#ffffff', fillOpacity: 0.6 },
-  } as const;
-  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  L.tileLayer(TILES.url, TILES.options).addTo(map);
 
   // Draw quiet overflows first so the ones that matter sit on top.
-  const order = ['quiet', 'offline', 'recent', 'spilling'];
-  const sorted = [...rows].sort((a, b) => order.indexOf(a[2]) - order.indexOf(b[2]));
-  for (const [lat, lon, state, name, watercourse, text] of sorted) {
-    L.circleMarker([lat, lon], style[state])
-      .bindPopup(`<strong>${esc(name)}</strong>${watercourse ? esc(watercourse) + '<br>' : ''}${esc(text)}`)
-      .addTo(map);
+  const sorted = [...rows].sort((a, b) => DRAW_ORDER.indexOf(a[2]) - DRAW_ORDER.indexOf(b[2]));
+  for (const row of sorted) {
+    const state = row[2];
+    const marker = PINNED.includes(state)
+      ? L.marker([row[0], row[1]], {
+          icon: L.divIcon({ className: 'pin', html: pinSvg(state), iconSize: [22, 30], iconAnchor: [11, 30], popupAnchor: [0, -28] }),
+          title: row[3],
+          zIndexOffset: state === 'spilling' ? 500 : 0,
+        })
+      : L.circleMarker([row[0], row[1]], DOT_STYLE[state as 'quiet' | 'offline']);
+    marker.bindPopup(popupHtml(row)).addTo(map);
   }
   map.fitBounds(L.latLngBounds(rows.map((r) => [r[0], r[1]] as [number, number])), { padding: [16, 16] });
 
@@ -69,7 +51,7 @@ const count = (s: Marker['state']) => markers.filter((m) => m.state === s).lengt
   fetch(el.dataset.rivers!)
     .then((r) => (r.ok ? r.json() : null))
     .then((geo) => {
-      if (geo) L.geoJSON(geo, { style: { color: '#257de0', weight: 2, opacity: 0.7 }, interactive: false }).addTo(map).bringToBack();
+      if (geo) L.geoJSON(geo, { style: RIVER_STYLE, interactive: false }).addTo(map).bringToBack();
     })
     .catch(() => {});
 </script>
