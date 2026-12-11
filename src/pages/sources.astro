@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { loadConfig } from '../../pipeline/lib/io.ts';
+import { formatDateTime } from '../../pipeline/lib/time.ts';
+import { SOURCES, sourceState } from '../lib/sources.ts';
+
+const now = Date.now();
+const areas = loadConfig().catchments;
+---
+<Layout title="Sources" description="Every dataset this site uses, its licence, and when it was last updated.">
+  <h1>Sources</h1>
+  <p>
+    Every figure on this site comes from open data published by someone else. We don't change the figures. We
+    count, map and compare them. If a source stops updating, we show "data unavailable" instead of an old or
+    wrong number.
+  </p>
+
+  {SOURCES.map((s) => (
+    <section class="card" style="margin-top:1rem">
+      <h2 style="margin-top:0"><a href={s.url}>{s.name}</a></h2>
+      <p>{s.gives}</p>
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            <tr><th scope="row">Publisher</th><td>{s.publisher}</td></tr>
+            <tr><th scope="row">We refresh it</th><td>{s.refresh}</td></tr>
+            {areas.map((a) => {
+              const st = sourceState(s.key, a.id, now);
+              return (
+                <tr>
+                  <th scope="row">Last updated ({a.name})</th>
+                  <td>
+                    {st.lastSuccess ? formatDateTime(st.lastSuccess) : 'Not yet fetched'}
+                    {!st.ok && <strong> (currently unavailable on the site)</strong>}
+                  </td>
+                </tr>
+              );
+            })}
+            <tr><th scope="row">Licence</th><td>{s.licence}</td></tr>
+            <tr><th scope="row">Attribution</th><td>{s.attribution}</td></tr>
+            {s.caveat && <tr><th scope="row">Keep in mind</th><td>{s.caveat}</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+
+  <h2>Maps</h2>
+  <p>
+    Map tiles are &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors,
+    available under the Open Database Licence.
+  </p>
+
+  <h2>Use our summaries</h2>
+  <p>
+    The figures on each river page are also published as JSON:{' '}
+    {areas.map((a) => <a href={`/data/rivers/${a.id}.json`}>{a.name}</a>)}.
+  </p>
+</Layout>

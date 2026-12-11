@@ -1,0 +1,177 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BarPanel from '../../components/BarPanel.astro';
+import SpillMap from '../../components/SpillMap.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { loadConfig } from '../../../pipeline/lib/io.ts';
+import type { Catchment } from '../../../pipeline/lib/io.ts';
+import { formatDateTime, formatDay } from '../../../pipeline/lib/time.ts';
+import { summariseRiver, CHART_DAYS } from '../../lib/rivers.ts';
+
+export function getStaticPaths() {
+  return loadConfig().catchments.map((c) => ({ params: { id: c.id }, props: { catchment: c } }));
+}
+interface Props {
+  catchment: Catchment;
+}
+const { catchment } = Astro.props;
+const { live, days, annual, sources } = summariseRiver(catchment, Date.now());
+const n = (v: number) => v.toLocaleString('en-GB');
+const atLeast = live?.weekIncomplete ? 'At least ' : '';
+---
+<Layout
+  title={`Sewage spills into the ${catchment.name}`}
+  description={`Which storm overflows are spilling into the ${catchment.name} and its tributaries, how often, and what you can do about it.`}
+>
+  <h1>Sewage spills into the {catchment.name}</h1>
+  <p>
+    Storm overflows release untreated sewage mixed with rainwater into the {catchment.name} and its
+    tributaries. {catchment.company} runs them. This page counts how often they spill.
+  </p>
+
+  <h2>Right now and this week</h2>
+  {live ? (
+    <>
+      <div class="grid">
+        <div class="card stat">
+          <p class="label">Overflows spilling now</p>
+          <p class="value">{n(live.spillingNow)}</p>
+          <p class="note">of {n(live.total)} monitored. {n(live.offline)} {live.offline === 1 ? 'monitor' : 'monitors'} offline.</p>
+        </div>
+        <div class="card stat">
+          <p class="label">Overflows that spilled in the last 7 days</p>
+          <p class="value">{atLeast && <span class="small muted">at least </span>}{n(live.week.overflows)}</p>
+          <p class="note">{n(live.week.events)} separate spills recorded.</p>
+        </div>
+        <div class="card stat">
+          <p class="label">Hours of spilling in the last 7 days</p>
+          <p class="value">{atLeast && <span class="small muted">at least </span>}{n(live.week.hours)}</p>
+          <p class="note">Added up across every overflow.</p>
+        </div>
+      </div>
+      {live.weekIncomplete && (
+        <div class="notice">
+          <p>
+            We began recording on {formatDateTime(live.recordingSince)}. The live feed only shows each overflow's
+            most recent spill, so until we have a full week of our own records the 7-day figures are a minimum.
+          </p>
+        </div>
+      )}
+      <SourceNote state={sources.live} status="Unvalidated" />
+    </>
+  ) : (
+    <div class="notice">
+      <p class="unavailable">Live spill data unavailable.</p>
+      <p>
+        We could not get a recent update from the {catchment.company} feed, so we are not showing figures
+        rather than risk showing wrong ones.
+        {sources.live.lastSuccess && ` Last successful update: ${formatDateTime(sources.live.lastSuccess)}.`}
+      </p>
+    </div>
+  )}
+
+  <aside class="action">
+    <h2>What you can do</h2>
+    <ol>
+      <li>
+        <strong>Seen sewage, dead fish or a pollution slick?</strong> Report it to the Environment Agency
+        incident hotline on <a href="tel:0800807060">0800 80 70 60</a> (free, 24 hours).{' '}
+        <a href="https://www.gov.uk/report-an-environmental-incident">What counts as an incident</a>.
+      </li>
+      <li>
+        <strong>Complain to {catchment.company}.</strong> Name the overflow and the dates from this page and ask
+        what caused the spill and what is being done.{' '}
+        <a href="https://www.unitedutilities.com/help-and-support/contact-us/">Contact {catchment.company}</a>.
+        If the reply doesn't satisfy you, the{' '}<a href="https://www.ccw.org.uk/">Consumer Council for Water</a> can take it up.
+      </li>
+      <li>
+        <strong>Come to a river testing day.</strong> Members take water samples and log them against this spill
+        data. The first date will be announced here.
+      </li>
+    </ol>
+  </aside>
+
+  {live && (
+    <>
+      <h2>Where the overflows are</h2>
+      <p class="muted">Tap a marker for its name, the water it spills into and its last recorded spill.</p>
+      <SpillMap markers={live.markers} riversUrl={`/geo/${catchment.id}-rivers.json`} />
+      <SourceNote state={sources.live} status="Unvalidated" />
+    </>
+  )}
+
+  <h2>Rain and spills, last {CHART_DAYS} days</h2>
+  <p class="muted">
+    Overflows are meant to spill only in unusually heavy rain. Compare the two charts: spilling on dry days is
+    worth asking about.
+  </p>
+  <BarPanel
+    title="Rainfall per day"
+    unit="mm"
+    color="--rain"
+    days={days.map((d) => ({ date: d.date, value: d.rainMm }))}
+    emptyNote="Rainfall data unavailable."
+  />
+  <SourceNote state={sources.rain} />
+  <BarPanel
+    title="Hours of spilling per day, all overflows"
+    unit="hours"
+    color="--spill"
+    days={days.map((d) => ({ date: d.date, value: d.spillHours }))}
+    emptyNote={
+      live
+        ? `We began recording on ${formatDay(new Date(live.recordingSince).toISOString().slice(0, 10))}. This chart fills in one day at a time from then.`
+        : 'Live spill data unavailable.'
+    }
+  />
+  <SourceNote state={sources.live} status="Unvalidated" />
+  <details>
+    <summary>Show these figures as a table</summary>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Day</th><th class="num">Rainfall (mm)</th><th class="num">Spilling (hours)</th></tr>
+        </thead>
+        <tbody>
+          {days.map((d) => (
+            <tr>
+              <td>{formatDay(d.date, { weekday: 'short', day: 'numeric', month: 'short' })}</td>
+              <td class="num">{d.rainMm ?? 'No data'}</td>
+              <td class="num">{d.spillHours ?? 'No data'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <h2>Worst overflows in {annual?.year ?? 'the last full year'}</h2>
+  {annual ? (
+    <>
+      <p>
+        In {annual.year}, {n(annual.overflows)} overflows in the catchment spilled {n(annual.spills)} times for a
+        total of {n(annual.hours)} hours. These ten spilled for longest.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Overflow</th><th>Spills into</th><th class="num">Spills</th><th class="num">Hours</th></tr>
+          </thead>
+          <tbody>
+            {annual.worst.map((o) => (
+              <tr>
+                <td>{o.site}</td>
+                <td>{o.waterBody}</td>
+                <td class="num">{o.spills === null ? 'No data' : n(o.spills)}</td>
+                <td class="num">{o.hours === null ? 'No data' : n(Math.round(o.hours))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <SourceNote state={sources.annual} status="Validated" />
+    </>
+  ) : (
+    <div class="notice"><p class="unavailable">Annual figures unavailable.</p></div>
+  )}
+</Layout>

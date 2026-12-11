@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SourceNote from '../components/SourceNote.astro';
+import { loadConfig } from '../../pipeline/lib/io.ts';
+import { summariseRiver } from '../lib/rivers.ts';
+
+const config = loadConfig();
+const now = Date.now();
+const rivers = config.catchments.map((c) => summariseRiver(c, now));
+const n = (v: number) => v.toLocaleString('en-GB');
+const coming = [
+  { theme: 'Trains', text: 'Cancellations and delays on the pilot line, with how to claim Delay Repay.' },
+  { theme: 'Streets', text: 'Fly-tipping and enforcement in the pilot borough, with how to report and follow up.' },
+  { theme: 'Bills', text: 'The energy price cap and water bills for the North West, with bills clinic dates.' },
+];
+---
+<Layout
+  title="How Greater Manchester's services are doing this week"
+  description="Open data on trains, rivers, streets and bills in Greater Manchester, with what you can do about each."
+>
+  <h1>{config.site.descriptor} in Greater Manchester</h1>
+  <p>
+    Each person complains alone and is ignored alone. {config.site.name} puts the evidence in one place, next to
+    what you can do about it.
+  </p>
+
+  <h2>Rivers</h2>
+  {rivers.map((r) => (
+    <div class="card">
+      <h3><a href={`/rivers/${r.catchment.id}/`}>{r.catchment.name}</a></h3>
+      {r.live ? (
+        <>
+          <div class="grid">
+            <div class="stat">
+              <p class="label">Overflows spilling now</p>
+              <p class="value">{n(r.live.spillingNow)}</p>
+              <p class="note">of {n(r.live.total)} monitored</p>
+            </div>
+            <div class="stat">
+              <p class="label">Spilled in the last 7 days</p>
+              <p class="value">{r.live.weekIncomplete && <span class="small muted">at least </span>}{n(r.live.week.overflows)}</p>
+              <p class="note">overflows, for {n(r.live.week.hours)} hours in total</p>
+            </div>
+            {r.annual && (
+              <div class="stat">
+                <p class="label">Hours of spilling in {r.annual.year}</p>
+                <p class="value">{n(r.annual.hours)}</p>
+                <p class="note">validated annual figure</p>
+              </div>
+            )}
+          </div>
+          <SourceNote state={r.sources.live} status="Unvalidated" />
+        </>
+      ) : (
+        <p class="unavailable">Live spill data unavailable.</p>
+      )}
+      <p><a href={`/rivers/${r.catchment.id}/`}>See the map, the worst overflows and what you can do</a></p>
+    </div>
+  ))}
+
+  <h2>Coming next</h2>
+  <div class="grid">
+    {coming.map((c) => (
+      <div class="card">
+        <h3>{c.theme}</h3>
+        <p class="muted">{c.text}</p>
+      </div>
+    ))}
+  </div>
+  <p class="muted">A weekly email digest for your line, river and borough will open for sign-ups soon.</p>
+</Layout>

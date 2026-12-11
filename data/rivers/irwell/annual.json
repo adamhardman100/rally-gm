@@ -1,0 +1,4397 @@
+{
+ "year": 2025,
+ "overflows": [
+  {
+   "id": "UUP01675",
+   "site": "ROCHDALE WWTW",
+   "receivingWater": "River Roch",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 104,
+   "hours": 1503.1,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01920",
+   "site": "THE GLEN COMBINED SEWER OVERFLOW",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 139,
+   "hours": 1306.4,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01689",
+   "site": "ROSSENDALE WWTW",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "spills": 84,
+   "hours": 1204.6,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00277",
+   "site": "BOLTON WASTEWATER TREATMENT WORKS",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 61,
+   "hours": 775.2,
+   "monitorUptimePct": 95.32000000000001
+  },
+  {
+   "id": "UUP00276",
+   "site": "BOLTON WASTEWATER TREATMENT WORKS",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 55,
+   "hours": 620.3,
+   "monitorUptimePct": 99.69
+  },
+  {
+   "id": "UUP00384",
+   "site": "BURY WASTEWATER TREATMENT WORKS",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 57,
+   "hours": 616.9,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01431",
+   "site": "OAKENROD COMBINED SEWER OVERFLOW",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 87,
+   "hours": 508.5,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00871",
+   "site": "HACKEN WORKS CSO",
+   "receivingWater": "RIVER CROAL",
+   "waterBody": "Croal (including Blackshaw Brook)",
+   "spills": 100,
+   "hours": 506.3,
+   "monitorUptimePct": 99.57000000000001
+  },
+  {
+   "id": "UUP01760",
+   "site": "SION STREET CSO 09026",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Roch to Croal)",
+   "spills": 61,
+   "hours": 495.6,
+   "monitorUptimePct": 99.66000000000001
+  },
+  {
+   "id": "UUP00246",
+   "site": "BIRTENSHAW FARM CSO",
+   "receivingWater": "EAGLEY BROOK",
+   "waterBody": "Eagley Brook",
+   "spills": 98,
+   "hours": 483.5,
+   "monitorUptimePct": 99.86
+  },
+  {
+   "id": "UUP00033",
+   "site": "295 BACUP ROAD CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "spills": 73,
+   "hours": 458.1,
+   "monitorUptimePct": 99.48
+  },
+  {
+   "id": "UUP01797",
+   "site": "SPA ROAD CSO 07017",
+   "receivingWater": "RIVER CROAL",
+   "waterBody": "Middle Brook",
+   "spills": 45,
+   "hours": 441.2,
+   "monitorUptimePct": 99.57000000000001
+  },
+  {
+   "id": "UUP01672",
+   "site": "ROCHDALE RD / BURGIN WALK CSO",
+   "receivingWater": "THE RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 92,
+   "hours": 415.4,
+   "monitorUptimePct": 99.83
+  },
+  {
+   "id": "UUP01168",
+   "site": "LOMAX STREET CSO",
+   "receivingWater": "THE RIVER IRWELL",
+   "waterBody": "Irwell (Roch to Croal)",
+   "spills": 90,
+   "hours": 391.6,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP01461",
+   "site": "OLDHAM WWTW",
+   "receivingWater": "WINCE BROOK",
+   "waterBody": "Wince Brook",
+   "spills": 38,
+   "hours": 368.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00683",
+   "site": "ECCLES WWTW (ECCL)",
+   "receivingWater": "SALTEYE BROOK",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 75,
+   "hours": 363,
+   "monitorUptimePct": 81.98
+  },
+  {
+   "id": "UUP00654",
+   "site": "DRAGONS TOOTH CSO",
+   "receivingWater": "THE RIVER CROAL",
+   "waterBody": "Croal (including Blackshaw Brook)",
+   "spills": 55,
+   "hours": 334.3,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00143",
+   "site": "ASHES LANE CSO",
+   "receivingWater": "RIVER BEAL",
+   "waterBody": "Beal",
+   "spills": 43,
+   "hours": 331.7,
+   "monitorUptimePct": 99.77000000000001
+  },
+  {
+   "id": "UUP01693",
+   "site": "Royton Settled Storm Overflow",
+   "receivingWater": "RIVER IRK (VIA LUZLEY BK)",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 34,
+   "hours": 329.6,
+   "monitorUptimePct": 92.30000000000001
+  },
+  {
+   "id": "UUP00426",
+   "site": "CASTLETON WWTW CSTLT",
+   "receivingWater": "TRUB BROOK TRIB RIVER IRWELL",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 45,
+   "hours": 317.8,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00023",
+   "site": "250M OF ASHTON ROAD BARDSLEY PS CSO",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "spills": 30,
+   "hours": 305,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00062",
+   "site": "91 MANCHESTER ROAD CSO 072GO",
+   "receivingWater": "CROAL MINOR",
+   "waterBody": "Middle Brook",
+   "spills": 114,
+   "hours": 302.3,
+   "monitorUptimePct": 93.17999999999999
+  },
+  {
+   "id": "UUP00273",
+   "site": "BOLTON ROAD SSO",
+   "receivingWater": "Bradshaw Brook",
+   "waterBody": "Bradshaw Brook",
+   "spills": 49,
+   "hours": 298.9,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP00793",
+   "site": "GINGER FOLD CSO BOL0144",
+   "receivingWater": "RIVER CROAL",
+   "waterBody": "Croal (including Blackshaw Brook)",
+   "spills": 86,
+   "hours": 297.9,
+   "monitorUptimePct": 99.49
+  },
+  {
+   "id": "UUP00506",
+   "site": "CLIFTON PUMPING STATION",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 69,
+   "hours": 297.3,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00282",
+   "site": "BOOTHROYDEN ROAD CSO",
+   "receivingWater": "THE RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 90,
+   "hours": 279.2,
+   "monitorUptimePct": 98.46000000000001
+  },
+  {
+   "id": "UUP00398",
+   "site": "CAMMERCLOUGH ROAD CSO",
+   "receivingWater": "RIVER CROAL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 93,
+   "hours": 271.3,
+   "monitorUptimePct": 99.91
+  },
+  {
+   "id": "UUP02122",
+   "site": "WHITWORTH CSO",
+   "receivingWater": "RIVER SPODDEN",
+   "waterBody": "Spodden",
+   "spills": 53,
+   "hours": 269.3,
+   "monitorUptimePct": 98.79
+  },
+  {
+   "id": "UUP01524",
+   "site": "PEEL HALL CSO (BRY0140)",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 88,
+   "hours": 260.1,
+   "monitorUptimePct": 99.6
+  },
+  {
+   "id": "UUP02151",
+   "site": "WINTON OUTFALL CSO",
+   "receivingWater": "SALTEYE BROOK",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 69,
+   "hours": 260,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP00472",
+   "site": "CHORLEY NEW/DEVONSHIRE ROAD CSO",
+   "receivingWater": "MIDDLE BROOK",
+   "waterBody": "Middle Brook",
+   "spills": 73,
+   "hours": 257.7,
+   "monitorUptimePct": 59.78
+  },
+  {
+   "id": "UUP00951",
+   "site": "HEYWOOD (BOTANY STW) CSO",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 35,
+   "hours": 241,
+   "monitorUptimePct": 99.91
+  },
+  {
+   "id": "UUP01457",
+   "site": "OLDHAM ROAD CSO 35027",
+   "receivingWater": "CLVRT SEC OF SUDDEN BROOK",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 84,
+   "hours": 240.6,
+   "monitorUptimePct": 99.7
+  },
+  {
+   "id": "UUP01887",
+   "site": "SUDDEN VALLEY SEWER",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 83,
+   "hours": 235.9,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00684",
+   "site": "ECCLES WWTW (ECCL)",
+   "receivingWater": "SALTEYE BROOK",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 23,
+   "hours": 234.8,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00620",
+   "site": "DAVYHULME WWTW",
+   "receivingWater": "MANCHESTER SHIP CANAL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 34,
+   "hours": 227.8,
+   "monitorUptimePct": 97.84
+  },
+  {
+   "id": "UUP01390",
+   "site": "NEWCHURCH ROAD CSO (36013)",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 27,
+   "hours": 225.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00080",
+   "site": "ADELAIDE STREET CSO",
+   "receivingWater": "Tanner Hole Brook",
+   "waterBody": "Middle Brook",
+   "spills": 59,
+   "hours": 221,
+   "monitorUptimePct": 99.82
+  },
+  {
+   "id": "UUP00751",
+   "site": "FOOTWOOD / SPODDEN VALLEY CSO",
+   "receivingWater": "RIVER SPODDEN, TRIB RIVER ROCH",
+   "waterBody": "Spodden",
+   "spills": 35,
+   "hours": 218.9,
+   "monitorUptimePct": 99.83999999999999
+  },
+  {
+   "id": "UUP00101",
+   "site": "ALFORD STREET PUMPING STATION",
+   "receivingWater": "MOSTON BROOK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 28,
+   "hours": 218.2,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00670",
+   "site": "DUNSCAR BRIDGE CSO",
+   "receivingWater": "EAGLEY BROOK",
+   "waterBody": "Eagley Brook",
+   "spills": 45,
+   "hours": 217.8,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01577",
+   "site": "PRESTWICH PS",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 66,
+   "hours": 214.8,
+   "monitorUptimePct": 99.76
+  },
+  {
+   "id": "UUP01354",
+   "site": "MOSTON LANE/ROCHDALE ROAD CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 59,
+   "hours": 209.3,
+   "monitorUptimePct": 99.91
+  },
+  {
+   "id": "UUP01701",
+   "site": "S. CHADDERTON/",
+   "receivingWater": "WINCE BROOK",
+   "waterBody": "Wince Brook",
+   "spills": 54,
+   "hours": 209.3,
+   "monitorUptimePct": 95.67
+  },
+  {
+   "id": "UUP02248",
+   "site": "WESTON STREET CSO BOL0243",
+   "receivingWater": "Jenny Beck Culvert via surface water sewer",
+   "waterBody": "Middle Brook",
+   "spills": 87,
+   "hours": 205.9,
+   "monitorUptimePct": 94.57
+  },
+  {
+   "id": "UUP00096",
+   "site": "ALBION TERRACE CSO 071BD",
+   "receivingWater": "ASTLEY BROOK",
+   "waterBody": "Astley Brook (Irwell)",
+   "spills": 65,
+   "hours": 205.7,
+   "monitorUptimePct": 99.9
+  },
+  {
+   "id": "UUP01840",
+   "site": "STAND LANE CSO 09058",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Roch to Croal)",
+   "spills": 69,
+   "hours": 201.1,
+   "monitorUptimePct": 98.67
+  },
+  {
+   "id": "UUP00433",
+   "site": "CEMETERY LANE PUMPING STATION",
+   "receivingWater": "Grange Pool",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 34,
+   "hours": 193.7,
+   "monitorUptimePct": 72.72999999999999
+  },
+  {
+   "id": "UUP01983",
+   "site": "URMSTON WASTEWATER TREATMENT WORKS",
+   "receivingWater": "MANCHESTER SHIP CANAL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 25,
+   "hours": 193.5,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP02217",
+   "site": "TONGE BRIDGE WAY CSO 0780NN (BOL0244)",
+   "receivingWater": "River Tonge",
+   "waterBody": "Tonge",
+   "spills": 83,
+   "hours": 191.1,
+   "monitorUptimePct": 92.54
+  },
+  {
+   "id": "UUP00154",
+   "site": "ASTLEY BRIDGE CSO 071WP",
+   "receivingWater": "ASTLEY BROOK",
+   "waterBody": "Astley Brook (Irwell)",
+   "spills": 47,
+   "hours": 182.5,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00409",
+   "site": "CARR MILL STREET CSO",
+   "receivingWater": "CLVRT'D SECTION SWINNEL BROOK",
+   "waterBody": "Ogden",
+   "spills": 43,
+   "hours": 180.3,
+   "monitorUptimePct": 99.56
+  },
+  {
+   "id": "UUP01192",
+   "site": "LOSTOCK ROAD CSO",
+   "receivingWater": "BENT LANES BROOK VIA SW SEWER",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 54,
+   "hours": 175.8,
+   "monitorUptimePct": 99.72999999999999
+  },
+  {
+   "id": "UUP01748",
+   "site": "CEDAR LANE CSO (31031)",
+   "receivingWater": "RIVER BEAL",
+   "waterBody": "Beal",
+   "spills": 20,
+   "hours": 174,
+   "monitorUptimePct": 86.56
+  },
+  {
+   "id": "UUP00495",
+   "site": "CLAYTON BRIDGE",
+   "receivingWater": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 42,
+   "hours": 173.4,
+   "monitorUptimePct": 84.05
+  },
+  {
+   "id": "UUP01380",
+   "site": "NEW STREET COMBINED SEWER OVERFLOW",
+   "receivingWater": "BLACK BROOK",
+   "waterBody": "Kirklees Brook",
+   "spills": 68,
+   "hours": 170.5,
+   "monitorUptimePct": 98.85000000000001
+  },
+  {
+   "id": "UUP00269",
+   "site": "BOLTON RD CANUTE STREET CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Roch to Croal)",
+   "spills": 72,
+   "hours": 170.4,
+   "monitorUptimePct": 97.97
+  },
+  {
+   "id": "UUP00166",
+   "site": "BACUP ROAD/FALBARN FOLD CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "spills": 49,
+   "hours": 168.1,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01900",
+   "site": "TANPITS ROAD CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 53,
+   "hours": 166.3,
+   "monitorUptimePct": 99.94
+  },
+  {
+   "id": "UUP02049",
+   "site": "WATERS MEETING ROAD CSO 073KZ",
+   "receivingWater": "RIVER TONGE",
+   "waterBody": "Tonge",
+   "spills": 55,
+   "hours": 166.2,
+   "monitorUptimePct": 99.33
+  },
+  {
+   "id": "UUP01295",
+   "site": "MIDDLETON MAIN OUTFALL CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 67,
+   "hours": 163.7,
+   "monitorUptimePct": 99.89
+  },
+  {
+   "id": "UUP01418",
+   "site": "NUTTALL HALL ROAD CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 45,
+   "hours": 163.3,
+   "monitorUptimePct": 86.85000000000001
+  },
+  {
+   "id": "UUP01401",
+   "site": "NO 76 MIDDLE BROOK CSO",
+   "receivingWater": "MIDDLE BROOK",
+   "waterBody": "Middle Brook",
+   "spills": 94,
+   "hours": 160.2,
+   "monitorUptimePct": 96.1
+  },
+  {
+   "id": "UUP01773",
+   "site": "SMITH BRIDGE ROAD CSO 35051",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 20,
+   "hours": 158.8,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01545",
+   "site": "PHILIPS DRIVE (WHITEFIELD) CSO",
+   "receivingWater": "TRIB BRADLEY BROOK VIA SWS",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 31,
+   "hours": 157.5,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01391",
+   "site": "NEWCHURCH ROAD/BROOKS STREET CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 58,
+   "hours": 151.5,
+   "monitorUptimePct": 88.57000000000001
+  },
+  {
+   "id": "UUP00179",
+   "site": "BANK ST COMBINED SEWER OVERFLOW",
+   "receivingWater": "LIMY WATER TRIB OF R IRWELL",
+   "waterBody": "Limy Water",
+   "spills": 45,
+   "hours": 143.1,
+   "monitorUptimePct": 99.81
+  },
+  {
+   "id": "UUP00383",
+   "site": "BURY WASTEWATER TREATMENT WORKS",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 38,
+   "hours": 142.8,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01707",
+   "site": "SALFORD WASTEWATER TREATMENT WORKS",
+   "receivingWater": "MANCHESTER SHIP CANAL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 64,
+   "hours": 140.6,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00986",
+   "site": "HOOLEY BRIDGE CSO",
+   "receivingWater": "THE RIVER ROCH",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 39,
+   "hours": 140.4,
+   "monitorUptimePct": 99.62
+  },
+  {
+   "id": "UUP02166",
+   "site": "WOODHOUSE ROAD CSO 459BC",
+   "receivingWater": "LONGFORD BRK BENT LANES BRK",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 36,
+   "hours": 139.6,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP00094",
+   "site": "ALBERT ROYDS STREET CSO",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 73,
+   "hours": 138.6,
+   "monitorUptimePct": 99.94
+  },
+  {
+   "id": "UUP01708",
+   "site": "SALFORD WASTEWATER TREATMENT WORKS",
+   "receivingWater": "MANCHESTER SHIP CANAL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 20,
+   "hours": 137.9,
+   "monitorUptimePct": 92.36
+  },
+  {
+   "id": "UUP00333",
+   "site": "BROADOAK ROAD CSO (44018)",
+   "receivingWater": "TAUNTON (SMALLSHAW BECK)",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "spills": 55,
+   "hours": 137.3,
+   "monitorUptimePct": 87.21
+  },
+  {
+   "id": "UUP00199",
+   "site": "BARTON ROAD PS & CSO",
+   "receivingWater": "WORSLEY BROOK",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 25,
+   "hours": 136.6,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00473",
+   "site": "CHORLEY OLD CHORLEY NEW RD CSO",
+   "receivingWater": "Captains Clough Brook (Culverted)",
+   "waterBody": "Middle Brook",
+   "spills": 73,
+   "hours": 135.9,
+   "monitorUptimePct": 98.00999999999999
+  },
+  {
+   "id": "UUP00484",
+   "site": "CHURCH STREET EAST 09003",
+   "receivingWater": "UNNAMED TRIB OF RIVER IRWELL",
+   "waterBody": "Irwell (Roch to Croal)",
+   "spills": 19,
+   "hours": 133.4,
+   "monitorUptimePct": 97.58
+  },
+  {
+   "id": "UUP01049",
+   "site": "KEARSLEY PS",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 27,
+   "hours": 131.8,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01802",
+   "site": "SPOTLAND BRIDGE CSO 35035",
+   "receivingWater": "RIVER SPODDEN",
+   "waterBody": "Spodden",
+   "spills": 51,
+   "hours": 127.7,
+   "monitorUptimePct": 99.7
+  },
+  {
+   "id": "UUP02161",
+   "site": "WOOD STREET CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 58,
+   "hours": 126.6,
+   "monitorUptimePct": 93.08999999999999
+  },
+  {
+   "id": "UUP00086",
+   "site": "AGECROFT POWER STATION CSO",
+   "receivingWater": "THE RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 73,
+   "hours": 124.6,
+   "monitorUptimePct": 97.78999999999999
+  },
+  {
+   "id": "UUP00357",
+   "site": "BUCKLEY WELLS CSO 091DG",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 51,
+   "hours": 123.4,
+   "monitorUptimePct": 99.86
+  },
+  {
+   "id": "UUP00425",
+   "site": "CASTLETON SOUTH JUNCTION CSO",
+   "receivingWater": "Culverted tributary of Trub Brook",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 40,
+   "hours": 122.2,
+   "monitorUptimePct": 95.95
+  },
+  {
+   "id": "UUP00319",
+   "site": "BRIDGE STREET BOW STREET CSO",
+   "receivingWater": "CVRT SEC MIDDLE BROOK TRIB R R",
+   "waterBody": "Middle Brook",
+   "spills": 63,
+   "hours": 119.3,
+   "monitorUptimePct": 99.78
+  },
+  {
+   "id": "UUP01221",
+   "site": "MAINWAY/WORCESTER ROAD CSO",
+   "receivingWater": "BOARDMAN BROOK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 26,
+   "hours": 116.8,
+   "monitorUptimePct": 96.15
+  },
+  {
+   "id": "UUP01378",
+   "site": "NEW HALL HEY ROAD CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "spills": 30,
+   "hours": 111.3,
+   "monitorUptimePct": 99.89
+  },
+  {
+   "id": "UUP01089",
+   "site": "KIRKWAY COMBINED SEWER OVERFLOW",
+   "receivingWater": "WINCE BROOK, TRIB OF RIVER IRK",
+   "waterBody": "Wince Brook",
+   "spills": 48,
+   "hours": 109,
+   "monitorUptimePct": 99.68
+  },
+  {
+   "id": "UUP00008",
+   "site": "143 BURNLEY ROAD EAST CSO",
+   "receivingWater": "WHITEWELL BROOK",
+   "waterBody": "Whitewell Brook",
+   "spills": 28,
+   "hours": 106.6,
+   "monitorUptimePct": 93.72
+  },
+  {
+   "id": "UUP00937",
+   "site": "HELMSHORE CARAVAN PARK CSO",
+   "receivingWater": "SWINNEL BROOK",
+   "waterBody": "Ogden",
+   "spills": 48,
+   "hours": 105.5,
+   "monitorUptimePct": 99.39
+  },
+  {
+   "id": "UUP00449",
+   "site": "CHAPPELL ROAD CSO",
+   "receivingWater": "LUMB BROOK",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "spills": 49,
+   "hours": 105.4,
+   "monitorUptimePct": 99.88
+  },
+  {
+   "id": "UUP01296",
+   "site": "MIDDLETON OLD ROAD CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 41,
+   "hours": 102.7,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP01607",
+   "site": "RAINSOUGH BROW CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 42,
+   "hours": 100.9,
+   "monitorUptimePct": 60.089999999999996
+  },
+  {
+   "id": "UUP00369",
+   "site": "BURNLEY ROAD CSO 099BL",
+   "receivingWater": "WALMERSLEY BROOK",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 67,
+   "hours": 100.5,
+   "monitorUptimePct": 98.89
+  },
+  {
+   "id": "UUP02094",
+   "site": "WESTON ST VIKING ST CSO BOL0115",
+   "receivingWater": "JENNY BECK TRIB RVR CROAL",
+   "waterBody": "Middle Brook",
+   "spills": 50,
+   "hours": 98.5,
+   "monitorUptimePct": 99.86
+  },
+  {
+   "id": "UUP00579",
+   "site": "CROWN STREET CSO 071QI",
+   "receivingWater": "CROAL MINOR",
+   "waterBody": "Middle Brook",
+   "spills": 78,
+   "hours": 97.5,
+   "monitorUptimePct": 99.59
+  },
+  {
+   "id": "UUP01520",
+   "site": "PARR BROOK CSO",
+   "receivingWater": "PARR BROOK",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 42,
+   "hours": 96.2,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01777",
+   "site": "SNIPE CLOUGH CSO",
+   "receivingWater": "GLODWICK BROOK",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "spills": 20,
+   "hours": 93.4,
+   "monitorUptimePct": 99.85000000000001
+  },
+  {
+   "id": "UUP00217",
+   "site": "BELFIELD ROAD/BESWICKE ROYDS ST CSO",
+   "receivingWater": "SANNEY BROOK",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 40,
+   "hours": 93,
+   "monitorUptimePct": 99.66000000000001
+  },
+  {
+   "id": "UUP01526",
+   "site": "PEEL LANE CSO NO. 1",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 43,
+   "hours": 92.3,
+   "monitorUptimePct": 99.9
+  },
+  {
+   "id": "UUP01692",
+   "site": "ROYAL OAK CSO 07039",
+   "receivingWater": "BRADSHAW BROOK",
+   "waterBody": "Bradshaw Brook",
+   "spills": 25,
+   "hours": 90.9,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01869",
+   "site": "STONECLOUGH ROAD CSO 07045",
+   "receivingWater": "SINGING CLOUGH BROOK",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 41,
+   "hours": 90.5,
+   "monitorUptimePct": 99.77000000000001
+  },
+  {
+   "id": "UUP01454",
+   "site": "OLD EAGLEY CSO 073DM",
+   "receivingWater": "EAGLEY BROOK",
+   "waterBody": "Eagley Brook",
+   "spills": 35,
+   "hours": 89.6,
+   "monitorUptimePct": 92.53
+  },
+  {
+   "id": "UUP01395",
+   "site": "NEWMARKET ROAD PS",
+   "receivingWater": "TAUNTON BROOK, TRIB OF MEDLOCK",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "spills": 33,
+   "hours": 87.4,
+   "monitorUptimePct": 99.87
+  },
+  {
+   "id": "UUP01894",
+   "site": "SWAN MILL/DRUMMER MILL CSO",
+   "receivingWater": "SPRINGS BROOK",
+   "waterBody": "Wince Brook",
+   "spills": 54,
+   "hours": 86.3,
+   "monitorUptimePct": 87.58
+  },
+  {
+   "id": "UUP01871",
+   "site": "STONEHILL ROAD CSO 072TV",
+   "receivingWater": "SINGING CLOUGH BROOK",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 26,
+   "hours": 86.2,
+   "monitorUptimePct": 99.8
+  },
+  {
+   "id": "UUP02235",
+   "site": "TBC",
+   "receivingWater": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 23,
+   "hours": 86.1,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01601",
+   "site": "RADCLIFFE CENTRAL CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Roch to Croal)",
+   "spills": 37,
+   "hours": 85,
+   "monitorUptimePct": 99.63
+  },
+  {
+   "id": "UUP01928",
+   "site": "THICKETFORD CSO 072UX",
+   "receivingWater": "BRADSHAW BROOK",
+   "waterBody": "Bradshaw Brook",
+   "spills": 30,
+   "hours": 81.6,
+   "monitorUptimePct": 99.85000000000001
+  },
+  {
+   "id": "UUP00755",
+   "site": "FOXDENTON LANE CSO",
+   "receivingWater": "WINCE BROOK",
+   "waterBody": "Wince Brook",
+   "spills": 52,
+   "hours": 80.3,
+   "monitorUptimePct": 96.98
+  },
+  {
+   "id": "UUP00907",
+   "site": "HARTLEY LANE CSO",
+   "receivingWater": "TRIB OF SUDDON BROOK",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 45,
+   "hours": 77.6,
+   "monitorUptimePct": 99.21
+  },
+  {
+   "id": "UUP01436",
+   "site": "OFF BRANDLESHOLME RD (MH12) CSO",
+   "receivingWater": "KIRKLEES BROOK",
+   "waterBody": "Kirklees Brook",
+   "spills": 31,
+   "hours": 76.1,
+   "monitorUptimePct": 99.89
+  },
+  {
+   "id": "UUP01891",
+   "site": "SUNNY BANK ROAD CSO",
+   "receivingWater": "PARR BROOK VIA SWS",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 32,
+   "hours": 75.9,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP01323",
+   "site": "MILNROW ROAD/FISHWICK STREET CSO",
+   "receivingWater": "RIVER ROCH VIA SWS",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 55,
+   "hours": 75.9,
+   "monitorUptimePct": 99.79
+  },
+  {
+   "id": "UUP01658",
+   "site": "RISHTON LANE/WESTON STREET CSO",
+   "receivingWater": "JENNY BECK, A TRIB OF RV CROAL",
+   "waterBody": "Middle Brook",
+   "spills": 41,
+   "hours": 74,
+   "monitorUptimePct": 99.87
+  },
+  {
+   "id": "UUP00581",
+   "site": "CSO ADJ TO NUMBER 214 RAKE LANE",
+   "receivingWater": "SLACK BROOK",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 19,
+   "hours": 73.8,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01404",
+   "site": "NORDEN/BAMFORD OUTFALL SEWER",
+   "receivingWater": "River Roch",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 22,
+   "hours": 73.5,
+   "monitorUptimePct": 99.62
+  },
+  {
+   "id": "UUP00208",
+   "site": "BEAUMONT BUILDING CSO 28049",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 34,
+   "hours": 71.8,
+   "monitorUptimePct": 99.75
+  },
+  {
+   "id": "UUP01551",
+   "site": "PIMHOLE CSO",
+   "receivingWater": "BARN BROOK",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 49,
+   "hours": 71.4,
+   "monitorUptimePct": 99.85000000000001
+  },
+  {
+   "id": "UUP01750",
+   "site": "SHEEPFOOT LANE CSO",
+   "receivingWater": "PLUMPTON CLOUGH",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 55,
+   "hours": 69.2,
+   "monitorUptimePct": 99.28
+  },
+  {
+   "id": "UUP01527",
+   "site": "PEEL LANE NO 2 CSO",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 35,
+   "hours": 69.1,
+   "monitorUptimePct": 99.7
+  },
+  {
+   "id": "UUP01507",
+   "site": "PARK HALL FARM CSO 071EY",
+   "receivingWater": "UNNAMED TRIB OF MIDDLE BROOK",
+   "waterBody": "Middle Brook",
+   "spills": 40,
+   "hours": 67.1,
+   "monitorUptimePct": 97.27
+  },
+  {
+   "id": "UUP00459",
+   "site": "CHESTER ROAD/GREAT JACKSON ROAD CSO",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 13,
+   "hours": 66.4,
+   "monitorUptimePct": 99.69
+  },
+  {
+   "id": "UUP01392",
+   "site": "NEWCHURCH ROAD/WESLEY PLACE CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 32,
+   "hours": 63.4,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP01606",
+   "site": "RAILWAY STREET CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 29,
+   "hours": 63.3,
+   "monitorUptimePct": 99.91
+  },
+  {
+   "id": "UUP00491",
+   "site": "CITY WALK PS",
+   "receivingWater": "TRIB SLACK BROOK",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 34,
+   "hours": 63.3,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP00055",
+   "site": "674 RIPPONDEN ROAD CSO",
+   "receivingWater": "CLVRT'D SECTION HODGE CLOUGH",
+   "waterBody": "Beal",
+   "spills": 23,
+   "hours": 62.5,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01699",
+   "site": "RUSHBED SSO",
+   "receivingWater": "LIMY WATER",
+   "waterBody": "Limy Water",
+   "spills": 23,
+   "hours": 62.2,
+   "monitorUptimePct": 91.82000000000001
+  },
+  {
+   "id": "UUP01037",
+   "site": "JULIA SREETT CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 49,
+   "hours": 61.7,
+   "monitorUptimePct": 98.29
+  },
+  {
+   "id": "UUP01645",
+   "site": "REGENT ROAD (BOLTON) CSO",
+   "receivingWater": "BESSY BROOK VIA SWS",
+   "waterBody": "Middle Brook",
+   "spills": 25,
+   "hours": 58.9,
+   "monitorUptimePct": 91.05
+  },
+  {
+   "id": "UUP01097",
+   "site": "LADYBRIDGE LANE CSO",
+   "receivingWater": "MIDDLE BROOK",
+   "waterBody": "Middle Brook",
+   "spills": 22,
+   "hours": 57.6,
+   "monitorUptimePct": 99.7
+  },
+  {
+   "id": "UUP01100",
+   "site": "LANCASTER RD RADCLIFFE RD CSO 372CC",
+   "receivingWater": "GILDA BROOK",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 50,
+   "hours": 56.7,
+   "monitorUptimePct": 99.36
+  },
+  {
+   "id": "UUP00714",
+   "site": "FAILSWORTH WWTW",
+   "receivingWater": "THE RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 8,
+   "hours": 56,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01230",
+   "site": "MANCHESTER RD DALESFORD RD 362EJ",
+   "receivingWater": "RVR IRWELL VIA LANGWOOD BROOK",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "spills": 58,
+   "hours": 52.9,
+   "monitorUptimePct": 99.41
+  },
+  {
+   "id": "UUP01321",
+   "site": "MILLGATE CSO 35025",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 26,
+   "hours": 52.8,
+   "monitorUptimePct": 97.57000000000001
+  },
+  {
+   "id": "UUP01429",
+   "site": "OAKCLIFFE ROAD CSO",
+   "receivingWater": "CULVERTED TRIB OF RIVER ROCH",
+   "waterBody": "Beal",
+   "spills": 26,
+   "hours": 51.7,
+   "monitorUptimePct": 99.81
+  },
+  {
+   "id": "UUP00854",
+   "site": "GREENLEACH LANE CSO",
+   "receivingWater": "KEMPNOUGH BROOK",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 8,
+   "hours": 51.6,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP02187",
+   "site": "YORKSHIRE ST OSWALD ST CSO 35024",
+   "receivingWater": "HEY BROOK TRIB OF RIVER ROCH",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 31,
+   "hours": 51.3,
+   "monitorUptimePct": 98.83
+  },
+  {
+   "id": "UUP01872",
+   "site": "STONEHILL ROAD CSO 07049",
+   "receivingWater": "SINGING CLOUGH BROOK",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 19,
+   "hours": 50.9,
+   "monitorUptimePct": 77.22
+  },
+  {
+   "id": "UUP01682",
+   "site": "ROLLS CRESCENT/YEW STREET CSO",
+   "receivingWater": "MANCHESTER SHIP CANAL VIA SWS",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 14,
+   "hours": 50.1,
+   "monitorUptimePct": 99.9
+  },
+  {
+   "id": "UUP01599",
+   "site": "QUEENSWAY CSO",
+   "receivingWater": "SLACK BROOK VIA SUFACE WATER S",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 14,
+   "hours": 49.4,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP00359",
+   "site": "BUFFALO COURT DETENTION TANK",
+   "receivingWater": "MANCHESTER SHIP CANAL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 9,
+   "hours": 48.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01774",
+   "site": "SMITH ST AND JOHN ST CSO 35021",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 34,
+   "hours": 47.7,
+   "monitorUptimePct": 98.89
+  },
+  {
+   "id": "UUP01667",
+   "site": "ROBIN HOOD CLIFTON PUMPING STATION",
+   "receivingWater": "RIVER IRWELL VIA SWS",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 7,
+   "hours": 45.6,
+   "monitorUptimePct": 97.38
+  },
+  {
+   "id": "UUP00516",
+   "site": "CLOWES ST/DANIEL ADAMSON ROAD CSO",
+   "receivingWater": "MANCHESTER SHIP CANAL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 37,
+   "hours": 44.5,
+   "monitorUptimePct": 99.35000000000001
+  },
+  {
+   "id": "UUP02119",
+   "site": "WHITLEY DRIVE CSO",
+   "receivingWater": "WINCE BROOK",
+   "waterBody": "Wince Brook",
+   "spills": 25,
+   "hours": 43.9,
+   "monitorUptimePct": 86.42
+  },
+  {
+   "id": "UUP00275",
+   "site": "COAL PIT LANE CSO",
+   "receivingWater": "RIVER MEDLOCK VIA SWS",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "spills": 15,
+   "hours": 42.9,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01286",
+   "site": "MERE DRIVE / RAKE LANE CSO (374Y5)",
+   "receivingWater": "SLACK BROOK",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 14,
+   "hours": 41.4,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP00129",
+   "site": "ARKWRIGHT STREET CSO",
+   "receivingWater": "STOCK BROOK VIA SWS",
+   "waterBody": "Wince Brook",
+   "spills": 41,
+   "hours": 41.1,
+   "monitorUptimePct": 99.83999999999999
+  },
+  {
+   "id": "UUP01134",
+   "site": "LEVER STREET NO 3 CSO",
+   "receivingWater": "JENNY BECK",
+   "waterBody": "Middle Brook",
+   "spills": 39,
+   "hours": 40.5,
+   "monitorUptimePct": 99.74
+  },
+  {
+   "id": "UUP00717",
+   "site": "FAIRFIELD STREET CSO",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 26,
+   "hours": 39.9,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP00063",
+   "site": "92 BURNLEY ROAD CSO 081HP",
+   "receivingWater": "LIMY WATER",
+   "waterBody": "Limy Water",
+   "spills": 16,
+   "hours": 39.9,
+   "monitorUptimePct": 99.56
+  },
+  {
+   "id": "UUP01810",
+   "site": "ST ANDREWS RD BROOKS AV CSO 09001",
+   "receivingWater": "BLACK LANE BROOK",
+   "waterBody": "Irwell (Roch to Croal)",
+   "spills": 10,
+   "hours": 38.9,
+   "monitorUptimePct": 99.51
+  },
+  {
+   "id": "UUP02073",
+   "site": "WELWYN DRIVE CSO 37044",
+   "receivingWater": "FOLLY BROOK",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 77,
+   "hours": 38.8,
+   "monitorUptimePct": 98.46000000000001
+  },
+  {
+   "id": "UUP02047",
+   "site": "WATERLOO ST CRESCENT RD CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 18,
+   "hours": 37.7,
+   "monitorUptimePct": 99.94
+  },
+  {
+   "id": "UUP00167",
+   "site": "HIGHFIELD ROAD CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "spills": 13,
+   "hours": 37,
+   "monitorUptimePct": 63.739999999999995
+  },
+  {
+   "id": "UUP01970",
+   "site": "TURNER BRIDGE CSO",
+   "receivingWater": "RIVER TONGE",
+   "waterBody": "Tonge",
+   "spills": 42,
+   "hours": 36.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02041",
+   "site": "WATER STREET/LIVERPOOL ROAD CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 11,
+   "hours": 36.3,
+   "monitorUptimePct": 86.4
+  },
+  {
+   "id": "UUP01355",
+   "site": "MOSTON RD/ CHADDERTON LOW LEVEL PS",
+   "receivingWater": "WINCE BROOK",
+   "waterBody": "Wince Brook",
+   "spills": 13,
+   "hours": 35.4,
+   "monitorUptimePct": 96.78
+  },
+  {
+   "id": "UUP00695",
+   "site": "EGERTON ST WORSLEY ST CSO",
+   "receivingWater": "THE RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 45,
+   "hours": 35.4,
+   "monitorUptimePct": 98.89
+  },
+  {
+   "id": "UUP00152",
+   "site": "ASPIN LANE CSO 281CJ",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 50,
+   "hours": 35.1,
+   "monitorUptimePct": 99.77000000000001
+  },
+  {
+   "id": "UUP01929",
+   "site": "THOMPSON ROAD CSO",
+   "receivingWater": "CAPTAINS CLOUGH",
+   "waterBody": "Middle Brook",
+   "spills": 8,
+   "hours": 34.7,
+   "monitorUptimePct": 65.92
+  },
+  {
+   "id": "UUP02201",
+   "site": "BROADWAY CSO OLD0170",
+   "receivingWater": "Tributary of Wince Brook",
+   "waterBody": "Wince Brook",
+   "spills": 30,
+   "hours": 34.5,
+   "monitorUptimePct": 48.71
+  },
+  {
+   "id": "UUP01108",
+   "site": "LANGLEY ROAD CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 32,
+   "hours": 33.9,
+   "monitorUptimePct": 99.87
+  },
+  {
+   "id": "UUP01119",
+   "site": "LAUNDRY ST/DUCHY RD CSO",
+   "receivingWater": "RIVER IRWELL VIA SWS",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 27,
+   "hours": 33.2,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP02061",
+   "site": "WAVERLEY RD CSO 352W4",
+   "receivingWater": "TRUB BROOK RIVER IRK",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 32,
+   "hours": 33.2,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP01298",
+   "site": "MIDDLETON RD PS",
+   "receivingWater": "WHITTLE BROOK",
+   "waterBody": "Whittle Brook (Irwell)",
+   "spills": 5,
+   "hours": 32.1,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01997",
+   "site": "VICTORIA BRIDGE STREET CSO (282WL)",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 34,
+   "hours": 31.7,
+   "monitorUptimePct": 99.83999999999999
+  },
+  {
+   "id": "UUP01304",
+   "site": "MILL BROW/BLACKLEY NEW ROAD CSO",
+   "receivingWater": "A CULVERTED SECTION RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 28,
+   "hours": 31.7,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP01156",
+   "site": "LITTLETON ROAD CSO",
+   "receivingWater": "THE RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 23,
+   "hours": 31.3,
+   "monitorUptimePct": 99.68
+  },
+  {
+   "id": "UUP01602",
+   "site": "RADFORD STREET CSO",
+   "receivingWater": "RIVER IRWELL VIA SWS",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 30,
+   "hours": 31.3,
+   "monitorUptimePct": 99.5
+  },
+  {
+   "id": "UUP00490",
+   "site": "CITY RD CSO 288OV",
+   "receivingWater": "VIA SWS MANCHESTER SHIP CANAL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 9,
+   "hours": 30.7,
+   "monitorUptimePct": 99.89
+  },
+  {
+   "id": "UUP01751",
+   "site": "SHERBORNE STREET CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 18,
+   "hours": 30.6,
+   "monitorUptimePct": 91.83
+  },
+  {
+   "id": "UUP00723",
+   "site": "FARM HILL CSO 091KO",
+   "receivingWater": "PRESTWICH CLOUGH VIA CULVERT",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 31,
+   "hours": 29.1,
+   "monitorUptimePct": 99.85000000000001
+  },
+  {
+   "id": "UUP00547",
+   "site": "COTTENHAM LANE CSO 372RZ",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 8,
+   "hours": 28.7,
+   "monitorUptimePct": 99.81
+  },
+  {
+   "id": "UUP01961",
+   "site": "TOWNSGATE COMBINED SEWER OVERFLOW",
+   "receivingWater": "MANCHESTER SHIP CANAL VIA SWS",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 9,
+   "hours": 28,
+   "monitorUptimePct": 99.83
+  },
+  {
+   "id": "UUP02189",
+   "site": "ZULU SREET CSO 07032",
+   "receivingWater": "RIVER TONGE",
+   "waterBody": "Tonge",
+   "spills": 25,
+   "hours": 27.6,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01890",
+   "site": "SUFFOLK ST COMBINED SEWER OVERFLOW",
+   "receivingWater": "BOWER BROOK VIA SWS",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 26,
+   "hours": 27.5,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02006",
+   "site": "WALKDEN RD HOLYOAKE RD CSO 37045",
+   "receivingWater": "WORSLEY BROOK",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 19,
+   "hours": 27.4,
+   "monitorUptimePct": 99.56
+  },
+  {
+   "id": "UUP00407",
+   "site": "CARR CLOUGH CSO 091IG",
+   "receivingWater": "PRESTWICH CLOUGH CLVRT IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 35,
+   "hours": 27.2,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP00817",
+   "site": "GORTON ROAD (LIGHTING TOWER)",
+   "receivingWater": "Corn Brook",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 7,
+   "hours": 26.9,
+   "monitorUptimePct": 94.19999999999999
+  },
+  {
+   "id": "UUP01674",
+   "site": "ROCHDALE ROAD/WASH LANE SSO",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 25,
+   "hours": 26,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00897",
+   "site": "HAPATIA STREET CSO 074EA",
+   "receivingWater": "RIVER TONGE",
+   "waterBody": "Tonge",
+   "spills": 18,
+   "hours": 25.8,
+   "monitorUptimePct": 82.97
+  },
+  {
+   "id": "UUP00450",
+   "site": "CHARLES ST PRINCESS ST CSO 28116",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 17,
+   "hours": 25.6,
+   "monitorUptimePct": 98.53
+  },
+  {
+   "id": "UUP00264",
+   "site": "BOARSHAW ROAD CSO",
+   "receivingWater": "WHIT BROOK",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 32,
+   "hours": 25.4,
+   "monitorUptimePct": 99.27
+  },
+  {
+   "id": "UUP00839",
+   "site": "GREAT CLOWES CSO 37048 SAL0080",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 35,
+   "hours": 25,
+   "monitorUptimePct": 99.71
+  },
+  {
+   "id": "UUP01525",
+   "site": "PEEL HALL DRIVE CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 13,
+   "hours": 25,
+   "monitorUptimePct": 97.3
+  },
+  {
+   "id": "UUP00255",
+   "site": "BLACKSHAW LANE CSO 072FW",
+   "receivingWater": "MIDDLE BROOK (RIVER CROAL)",
+   "waterBody": "Middle Brook",
+   "spills": 15,
+   "hours": 24.9,
+   "monitorUptimePct": 99.29
+  },
+  {
+   "id": "UUP00760",
+   "site": "FREDERICK ROAD CSO (371UV)",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 10,
+   "hours": 24.4,
+   "monitorUptimePct": 96.39
+  },
+  {
+   "id": "UUP00771",
+   "site": "GAMBREL BANK ROAD CSO 441U7",
+   "receivingWater": "DOWNSHAW BROOK",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "spills": 22,
+   "hours": 24.3,
+   "monitorUptimePct": 99.53
+  },
+  {
+   "id": "UUP00379",
+   "site": "BURY NEW ROAD CSO",
+   "receivingWater": "SINGLETON BROOK",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 27,
+   "hours": 23.5,
+   "monitorUptimePct": 99.85000000000001
+  },
+  {
+   "id": "UUP01470",
+   "site": "OPPOSITE NO 1 GRANBY ROAD CSO",
+   "receivingWater": "TRIB SINDSLEY BROOK VIA SWS",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 28,
+   "hours": 23.1,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP01985",
+   "site": "VALLETS LANE CSO",
+   "receivingWater": "CLVRT OF CAPTAINS CLOUGH BROOK",
+   "waterBody": "Middle Brook",
+   "spills": 7,
+   "hours": 22.9,
+   "monitorUptimePct": 99.72999999999999
+  },
+  {
+   "id": "UUP02045",
+   "site": "WATERHOUSE CLOSE (WARDLE) CSO",
+   "receivingWater": "ASH BROOK",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 20,
+   "hours": 22.8,
+   "monitorUptimePct": 91.47
+  },
+  {
+   "id": "UUP01521",
+   "site": "PARROTT STREET/BROMLOW STREET CSO",
+   "receivingWater": "CORN BROOK VIA SWS",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 19,
+   "hours": 22.6,
+   "monitorUptimePct": 99.88
+  },
+  {
+   "id": "UUP01963",
+   "site": "TRAFFORD PARK ROAD CSO",
+   "receivingWater": "MANCHESTER SHIP CANAL VIA SWS",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 8,
+   "hours": 22.4,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01626",
+   "site": "REAR OF 256 DALES BROW CSO",
+   "receivingWater": "DEANS BROOK TRIB FOLLY BK",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 21,
+   "hours": 22.4,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00794",
+   "site": "GISBURN AVENUE CSO 071VO",
+   "receivingWater": "ASTLEY BROOK",
+   "waterBody": "Astley Brook (Irwell)",
+   "spills": 15,
+   "hours": 22.3,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP01217",
+   "site": "LYTHAM ROAD CSO (452EF)",
+   "receivingWater": "MANCHESTER SHIP CANAL VIA SWS",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 10,
+   "hours": 22.2,
+   "monitorUptimePct": 99.24
+  },
+  {
+   "id": "UUP01883",
+   "site": "STRETFORD RD/UPPER MOSS LN JUNC CSO",
+   "receivingWater": "MANCHESTER SHIP CANAL VIA SWS",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 7,
+   "hours": 22.1,
+   "monitorUptimePct": 99.16
+  },
+  {
+   "id": "UUP01949",
+   "site": "TONGE MOOR RD CSO",
+   "receivingWater": "RIVER TONGE",
+   "waterBody": "Tonge",
+   "spills": 11,
+   "hours": 21.9,
+   "monitorUptimePct": 84.89999999999999
+  },
+  {
+   "id": "UUP01383",
+   "site": "NEWBOLD STREET CSO",
+   "receivingWater": "THE STANNEY BROOK",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 26,
+   "hours": 21.8,
+   "monitorUptimePct": 99.81
+  },
+  {
+   "id": "UUP01160",
+   "site": "LIVERPOOL ROAD/NEWHALL AVENUE CSO",
+   "receivingWater": "SALTEYE BROOK VIA SWS",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 36,
+   "hours": 21.7,
+   "monitorUptimePct": 99.83
+  },
+  {
+   "id": "UUP02042",
+   "site": "WATERBARN LANE CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 7,
+   "hours": 21.5,
+   "monitorUptimePct": 99.83
+  },
+  {
+   "id": "UUP00721",
+   "site": "FAIRHILLS ROAD CSO (37002)",
+   "receivingWater": "MANCHESTER SHIP CANAL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 14,
+   "hours": 21.4,
+   "monitorUptimePct": 99.29
+  },
+  {
+   "id": "UUP00733",
+   "site": "FIELDING STREET CSO (ROC0193)",
+   "receivingWater": "CLV TRIB OF WHIT BROOK",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 5,
+   "hours": 21.3,
+   "monitorUptimePct": 96.22
+  },
+  {
+   "id": "UUP01735",
+   "site": "SEEDFIELD SECONDARY MODERN SCHL CSO",
+   "receivingWater": "UNNAMED TRIB OF RIVER IRWELL",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 24,
+   "hours": 21.1,
+   "monitorUptimePct": 60.68
+  },
+  {
+   "id": "UUP01566",
+   "site": "POTTERS LANE CSO",
+   "receivingWater": "CULVERTED SECTION MOSTON BROOK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 16,
+   "hours": 21,
+   "monitorUptimePct": 99.86
+  },
+  {
+   "id": "UUP00470",
+   "site": "CHORLEY NEW ROAD CSO 071JS",
+   "receivingWater": "TRIB OF MIDDLE BROOK",
+   "waterBody": "Middle Brook",
+   "spills": 12,
+   "hours": 19.8,
+   "monitorUptimePct": 85.97
+  },
+  {
+   "id": "UUP01475",
+   "site": "ORLANDO STREET CSO 078J3",
+   "receivingWater": "CROAL MINOR",
+   "waterBody": "Middle Brook",
+   "spills": 12,
+   "hours": 19.5,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01807",
+   "site": "SPRINGFIELD TANK CSO",
+   "receivingWater": "RIVER CROAL",
+   "waterBody": "Middle Brook",
+   "spills": 10,
+   "hours": 19.3,
+   "monitorUptimePct": 99.33999999999999
+  },
+  {
+   "id": "UUP02036",
+   "site": "WATER ST/NEW QUAY ST CSO",
+   "receivingWater": "THE RIVER IRWELL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 10,
+   "hours": 18.2,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01676",
+   "site": "226 ROCHDALE RD/COLLYHURST ST CSO",
+   "receivingWater": "CULV'TED SECTION OF MOSS BROOK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 12,
+   "hours": 18.1,
+   "monitorUptimePct": 99.9
+  },
+  {
+   "id": "UUP01036",
+   "site": "JOHN STREET CSO 35020",
+   "receivingWater": "MILLERS BROOK VIA SWS",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 20,
+   "hours": 18,
+   "monitorUptimePct": 99.72999999999999
+  },
+  {
+   "id": "UUP00486",
+   "site": "RADCLIFFE CENTRAL CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Roch to Croal)",
+   "spills": 13,
+   "hours": 17.8,
+   "monitorUptimePct": 99.94
+  },
+  {
+   "id": "UUP00380",
+   "site": "BURY NEW ROAD SALFORD CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 24,
+   "hours": 17.3,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP00343",
+   "site": "BROOK DEANS CLOSE CSO",
+   "receivingWater": "DEAN BROOK",
+   "waterBody": "Astley Brook (Irwell)",
+   "spills": 6,
+   "hours": 16.8,
+   "monitorUptimePct": 99.64
+  },
+  {
+   "id": "UUP01758",
+   "site": "SINGING CLOUGH CSO 071Q8",
+   "receivingWater": "SINGING CLOUGH BROOK",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 11,
+   "hours": 16.7,
+   "monitorUptimePct": 95.48
+  },
+  {
+   "id": "UUP00853",
+   "site": "GREENGATE COMBINED SEWER OVERFLOW",
+   "receivingWater": "WINCE BROOK",
+   "waterBody": "Wince Brook",
+   "spills": 14,
+   "hours": 16.2,
+   "monitorUptimePct": 99.83999999999999
+  },
+  {
+   "id": "UUP01098",
+   "site": "LADYBRIDGE LANE CSO",
+   "receivingWater": "MIDDLE BROOK",
+   "waterBody": "Middle Brook",
+   "spills": 4,
+   "hours": 16.1,
+   "monitorUptimePct": 99.61
+  },
+  {
+   "id": "UUP00505",
+   "site": "CLIFTON HOUSE ROAD PUMPING STATION",
+   "receivingWater": "RIVER IRWELL VIA S.W.",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 2,
+   "hours": 15.7,
+   "monitorUptimePct": 99.22
+  },
+  {
+   "id": "UUP01824",
+   "site": "ST MARYS GATE/CHEETHAM STREET CSO",
+   "receivingWater": "Culverted section of Lord Burn a tributary of River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 21,
+   "hours": 15.7,
+   "monitorUptimePct": 92.74
+  },
+  {
+   "id": "UUP00038",
+   "site": "329 BARTON ROAD CSO",
+   "receivingWater": "BENT LANES BROOK/LONGFORD BROO",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 19,
+   "hours": 15.3,
+   "monitorUptimePct": 99.59
+  },
+  {
+   "id": "UUP00500",
+   "site": "CLEVELAND RD DELAUNAY RD CSO 288NJ",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 31,
+   "hours": 15.2,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP01576",
+   "site": "PRESTWICH GOLF COURSE  CSO 093IR",
+   "receivingWater": "SINGLETON BROOK",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 8,
+   "hours": 15.1,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00198",
+   "site": "BARTON LANE COMBINED SEWER OVERFLOW",
+   "receivingWater": "MANCHESTER SHIP CANAL VIA SWS",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 8,
+   "hours": 15,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01783",
+   "site": "SOUTH OF BLACKLEY NEW ROAD CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 17,
+   "hours": 15,
+   "monitorUptimePct": 91.72
+  },
+  {
+   "id": "UUP00366",
+   "site": "BURNLEY RD E/BOOTH ST CSO",
+   "receivingWater": "WHITEWELL BROOK",
+   "waterBody": "Whitewell Brook",
+   "spills": 13,
+   "hours": 14.8,
+   "monitorUptimePct": 99.9
+  },
+  {
+   "id": "UUP01914",
+   "site": "CHADDERTON HIGH LEVEL PS",
+   "receivingWater": "WINCE BROOK",
+   "waterBody": "Wince Brook",
+   "spills": 11,
+   "hours": 14.4,
+   "monitorUptimePct": 98.26
+  },
+  {
+   "id": "UUP02044",
+   "site": "WATERFOLD LANE CSO",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 30,
+   "hours": 14.3,
+   "monitorUptimePct": 96.35000000000001
+  },
+  {
+   "id": "UUP00095",
+   "site": "ALBERT ROYDS STREET CSO",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 2,
+   "hours": 14,
+   "monitorUptimePct": 90.84
+  },
+  {
+   "id": "UUP01584",
+   "site": "PRINCESS ST/WHITWORTH ST CSO 282MN",
+   "receivingWater": "RIVER MEDLOCK VIA SWS",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 12,
+   "hours": 13.6,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01873",
+   "site": "STONEHILL TRADING ESTATE CSO",
+   "receivingWater": "SINGING CLOUGH BROOK",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 5,
+   "hours": 13.4,
+   "monitorUptimePct": 99.35000000000001
+  },
+  {
+   "id": "UUP01300",
+   "site": "MIDDLETON ROAD/VICTORIA AVENUE CSO",
+   "receivingWater": "TRIBUTARY OF RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 4,
+   "hours": 13.3,
+   "monitorUptimePct": 99.71
+  },
+  {
+   "id": "UUP01805",
+   "site": "SPRING VALE COMBINED SEWER OVERFLOW",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 9,
+   "hours": 13.2,
+   "monitorUptimePct": 97.47
+  },
+  {
+   "id": "UUP01596",
+   "site": "QUEENS ROAD COMBINED SEWER OVERFLOW",
+   "receivingWater": "MOSS BROOK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 15,
+   "hours": 13,
+   "monitorUptimePct": 99.87
+  },
+  {
+   "id": "UUP02123",
+   "site": "WHITWORTH SSO",
+   "receivingWater": "RIVER SPODDEN",
+   "waterBody": "Spodden",
+   "spills": 3,
+   "hours": 12.9,
+   "monitorUptimePct": 71.14
+  },
+  {
+   "id": "UUP00489",
+   "site": "CHURCH WHARFE CSO 073BW",
+   "receivingWater": "CLVRT SEC RIVER CROAL MINOR",
+   "waterBody": "Middle Brook",
+   "spills": 21,
+   "hours": 12.9,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP01346",
+   "site": "MOSS BANK WAY/CHIPPINGS W",
+   "receivingWater": "ASTLEY BROOK",
+   "waterBody": "Astley Brook (Irwell)",
+   "spills": 8,
+   "hours": 12.8,
+   "monitorUptimePct": 98.91
+  },
+  {
+   "id": "UUP01844",
+   "site": "STANNEY ROAD CSO",
+   "receivingWater": "STANNEY BROOK",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 4,
+   "hours": 12.7,
+   "monitorUptimePct": 99.59
+  },
+  {
+   "id": "UUP00872",
+   "site": "HAG END BROW CSO",
+   "receivingWater": "RIVER TONGE",
+   "waterBody": "Tonge",
+   "spills": 19,
+   "hours": 12.5,
+   "monitorUptimePct": 99.06
+  },
+  {
+   "id": "UUP00974",
+   "site": "HOLDEN FOLD LANE CSO",
+   "receivingWater": "LUZLEY BRROK",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 10,
+   "hours": 12.4,
+   "monitorUptimePct": 99.69
+  },
+  {
+   "id": "UUP00975",
+   "site": "HOLLINWOOD CEMETERY CSO",
+   "receivingWater": "LORDS BROOK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 5,
+   "hours": 12,
+   "monitorUptimePct": 98.58
+  },
+  {
+   "id": "UUP02188",
+   "site": "YORKSHIRE STREET CSO 35022",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 5,
+   "hours": 11.7,
+   "monitorUptimePct": 93.45
+  },
+  {
+   "id": "UUP02037",
+   "site": "WATER STREET CSO",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 1,
+   "hours": 11.5,
+   "monitorUptimePct": 99.62
+  },
+  {
+   "id": "UUP01029",
+   "site": "IRWELL VALE PS",
+   "receivingWater": "RIVER OGDEN",
+   "waterBody": "Ogden",
+   "spills": 8,
+   "hours": 11.3,
+   "monitorUptimePct": 94.89
+  },
+  {
+   "id": "UUP00882",
+   "site": "HALL LANE CSO 07035",
+   "receivingWater": "RIVER CROAL",
+   "waterBody": "Croal (including Blackshaw Brook)",
+   "spills": 9,
+   "hours": 10.8,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00460",
+   "site": "CHESTER STREET CSO",
+   "receivingWater": "THE RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 1,
+   "hours": 10.7,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00655",
+   "site": "DRAKE STREET CSO (35038)",
+   "receivingWater": "CULVERTED RIVER ROCH VIA SWS",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 8,
+   "hours": 10.7,
+   "monitorUptimePct": 99.65
+  },
+  {
+   "id": "UUP02197",
+   "site": "AINSWORTH ROAD CSO (BRY0129)",
+   "receivingWater": "River Irwell via a surface water sewer",
+   "waterBody": "Irwell (Roch to Croal)",
+   "spills": 6,
+   "hours": 10.6,
+   "monitorUptimePct": 98.39
+  },
+  {
+   "id": "UUP01430",
+   "site": "OAKENBOTTOM ROAD CSO 072IS",
+   "receivingWater": "BRADSHAW BROOK",
+   "waterBody": "Bradshaw Brook",
+   "spills": 5,
+   "hours": 10.5,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01772",
+   "site": "SMEDLEY ROAD CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 12,
+   "hours": 10.5,
+   "monitorUptimePct": 96.43
+  },
+  {
+   "id": "UUP01996",
+   "site": "VICTORIA AVENUE/RIVER IRK CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 4,
+   "hours": 10.4,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01874",
+   "site": "STONELEIGH PARK CSO",
+   "receivingWater": "RIVER BEAL VIA SWS",
+   "waterBody": "Beal",
+   "spills": 11,
+   "hours": 10.4,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP02039",
+   "site": "WATER STREET CSO (284TV)",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 5,
+   "hours": 10.3,
+   "monitorUptimePct": 96.08
+  },
+  {
+   "id": "UUP01821",
+   "site": "ST JOHNS RD",
+   "receivingWater": "Middle Brook",
+   "waterBody": "Middle Brook",
+   "spills": 2,
+   "hours": 10.2,
+   "monitorUptimePct": 99.88
+  },
+  {
+   "id": "UUP01877",
+   "site": "STPETERS WAY/SPRINGFIELD IND ES CSO",
+   "receivingWater": "RIVER CROAL",
+   "waterBody": "Middle Brook",
+   "spills": 18,
+   "hours": 10.2,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01273",
+   "site": "MEDLOCK SPORTS CENTRE CSO",
+   "receivingWater": "LUMB BROOK VIA SURFACE WTR SEW",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "spills": 6,
+   "hours": 10.1,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00554",
+   "site": "COWLISHAW CSO",
+   "receivingWater": "LUZLEY BROOK",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 4,
+   "hours": 9.9,
+   "monitorUptimePct": 98.75
+  },
+  {
+   "id": "UUP01112",
+   "site": "LANGWOOD BROOK CSO",
+   "receivingWater": "CLVRT'D SECTION LANGWOOD BROOK",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "spills": 6,
+   "hours": 9.9,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01252",
+   "site": "MAPLE AVENUE CSO",
+   "receivingWater": "TRIB BRADLEY BROOK SUF WTR SEW",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 14,
+   "hours": 9.9,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP00995",
+   "site": "HOUGH LANE EAGLEY BRIDGE CSO 073DL",
+   "receivingWater": "EAGLEY BROOK",
+   "waterBody": "Eagley Brook",
+   "spills": 10,
+   "hours": 9.8,
+   "monitorUptimePct": 99.74
+  },
+  {
+   "id": "UUP00913",
+   "site": "HATHERSHAW CSO",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "spills": 3,
+   "hours": 9.7,
+   "monitorUptimePct": 94.28
+  },
+  {
+   "id": "UUP00332",
+   "site": "BROADHEAD ROAD CSO 051FX",
+   "receivingWater": "TRIB QUARLTON BROOK",
+   "waterBody": "Bradshaw Brook",
+   "spills": 7,
+   "hours": 9.7,
+   "monitorUptimePct": 95.66
+  },
+  {
+   "id": "UUP01151",
+   "site": "LINKSVIEW ESTATE CSO 091BC",
+   "receivingWater": "PARR BROOK",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 18,
+   "hours": 9.7,
+   "monitorUptimePct": 98.45
+  },
+  {
+   "id": "UUP00093",
+   "site": "ALBERT ROAD CSO",
+   "receivingWater": "MIDDLE BROOK",
+   "waterBody": "Middle Brook",
+   "spills": 25,
+   "hours": 9.7,
+   "monitorUptimePct": 99.46000000000001
+  },
+  {
+   "id": "UUP01798",
+   "site": "WALKER STREET CSO",
+   "receivingWater": "RIVER CROAL",
+   "waterBody": "Middle Brook",
+   "spills": 7,
+   "hours": 9.4,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01498",
+   "site": "OXFORD ROAD/GROSVENOR STREET CSO",
+   "receivingWater": "RIVER MEDLOCK VIA SWS",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 13,
+   "hours": 9.3,
+   "monitorUptimePct": 97.92999999999999
+  },
+  {
+   "id": "UUP01685",
+   "site": "ROOLEY MOOR RD W51",
+   "receivingWater": "TRIB HEALEY DELL",
+   "waterBody": "Spodden",
+   "spills": 7,
+   "hours": 8.9,
+   "monitorUptimePct": 91.21000000000001
+  },
+  {
+   "id": "UUP00891",
+   "site": "HAMMERTONSTREET/STANLEY STREET CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 9,
+   "hours": 8.8,
+   "monitorUptimePct": 99.92
+  },
+  {
+   "id": "UUP00368",
+   "site": "BURNLEY ROAD BACUP CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 1,
+   "hours": 8.5,
+   "monitorUptimePct": 98.92
+  },
+  {
+   "id": "UUP00085",
+   "site": "LAMPLIGHT WAY PS",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 1,
+   "hours": 8.5,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP01303",
+   "site": "MILL BROW/BLACKLEY NEW ROAD CSO",
+   "receivingWater": "CULVERTED TRIB OF RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 10,
+   "hours": 8.3,
+   "monitorUptimePct": 92.89
+  },
+  {
+   "id": "UUP00614",
+   "site": "DARCY LEVER OLD HALL CSO",
+   "receivingWater": "BLACKSHAW BROOK",
+   "waterBody": "Croal (including Blackshaw Brook)",
+   "spills": 10,
+   "hours": 8.2,
+   "monitorUptimePct": 95.62
+  },
+  {
+   "id": "UUP02165",
+   "site": "WOODHILL ROAD CSO 092JP",
+   "receivingWater": "WOODHILL BROOK",
+   "waterBody": "Kirklees Brook",
+   "spills": 5,
+   "hours": 7.8,
+   "monitorUptimePct": 99.55000000000001
+  },
+  {
+   "id": "UUP00847",
+   "site": "GREEN LANE LYNDHURST AVE CSO",
+   "receivingWater": "SMALLSHAW BROOK",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "spills": 5,
+   "hours": 7.8,
+   "monitorUptimePct": 99.9
+  },
+  {
+   "id": "UUP01054",
+   "site": "KENDALL ROAD BLACKLEY CSO",
+   "receivingWater": "RIVER IRK VIA BIRCH BROOK CLVR",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 5,
+   "hours": 7.5,
+   "monitorUptimePct": 99.72
+  },
+  {
+   "id": "UUP01389",
+   "site": "NEWCHURCH ROAD BACUP CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 4,
+   "hours": 7.3,
+   "monitorUptimePct": 96.17999999999999
+  },
+  {
+   "id": "UUP01032",
+   "site": "JCT OF MANCHESTER RD/STATION RD CSO",
+   "receivingWater": "UNNAMED TRIB OF MIDDLE BROOK",
+   "waterBody": "Middle Brook",
+   "spills": 11,
+   "hours": 7.3,
+   "monitorUptimePct": 99.56
+  },
+  {
+   "id": "UUP00477",
+   "site": "CHUDDLEIGH ROAD CSO",
+   "receivingWater": "THE RIVER IRK VIA SWS",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 13,
+   "hours": 7.3,
+   "monitorUptimePct": 99.85000000000001
+  },
+  {
+   "id": "UUP01851",
+   "site": "STATION ROAD (WHITWORTH) CSO",
+   "receivingWater": "RIVER SPODDEN",
+   "waterBody": "Spodden",
+   "spills": 2,
+   "hours": 7.2,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00727",
+   "site": "FERNEYFIELD ROAD CSO OLD0104",
+   "receivingWater": "SPRING BROOK VIA SWS",
+   "waterBody": "Wince Brook",
+   "spills": 4,
+   "hours": 7.2,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01411",
+   "site": "NORTHUMBERLAND RD/STRETFORD RD CSO",
+   "receivingWater": "MANCHESTER SHIP CANAL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 4,
+   "hours": 7,
+   "monitorUptimePct": 84.15
+  },
+  {
+   "id": "UUP00856",
+   "site": "GREENWOOD AVE PLATT AVE CSO 441XE",
+   "receivingWater": "SMALLSHAW BROOK VIA SWS",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "spills": 2,
+   "hours": 6.9,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP00318",
+   "site": "BRIDGE STREET CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 10,
+   "hours": 6.9,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP02053",
+   "site": "WATERSIDE MILL CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 3,
+   "hours": 6.8,
+   "monitorUptimePct": 61.760000000000005
+  },
+  {
+   "id": "UUP00550",
+   "site": "COWDE RD BR.",
+   "receivingWater": "River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 4,
+   "hours": 6.8,
+   "monitorUptimePct": 99.71
+  },
+  {
+   "id": "UUP01001",
+   "site": "HUNT LANE COMBINED SEWER OVERFLOW",
+   "receivingWater": "STOCK BROOK CULVERT VIA SWS",
+   "waterBody": "Wince Brook",
+   "spills": 3,
+   "hours": 6.5,
+   "monitorUptimePct": 99.88
+  },
+  {
+   "id": "UUP02225",
+   "site": "MANCHESTER RD CORRIE DR CSO BOL0245",
+   "receivingWater": "Unity Brook",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 4,
+   "hours": 6.1,
+   "monitorUptimePct": 68.21000000000001
+  },
+  {
+   "id": "UUP00933",
+   "site": "HEATON BRIDGE CSO BOLTON",
+   "receivingWater": "MIDDLE BROOK",
+   "waterBody": "Middle Brook",
+   "spills": 8,
+   "hours": 6.1,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP00381",
+   "site": "BURY NEW RD LOCKETT ST CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 5,
+   "hours": 5.9,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP01239",
+   "site": "MANCUNIAN WAY CSO",
+   "receivingWater": "RIVER MEDLOCK VIA SWS",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 5,
+   "hours": 5.8,
+   "monitorUptimePct": 99.82
+  },
+  {
+   "id": "UUP01629",
+   "site": "REAR OF 47 VENDALE AVE CSO (379AE)",
+   "receivingWater": "DEANS BROOK VIA SWS",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 17,
+   "hours": 5.7,
+   "monitorUptimePct": 99.82
+  },
+  {
+   "id": "UUP01226",
+   "site": "MANCHESTER NEW ROAD CSO",
+   "receivingWater": "BOARDMAN BROOK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 9,
+   "hours": 5.6,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01947",
+   "site": "TOAD LANE - HIGH STREET CSO",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 9,
+   "hours": 5.6,
+   "monitorUptimePct": 99.85000000000001
+  },
+  {
+   "id": "UUP00153",
+   "site": "ASSHETON ROAD CSO 281CA",
+   "receivingWater": "CLVRT TRIB OF RIVER MERSEY",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 11,
+   "hours": 5.4,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP02087",
+   "site": "WESTHULME HOSPITAL CSO",
+   "receivingWater": "PLUMPTON CLOUGH",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 3,
+   "hours": 5.3,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01319",
+   "site": "MILLER STREET/CORPORATION ST CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 14,
+   "hours": 5.3,
+   "monitorUptimePct": 57.60999999999999
+  },
+  {
+   "id": "UUP01116",
+   "site": "LATHBURY ROAD/SILCHESTER DRIVE CSO",
+   "receivingWater": "MOSTON BROOK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 7,
+   "hours": 5.2,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01231",
+   "site": "MANCHESTER RD/HOPE ST",
+   "receivingWater": "RIVER CROAL",
+   "waterBody": "Middle Brook",
+   "spills": 3,
+   "hours": 4.9,
+   "monitorUptimePct": 81.72
+  },
+  {
+   "id": "UUP00735",
+   "site": "FIR LANE COMBINED SEWER OVERFLOW",
+   "receivingWater": "UNNAMED TRIBUTARY OF RIVER IRK",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 4,
+   "hours": 4.7,
+   "monitorUptimePct": 99.53
+  },
+  {
+   "id": "UUP01597",
+   "site": "QUEENS RD/HARDHAM VALE CSO",
+   "receivingWater": "THE RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 3,
+   "hours": 4.4,
+   "monitorUptimePct": 98.68
+  },
+  {
+   "id": "UUP01135",
+   "site": "LEVER STREET NO 5 CSO 078CD",
+   "receivingWater": "JENNY BECK A TRIB OF RVR CROAL",
+   "waterBody": "Middle Brook",
+   "spills": 4,
+   "hours": 4.3,
+   "monitorUptimePct": 99.9
+  },
+  {
+   "id": "UUP01988",
+   "site": "VAUGHAN STREET CSO",
+   "receivingWater": "CLVRT SECTION OF CORN BROOK",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 1,
+   "hours": 4.3,
+   "monitorUptimePct": 93.5
+  },
+  {
+   "id": "UUP00300",
+   "site": "BRADWELL AVENUE CSO",
+   "receivingWater": "LONGFORD BROOK TRIB SHIP CANAL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 4,
+   "hours": 4.3,
+   "monitorUptimePct": 96.54
+  },
+  {
+   "id": "UUP01016",
+   "site": "IN FIELDS REAR OF 36 EAST DRIVE CSO",
+   "receivingWater": "FOLLY BROOK VIA A SWS",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 5,
+   "hours": 4,
+   "monitorUptimePct": 99.78
+  },
+  {
+   "id": "UUP01749",
+   "site": "SHAW ROAD CSO",
+   "receivingWater": "RIVER BEAL",
+   "waterBody": "Beal",
+   "spills": 2,
+   "hours": 3.8,
+   "monitorUptimePct": 88.94999999999999
+  },
+  {
+   "id": "UUP01144",
+   "site": "LIMESIDE RD/CHURCH CSO",
+   "receivingWater": "LORDS BROOK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 3,
+   "hours": 3.8,
+   "monitorUptimePct": 99.79
+  },
+  {
+   "id": "UUP01237",
+   "site": "MANCHESTER ROAD SEWER",
+   "receivingWater": "Swinnel Brook",
+   "waterBody": "Ogden",
+   "spills": 13,
+   "hours": 3.8,
+   "monitorUptimePct": 96.97
+  },
+  {
+   "id": "UUP00370",
+   "site": "BURNLEY ROAD EAST/SHAWCLOUGH CSO",
+   "receivingWater": "WHITEWLL BROOK",
+   "waterBody": "Whitewell Brook",
+   "spills": 2,
+   "hours": 3.7,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00686",
+   "site": "EDENFIELD ROAD CSO",
+   "receivingWater": "NADEN BROOK",
+   "waterBody": "Naden Brook",
+   "spills": 1,
+   "hours": 3.7,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01681",
+   "site": "ROLLESTON AVENUE/BUTLER STREET CSO",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 5,
+   "hours": 3.7,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP01515",
+   "site": "PARK ST/SWINTON HALL ROAD CSO",
+   "receivingWater": "TRIB FOLLY BROOK VIA SWS",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 8,
+   "hours": 3.6,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP01464",
+   "site": "OPP 182 ROCHDALE ROAD CSO (BRY0141)",
+   "receivingWater": "CLV TRIB OF RIVER ROCH",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 4,
+   "hours": 3.5,
+   "monitorUptimePct": 96.87
+  },
+  {
+   "id": "UUP00056",
+   "site": "709 BACUP ROAD CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 2,
+   "hours": 3.5,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP00372",
+   "site": "BURNLEY RD E /WHITEWELL BOTTOM CSO",
+   "receivingWater": "WHITEWELL BROOK",
+   "waterBody": "Whitewell Brook",
+   "spills": 3,
+   "hours": 3.4,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00894",
+   "site": "HANKINSON WAY CSO",
+   "receivingWater": "MANCHESTER SHIP CANAL VIA SWS",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 5,
+   "hours": 3.4,
+   "monitorUptimePct": 94.49
+  },
+  {
+   "id": "UUP01222",
+   "site": "MAINWAYEAST/LINCOLN ROAD CSO",
+   "receivingWater": "WINCE BROOK VIA SWS",
+   "waterBody": "Wince Brook",
+   "spills": 2,
+   "hours": 3.3,
+   "monitorUptimePct": 99.22
+  },
+  {
+   "id": "UUP01261",
+   "site": "MATHER AVE ALBERT AVE CSO",
+   "receivingWater": "SINGLETON BROOK TRIB R IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 7,
+   "hours": 3.3,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP00251",
+   "site": "BLACKFRIARS STREET CSO 283J1",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 20,
+   "hours": 3.3,
+   "monitorUptimePct": 99.78
+  },
+  {
+   "id": "UUP00256",
+   "site": "BLACKWOOD ROAD CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 2,
+   "hours": 3.2,
+   "monitorUptimePct": 95.17999999999999
+  },
+  {
+   "id": "UUP00726",
+   "site": "FERN STREET CSO (078J3)",
+   "receivingWater": "RIVER CROAL",
+   "waterBody": "Croal (including Blackshaw Brook)",
+   "spills": 8,
+   "hours": 3.1,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01358",
+   "site": "MOUNT SION ROAD CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Roch to Croal)",
+   "spills": 3,
+   "hours": 2.9,
+   "monitorUptimePct": 84.71
+  },
+  {
+   "id": "UUP01228",
+   "site": "MANCHESTER RD CSO (351TT)",
+   "receivingWater": "RIVER ROCH VIA SWS",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 11,
+   "hours": 2.9,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP02113",
+   "site": "WHITE LION BROW CSO",
+   "receivingWater": "RIVER CROAL",
+   "waterBody": "Middle Brook",
+   "spills": 1,
+   "hours": 2.9,
+   "monitorUptimePct": 99.85000000000001
+  },
+  {
+   "id": "UUP00410",
+   "site": "CARR STREET CSO 099BP",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 4,
+   "hours": 2.9,
+   "monitorUptimePct": 96.7
+  },
+  {
+   "id": "UUP02164",
+   "site": "WOODBROOK ROAD CSO",
+   "receivingWater": "WOOD BROOK",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "spills": 2,
+   "hours": 2.7,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00141",
+   "site": "ASHBURTON RD/CENTRAL PARK CSO",
+   "receivingWater": "MANCHESTER SHIP CANAL VIA SWS",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 3,
+   "hours": 2.6,
+   "monitorUptimePct": 99.88
+  },
+  {
+   "id": "UUP00501",
+   "site": "CLEVELAND RD DELAUNEYS RD CSO 281KK",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 8,
+   "hours": 2.5,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01043",
+   "site": "JUNCTION OF ASHTON NEW ROAD CSO",
+   "receivingWater": "Culverted tributary of Corn Brook",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 1,
+   "hours": 2.3,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP00317",
+   "site": "BRIDGE ST WEST CSO (281F9)",
+   "receivingWater": "THE RIVER IRWELL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 4,
+   "hours": 2.3,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00595",
+   "site": "D/S 56 BARROW BRIDGE ROAD CSO",
+   "receivingWater": "DEAN BROOK",
+   "waterBody": "Astley Brook (Irwell)",
+   "spills": 2,
+   "hours": 2.2,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP01504",
+   "site": "PALMERSTON STREET CSO 289AL MAN0401",
+   "receivingWater": "THE RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 1,
+   "hours": 2,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01227",
+   "site": "MANCHESTER OLD ROAD CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 3,
+   "hours": 1.8,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP01136",
+   "site": "LEVER STREET NO1 CSO",
+   "receivingWater": "A CULVERTED SECTION JENNY BECK",
+   "waterBody": "Middle Brook",
+   "spills": 5,
+   "hours": 1.7,
+   "monitorUptimePct": 81.95
+  },
+  {
+   "id": "UUP00487",
+   "site": "CHURCH STREET WEST CSO 091KB",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Roch to Croal)",
+   "spills": 3,
+   "hours": 1.6,
+   "monitorUptimePct": 77.24
+  },
+  {
+   "id": "UUP01249",
+   "site": "MANOR STREET BOW STREET CSO 072ES",
+   "receivingWater": "CROAL MINOR",
+   "waterBody": "Middle Brook",
+   "spills": 1,
+   "hours": 1.5,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP02244",
+   "site": "9 TURTON ROAD CSO (BRY0138)",
+   "receivingWater": "Unnamed tributary of Kirklees Brook",
+   "waterBody": "Kirklees Brook",
+   "spills": 2,
+   "hours": 1.5,
+   "monitorUptimePct": 88.19
+  },
+  {
+   "id": "UUP01575",
+   "site": "PRESTWICH CLOUGH CSO 09034",
+   "receivingWater": "PRESTWICH CLOUGH BROOK",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 5,
+   "hours": 1.5,
+   "monitorUptimePct": 99.87
+  },
+  {
+   "id": "UUP01995",
+   "site": "VICTORIA AVENUE/GLENBROOK CSO",
+   "receivingWater": "RIVER IRK VIA SWS",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 9,
+   "hours": 1.4,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP00288",
+   "site": "BOUNDARY PARK ROAD CSO",
+   "receivingWater": "PLUMPTON CLOUGH",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 3,
+   "hours": 1.4,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP00509",
+   "site": "CLIFTON RD LEACH ST CSO 091KQ",
+   "receivingWater": "TRIB PRESTWICH CLOUGH VIA SWS",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 6,
+   "hours": 1.3,
+   "monitorUptimePct": 99.94
+  },
+  {
+   "id": "UUP00892",
+   "site": "HAMPDEN ROAD CSO 091XV BRY0041",
+   "receivingWater": "PRESTWICH CLOUGH VIA CLVRT",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 4,
+   "hours": 1.3,
+   "monitorUptimePct": 99.6
+  },
+  {
+   "id": "UUP01784",
+   "site": "SOUTH OF BLACKLEY NEW ROAD CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 3,
+   "hours": 1.3,
+   "monitorUptimePct": 99.41
+  },
+  {
+   "id": "UUP00070",
+   "site": "ABBEYHILLS COMBINED SEWER OVERFLOW",
+   "receivingWater": "CULVERT GLODWICK BROOK",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "spills": 2,
+   "hours": 1.2,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01128",
+   "site": "LEE ROAD CSO (369BA)",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 1,
+   "hours": 1.2,
+   "monitorUptimePct": 99.94
+  },
+  {
+   "id": "UUP01176",
+   "site": "LONG STREET COMBINED SEWER OVERFLOW",
+   "receivingWater": "CLVRT'D SECTION THE RIVER IRK",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 3,
+   "hours": 1.2,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01185",
+   "site": "LORD NORTH STREET/CLIFTON ST CSO",
+   "receivingWater": "SHOOTERS BROOK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 4,
+   "hours": 1.2,
+   "monitorUptimePct": 89.28
+  },
+  {
+   "id": "UUP00671",
+   "site": "DYEHOUSE LANE CSO",
+   "receivingWater": "ASH BROOK",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 11,
+   "hours": 1.2,
+   "monitorUptimePct": 99.37
+  },
+  {
+   "id": "UUP01107",
+   "site": "LANGLEY RD NORTH CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 5,
+   "hours": 1.1,
+   "monitorUptimePct": 95.93
+  },
+  {
+   "id": "UUP02227",
+   "site": "TBC",
+   "receivingWater": "Folly Brook and Salteye Brook.",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 4,
+   "hours": 1,
+   "monitorUptimePct": 98.76
+  },
+  {
+   "id": "UUP00812",
+   "site": "GLYNRENE DRIVE CSO",
+   "receivingWater": "TRIB OF KEMPNOUGH BROOK VI SWS",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 2,
+   "hours": 0.9,
+   "monitorUptimePct": 95.88
+  },
+  {
+   "id": "UUP00667",
+   "site": "DUMPLINGTON CIRCLE",
+   "receivingWater": "MANCHESTER SHIP CANAL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 2,
+   "hours": 0.9,
+   "monitorUptimePct": 91.23
+  },
+  {
+   "id": "UUP01598",
+   "site": "QUEENS ROAD/SCORPTON STREET CSO",
+   "receivingWater": "CULVERTED SECTION MOSTON BROOK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 3,
+   "hours": 0.9,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP00612",
+   "site": "DANTZIC STREET CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 1,
+   "hours": 0.9,
+   "monitorUptimePct": 96.95
+  },
+  {
+   "id": "UUP01325",
+   "site": "MILNROW ROAD/PINE STREET CSO",
+   "receivingWater": "RIVER ROCH VIA SWS",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 5,
+   "hours": 0.9,
+   "monitorUptimePct": 96.74000000000001
+  },
+  {
+   "id": "UUP01671",
+   "site": "ROCHDALE RD/ALFRED ST CSO",
+   "receivingWater": "THE RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 5,
+   "hours": 0.9,
+   "monitorUptimePct": 91.86999999999999
+  },
+  {
+   "id": "UUP00424",
+   "site": "CASTLETON AVENUE CSO 451IU",
+   "receivingWater": "LONGFORD BROOK TRIB SHIP CANAL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 3,
+   "hours": 0.9,
+   "monitorUptimePct": 99.76
+  },
+  {
+   "id": "UUP00569",
+   "site": "CROMWELL ROAD/LICHFIELD STREET CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 5,
+   "hours": 0.7,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00806",
+   "site": "GLENBROOK RD EXTER RD CSO 281VU",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 7,
+   "hours": 0.7,
+   "monitorUptimePct": 91.67999999999999
+  },
+  {
+   "id": "UUP00650",
+   "site": "DORCHESTER RD ADJ NO 182 MANCH CSO",
+   "receivingWater": "TRIB FOLLY BROOK VIA SWS",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 2,
+   "hours": 0.6,
+   "monitorUptimePct": 96.84
+  },
+  {
+   "id": "UUP01344",
+   "site": "MORRIS STREET CSO (BRY0137)",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 5,
+   "hours": 0.6,
+   "monitorUptimePct": 99.75
+  },
+  {
+   "id": "UUP01999",
+   "site": "VICTORIA RD/ORVIETTO AVENUE CSO",
+   "receivingWater": "GILDA BROOK VIA SWS",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 2,
+   "hours": 0.6,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01678",
+   "site": "ROCKLIFFE ROAD/RIVER STREET CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 3,
+   "hours": 0.6,
+   "monitorUptimePct": 99.89
+  },
+  {
+   "id": "UUP01962",
+   "site": "TRAFALGAR STREET /RAMSEY STREET CSO",
+   "receivingWater": "RIVER ROCH VIA SWS",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 2,
+   "hours": 0.6,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00263",
+   "site": "BOARDSHAW ROAD CSO",
+   "receivingWater": "WHIT BROOK, TRIB OF RIVER IRK",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 2,
+   "hours": 0.5,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP00434",
+   "site": "CENTRAL AVENUE CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 2,
+   "hours": 0.5,
+   "monitorUptimePct": 72.89999999999999
+  },
+  {
+   "id": "UUP01791",
+   "site": "SOUTH STREET/PICKUP STREET CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 4,
+   "hours": 0.5,
+   "monitorUptimePct": 97.50999999999999
+  },
+  {
+   "id": "UUP00485",
+   "site": "CHURCH STREET WEST CSO",
+   "receivingWater": "UNNAMED POND",
+   "waterBody": "Irwell (Roch to Croal)",
+   "spills": 1,
+   "hours": 0.4,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01359",
+   "site": "MOUNT STREET/GREEK STREET CSO",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 2,
+   "hours": 0.4,
+   "monitorUptimePct": 96.11
+  },
+  {
+   "id": "UUP01139",
+   "site": "LIGHTBOUNDS RD LVAINE AVE CSO 072CO",
+   "receivingWater": "ASTLEY BROOK",
+   "waterBody": "Astley Brook (Irwell)",
+   "spills": 2,
+   "hours": 0.4,
+   "monitorUptimePct": 96.91
+  },
+  {
+   "id": "UUP00376",
+   "site": "BURTON ST NR DALTON ST CSO 281HX",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 2,
+   "hours": 0.4,
+   "monitorUptimePct": 99.8
+  },
+  {
+   "id": "UUP00220",
+   "site": "BELMONT WWTW",
+   "receivingWater": "EAGLEY BROOK",
+   "waterBody": "Eagley Brook",
+   "spills": 2,
+   "hours": 0.3,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01229",
+   "site": "MANCHESTER RD CSO (363F2)",
+   "receivingWater": "CULVERTED LANGWOOD BROOK",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "spills": 2,
+   "hours": 0.3,
+   "monitorUptimePct": 99.9
+  },
+  {
+   "id": "UUP01044",
+   "site": "JUNCTION OF GRAVER LN ELSMA RD CSO",
+   "receivingWater": "BERRY BROW CULVERT",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 1,
+   "hours": 0.3,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00722",
+   "site": "FAIRY LANE CSO 281T3",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 2,
+   "hours": 0.3,
+   "monitorUptimePct": 96.55
+  },
+  {
+   "id": "UUP00321",
+   "site": "BRIDGEMAN PARK CSO",
+   "receivingWater": "RIVER CROAL",
+   "waterBody": "Middle Brook",
+   "spills": 1,
+   "hours": 0.3,
+   "monitorUptimePct": 88.83
+  },
+  {
+   "id": "UUP01145",
+   "site": "LIMESIDE ROAD/FOX MILL CSO",
+   "receivingWater": "MOSTON BROOK VIA SWS",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 2,
+   "hours": 0.3,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00451",
+   "site": "CHARLES STREET CSO",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 1,
+   "hours": 0.2,
+   "monitorUptimePct": 98.07000000000001
+  },
+  {
+   "id": "UUP01190",
+   "site": "LOSTOCK GROVE CSO",
+   "receivingWater": "LONGFORD BROOK VIA SWS",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 1,
+   "hours": 0.2,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01745",
+   "site": "SHARPLES AVE EASTGROVE AVE CSO 071S",
+   "receivingWater": "EAGLEY BROOK",
+   "waterBody": "Eagley Brook",
+   "spills": 1,
+   "hours": 0.2,
+   "monitorUptimePct": 98.81
+  },
+  {
+   "id": "UUP02040",
+   "site": "WATER STREET CSO 07020",
+   "receivingWater": "RIVER CROAL",
+   "waterBody": "Middle Brook",
+   "spills": 1,
+   "hours": 0.2,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01916",
+   "site": "THE CRESCENT CSO 091EJ",
+   "receivingWater": "PRESTWICH CLOUGH VIA CLVRT",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 1,
+   "hours": 0.2,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP01334",
+   "site": "MONSALL ROAD (J SEWER) CSO (282SF)",
+   "receivingWater": "CULVERTED TRIB OF MOSTON BROOK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 1,
+   "hours": 0.2,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP01324",
+   "site": "Milnrow Road/Fishwick Street CSO",
+   "receivingWater": "Culverted section of Moss Brook a tributary of River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 2,
+   "hours": 0.2,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01067",
+   "site": "KINGFISHER DRIVE CSO 092BS",
+   "receivingWater": "CLVRTD SECTION GYPSY BROOK",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 1,
+   "hours": 0.2,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01673",
+   "site": "ROCHDALE ROAD/EGGINGTON STREET CSO",
+   "receivingWater": "MOSTON BROOK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 2,
+   "hours": 0.2,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00567",
+   "site": "CROFT LN MANCHESTER RD CSO BOL0206",
+   "receivingWater": "JENNY BECK CULVERT RIVER CROAL",
+   "waterBody": "Middle Brook",
+   "spills": 1,
+   "hours": 0.2,
+   "monitorUptimePct": 98.53
+  },
+  {
+   "id": "UUP00249",
+   "site": "BLACKBURN RD HALLIWELL RD CSO 071EU",
+   "receivingWater": "RIVER TONGE",
+   "waterBody": "Tonge",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP00850",
+   "site": "GREENBANK ROAD/ROSSALL ROAD CSO",
+   "receivingWater": "Culverted Section of Foxholes Brook",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP00626",
+   "site": "DEARDENGATE/BURY ROAD CSO",
+   "receivingWater": "SWINNEL BROOK",
+   "waterBody": "Ogden",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 73.98
+  },
+  {
+   "id": "UUP01990",
+   "site": "VERDON STREET/SCOTLAND CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 90.59
+  },
+  {
+   "id": "UUP00058",
+   "site": "745 EDENFIELD ROAD CSO",
+   "receivingWater": "NADEN BROOK TRIB OF R ROCH",
+   "waterBody": "Naden Brook",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 99.95
+  },
+  {
+   "id": "UUP00851",
+   "site": "WEST KIRBY PUMPING STATION",
+   "receivingWater": "Un-named tributary of the River Birket",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01511",
+   "site": "PARK ROAD (STRETFORD) CSO",
+   "receivingWater": "BENT LANE BROOK",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP01343",
+   "site": "MORNINGTON RD BACK LINCOLN RD CSO",
+   "receivingWater": "QUEENS PARK GILNOW PARK POND",
+   "waterBody": "Middle Brook",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 97.22
+  },
+  {
+   "id": "UUP00476",
+   "site": "CHORLTON STREET CSO 281J2",
+   "receivingWater": "SHOOTERS BROOK TRIB RVR MEDLOC",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 99.66000000000001
+  },
+  {
+   "id": "UUP00637",
+   "site": "DEXTER RD HEATON PARK RD CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 1,
+   "hours": 0.1,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00035",
+   "site": "3 WOOD ROAD CSO",
+   "receivingWater": "OUEL BROOK",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00087",
+   "site": "AGECROFT ROAD EAST CSO",
+   "receivingWater": "RIVER IRWELL VIA CULVERT",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 98.32
+  },
+  {
+   "id": "UUP00180",
+   "site": "BANK STREET CSO",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00225",
+   "site": "BESWICK ST ASHTON NEW RD CSO 281D0",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.79
+  },
+  {
+   "id": "UUP00295",
+   "site": "BRADFORD ROAD",
+   "receivingWater": "Salteye Brook",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 83.67
+  },
+  {
+   "id": "UUP00367",
+   "site": "BURNLEY RD/MIDDLEGATE CSO",
+   "receivingWater": "LIMY WATER TRIB OF IRWELL",
+   "waterBody": "Limy Water",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 93.5
+  },
+  {
+   "id": "UUP00619",
+   "site": "DAVYHULME ROAD EAST",
+   "receivingWater": "LONGFORD BROOK",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.68
+  },
+  {
+   "id": "UUP00880",
+   "site": "HALL COPPICE SSO",
+   "receivingWater": "EAGLEY BROOK",
+   "waterBody": "Eagley Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.42
+  },
+  {
+   "id": "UUP00940",
+   "site": "HENDHAM VALE CSO",
+   "receivingWater": "THE RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01191",
+   "site": "LOSTOCK JUNCTION LANE CSO",
+   "receivingWater": "BESSY BROOK",
+   "waterBody": "Middle Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.9
+  },
+  {
+   "id": "UUP01254",
+   "site": "MARLAND HILL SSO",
+   "receivingWater": "River Roch",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 98.95
+  },
+  {
+   "id": "UUP01459",
+   "site": "OLDHAM WWTW",
+   "receivingWater": "WINCE BROOK",
+   "waterBody": "Wince Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.64
+  },
+  {
+   "id": "UUP01509",
+   "site": "PARK LANE D/S OF S.W.",
+   "receivingWater": "UNKNOWN",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01540",
+   "site": "PEPPERMINT BRIDGE CSO",
+   "receivingWater": "PIETHORNE BROOK TRIB RVR BEAL",
+   "waterBody": "Beal",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 94.78999999999999
+  },
+  {
+   "id": "UUP01554",
+   "site": "PLAYFAIR ST",
+   "receivingWater": "EAGLEY BROOK",
+   "waterBody": "Eagley Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.44
+  },
+  {
+   "id": "UUP01642",
+   "site": "REDVALES ROAD CSO",
+   "receivingWater": "RIVER IRWELL VIA CULVERT",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 94.38
+  },
+  {
+   "id": "UUP01982",
+   "site": "URMSTON SSO",
+   "receivingWater": "MANCHESTER SHIP CANAL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 98.5
+  },
+  {
+   "id": "UUP02200",
+   "site": "TBC",
+   "receivingWater": "Whitewell Brook via surface water sewer",
+   "waterBody": "Whitewell Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 98.11999999999999
+  },
+  {
+   "id": "UUP02203",
+   "site": "TBC",
+   "receivingWater": "Culverted section of River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 90.14
+  },
+  {
+   "id": "UUP02205",
+   "site": "TBC",
+   "receivingWater": "River Tonge via a surface water sewer",
+   "waterBody": "Tonge",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.71
+  },
+  {
+   "id": "UUP02223",
+   "site": "TBC",
+   "receivingWater": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99
+  },
+  {
+   "id": "UUP02228",
+   "site": "MOSES GATE COUNTRY PARK CSO BOL0242",
+   "receivingWater": "River Croal",
+   "waterBody": "Croal (including Blackshaw Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 94.62
+  },
+  {
+   "id": "UUP02230",
+   "site": "TBC",
+   "receivingWater": "River Tonge via a surface water sewer",
+   "waterBody": "Middle Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.38
+  },
+  {
+   "id": "UUP02236",
+   "site": "TBC",
+   "receivingWater": "River Irwell",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 83.02000000000001
+  },
+  {
+   "id": "UUP02245",
+   "site": "TBC",
+   "receivingWater": "Culverted section of River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 94.39999999999999
+  },
+  {
+   "id": "UUP02249",
+   "site": "TBC",
+   "receivingWater": "Kirklees Brook",
+   "waterBody": "Kirklees Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.49
+  },
+  {
+   "id": "UUP02285",
+   "site": "TBC",
+   "receivingWater": "Thornley Brook",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 81.47
+  },
+  {
+   "id": "UUP02286",
+   "site": "TBC",
+   "receivingWater": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 92.2
+  },
+  {
+   "id": "UUP00395",
+   "site": "CAMBRIDGE STREET CSO 282D9",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00994",
+   "site": "HOUGH LANE BACK CSO",
+   "receivingWater": "EAGLEY BROOK",
+   "waterBody": "Eagley Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00061",
+   "site": "876 BURNLEY RD EAST CSO",
+   "receivingWater": "WHITEWELL BROOK",
+   "waterBody": "Whitewell Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00322",
+   "site": "BRIDGEMAN ST HIGHER SWAN LANE CSO",
+   "receivingWater": "Tanner Hole Brook",
+   "waterBody": "Middle Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 94.44
+  },
+  {
+   "id": "UUP01002",
+   "site": "HUNTS BANK COMBINED SEWER OVERFLOW",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.36
+  },
+  {
+   "id": "UUP01948",
+   "site": "TONG LANE/REED STREET CSO",
+   "receivingWater": "GLEAVE CLOUGH BROOK",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00071",
+   "site": "ABBEYHILLS COMBINED SEWER OVERFLOW",
+   "receivingWater": "TRIB RIVER MEDLOCK",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.69
+  },
+  {
+   "id": "UUP00836",
+   "site": "GREAT BRIDGEWATER ST CSO (281WI)",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 86.55000000000001
+  },
+  {
+   "id": "UUP00969",
+   "site": "HILLKIRK STREET CSO (282I9)",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 92.16
+  },
+  {
+   "id": "UUP01950",
+   "site": "TONGE VALLEY CSO",
+   "receivingWater": "RIVER TONGE",
+   "waterBody": "Tonge",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 77.12
+  },
+  {
+   "id": "UUP00478",
+   "site": "CHURCH BANK (SIDE OF VIADUCT) CSO",
+   "receivingWater": "CROAL MINOR",
+   "waterBody": "Middle Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 96.32
+  },
+  {
+   "id": "UUP01353",
+   "site": "MOSSWAY CSO",
+   "receivingWater": "BOARDMAN BROOK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 76.8
+  },
+  {
+   "id": "UUP01460",
+   "site": "OLDHAM WWTW",
+   "receivingWater": "WINCE BROOK",
+   "waterBody": "Wince Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00278",
+   "site": "BOND ST CSO",
+   "receivingWater": "HEY BROOK VIA SWS",
+   "waterBody": "Roch (Source to Spodden)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 96.61999999999999
+  },
+  {
+   "id": "UUP00591",
+   "site": "CULCETH LANE CSO",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP00845",
+   "site": "GREAVE CLOUGH DRIVE CSO",
+   "receivingWater": "GREAVE CLOUGH VIA SWS",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 98.13
+  },
+  {
+   "id": "UUP00983",
+   "site": "HOLT LANE FAILSWORTH SSO",
+   "receivingWater": "LORDS BROOK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP02069",
+   "site": "WELLINGTON HOTEL CSO",
+   "receivingWater": "CULVERTED TRIB OF RIVER IRWELL",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01281",
+   "site": "MELLOR STREET CSO",
+   "receivingWater": "RIVER SPODDEN",
+   "waterBody": "Spodden",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP01785",
+   "site": "SOUTH OF BLACKLEY NEW ROAD CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 97.99
+  },
+  {
+   "id": "UUP00378",
+   "site": "BURY NEW ROAD CSO",
+   "receivingWater": "PRESTWICH CLOUGH VIA CLVRT",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 71.41
+  },
+  {
+   "id": "UUP00690",
+   "site": "EDITH STREET CSO 078NL",
+   "receivingWater": "RIVER CROAL",
+   "waterBody": "Middle Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.92999999999999
+  },
+  {
+   "id": "UUP01115",
+   "site": "LATHBURY ROAD ADJ TO FOOTPATH CSO",
+   "receivingWater": "MOSTON BROOK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 94.23
+  },
+  {
+   "id": "UUP01502",
+   "site": "PALMERSTON STREET CSO 28041 MAN0402",
+   "receivingWater": "THE RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01989",
+   "site": "VAUGHAN STREET CSO",
+   "receivingWater": "CORN BROOK IN CULVERT",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 98.42
+  },
+  {
+   "id": "UUP00881",
+   "site": "HALL I TH WOOD CSO 071XP",
+   "receivingWater": "EAGLEY BROOK",
+   "waterBody": "Eagley Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP01174",
+   "site": "LONG MILLGATE CSO",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP02143",
+   "site": "WINDSOR ROAD/WINTERDYNE STREET CSO",
+   "receivingWater": "MOSTON BROOK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP01065",
+   "site": "KING STREET CSO 072BV",
+   "receivingWater": "RIVER CROAL",
+   "waterBody": "Middle Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 93.64
+  },
+  {
+   "id": "UUP00221",
+   "site": "BENTCLIFFE WAY/WOOD ST CSO",
+   "receivingWater": "GILDA BROOK",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 89.59
+  },
+  {
+   "id": "UUP00393",
+   "site": "CALEDONIA ST HIBERNIA ST CSO 071IB",
+   "receivingWater": "MIDDLE BROOK VIA SWS",
+   "waterBody": "Middle Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 94.35
+  },
+  {
+   "id": "UUP01299",
+   "site": "MIDDLETON ROAD CSO",
+   "receivingWater": "WHITTLE BROOK VIA SWS",
+   "waterBody": "Whittle Brook (Irwell)",
+   "spills": 1,
+   "hours": 0,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP02043",
+   "site": "WATERBARN STREET/BARDEN LANE CSO",
+   "receivingWater": "UNNAMED TRIB OF RIVER CALDER",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 98.35000000000001
+  },
+  {
+   "id": "UUP00666",
+   "site": "DUMERS LANE PUMPING STATION",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00738",
+   "site": "FIRST AVENUE CSO",
+   "receivingWater": "MANCHESTER SHIP CANAL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP00314",
+   "site": "BRIDGE HALL LANE CSO",
+   "receivingWater": "RIVER ROCH",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00568",
+   "site": "CROMFORD AVENUE CSO 451P7",
+   "receivingWater": "LONGFORD BROOK TRIB SHIP CANAL",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00952",
+   "site": "HEYWOOD ROAD CSO 091YZ",
+   "receivingWater": "PRESTWICH CLOUGH VIA CLVRT",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.62
+  },
+  {
+   "id": "UUP00970",
+   "site": "HIND STREET CSO",
+   "receivingWater": "BRADSHAW BROOK",
+   "waterBody": "Bradshaw Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP01034",
+   "site": "JOHN LEE FOLD CSO",
+   "receivingWater": "WHIT BROOK",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 97.8
+  },
+  {
+   "id": "UUP00385",
+   "site": "BUTLER STREET/WOODWARD STREET CSO",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01223",
+   "site": "MALLARD STREET/CHARLES STREET CSO",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.35000000000001
+  },
+  {
+   "id": "UUP01236",
+   "site": "MANCHESTER ROAD CSO",
+   "receivingWater": "The River Roch via a surface water sewer",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.99
+  },
+  {
+   "id": "UUP00060",
+   "site": "807 WALMERSLEY ROAD (BURY) CSO",
+   "receivingWater": "WALMERSELY BROOK",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 96.47
+  },
+  {
+   "id": "UUP01451",
+   "site": "OFF WALMERSLEY ROAD CSO 092JL",
+   "receivingWater": "PIGS LEA BROOK TRIB RVR IRWELL",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.98
+  },
+  {
+   "id": "UUP01945",
+   "site": "TINTERN ROAD (OFF THE LAND) CSO",
+   "receivingWater": "TRIB OF TRUB BROOK VIA SWS",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.83
+  },
+  {
+   "id": "UUP00479",
+   "site": "CHURCH BANK RAILWAY VIADUCT CSO",
+   "receivingWater": "CROAL MINOR",
+   "waterBody": "Middle Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 96.91
+  },
+  {
+   "id": "UUP00371",
+   "site": "BURNLEY ROAD EAST/TOWNLEY ARMS CSO",
+   "receivingWater": "WHITEWELL BROOK",
+   "waterBody": "Whitewell Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.97
+  },
+  {
+   "id": "UUP00330",
+   "site": "BRISCOE LANE CSO",
+   "receivingWater": "RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00308",
+   "site": "BRENTFORD STREET CSO",
+   "receivingWater": "UNNAMED WATERCOURSE",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 96.76
+  },
+  {
+   "id": "UUP00611",
+   "site": "DANTZIC ST WARFORD ST CSO 288A7",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.81
+  },
+  {
+   "id": "UUP01069",
+   "site": "KINGSBRIDGE ROAD CSO (289BQ)",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 64.81
+  },
+  {
+   "id": "UUP01579",
+   "site": "PRIMROSE HILL CSO",
+   "receivingWater": "BARN BROOK",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 77.64
+  },
+  {
+   "id": "UUP00340",
+   "site": "BROMLEY STREET CSO 281MT",
+   "receivingWater": "RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 92.84
+  },
+  {
+   "id": "UUP01458",
+   "site": "OLDHAM WWTW",
+   "receivingWater": "WINCE BROOK",
+   "waterBody": "Wince Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.63
+  },
+  {
+   "id": "UUP00382",
+   "site": "BURY NEW ROAD/WATERLOO ROAD CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.89
+  },
+  {
+   "id": "UUP01377",
+   "site": "NEW HALL HEY BRIDGE CSO",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.96000000000001
+  },
+  {
+   "id": "UUP00706",
+   "site": "ENTWISTLE ST CSO",
+   "receivingWater": "RIVER TONGE",
+   "waterBody": "Tonge",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 76.36
+  },
+  {
+   "id": "UUP00713",
+   "site": "FAILSWORTH WWTW",
+   "receivingWater": "THE RIVER MEDLOCK",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 99.33
+  },
+  {
+   "id": "UUP01662",
+   "site": "RIVERSIDE CSO BOLTO BOL0058",
+   "receivingWater": "RIVER IRWELL",
+   "waterBody": "Irwell (Croal to Irk)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01057",
+   "site": "KENYON LANE CSO",
+   "receivingWater": "TRIB RIVER IRK",
+   "waterBody": "Irk (Wince to Irwell)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP01101",
+   "site": "LANCASTER ROAD/HAYFIELD ROAD TANK",
+   "receivingWater": "GILDA BROOK(MANC SHIP) VIA SWS",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 100
+  },
+  {
+   "id": "UUP00165",
+   "site": "LONGSIGHT PARK CSO 07038",
+   "receivingWater": "BRADSHAW BROOK",
+   "waterBody": "Bradshaw Brook",
+   "spills": 0,
+   "hours": 0,
+   "monitorUptimePct": 97.58
+  }
+ ]
+}

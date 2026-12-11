@@ -1,0 +1,68 @@
+# Fetches open data on a schedule and commits it. The host (e.g. Cloudflare Pages)
+# rebuilds the site whenever this pushes, so no server is needed.
+name: Refresh data
+
+on:
+  schedule:
+    - cron: '7 * * * *' # hourly: live storm overflow status
+    - cron: '25 5 * * *' # daily: rainfall for the day before
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Which data to refresh
+        type: choice
+        default: hourly
+        options: [hourly, daily, annual]
+
+permissions:
+  contents: write
+
+# Never let two runs commit at once.
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Storm overflow snapshot
+        id: overflows
+        if: github.event.schedule == '7 * * * *' || inputs.job == 'hourly'
+        continue-on-error: true
+        run: npm run fetch:overflows
+
+      - name: Rainfall
+        id: rainfall
+        if: github.event.schedule == '25 5 * * *' || inputs.job == 'daily'
+        continue-on-error: true
+        run: npm run fetch:rainfall
+
+      - name: Annual return
+        id: annual
+        if: inputs.job == 'annual'
+        continue-on-error: true
+        run: npm run import:annual
+
+      # Commit even when a fetch failed: data/source-meta.json records the failure,
+      # which is what makes the site show "data unavailable".
+      - name: Commit data
+        run: |
+          git config user.name "rally-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
+          git push
+
+      - name: Fail the run if any fetch failed
+        if: steps.overflows.outcome == 'failure' || steps.rainfall.outcome == 'failure' || steps.annual.outcome == 'failure'
+        run: exit 1

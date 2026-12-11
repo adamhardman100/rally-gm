@@ -1,0 +1,4372 @@
+{
+ "recordingSince": 1797009745034,
+ "snapshotAt": 1797009745034,
+ "feedUpdatedAt": 1797009630037,
+ "overflows": [
+  {
+   "id": "UUP00008",
+   "lat": 53.6969,
+   "lon": -2.24819,
+   "watercourse": "Whitewell Brook",
+   "waterBody": "Whitewell Brook",
+   "status": 0,
+   "statusStart": 1796911920000
+  },
+  {
+   "id": "UUP00023",
+   "lat": 53.507,
+   "lon": -2.10897,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "status": 0,
+   "statusStart": 1786231231300
+  },
+  {
+   "id": "UUP00033",
+   "lat": 53.69981,
+   "lon": -2.27487,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "status": 0,
+   "statusStart": 1794493791887
+  },
+  {
+   "id": "UUP00035",
+   "lat": 53.45327,
+   "lon": -2.26725,
+   "watercourse": "Ousel Brook via a surface water sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": null
+  },
+  {
+   "id": "UUP00038",
+   "lat": 53.45404,
+   "lon": -2.31981,
+   "watercourse": "A culverted section of Bent Lanes Brook/Longford Brook via surface water sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1795865160000
+  },
+  {
+   "id": "UUP00055",
+   "lat": 53.56297,
+   "lon": -2.07584,
+   "watercourse": "Culverted section of Hodge Clough (tributary of the River Beal)",
+   "waterBody": "Beal",
+   "status": 0,
+   "statusStart": 1795866105700
+  },
+  {
+   "id": "UUP00056",
+   "lat": 53.69266,
+   "lon": -2.25362,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1773236329566
+  },
+  {
+   "id": "UUP00058",
+   "lat": 53.62793,
+   "lon": -2.21573,
+   "watercourse": "Naden Brook a tributary of the River Roch",
+   "waterBody": "Naden Brook",
+   "status": 0,
+   "statusStart": 1787867160000
+  },
+  {
+   "id": "UUP00060",
+   "lat": 53.62075,
+   "lon": -2.29673,
+   "watercourse": "Culverted section of Walmersley Brook",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1745256120000
+  },
+  {
+   "id": "UUP00061",
+   "lat": 53.71865,
+   "lon": -2.24908,
+   "watercourse": "Whitewell Brook",
+   "waterBody": "Whitewell Brook",
+   "status": 0,
+   "statusStart": 1794231970056
+  },
+  {
+   "id": "UUP00062",
+   "lat": 53.57175,
+   "lon": -2.42142,
+   "watercourse": "Croal Minor",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796920200000
+  },
+  {
+   "id": "UUP00063",
+   "lat": 53.74871,
+   "lon": -2.27064,
+   "watercourse": "Limy Water",
+   "waterBody": "Limy Water",
+   "status": 0,
+   "statusStart": 1795535307039
+  },
+  {
+   "id": "UUP00070",
+   "lat": 53.52525,
+   "lon": -2.07957,
+   "watercourse": "Glodwick Brook a tributary of the River Medlock",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "status": 0,
+   "statusStart": 1757597400000
+  },
+  {
+   "id": "UUP00071",
+   "lat": 53.52525,
+   "lon": -2.07957,
+   "watercourse": "Tributary of the River Medlock",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "status": 0,
+   "statusStart": 1796698800000
+  },
+  {
+   "id": "UUP00080",
+   "lat": 53.56232,
+   "lon": -2.44442,
+   "watercourse": "Tanner Hole Brook",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796876760000
+  },
+  {
+   "id": "UUP00085",
+   "lat": 53.5058,
+   "lon": -2.2908,
+   "watercourse": "River Irwell via a surface water sewer",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1746664200000
+  },
+  {
+   "id": "UUP00086",
+   "lat": 53.5155,
+   "lon": -2.29554,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796868840000
+  },
+  {
+   "id": "UUP00087",
+   "lat": 53.5155,
+   "lon": -2.29403,
+   "watercourse": "River Irwell via Culvert",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1787865120000
+  },
+  {
+   "id": "UUP00093",
+   "lat": 53.57398,
+   "lon": -2.45149,
+   "watercourse": "Middle Brook",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796875320000
+  },
+  {
+   "id": "UUP00094",
+   "lat": 53.62571,
+   "lon": -2.13785,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1796910960000
+  },
+  {
+   "id": "UUP00095",
+   "lat": 53.62607,
+   "lon": -2.13755,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1795863720000
+  },
+  {
+   "id": "UUP00096",
+   "lat": 53.59659,
+   "lon": -2.45944,
+   "watercourse": "Astley Brook",
+   "waterBody": "Astley Brook (Irwell)",
+   "status": 0,
+   "statusStart": 1796878200000
+  },
+  {
+   "id": "UUP00101",
+   "lat": 53.51972,
+   "lon": -2.14957,
+   "watercourse": "A culverted section of Moston Brook",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1796647935000
+  },
+  {
+   "id": "UUP00129",
+   "lat": 53.54149,
+   "lon": -2.13471,
+   "watercourse": "Stock Brook via a surface water sewer",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1796867760000
+  },
+  {
+   "id": "UUP00141",
+   "lat": 53.46739,
+   "lon": -2.31982,
+   "watercourse": "Manchester Ship Canal via a surface water sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1787865840000
+  },
+  {
+   "id": "UUP00143",
+   "lat": 53.61576,
+   "lon": -2.11681,
+   "watercourse": "River Beal",
+   "waterBody": "Beal",
+   "status": 0,
+   "statusStart": 1796947712500
+  },
+  {
+   "id": "UUP00145",
+   "lat": 53.47253,
+   "lon": -2.15001,
+   "watercourse": "Moss Brook",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1793072280000
+  },
+  {
+   "id": "UUP00153",
+   "lat": 53.4922,
+   "lon": -2.16787,
+   "watercourse": "A culverted tributary of the River Mersey",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1795019880000
+  },
+  {
+   "id": "UUP00154",
+   "lat": 53.59661,
+   "lon": -2.43179,
+   "watercourse": "Astley Brook a tributary of the River Crowle",
+   "waterBody": "Astley Brook (Irwell)",
+   "status": 0,
+   "statusStart": 1796920979126
+  },
+  {
+   "id": "UUP00166",
+   "lat": 53.70014,
+   "lon": -2.28381,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "status": 0,
+   "statusStart": 1796169749000
+  },
+  {
+   "id": "UUP00167",
+   "lat": 53.69596,
+   "lon": -2.26485,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "status": 0,
+   "statusStart": 1795865955000
+  },
+  {
+   "id": "UUP00179",
+   "lat": 53.70203,
+   "lon": -2.28594,
+   "watercourse": "Limy Water, a trib of the River Irwell",
+   "waterBody": "Limy Water",
+   "status": 0,
+   "statusStart": 1796867760000
+  },
+  {
+   "id": "UUP00180",
+   "lat": 53.48965,
+   "lon": -2.19001,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": null
+  },
+  {
+   "id": "UUP00198",
+   "lat": 53.47535,
+   "lon": -2.35146,
+   "watercourse": "Manchester Ship Canal Via SWS",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1795865082000
+  },
+  {
+   "id": "UUP00199",
+   "lat": 53.49693,
+   "lon": -2.37695,
+   "watercourse": "Worsley Brook",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1796880418195
+  },
+  {
+   "id": "UUP00208",
+   "lat": 53.48792,
+   "lon": -2.24742,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796869200000
+  },
+  {
+   "id": "UUP00217",
+   "lat": 53.62274,
+   "lon": -2.13966,
+   "watercourse": "Sanney Brook via surface water sewer",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1796866920000
+  },
+  {
+   "id": "UUP00220",
+   "lat": 53.63732,
+   "lon": -2.48045,
+   "watercourse": "Eagley Brook",
+   "waterBody": "Eagley Brook",
+   "status": 0,
+   "statusStart": 1792865001041
+  },
+  {
+   "id": "UUP00221",
+   "lat": 53.48152,
+   "lon": -2.33072,
+   "watercourse": "Gilda Brook",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1787865600000
+  },
+  {
+   "id": "UUP00225",
+   "lat": 53.48269,
+   "lon": -2.21288,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1773047874977
+  },
+  {
+   "id": "UUP00246",
+   "lat": 53.60943,
+   "lon": -2.41605,
+   "watercourse": "Eagley Brook",
+   "waterBody": "Eagley Brook",
+   "status": 0,
+   "statusStart": 1796941742382
+  },
+  {
+   "id": "UUP00249",
+   "lat": 53.58843,
+   "lon": -2.43005,
+   "watercourse": "River Tonge",
+   "waterBody": "Tonge",
+   "status": 0,
+   "statusStart": 1788112440000
+  },
+  {
+   "id": "UUP00251",
+   "lat": 53.48379,
+   "lon": -2.2474,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1792865160000
+  },
+  {
+   "id": "UUP00255",
+   "lat": 53.57397,
+   "lon": -2.45149,
+   "watercourse": "Middle Brook",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796875080000
+  },
+  {
+   "id": "UUP00256",
+   "lat": 53.69083,
+   "lon": -2.22454,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1792872960000
+  },
+  {
+   "id": "UUP00263",
+   "lat": 53.55472,
+   "lon": -2.18985,
+   "watercourse": "Whit Brook a tributary of River Irk",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1796418720000
+  },
+  {
+   "id": "UUP00264",
+   "lat": 53.55643,
+   "lon": -2.1888,
+   "watercourse": "Whit Brook",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1796860080000
+  },
+  {
+   "id": "UUP00269",
+   "lat": 53.55764,
+   "lon": -2.33478,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Roch to Croal)",
+   "status": 0,
+   "statusStart": 1796916240000
+  },
+  {
+   "id": "UUP00273",
+   "lat": 53.64222,
+   "lon": -2.39202,
+   "watercourse": "Green Thorn Clough",
+   "waterBody": "Bradshaw Brook",
+   "status": 0,
+   "statusStart": 1796892240000
+  },
+  {
+   "id": "UUP00275",
+   "lat": 53.50701,
+   "lon": -2.10896,
+   "watercourse": "River Medlock (via surface water sewer)",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "status": 0,
+   "statusStart": 1795866600000
+  },
+  {
+   "id": "UUP00276",
+   "lat": 53.53834,
+   "lon": -2.3553,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796953080012
+  },
+  {
+   "id": "UUP00277",
+   "lat": 53.53834,
+   "lon": -2.3553,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796968011494
+  },
+  {
+   "id": "UUP00278",
+   "lat": 53.62768,
+   "lon": -2.14527,
+   "watercourse": "Hey Brook via Surface Water Sewer",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1795515432612
+  },
+  {
+   "id": "UUP00282",
+   "lat": 53.54117,
+   "lon": -2.22812,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796913600000
+  },
+  {
+   "id": "UUP00295",
+   "lat": 53.49551,
+   "lon": -2.34183,
+   "watercourse": "Folly Brook",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1723456680000
+  },
+  {
+   "id": "UUP00300",
+   "lat": 53.45682,
+   "lon": -2.32465,
+   "watercourse": "Longford Brook (tributary of Manchester Ship Canal)",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1787914920000
+  },
+  {
+   "id": "UUP00308",
+   "lat": 53.50732,
+   "lon": -2.21105,
+   "watercourse": "Unamed Tributary of Moston Brook via a surface water sewer",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1745322960000
+  },
+  {
+   "id": "UUP00314",
+   "lat": 53.59205,
+   "lon": -2.26994,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1758407520000
+  },
+  {
+   "id": "UUP00317",
+   "lat": 53.48171,
+   "lon": -2.25281,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1792865520000
+  },
+  {
+   "id": "UUP00318",
+   "lat": 53.48171,
+   "lon": -2.25266,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1792864920000
+  },
+  {
+   "id": "UUP00319",
+   "lat": 53.58098,
+   "lon": -2.42876,
+   "watercourse": "A culverted section of Middle Brook, a tributary of the River Croal",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796913000000
+  },
+  {
+   "id": "UUP00321",
+   "lat": 53.57517,
+   "lon": -2.42009,
+   "watercourse": "River Croal",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796758320000
+  },
+  {
+   "id": "UUP00322",
+   "lat": 53.56368,
+   "lon": -2.44127,
+   "watercourse": "Jenny Beck",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1753401360000
+  },
+  {
+   "id": "UUP00330",
+   "lat": 53.49063,
+   "lon": -2.19032,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1757669201600
+  },
+  {
+   "id": "UUP00332",
+   "lat": 53.64727,
+   "lon": -2.3898,
+   "watercourse": "Quarlton Brook",
+   "waterBody": "Bradshaw Brook",
+   "status": 0,
+   "statusStart": 1792856640000
+  },
+  {
+   "id": "UUP00333",
+   "lat": 53.49947,
+   "lon": -2.09267,
+   "watercourse": "Smallshaw Brook",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "status": 0,
+   "statusStart": 1796877720000
+  },
+  {
+   "id": "UUP00340",
+   "lat": 53.49109,
+   "lon": -2.23523,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796990769087
+  },
+  {
+   "id": "UUP00343",
+   "lat": 53.59769,
+   "lon": -2.45432,
+   "watercourse": "Dean Brook a tributary of the River Tonge",
+   "waterBody": "Astley Brook (Irwell)",
+   "status": 0,
+   "statusStart": 1796919398069
+  },
+  {
+   "id": "UUP00357",
+   "lat": 53.58476,
+   "lon": -2.31158,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1795614240000
+  },
+  {
+   "id": "UUP00359",
+   "lat": 53.47594,
+   "lon": -2.30084,
+   "watercourse": "Manchester Ship Canal",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1795875277200
+  },
+  {
+   "id": "UUP00366",
+   "lat": 53.69365,
+   "lon": -2.25302,
+   "watercourse": "Whitwell Brook Via SWS",
+   "waterBody": "Whitewell Brook",
+   "status": 0,
+   "statusStart": 1794231970053
+  },
+  {
+   "id": "UUP00367",
+   "lat": 53.73096,
+   "lon": -2.29023,
+   "watercourse": "Limy Water, a trib of the River Irwell",
+   "waterBody": "Limy Water",
+   "status": 0,
+   "statusStart": 1796666640000
+  },
+  {
+   "id": "UUP00368",
+   "lat": 53.7084,
+   "lon": -2.20327,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1796185800000
+  },
+  {
+   "id": "UUP00369",
+   "lat": 53.62075,
+   "lon": -2.29764,
+   "watercourse": "Walmersley Brook",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1795865160000
+  },
+  {
+   "id": "UUP00370",
+   "lat": 53.70507,
+   "lon": -2.24961,
+   "watercourse": "Whitewell Brook",
+   "waterBody": "Whitewell Brook",
+   "status": 0,
+   "statusStart": 1792868040000
+  },
+  {
+   "id": "UUP00371",
+   "lat": 53.72333,
+   "lon": -2.24517,
+   "watercourse": "Whitewell Brook",
+   "waterBody": "Whitewell Brook",
+   "status": 0,
+   "statusStart": 1793787427326
+  },
+  {
+   "id": "UUP00372",
+   "lat": 53.711,
+   "lon": -2.25161,
+   "watercourse": "Whitewell Brook",
+   "waterBody": "Whitewell Brook",
+   "status": 0,
+   "statusStart": 1792864200000
+  },
+  {
+   "id": "UUP00376",
+   "lat": 53.49317,
+   "lon": -2.22967,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1788110880000
+  },
+  {
+   "id": "UUP00378",
+   "lat": 53.52774,
+   "lon": -2.28135,
+   "watercourse": "Prestwich Clough Brook",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1788818040000
+  },
+  {
+   "id": "UUP00379",
+   "lat": 53.51735,
+   "lon": -2.27203,
+   "watercourse": "Singleton Brook a trib of the River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796868600000
+  },
+  {
+   "id": "UUP00380",
+   "lat": 53.49034,
+   "lon": -2.25075,
+   "watercourse": "The River Irwell via Surface Water Sewers",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796868000000
+  },
+  {
+   "id": "UUP00381",
+   "lat": 53.49034,
+   "lon": -2.25075,
+   "watercourse": "River Irwell via a surface water sewer",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1792865880000
+  },
+  {
+   "id": "UUP00382",
+   "lat": 53.49241,
+   "lon": -2.25031,
+   "watercourse": "River Irwell via a surface water sewer",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1773848760000
+  },
+  {
+   "id": "UUP00383",
+   "lat": 53.56653,
+   "lon": -2.30284,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1796878872820
+  },
+  {
+   "id": "UUP00384",
+   "lat": 53.56653,
+   "lon": -2.30284,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1796947955200
+  },
+  {
+   "id": "UUP00385",
+   "lat": 53.45823,
+   "lon": -2.21864,
+   "watercourse": "River Medlock",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": null
+  },
+  {
+   "id": "UUP00393",
+   "lat": 53.57787,
+   "lon": -2.44247,
+   "watercourse": "Middle Brook via a surface water sewer",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1749038280000
+  },
+  {
+   "id": "UUP00395",
+   "lat": 53.47319,
+   "lon": -2.24478,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1796853480000
+  },
+  {
+   "id": "UUP00398",
+   "lat": 53.55057,
+   "lon": -2.38287,
+   "watercourse": "River Croal",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796913840000
+  },
+  {
+   "id": "UUP00407",
+   "lat": 53.51972,
+   "lon": -2.29798,
+   "watercourse": "Prestwich Clough a culverted section of the River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796872200000
+  },
+  {
+   "id": "UUP00409",
+   "lat": 53.71541,
+   "lon": -2.32603,
+   "watercourse": "A culverted section of Swinnell Brook, a trib of the River Irwell",
+   "waterBody": "Ogden",
+   "status": 0,
+   "statusStart": 1796910600000
+  },
+  {
+   "id": "UUP00410",
+   "lat": 53.64434,
+   "lon": -2.31384,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1792864440000
+  },
+  {
+   "id": "UUP00424",
+   "lat": 53.45476,
+   "lon": -2.32102,
+   "watercourse": "Longford Brook (tributary of Manchester Ship Canal)",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1790236680000
+  },
+  {
+   "id": "UUP00425",
+   "lat": 53.58449,
+   "lon": -2.18062,
+   "watercourse": "Culverted tributary of Trub Brook",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1796890320000
+  },
+  {
+   "id": "UUP00426",
+   "lat": 53.58269,
+   "lon": -2.18227,
+   "watercourse": "Trubb Brook (a tributary of River Irwell)",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1796950053900
+  },
+  {
+   "id": "UUP00434",
+   "lat": 53.5126,
+   "lon": -2.22148,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1788111120000
+  },
+  {
+   "id": "UUP00449",
+   "lat": 53.49156,
+   "lon": -2.1453,
+   "watercourse": "Lumb Brook",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "status": 0,
+   "statusStart": 1796877000000
+  },
+  {
+   "id": "UUP00450",
+   "lat": 53.4741,
+   "lon": -2.23755,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1793107080000
+  },
+  {
+   "id": "UUP00451",
+   "lat": 53.47401,
+   "lon": -2.2377,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1788111720000
+  },
+  {
+   "id": "UUP00459",
+   "lat": 53.47335,
+   "lon": -2.25216,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1795866600000
+  },
+  {
+   "id": "UUP00460",
+   "lat": 53.47265,
+   "lon": -2.24131,
+   "watercourse": "Culverted Section of River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1788111490300
+  },
+  {
+   "id": "UUP00470",
+   "lat": 53.57964,
+   "lon": -2.47361,
+   "watercourse": "An unnamed tributary of Middle Brook",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1795863480000
+  },
+  {
+   "id": "UUP00472",
+   "lat": 53.57946,
+   "lon": -2.45977,
+   "watercourse": "Middle Brook",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796943720000
+  },
+  {
+   "id": "UUP00473",
+   "lat": 53.59219,
+   "lon": -2.48206,
+   "watercourse": "Captains Clough Brook (culverted)",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796912520000
+  },
+  {
+   "id": "UUP00476",
+   "lat": 53.47689,
+   "lon": -2.23485,
+   "watercourse": "Shooters Brook a tributary of the River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1788085080000
+  },
+  {
+   "id": "UUP00477",
+   "lat": 53.52192,
+   "lon": -2.2345,
+   "watercourse": "River Irk via surface water sewer",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1795864680000
+  },
+  {
+   "id": "UUP00478",
+   "lat": 53.5792,
+   "lon": -2.42225,
+   "watercourse": "Croal Minor",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1791539160000
+  },
+  {
+   "id": "UUP00479",
+   "lat": 53.57938,
+   "lon": -2.42225,
+   "watercourse": "Croal Minor",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1788828120000
+  },
+  {
+   "id": "UUP00484",
+   "lat": 53.56146,
+   "lon": -2.31703,
+   "watercourse": "A culverted unnamed tributary of River Irwell",
+   "waterBody": "Irwell (Roch to Croal)",
+   "status": 0,
+   "statusStart": 1795510320000
+  },
+  {
+   "id": "UUP00485",
+   "lat": 53.59021,
+   "lon": -2.35468,
+   "watercourse": "An un-named pond to the North of Church Street",
+   "waterBody": "Irwell (Roch to Croal)",
+   "status": 0,
+   "statusStart": 1789931127846
+  },
+  {
+   "id": "UUP00486",
+   "lat": 53.55875,
+   "lon": -2.32452,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Roch to Croal)",
+   "status": 0,
+   "statusStart": 1792866600000
+  },
+  {
+   "id": "UUP00487",
+   "lat": 53.56001,
+   "lon": -2.32182,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Roch to Croal)",
+   "status": 0,
+   "statusStart": 1792864680000
+  },
+  {
+   "id": "UUP00489",
+   "lat": 53.57938,
+   "lon": -2.4221,
+   "watercourse": "A culverted section of the River Croal Minor",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796866800000
+  },
+  {
+   "id": "UUP00490",
+   "lat": 53.4727,
+   "lon": -2.26481,
+   "watercourse": "Via a surface water sewer to the Manchester Ship Canal",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1796271240000
+  },
+  {
+   "id": "UUP00491",
+   "lat": 53.51552,
+   "lon": -2.32057,
+   "watercourse": "A culverted unnamed tributary of Slack Brook via surface water sewer",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796867880000
+  },
+  {
+   "id": "UUP00495",
+   "lat": 53.49139,
+   "lon": -2.1659,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1796881080000
+  },
+  {
+   "id": "UUP00500",
+   "lat": 53.52158,
+   "lon": -2.22694,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796868120000
+  },
+  {
+   "id": "UUP00501",
+   "lat": 53.52176,
+   "lon": -2.22771,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1795611501680
+  },
+  {
+   "id": "UUP00505",
+   "lat": 53.53549,
+   "lon": -2.34879,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1795694880000
+  },
+  {
+   "id": "UUP00506",
+   "lat": 53.51917,
+   "lon": -2.3025,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796893336200
+  },
+  {
+   "id": "UUP00509",
+   "lat": 53.53213,
+   "lon": -2.29475,
+   "watercourse": "A tributary of Prestwich Clough via a surface water sewer and culverted watercourse",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1792864440000
+  },
+  {
+   "id": "UUP00516",
+   "lat": 53.47815,
+   "lon": -2.31427,
+   "watercourse": "Manchester Ship Canal",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1796913840000
+  },
+  {
+   "id": "UUP00547",
+   "lat": 53.49052,
+   "lon": -2.25211,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1795865640000
+  },
+  {
+   "id": "UUP00550",
+   "lat": 53.69177,
+   "lon": -2.25225,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1793966184742
+  },
+  {
+   "id": "UUP00554",
+   "lat": 53.57172,
+   "lon": -2.10521,
+   "watercourse": "Luzley Brook",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1793799433207
+  },
+  {
+   "id": "UUP00567",
+   "lat": 53.56776,
+   "lon": -2.41682,
+   "watercourse": "Jenny Beck Culvert, River Croal",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1788819360000
+  },
+  {
+   "id": "UUP00568",
+   "lat": 53.45467,
+   "lon": -2.32087,
+   "watercourse": "Longford Brook a trib of the Manchester Ship Canal",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1796740586342
+  },
+  {
+   "id": "UUP00569",
+   "lat": 53.49911,
+   "lon": -2.27131,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1793623026105
+  },
+  {
+   "id": "UUP00579",
+   "lat": 53.58062,
+   "lon": -2.4271,
+   "watercourse": "Croal Minor",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796911800000
+  },
+  {
+   "id": "UUP00581",
+   "lat": 53.51312,
+   "lon": -2.31587,
+   "watercourse": "Slack Brook",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796875373540
+  },
+  {
+   "id": "UUP00591",
+   "lat": 53.49146,
+   "lon": -2.1763,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1797008400000
+  },
+  {
+   "id": "UUP00595",
+   "lat": 53.6006,
+   "lon": -2.47021,
+   "watercourse": "Dean Brook",
+   "waterBody": "Astley Brook (Irwell)",
+   "status": 0,
+   "statusStart": 1790756160000
+  },
+  {
+   "id": "UUP00611",
+   "lat": 53.49235,
+   "lon": -2.23358,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1795535307041
+  },
+  {
+   "id": "UUP00612",
+   "lat": 53.49254,
+   "lon": -2.23283,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1757598480000
+  },
+  {
+   "id": "UUP00614",
+   "lat": 53.56594,
+   "lon": -2.38528,
+   "watercourse": "Blackshaw Brook",
+   "waterBody": "Croal (including Blackshaw Brook)",
+   "status": 0,
+   "statusStart": 1795865880000
+  },
+  {
+   "id": "UUP00619",
+   "lat": 53.45094,
+   "lon": -2.30217,
+   "watercourse": "Longford Brook",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1792770960000
+  },
+  {
+   "id": "UUP00620",
+   "lat": 53.46429,
+   "lon": -2.38104,
+   "watercourse": "The Manchester Ship Canal",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1796926525987
+  },
+  {
+   "id": "UUP00626",
+   "lat": 53.70524,
+   "lon": -2.33353,
+   "watercourse": "Swinnel Brook",
+   "waterBody": "Ogden",
+   "status": 0,
+   "statusStart": 1752603780000
+  },
+  {
+   "id": "UUP00637",
+   "lat": 53.53665,
+   "lon": -2.24062,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796682720000
+  },
+  {
+   "id": "UUP00650",
+   "lat": 53.50181,
+   "lon": -2.33766,
+   "watercourse": "Tributary of Folly Brook via surface water sewer",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1795270914652
+  },
+  {
+   "id": "UUP00654",
+   "lat": 53.56687,
+   "lon": -2.40325,
+   "watercourse": "River Croal",
+   "waterBody": "Croal (including Blackshaw Brook)",
+   "status": 0,
+   "statusStart": 1796942964000
+  },
+  {
+   "id": "UUP00655",
+   "lat": 53.61706,
+   "lon": -2.15627,
+   "watercourse": "Culverted section of River Roch via surface water sewer",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1796867410783
+  },
+  {
+   "id": "UUP00666",
+   "lat": 53.56932,
+   "lon": -2.30301,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1786358544100
+  },
+  {
+   "id": "UUP00667",
+   "lat": 53.47426,
+   "lon": -2.35296,
+   "watercourse": "Manchester Ship Canal",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1755545520000
+  },
+  {
+   "id": "UUP00670",
+   "lat": 53.61663,
+   "lon": -2.43759,
+   "watercourse": "Eagley Brook",
+   "waterBody": "Eagley Brook",
+   "status": 0,
+   "statusStart": 1796918584413
+  },
+  {
+   "id": "UUP00671",
+   "lat": 53.63201,
+   "lon": -2.13288,
+   "watercourse": "Ash Brook",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1796867400000
+  },
+  {
+   "id": "UUP00683",
+   "lat": 53.4705,
+   "lon": -2.37869,
+   "watercourse": "Salteye Brook (Trib. of Manchester Ship Canal)",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1796870917359
+  },
+  {
+   "id": "UUP00684",
+   "lat": 53.4705,
+   "lon": -2.37869,
+   "watercourse": "Salteye Brook (Trib. of Manchester Ship Canal)",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1796982230120
+  },
+  {
+   "id": "UUP00686",
+   "lat": 53.62784,
+   "lon": -2.21634,
+   "watercourse": "Naden Brook",
+   "waterBody": "Naden Brook",
+   "status": 0,
+   "statusStart": 1794945840000
+  },
+  {
+   "id": "UUP00690",
+   "lat": 53.57561,
+   "lon": -2.44638,
+   "watercourse": "River Croal",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1744206840000
+  },
+  {
+   "id": "UUP00695",
+   "lat": 53.47423,
+   "lon": -2.26074,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1796867520000
+  },
+  {
+   "id": "UUP00706",
+   "lat": 53.58454,
+   "lon": -2.41399,
+   "watercourse": "River Tonge",
+   "waterBody": "Tonge",
+   "status": 0,
+   "statusStart": 1792864920000
+  },
+  {
+   "id": "UUP00713",
+   "lat": 53.49401,
+   "lon": -2.15823,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1758189000000
+  },
+  {
+   "id": "UUP00714",
+   "lat": 53.49401,
+   "lon": -2.15823,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1770883204374
+  },
+  {
+   "id": "UUP00717",
+   "lat": 53.47521,
+   "lon": -2.22098,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1796869200000
+  },
+  {
+   "id": "UUP00721",
+   "lat": 53.44009,
+   "lon": -2.41304,
+   "watercourse": "Manchester Ship Canal",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1792095960000
+  },
+  {
+   "id": "UUP00722",
+   "lat": 53.49034,
+   "lon": -2.25075,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1792864680000
+  },
+  {
+   "id": "UUP00723",
+   "lat": 53.53213,
+   "lon": -2.2952,
+   "watercourse": "Unnamed tributary of the River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796868000000
+  },
+  {
+   "id": "UUP00726",
+   "lat": 53.55766,
+   "lon": -2.38852,
+   "watercourse": "River Croal",
+   "waterBody": "Croal (including Blackshaw Brook)",
+   "status": 0,
+   "statusStart": 1792864920000
+  },
+  {
+   "id": "UUP00727",
+   "lat": 53.54656,
+   "lon": -2.15593,
+   "watercourse": "Spring Brook via SWS",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1793876540046
+  },
+  {
+   "id": "UUP00733",
+   "lat": 53.55777,
+   "lon": -2.19251,
+   "watercourse": "Culverted tributary of Whit Brook",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1784884680000
+  },
+  {
+   "id": "UUP00735",
+   "lat": 53.57755,
+   "lon": -2.12274,
+   "watercourse": "Unnamed Tributary of River irk",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1793799433216
+  },
+  {
+   "id": "UUP00738",
+   "lat": 53.47358,
+   "lon": -2.30655,
+   "watercourse": "Manchester Ship Canal via surface water sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1768215297100
+  },
+  {
+   "id": "UUP00751",
+   "lat": 53.62585,
+   "lon": -2.17233,
+   "watercourse": "River Spodden a trib of the River Roch",
+   "waterBody": "Spodden",
+   "status": 0,
+   "statusStart": 1796880240000
+  },
+  {
+   "id": "UUP00755",
+   "lat": 53.53742,
+   "lon": -2.15884,
+   "watercourse": "Culverted section of Wince Brook",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1796874480000
+  },
+  {
+   "id": "UUP00760",
+   "lat": 53.49452,
+   "lon": -2.27037,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1795865880000
+  },
+  {
+   "id": "UUP00771",
+   "lat": 53.50333,
+   "lon": -2.09585,
+   "watercourse": "Downshaw Brook",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "status": 0,
+   "statusStart": 1793072400000
+  },
+  {
+   "id": "UUP00793",
+   "lat": 53.55722,
+   "lon": -2.37744,
+   "watercourse": "River Croal",
+   "waterBody": "Croal (including Blackshaw Brook)",
+   "status": 0,
+   "statusStart": 1796913240000
+  },
+  {
+   "id": "UUP00794",
+   "lat": 53.59376,
+   "lon": -2.47089,
+   "watercourse": "Astley Brook",
+   "waterBody": "Astley Brook (Irwell)",
+   "status": 0,
+   "statusStart": 1796867160000
+  },
+  {
+   "id": "UUP00806",
+   "lat": 53.5362,
+   "lon": -2.24061,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1795611501678
+  },
+  {
+   "id": "UUP00812",
+   "lat": 53.51828,
+   "lon": -2.36373,
+   "watercourse": "Tributary of the Kempnough Brook via surface water sewer",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1796756400000
+  },
+  {
+   "id": "UUP00817",
+   "lat": 53.46974,
+   "lon": -2.21177,
+   "watercourse": "Black Brook",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1792865401000
+  },
+  {
+   "id": "UUP00836",
+   "lat": 53.47364,
+   "lon": -2.24538,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1750791360000
+  },
+  {
+   "id": "UUP00839",
+   "lat": 53.49077,
+   "lon": -2.25919,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796874223882
+  },
+  {
+   "id": "UUP00845",
+   "lat": 53.70527,
+   "lon": -2.19098,
+   "watercourse": "Greave Clough Via SWS",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1758549801575
+  },
+  {
+   "id": "UUP00847",
+   "lat": 53.49857,
+   "lon": -2.09553,
+   "watercourse": "Smallshaw Brook",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "status": 0,
+   "statusStart": 1789556760000
+  },
+  {
+   "id": "UUP00850",
+   "lat": 53.62749,
+   "lon": -2.15298,
+   "watercourse": "Culverted Section of Foxholes Brook",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1795449499811
+  },
+  {
+   "id": "UUP00853",
+   "lat": 53.53973,
+   "lon": -2.17545,
+   "watercourse": "Wince Brook",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1795864920000
+  },
+  {
+   "id": "UUP00854",
+   "lat": 53.5079,
+   "lon": -2.3754,
+   "watercourse": "Kempnough Brook",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1795868715000
+  },
+  {
+   "id": "UUP00856",
+   "lat": 53.50136,
+   "lon": -2.08845,
+   "watercourse": "Smallshaw Brook (via a surface water sewer)",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "status": 0,
+   "statusStart": 1787867400000
+  },
+  {
+   "id": "UUP00871",
+   "lat": 53.56623,
+   "lon": -2.404,
+   "watercourse": "River Croal",
+   "waterBody": "Croal (including Blackshaw Brook)",
+   "status": 0,
+   "statusStart": 1796943240000
+  },
+  {
+   "id": "UUP00872",
+   "lat": 53.57108,
+   "lon": -2.4051,
+   "watercourse": "River Tonge a tributary of the River Croal",
+   "waterBody": "Tonge",
+   "status": 0,
+   "statusStart": 1796866680000
+  },
+  {
+   "id": "UUP00880",
+   "lat": 53.62479,
+   "lon": -2.44221,
+   "watercourse": "Eagley Brook a tributary of the River Croal",
+   "waterBody": "Eagley Brook",
+   "status": 0,
+   "statusStart": 1758809640000
+  },
+  {
+   "id": "UUP00881",
+   "lat": 53.59853,
+   "lon": -2.42123,
+   "watercourse": "Eagley Brook via a surface water sewer",
+   "waterBody": "Eagley Brook",
+   "status": 0,
+   "statusStart": 1787899680000
+  },
+  {
+   "id": "UUP00882",
+   "lat": 53.55882,
+   "lon": -2.39065,
+   "watercourse": "River Croal",
+   "waterBody": "Croal (including Blackshaw Brook)",
+   "status": 0,
+   "statusStart": 1792864926000
+  },
+  {
+   "id": "UUP00891",
+   "lat": 53.70831,
+   "lon": -2.20312,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1792866120000
+  },
+  {
+   "id": "UUP00892",
+   "lat": 53.52774,
+   "lon": -2.28135,
+   "watercourse": "Prestwich Clough, a tributary of the River Irwell, via a culverted watercourse",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1792865280000
+  },
+  {
+   "id": "UUP00894",
+   "lat": 53.47565,
+   "lon": -2.30867,
+   "watercourse": "Manchester Ship Canal via a surface water sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1792865400000
+  },
+  {
+   "id": "UUP00897",
+   "lat": 53.58005,
+   "lon": -2.41184,
+   "watercourse": "River Tonge",
+   "waterBody": "Tonge",
+   "status": 0,
+   "statusStart": 1796867880000
+  },
+  {
+   "id": "UUP00907",
+   "lat": 53.59944,
+   "lon": -2.15923,
+   "watercourse": "Tributary of Suddon Brook",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1796889240000
+  },
+  {
+   "id": "UUP00908",
+   "lat": 53.47203,
+   "lon": -2.15004,
+   "watercourse": "Culverted section of Moss Brook",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1794160560000
+  },
+  {
+   "id": "UUP00913",
+   "lat": 53.507,
+   "lon": -2.10882,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "status": 0,
+   "statusStart": 1796867280000
+  },
+  {
+   "id": "UUP00933",
+   "lat": 53.57519,
+   "lon": -2.48609,
+   "watercourse": "Middle Brook",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1792864320000
+  },
+  {
+   "id": "UUP00937",
+   "lat": 53.69452,
+   "lon": -2.33708,
+   "watercourse": "Swinnel Brook, a trib of the River Irwell",
+   "waterBody": "Ogden",
+   "status": 0,
+   "statusStart": 1796910600000
+  },
+  {
+   "id": "UUP00940",
+   "lat": 53.50513,
+   "lon": -2.22551,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796648190204
+  },
+  {
+   "id": "UUP00951",
+   "lat": 53.59985,
+   "lon": -2.23417,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1796880600000
+  },
+  {
+   "id": "UUP00952",
+   "lat": 53.52774,
+   "lon": -2.28135,
+   "watercourse": "Prestwich Clough, a tributary of the River Irwell, via a culverted watercourse",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1788111840000
+  },
+  {
+   "id": "UUP00969",
+   "lat": 53.48305,
+   "lon": -2.21017,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1794555600000
+  },
+  {
+   "id": "UUP00970",
+   "lat": 53.57847,
+   "lon": -2.40095,
+   "watercourse": "Bradshaw Brook",
+   "waterBody": "Bradshaw Brook",
+   "status": 0,
+   "statusStart": 1754906653163
+  },
+  {
+   "id": "UUP00974",
+   "lat": 53.56128,
+   "lon": -2.12813,
+   "watercourse": "Luzley Brook",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1795865400000
+  },
+  {
+   "id": "UUP00975",
+   "lat": 53.51355,
+   "lon": -2.13477,
+   "watercourse": "Culverted Section of Lords Brook.",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1792865760000
+  },
+  {
+   "id": "UUP00983",
+   "lat": 53.50274,
+   "lon": -2.14801,
+   "watercourse": "Lords Brook via a Surface Water Sewer",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1796965800000
+  },
+  {
+   "id": "UUP00986",
+   "lat": 53.60078,
+   "lon": -2.22149,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1796868240000
+  },
+  {
+   "id": "UUP00994",
+   "lat": 53.61389,
+   "lon": -2.42577,
+   "watercourse": "Eagley Brook",
+   "waterBody": "Eagley Brook",
+   "status": 0,
+   "statusStart": 1744370160000
+  },
+  {
+   "id": "UUP00995",
+   "lat": 53.61425,
+   "lon": -2.42547,
+   "watercourse": "Eagley Brook",
+   "waterBody": "Eagley Brook",
+   "status": 0,
+   "statusStart": 1792867320000
+  },
+  {
+   "id": "UUP00998",
+   "lat": 53.5324,
+   "lon": -2.35902,
+   "watercourse": "Cutacre Brook",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1795703400000
+  },
+  {
+   "id": "UUP01001",
+   "lat": 53.54148,
+   "lon": -2.14377,
+   "watercourse": "Stock Brook Culvert via surface water sewer",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1795010814800
+  },
+  {
+   "id": "UUP01002",
+   "lat": 53.48689,
+   "lon": -2.16769,
+   "watercourse": "Culverted section of the River Irk",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1743715920000
+  },
+  {
+   "id": "UUP01016",
+   "lat": 53.50806,
+   "lon": -2.32022,
+   "watercourse": "Folly Brook via surface water sewer",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1792865280000
+  },
+  {
+   "id": "UUP01029",
+   "lat": 53.68019,
+   "lon": -2.31849,
+   "watercourse": "River Ogden",
+   "waterBody": "Ogden",
+   "status": 0,
+   "statusStart": 1796909520000
+  },
+  {
+   "id": "UUP01032",
+   "lat": 53.58479,
+   "lon": -2.56943,
+   "watercourse": "Unnamed tributary of Middle Brook (via a surface water sewer)",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1795183032780
+  },
+  {
+   "id": "UUP01034",
+   "lat": 53.55229,
+   "lon": -2.1921,
+   "watercourse": "Whit Brook",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1788112080000
+  },
+  {
+   "id": "UUP01036",
+   "lat": 53.59548,
+   "lon": -2.21557,
+   "watercourse": "Culverted watercourse to Millers Brook via a surface water sewer",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1795865520000
+  },
+  {
+   "id": "UUP01037",
+   "lat": 53.48963,
+   "lon": -2.24909,
+   "watercourse": "River Irwell via surface water sewer",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": -1,
+   "statusStart": 1796996760000
+  },
+  {
+   "id": "UUP01043",
+   "lat": 53.47068,
+   "lon": -2.19249,
+   "watercourse": "Culverted tributary of Corn Brook",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1796765400000
+  },
+  {
+   "id": "UUP01044",
+   "lat": 53.49211,
+   "lon": -2.16787,
+   "watercourse": "culverted section of River Medlock via Berry Brow Culvert",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1757596080000
+  },
+  {
+   "id": "UUP01049",
+   "lat": 53.54711,
+   "lon": -2.3685,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796868600000
+  },
+  {
+   "id": "UUP01054",
+   "lat": 53.52667,
+   "lon": -2.24539,
+   "watercourse": "River Irk via Birch Brook Culvert",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796867880000
+  },
+  {
+   "id": "UUP01057",
+   "lat": 53.507,
+   "lon": -2.18692,
+   "watercourse": "Culverted section of Moston Brook a tributary of the River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": null
+  },
+  {
+   "id": "UUP01065",
+   "lat": 53.58015,
+   "lon": -2.43374,
+   "watercourse": "River Croal",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1770393120000
+  },
+  {
+   "id": "UUP01067",
+   "lat": 53.60237,
+   "lon": -2.27831,
+   "watercourse": "Culverted section of the Gipsy Brook",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1788819840000
+  },
+  {
+   "id": "UUP01069",
+   "lat": 53.50802,
+   "lon": -2.2207,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1795522930499
+  },
+  {
+   "id": "UUP01089",
+   "lat": 53.54681,
+   "lon": -2.19404,
+   "watercourse": "Wince Brook a tributary of the River Irk",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1796876640000
+  },
+  {
+   "id": "UUP01097",
+   "lat": 53.57595,
+   "lon": -2.47507,
+   "watercourse": "Middle Brook",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796875200000
+  },
+  {
+   "id": "UUP01098",
+   "lat": 53.57585,
+   "lon": -2.47824,
+   "watercourse": "Middle Brook",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1795612007400
+  },
+  {
+   "id": "UUP01100",
+   "lat": 53.49357,
+   "lon": -2.32704,
+   "watercourse": "Gilda Brook",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1796867880000
+  },
+  {
+   "id": "UUP01101",
+   "lat": 53.49422,
+   "lon": -2.32147,
+   "watercourse": "Gilda Brook, a tributary of Manchester Ship Canal Via Surface Water Sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1775120867200
+  },
+  {
+   "id": "UUP01107",
+   "lat": 53.50598,
+   "lon": -2.2908,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1794903120000
+  },
+  {
+   "id": "UUP01108",
+   "lat": 53.50535,
+   "lon": -2.29245,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796867880000
+  },
+  {
+   "id": "UUP01112",
+   "lat": 53.70068,
+   "lon": -2.31956,
+   "watercourse": "Culverted section of Langwood Brook",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "status": 0,
+   "statusStart": 1792865177173
+  },
+  {
+   "id": "UUP01115",
+   "lat": 53.50426,
+   "lon": -2.21194,
+   "watercourse": "Moston Brook via surface water sewer",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796171520000
+  },
+  {
+   "id": "UUP01116",
+   "lat": 53.50228,
+   "lon": -2.21502,
+   "watercourse": "Moston Brook",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1793071920000
+  },
+  {
+   "id": "UUP01119",
+   "lat": 53.50008,
+   "lon": -2.27991,
+   "watercourse": "River Irwell via surface water sewer",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796868600000
+  },
+  {
+   "id": "UUP01128",
+   "lat": 53.69257,
+   "lon": -2.2097,
+   "watercourse": "The River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1792865160000
+  },
+  {
+   "id": "UUP01134",
+   "lat": 53.56634,
+   "lon": -2.42484,
+   "watercourse": "Jenny Beck via a surface water sewer",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1795865400000
+  },
+  {
+   "id": "UUP01135",
+   "lat": 53.56637,
+   "lon": -2.42484,
+   "watercourse": "A culverted section of Jenny Beck, a tributary of River Croal",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1788819600000
+  },
+  {
+   "id": "UUP01136",
+   "lat": 53.56635,
+   "lon": -2.42484,
+   "watercourse": "A culverted section of Jenny Beck",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1787204760000
+  },
+  {
+   "id": "UUP01139",
+   "lat": 53.59762,
+   "lon": -2.47169,
+   "watercourse": "Astley Brook",
+   "waterBody": "Astley Brook (Irwell)",
+   "status": 0,
+   "statusStart": 1792864440000
+  },
+  {
+   "id": "UUP01144",
+   "lat": 53.51354,
+   "lon": -2.13477,
+   "watercourse": "Lords Brook",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1792865280000
+  },
+  {
+   "id": "UUP01145",
+   "lat": 53.51356,
+   "lon": -2.13477,
+   "watercourse": "Moston Brook via surface water sewer",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1792865040000
+  },
+  {
+   "id": "UUP01151",
+   "lat": 53.56441,
+   "lon": -2.28818,
+   "watercourse": "Parr Brook",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1792864440000
+  },
+  {
+   "id": "UUP01156",
+   "lat": 53.50089,
+   "lon": -2.27659,
+   "watercourse": "The River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796875200000
+  },
+  {
+   "id": "UUP01160",
+   "lat": 53.47348,
+   "lon": -2.37359,
+   "watercourse": "Salteye Brook via surface water sewer",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1796867640000
+  },
+  {
+   "id": "UUP01168",
+   "lat": 53.55613,
+   "lon": -2.32677,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Roch to Croal)",
+   "status": 0,
+   "statusStart": 1796915520000
+  },
+  {
+   "id": "UUP01174",
+   "lat": 53.48667,
+   "lon": -2.24259,
+   "watercourse": "A Culverted Section of the River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1775730163183
+  },
+  {
+   "id": "UUP01176",
+   "lat": 53.55058,
+   "lon": -2.19708,
+   "watercourse": "Culverted section of River Irk via Surface Water Sewer",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1792864680000
+  },
+  {
+   "id": "UUP01185",
+   "lat": 53.49349,
+   "lon": -2.20314,
+   "watercourse": "Shooters Brook",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1793071440000
+  },
+  {
+   "id": "UUP01190",
+   "lat": 53.45413,
+   "lon": -2.32011,
+   "watercourse": "Culverted section of Longford Brook via surface water sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1794880440000
+  },
+  {
+   "id": "UUP01191",
+   "lat": 53.573,
+   "lon": -2.49498,
+   "watercourse": "Bessy Brook, via a surface water sewer, a culverted tributary of Middle Brook",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1758392040000
+  },
+  {
+   "id": "UUP01192",
+   "lat": 53.45828,
+   "lon": -2.3468,
+   "watercourse": "Bents Lanes Brook via surface water sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1796869901912
+  },
+  {
+   "id": "UUP01209",
+   "lat": 53.47418,
+   "lon": -2.13103,
+   "watercourse": "Culverted section of Gore Brook",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1778329556000
+  },
+  {
+   "id": "UUP01217",
+   "lat": 53.44992,
+   "lon": -2.40591,
+   "watercourse": "Manchester Ship Canal via Surface Water Sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1795868400000
+  },
+  {
+   "id": "UUP01221",
+   "lat": 53.53682,
+   "lon": -2.20531,
+   "watercourse": "Boardman Brook",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796881200000
+  },
+  {
+   "id": "UUP01222",
+   "lat": 53.53784,
+   "lon": -2.18102,
+   "watercourse": "Wince Brook via surface water sewer",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1793071560000
+  },
+  {
+   "id": "UUP01223",
+   "lat": 53.47401,
+   "lon": -2.23994,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1741636680000
+  },
+  {
+   "id": "UUP01226",
+   "lat": 53.53683,
+   "lon": -2.20531,
+   "watercourse": "Boardman Brook",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1793071560000
+  },
+  {
+   "id": "UUP01227",
+   "lat": 53.53909,
+   "lon": -2.23625,
+   "watercourse": "Tributary of River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1792865040000
+  },
+  {
+   "id": "UUP01228",
+   "lat": 53.61525,
+   "lon": -2.16261,
+   "watercourse": "River Roch via surface water sewer",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1795863000000
+  },
+  {
+   "id": "UUP01229",
+   "lat": 53.69414,
+   "lon": -2.31391,
+   "watercourse": "Culverted section of Langwood Brook",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "status": 0,
+   "statusStart": 1794231970049
+  },
+  {
+   "id": "UUP01230",
+   "lat": 53.69871,
+   "lon": -2.32106,
+   "watercourse": "River Irwell via Langwood Brook culvert",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "status": 0,
+   "statusStart": 1796909880000
+  },
+  {
+   "id": "UUP01231",
+   "lat": 53.58272,
+   "lon": -2.57107,
+   "watercourse": "River Croal",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1792863360000
+  },
+  {
+   "id": "UUP01236",
+   "lat": 53.56584,
+   "lon": -2.29287,
+   "watercourse": "The River Roch via a surface water sewer",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1776267480000
+  },
+  {
+   "id": "UUP01237",
+   "lat": 53.70525,
+   "lon": -2.33353,
+   "watercourse": "Swinnel Brook",
+   "waterBody": "Ogden",
+   "status": 0,
+   "statusStart": 1796378280000
+  },
+  {
+   "id": "UUP01239",
+   "lat": 53.47412,
+   "lon": -2.22836,
+   "watercourse": "River Medlock via a surface water sewer",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1795864080000
+  },
+  {
+   "id": "UUP01249",
+   "lat": 53.58054,
+   "lon": -2.42634,
+   "watercourse": "Croal Minor",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1787900280000
+  },
+  {
+   "id": "UUP01251",
+   "lat": 53.47079,
+   "lon": -2.14996,
+   "watercourse": "Moss Brook via surface water sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1758414900700
+  },
+  {
+   "id": "UUP01252",
+   "lat": 53.54022,
+   "lon": -2.29239,
+   "watercourse": "Tributary of Bradley Brook via a surface water sewer",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796319444532
+  },
+  {
+   "id": "UUP01254",
+   "lat": 53.60698,
+   "lon": -2.17996,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1787866560000
+  },
+  {
+   "id": "UUP01261",
+   "lat": 53.51744,
+   "lon": -2.27022,
+   "watercourse": "Singleton Brook a tributary of the River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1792865640000
+  },
+  {
+   "id": "UUP01273",
+   "lat": 53.49026,
+   "lon": -2.14478,
+   "watercourse": "Lumb Brook from a surface water sewer",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "status": 0,
+   "statusStart": 1793107849200
+  },
+  {
+   "id": "UUP01281",
+   "lat": 53.62063,
+   "lon": -2.17382,
+   "watercourse": "River Spodden",
+   "waterBody": "Spodden",
+   "status": 0,
+   "statusStart": 1793966184748
+  },
+  {
+   "id": "UUP01286",
+   "lat": 53.5132,
+   "lon": -2.31573,
+   "watercourse": "Slack Brook",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796965320000
+  },
+  {
+   "id": "UUP01295",
+   "lat": 53.54353,
+   "lon": -2.21908,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796878200000
+  },
+  {
+   "id": "UUP01296",
+   "lat": 53.51656,
+   "lon": -2.2215,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796875440000
+  },
+  {
+   "id": "UUP01298",
+   "lat": 53.57519,
+   "lon": -2.20716,
+   "watercourse": "Whittle Brook via a surface water sewer",
+   "waterBody": "Whittle Brook (Irwell)",
+   "status": 0,
+   "statusStart": 1792870827500
+  },
+  {
+   "id": "UUP01299",
+   "lat": 53.57851,
+   "lon": -2.20763,
+   "watercourse": "Whittle Brook via a Surface Water Sewer",
+   "waterBody": "Whittle Brook (Irwell)",
+   "status": 0,
+   "statusStart": 1792864560000
+  },
+  {
+   "id": "UUP01300",
+   "lat": 53.53296,
+   "lon": -2.24497,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1753823880000
+  },
+  {
+   "id": "UUP01303",
+   "lat": 53.52218,
+   "lon": -2.22462,
+   "watercourse": "Culverted section of River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1793071200000
+  },
+  {
+   "id": "UUP01304",
+   "lat": 53.52218,
+   "lon": -2.22462,
+   "watercourse": "Culverted tributary of River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796868360000
+  },
+  {
+   "id": "UUP01319",
+   "lat": 53.48803,
+   "lon": -2.24049,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796868120000
+  },
+  {
+   "id": "UUP01321",
+   "lat": 53.62859,
+   "lon": -2.13514,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1796868240000
+  },
+  {
+   "id": "UUP01323",
+   "lat": 53.61276,
+   "lon": -2.14507,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1796909640000
+  },
+  {
+   "id": "UUP01324",
+   "lat": 53.61463,
+   "lon": -2.14538,
+   "watercourse": "Culverted section of Moss Brook a tributary of River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1796297880000
+  },
+  {
+   "id": "UUP01325",
+   "lat": 53.61581,
+   "lon": -2.14508,
+   "watercourse": "River Roch via surface water sewer",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1795509434787
+  },
+  {
+   "id": "UUP01334",
+   "lat": 53.50509,
+   "lon": -2.21052,
+   "watercourse": "Culverted tributary of Moston Brook",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1788110880000
+  },
+  {
+   "id": "UUP01343",
+   "lat": 53.58009,
+   "lon": -2.45145,
+   "watercourse": "Queen's Park / Gilnrow Park Pond via a surface water sewer",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1749033120000
+  },
+  {
+   "id": "UUP01344",
+   "lat": 53.57026,
+   "lon": -2.30207,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1771594560000
+  },
+  {
+   "id": "UUP01346",
+   "lat": 53.59367,
+   "lon": -2.47074,
+   "watercourse": "Astley Brook",
+   "waterBody": "Astley Brook (Irwell)",
+   "status": 0,
+   "statusStart": 1796167080000
+  },
+  {
+   "id": "UUP01353",
+   "lat": 53.53179,
+   "lon": -2.1997,
+   "watercourse": "Boardman Brook via surface water sewer",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1743067440000
+  },
+  {
+   "id": "UUP01354",
+   "lat": 53.51269,
+   "lon": -2.22133,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796877240000
+  },
+  {
+   "id": "UUP01355",
+   "lat": 53.53767,
+   "lon": -2.17212,
+   "watercourse": "Wince Brook",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1795867440000
+  },
+  {
+   "id": "UUP01358",
+   "lat": 53.55434,
+   "lon": -2.34288,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Roch to Croal)",
+   "status": 0,
+   "statusStart": 1771993920000
+  },
+  {
+   "id": "UUP01359",
+   "lat": 53.47303,
+   "lon": -2.23453,
+   "watercourse": "Culverted section of River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1788111120000
+  },
+  {
+   "id": "UUP01377",
+   "lat": 53.69779,
+   "lon": -2.29,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "status": 0,
+   "statusStart": 1753785611300
+  },
+  {
+   "id": "UUP01378",
+   "lat": 53.69453,
+   "lon": -2.3024,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "status": 0,
+   "statusStart": 1796171400000
+  },
+  {
+   "id": "UUP01380",
+   "lat": 53.6112,
+   "lon": -2.33717,
+   "watercourse": "Black Brook",
+   "waterBody": "Kirklees Brook",
+   "status": 0,
+   "statusStart": 1792865760000
+  },
+  {
+   "id": "UUP01383",
+   "lat": 53.61664,
+   "lon": -2.13027,
+   "watercourse": "Stanney Brook",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1796867640000
+  },
+  {
+   "id": "UUP01389",
+   "lat": 53.69266,
+   "lon": -2.2097,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1765261320000
+  },
+  {
+   "id": "UUP01390",
+   "lat": 53.69189,
+   "lon": -2.23454,
+   "watercourse": "The River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1793180848300
+  },
+  {
+   "id": "UUP01391",
+   "lat": 53.69229,
+   "lon": -2.21455,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1796912520000
+  },
+  {
+   "id": "UUP01392",
+   "lat": 53.69482,
+   "lon": -2.20593,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1796169120000
+  },
+  {
+   "id": "UUP01395",
+   "lat": 53.50071,
+   "lon": -2.11453,
+   "watercourse": "Taunton Brook",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "status": 0,
+   "statusStart": 1796871516257
+  },
+  {
+   "id": "UUP01401",
+   "lat": 53.57348,
+   "lon": -2.46236,
+   "watercourse": "Middle Brook",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796940240000
+  },
+  {
+   "id": "UUP01404",
+   "lat": 53.60973,
+   "lon": -2.18859,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1796912080223
+  },
+  {
+   "id": "UUP01411",
+   "lat": 53.46629,
+   "lon": -2.27712,
+   "watercourse": "Manchester Ship Canal via Brooks sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1795866360000
+  },
+  {
+   "id": "UUP01418",
+   "lat": 53.6368,
+   "lon": -2.3103,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1796878188900
+  },
+  {
+   "id": "UUP01429",
+   "lat": 53.62734,
+   "lon": -2.12864,
+   "watercourse": "Culverted tributary of the River Roch",
+   "waterBody": "Beal",
+   "status": 0,
+   "statusStart": 1796867160000
+  },
+  {
+   "id": "UUP01430",
+   "lat": 53.57848,
+   "lon": -2.40095,
+   "watercourse": "Bradshaw Brook",
+   "waterBody": "Bradshaw Brook",
+   "status": 0,
+   "statusStart": 1796705400000
+  },
+  {
+   "id": "UUP01431",
+   "lat": 53.61389,
+   "lon": -2.17092,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1796926581645
+  },
+  {
+   "id": "UUP01436",
+   "lat": 53.6176,
+   "lon": -2.33027,
+   "watercourse": "Kirklees Brook",
+   "waterBody": "Kirklees Brook",
+   "status": 0,
+   "statusStart": 1796867160000
+  },
+  {
+   "id": "UUP01451",
+   "lat": 53.61527,
+   "lon": -2.29442,
+   "watercourse": "Pigs Lea Brook a tributary of the River Irwell",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1762950720000
+  },
+  {
+   "id": "UUP01454",
+   "lat": 53.6113,
+   "lon": -2.4197,
+   "watercourse": "Eagley Brook",
+   "waterBody": "Eagley Brook",
+   "status": 0,
+   "statusStart": 1796878080000
+  },
+  {
+   "id": "UUP01457",
+   "lat": 53.59407,
+   "lon": -2.14349,
+   "watercourse": "culverted section of Sudden Brook",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1796911680000
+  },
+  {
+   "id": "UUP01458",
+   "lat": 53.53643,
+   "lon": -2.16185,
+   "watercourse": "Wince Brook",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1795054560016
+  },
+  {
+   "id": "UUP01459",
+   "lat": 53.53643,
+   "lon": -2.16185,
+   "watercourse": "Wince Brook",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1795054560016
+  },
+  {
+   "id": "UUP01460",
+   "lat": 53.53643,
+   "lon": -2.16185,
+   "watercourse": "Wince Brook",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1760445532105
+  },
+  {
+   "id": "UUP01461",
+   "lat": 53.53643,
+   "lon": -2.16185,
+   "watercourse": "Wince Brook",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1796949890553
+  },
+  {
+   "id": "UUP01464",
+   "lat": 53.59205,
+   "lon": -2.27518,
+   "watercourse": "Culverted tributary of River Roch",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1790448000000
+  },
+  {
+   "id": "UUP01470",
+   "lat": 53.50409,
+   "lon": -2.35878,
+   "watercourse": "Tributary of Sindsley Brook via a surface water sewer",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1796867280000
+  },
+  {
+   "id": "UUP01475",
+   "lat": 53.57256,
+   "lon": -2.41886,
+   "watercourse": "Croal Minor",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1797008400000
+  },
+  {
+   "id": "UUP01498",
+   "lat": 53.47365,
+   "lon": -2.24026,
+   "watercourse": "River Medlock via a surface water sewer",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1792879440000
+  },
+  {
+   "id": "UUP01502",
+   "lat": 53.47846,
+   "lon": -2.21407,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1768741587600
+  },
+  {
+   "id": "UUP01504",
+   "lat": 53.47846,
+   "lon": -2.21407,
+   "watercourse": "River Medlock",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1735728480000
+  },
+  {
+   "id": "UUP01507",
+   "lat": 53.58194,
+   "lon": -2.56471,
+   "watercourse": "Unnamed tributary of Middle Brook",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796875800000
+  },
+  {
+   "id": "UUP01509",
+   "lat": 53.54093,
+   "lon": -2.30356,
+   "watercourse": "Stream to Bradley Brook",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1736539052200
+  },
+  {
+   "id": "UUP01515",
+   "lat": 53.50614,
+   "lon": -2.33257,
+   "watercourse": "Tributary of Folly Brook via a surface water sewer",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1795255026087
+  },
+  {
+   "id": "UUP01520",
+   "lat": 53.56174,
+   "lon": -2.27971,
+   "watercourse": "Parr Brook",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1796869708270
+  },
+  {
+   "id": "UUP01521",
+   "lat": 53.48123,
+   "lon": -2.17727,
+   "watercourse": "Corn Brook via surface water  sewer",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1796878440000
+  },
+  {
+   "id": "UUP01524",
+   "lat": 53.628,
+   "lon": -2.32052,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1796929320000
+  },
+  {
+   "id": "UUP01525",
+   "lat": 53.62824,
+   "lon": -2.31931,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1763464560000
+  },
+  {
+   "id": "UUP01526",
+   "lat": 53.59833,
+   "lon": -2.23205,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1796874600000
+  },
+  {
+   "id": "UUP01527",
+   "lat": 53.59725,
+   "lon": -2.23038,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1796868960000
+  },
+  {
+   "id": "UUP01540",
+   "lat": 53.60417,
+   "lon": -2.08652,
+   "watercourse": "Peithorne Brook, tributary River Beal",
+   "waterBody": "Beal",
+   "status": 1,
+   "statusStart": 1796892360000
+  },
+  {
+   "id": "UUP01545",
+   "lat": 53.54092,
+   "lon": -2.30356,
+   "watercourse": "trib of Bradley Brook via surface water sewer",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796880827000
+  },
+  {
+   "id": "UUP01551",
+   "lat": 53.58789,
+   "lon": -2.28139,
+   "watercourse": "Barn Brook",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1796875359370
+  },
+  {
+   "id": "UUP01554",
+   "lat": 53.61235,
+   "lon": -2.42847,
+   "watercourse": "Eagley Brook",
+   "waterBody": "Eagley Brook",
+   "status": 0,
+   "statusStart": null
+  },
+  {
+   "id": "UUP01566",
+   "lat": 53.50678,
+   "lon": -2.20803,
+   "watercourse": "A culverted section of Moston Brook",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796868600000
+  },
+  {
+   "id": "UUP01567",
+   "lat": 53.47698,
+   "lon": -2.10874,
+   "watercourse": "River Tame via a surface water sewer",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1796878080000
+  },
+  {
+   "id": "UUP01575",
+   "lat": 53.52811,
+   "lon": -2.28552,
+   "watercourse": "Prestwich Clough Brook",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1792865160000
+  },
+  {
+   "id": "UUP01576",
+   "lat": 53.51589,
+   "lon": -2.28046,
+   "watercourse": "Singleton Brook",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1795866314489
+  },
+  {
+   "id": "UUP01577",
+   "lat": 53.52392,
+   "lon": -2.30525,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796916360000
+  },
+  {
+   "id": "UUP01584",
+   "lat": 53.4742,
+   "lon": -2.23755,
+   "watercourse": "River Medlock via surface water sewer",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1795865400000
+  },
+  {
+   "id": "UUP01596",
+   "lat": 53.50093,
+   "lon": -2.21629,
+   "watercourse": "Moss Brook via Surface water sewer",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796868120000
+  },
+  {
+   "id": "UUP01597",
+   "lat": 53.50244,
+   "lon": -2.22339,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796657798522
+  },
+  {
+   "id": "UUP01598",
+   "lat": 53.50102,
+   "lon": -2.21644,
+   "watercourse": "A culverted section of Moston Brook, a tributary of the River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1788111720000
+  },
+  {
+   "id": "UUP01599",
+   "lat": 53.51311,
+   "lon": -2.31588,
+   "watercourse": "Slack Brook via a surface water sewer",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796868960000
+  },
+  {
+   "id": "UUP01601",
+   "lat": 53.55875,
+   "lon": -2.32452,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Roch to Croal)",
+   "status": 0,
+   "statusStart": 1795866120000
+  },
+  {
+   "id": "UUP01602",
+   "lat": 53.50989,
+   "lon": -2.27107,
+   "watercourse": "River Irwell via a Surface Water Sewer",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796868600000
+  },
+  {
+   "id": "UUP01606",
+   "lat": 53.62825,
+   "lon": -2.31931,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1795865640000
+  },
+  {
+   "id": "UUP01607",
+   "lat": 53.5147,
+   "lon": -2.29267,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796876520000
+  },
+  {
+   "id": "UUP01626",
+   "lat": 53.50302,
+   "lon": -2.34733,
+   "watercourse": "Deans Brook, a tributary of Folly Brook",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1796867400000
+  },
+  {
+   "id": "UUP01629",
+   "lat": 53.5016,
+   "lon": -2.34896,
+   "watercourse": "Deans Brook via surface water sewer",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1795861560000
+  },
+  {
+   "id": "UUP01642",
+   "lat": 53.57933,
+   "lon": -2.2997,
+   "watercourse": "River Irwell via Culvert",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1746745320000
+  },
+  {
+   "id": "UUP01645",
+   "lat": 53.5729,
+   "lon": -2.49497,
+   "watercourse": "Culverted section of Bessy Brook via surface water sewer",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796883360000
+  },
+  {
+   "id": "UUP01658",
+   "lat": 53.56499,
+   "lon": -2.42694,
+   "watercourse": "Culverted section of Jenny Beck, a tributary of the River Croal",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796912280000
+  },
+  {
+   "id": "UUP01662",
+   "lat": 53.5431,
+   "lon": -2.35866,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1788515040000
+  },
+  {
+   "id": "UUP01667",
+   "lat": 53.52823,
+   "lon": -2.32655,
+   "watercourse": "River Irwell via surface water sewer",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1795866000000
+  },
+  {
+   "id": "UUP01671",
+   "lat": 53.5127,
+   "lon": -2.22133,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1793071440000
+  },
+  {
+   "id": "UUP01672",
+   "lat": 53.49669,
+   "lon": -2.2226,
+   "watercourse": "Culverted section of Moston Brook",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796917080000
+  },
+  {
+   "id": "UUP01673",
+   "lat": 53.49741,
+   "lon": -2.2211,
+   "watercourse": "Culverted section of Moston Brook",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1795535307042
+  },
+  {
+   "id": "UUP01674",
+   "lat": 53.59159,
+   "lon": -2.27552,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1796874327285
+  },
+  {
+   "id": "UUP01675",
+   "lat": 53.60786,
+   "lon": -2.18026,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 1,
+   "statusStart": 1796874370470
+  },
+  {
+   "id": "UUP01676",
+   "lat": 53.49723,
+   "lon": -2.2208,
+   "watercourse": "Moston Brook",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1795865400000
+  },
+  {
+   "id": "UUP01678",
+   "lat": 53.69816,
+   "lon": -2.19989,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1794493791891
+  },
+  {
+   "id": "UUP01681",
+   "lat": 53.48665,
+   "lon": -2.21878,
+   "watercourse": "River Medlock via shooters brook",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": 1792865520000
+  },
+  {
+   "id": "UUP01682",
+   "lat": 53.47272,
+   "lon": -2.26481,
+   "watercourse": "Manchester Ship Canal via a surface water sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1795869240000
+  },
+  {
+   "id": "UUP01685",
+   "lat": 53.62646,
+   "lon": -2.18412,
+   "watercourse": "River Spodden",
+   "waterBody": "Spodden",
+   "status": 0,
+   "statusStart": 1788818160000
+  },
+  {
+   "id": "UUP01689",
+   "lat": 53.68156,
+   "lon": -2.31078,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Cowpe Bk to Rossendale STW)",
+   "status": 0,
+   "statusStart": 1796963763100
+  },
+  {
+   "id": "UUP01692",
+   "lat": 53.60273,
+   "lon": -2.40238,
+   "watercourse": "Bradshaw Brook (via a surface water sewer)",
+   "waterBody": "Bradshaw Brook",
+   "status": 0,
+   "statusStart": 1796876106832
+  },
+  {
+   "id": "UUP01693",
+   "lat": 53.5604,
+   "lon": -2.14354,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1796930566542
+  },
+  {
+   "id": "UUP01699",
+   "lat": 53.71963,
+   "lon": -2.28985,
+   "watercourse": "Limy Water a trib of the River Irwell",
+   "waterBody": "Limy Water",
+   "status": 0,
+   "statusStart": 1795866720000
+  },
+  {
+   "id": "UUP01701",
+   "lat": 53.53561,
+   "lon": -2.16623,
+   "watercourse": "Wince Brook",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1796884860000
+  },
+  {
+   "id": "UUP01707",
+   "lat": 53.47815,
+   "lon": -2.31427,
+   "watercourse": "Manchester Ship Canal",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1796869804430
+  },
+  {
+   "id": "UUP01708",
+   "lat": 53.47815,
+   "lon": -2.31427,
+   "watercourse": "Manchester Ship Canal",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1796077141305
+  },
+  {
+   "id": "UUP01735",
+   "lat": 53.60627,
+   "lon": -2.29814,
+   "watercourse": "Unnamed Tributary of River Irwell",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1796910600000
+  },
+  {
+   "id": "UUP01745",
+   "lat": 53.60991,
+   "lon": -2.43162,
+   "watercourse": "Eagley Brook",
+   "waterBody": "Eagley Brook",
+   "status": 0,
+   "statusStart": 1788827160000
+  },
+  {
+   "id": "UUP01748",
+   "lat": 53.59761,
+   "lon": -2.10528,
+   "watercourse": "River Beal",
+   "waterBody": "Beal",
+   "status": 0,
+   "statusStart": 1792926840000
+  },
+  {
+   "id": "UUP01749",
+   "lat": 53.59734,
+   "lon": -2.10331,
+   "watercourse": "River Beal",
+   "waterBody": "Beal",
+   "status": 0,
+   "statusStart": 1757592600000
+  },
+  {
+   "id": "UUP01750",
+   "lat": 53.55875,
+   "lon": -2.14292,
+   "watercourse": "Plumpton Clough",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1796874120000
+  },
+  {
+   "id": "UUP01751",
+   "lat": 53.49036,
+   "lon": -2.25075,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796868360000
+  },
+  {
+   "id": "UUP01758",
+   "lat": 53.54406,
+   "lon": -2.37352,
+   "watercourse": "Culverted tributary of the River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796867520000
+  },
+  {
+   "id": "UUP01760",
+   "lat": 53.55755,
+   "lon": -2.33433,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Roch to Croal)",
+   "status": 0,
+   "statusStart": 1796880444352
+  },
+  {
+   "id": "UUP01772",
+   "lat": 53.49965,
+   "lon": -2.22397,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1795865057629
+  },
+  {
+   "id": "UUP01773",
+   "lat": 53.63499,
+   "lon": -2.11626,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1795876281000
+  },
+  {
+   "id": "UUP01774",
+   "lat": 53.61743,
+   "lon": -2.15098,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1796867640000
+  },
+  {
+   "id": "UUP01777",
+   "lat": 53.52648,
+   "lon": -2.09576,
+   "watercourse": "Culverted Section of Glodwick Brook a tributary of the River Medlock",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "status": 0,
+   "statusStart": 1792865880000
+  },
+  {
+   "id": "UUP01783",
+   "lat": 53.52478,
+   "lon": -2.24432,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1795864680000
+  },
+  {
+   "id": "UUP01784",
+   "lat": 53.52478,
+   "lon": -2.24432,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1792865520000
+  },
+  {
+   "id": "UUP01785",
+   "lat": 53.52478,
+   "lon": -2.24432,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1778327640000
+  },
+  {
+   "id": "UUP01791",
+   "lat": 53.70274,
+   "lon": -2.1993,
+   "watercourse": "Culverted tributary of River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1782254760000
+  },
+  {
+   "id": "UUP01797",
+   "lat": 53.57769,
+   "lon": -2.44398,
+   "watercourse": "River Croal",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796950560000
+  },
+  {
+   "id": "UUP01798",
+   "lat": 53.5776,
+   "lon": -2.44323,
+   "watercourse": "River Croal",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1797008400000
+  },
+  {
+   "id": "UUP01802",
+   "lat": 53.6209,
+   "lon": -2.17367,
+   "watercourse": "River Spodden",
+   "waterBody": "Spodden",
+   "status": 0,
+   "statusStart": 1796910720000
+  },
+  {
+   "id": "UUP01805",
+   "lat": 53.55077,
+   "lon": -2.18968,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1796377200000
+  },
+  {
+   "id": "UUP01807",
+   "lat": 53.57625,
+   "lon": -2.4198,
+   "watercourse": "Culverted Section of River Croal",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1792715160000
+  },
+  {
+   "id": "UUP01810",
+   "lat": 53.57453,
+   "lon": -2.33582,
+   "watercourse": "Black Lane Brook, a tributary of Withins Reservoir",
+   "waterBody": "Irwell (Roch to Croal)",
+   "status": 0,
+   "statusStart": 1792872468336
+  },
+  {
+   "id": "UUP01821",
+   "lat": 53.56533,
+   "lon": -2.50017,
+   "watercourse": "Chew Moor Brook a tributary of Middle Brook",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1787204520000
+  },
+  {
+   "id": "UUP01824",
+   "lat": 53.62002,
+   "lon": -2.15658,
+   "watercourse": "Culverted section of Lord Burn a tributary of River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1796866560000
+  },
+  {
+   "id": "UUP01840",
+   "lat": 53.55866,
+   "lon": -2.32407,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Roch to Croal)",
+   "status": 0,
+   "statusStart": 1796876760000
+  },
+  {
+   "id": "UUP01844",
+   "lat": 53.61906,
+   "lon": -2.13345,
+   "watercourse": "Stanney Brook",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1792866120000
+  },
+  {
+   "id": "UUP01851",
+   "lat": 53.64381,
+   "lon": -2.18238,
+   "watercourse": "River Spodden",
+   "waterBody": "Spodden",
+   "status": 0,
+   "statusStart": 1788818040000
+  },
+  {
+   "id": "UUP01869",
+   "lat": 53.54406,
+   "lon": -2.37352,
+   "watercourse": "Culverted section of Singing Clough Brook (tributary of the River Irwell)",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796876160000
+  },
+  {
+   "id": "UUP01871",
+   "lat": 53.54406,
+   "lon": -2.37352,
+   "watercourse": "A culverted section of Singing Clough Brook (a tributary of the River Irwell)",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796877960000
+  },
+  {
+   "id": "UUP01872",
+   "lat": 53.54406,
+   "lon": -2.37352,
+   "watercourse": "Culverted section of Singing Clough Brook, a tributary of the River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796868641061
+  },
+  {
+   "id": "UUP01873",
+   "lat": 53.54406,
+   "lon": -2.37352,
+   "watercourse": "Culverted section of Singing Clough Brook, a tributary of the River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1795866360000
+  },
+  {
+   "id": "UUP01874",
+   "lat": 53.55358,
+   "lon": -2.09551,
+   "watercourse": "River Beal via SWS",
+   "waterBody": "Beal",
+   "status": 0,
+   "statusStart": 1793106240000
+  },
+  {
+   "id": "UUP01877",
+   "lat": 53.57518,
+   "lon": -2.42009,
+   "watercourse": "River Croal",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1792863240000
+  },
+  {
+   "id": "UUP01883",
+   "lat": 53.47271,
+   "lon": -2.26481,
+   "watercourse": "Manchester Ship Canal via a surface water sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1795866360000
+  },
+  {
+   "id": "UUP01887",
+   "lat": 53.60696,
+   "lon": -2.17996,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1796912827797
+  },
+  {
+   "id": "UUP01890",
+   "lat": 53.53088,
+   "lon": -2.13966,
+   "watercourse": "Bower Brook via sws",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1795864786700
+  },
+  {
+   "id": "UUP01891",
+   "lat": 53.56279,
+   "lon": -2.29104,
+   "watercourse": "Parr Brook via surface water sewer",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1796876943196
+  },
+  {
+   "id": "UUP01894",
+   "lat": 53.53768,
+   "lon": -2.16805,
+   "watercourse": "Springs Brook",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1796877569717
+  },
+  {
+   "id": "UUP01900",
+   "lat": 53.59214,
+   "lon": -2.30771,
+   "watercourse": "River Irwell via culverted watercourse",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1796879160000
+  },
+  {
+   "id": "UUP01914",
+   "lat": 53.53678,
+   "lon": -2.16593,
+   "watercourse": "Wince Brook",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1796579040000
+  },
+  {
+   "id": "UUP01916",
+   "lat": 53.52774,
+   "lon": -2.28135,
+   "watercourse": "Prestwich Clough",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1792864320000
+  },
+  {
+   "id": "UUP01920",
+   "lat": 53.69107,
+   "lon": -2.24241,
+   "watercourse": "The River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1796976770045
+  },
+  {
+   "id": "UUP01928",
+   "lat": 53.58979,
+   "lon": -2.40075,
+   "watercourse": "Bradshaw Brook",
+   "waterBody": "Bradshaw Brook",
+   "status": 0,
+   "statusStart": 1796871840000
+  },
+  {
+   "id": "UUP01929",
+   "lat": 53.58978,
+   "lon": -2.45574,
+   "watercourse": "Captains Clough",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1794390342467
+  },
+  {
+   "id": "UUP01945",
+   "lat": 53.56299,
+   "lon": -2.19276,
+   "watercourse": "Tributary of Trub Brook via surface water sewer",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1792864920000
+  },
+  {
+   "id": "UUP01947",
+   "lat": 53.61651,
+   "lon": -2.16352,
+   "watercourse": "River Roch via surface water sewer",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1792915320000
+  },
+  {
+   "id": "UUP01948",
+   "lat": 53.70481,
+   "lon": -2.19689,
+   "watercourse": "Gleave Clough Brook",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1747306320000
+  },
+  {
+   "id": "UUP01949",
+   "lat": 53.58588,
+   "lon": -2.41597,
+   "watercourse": "River Tonge a tributary of the River Croal/River Irwell",
+   "waterBody": "Tonge",
+   "status": 0,
+   "statusStart": 1796507040000
+  },
+  {
+   "id": "UUP01950",
+   "lat": 53.59403,
+   "lon": -2.4233,
+   "watercourse": "River Tonge",
+   "waterBody": "Tonge",
+   "status": 0,
+   "statusStart": 1765929480000
+  },
+  {
+   "id": "UUP01961",
+   "lat": 53.44253,
+   "lon": -2.40975,
+   "watercourse": "Manchester Ship Canal via surface water sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1795867800000
+  },
+  {
+   "id": "UUP01962",
+   "lat": 53.61806,
+   "lon": -2.14584,
+   "watercourse": "River Roch via SWS",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1796688720000
+  },
+  {
+   "id": "UUP01963",
+   "lat": 53.47323,
+   "lon": -2.30625,
+   "watercourse": "Manchester Ship Canal via surface water sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1796219846700
+  },
+  {
+   "id": "UUP01970",
+   "lat": 53.58551,
+   "lon": -2.41672,
+   "watercourse": "River Tonge (Tributary of the River Croal)",
+   "waterBody": "Tonge",
+   "status": 0,
+   "statusStart": 1796867558400
+  },
+  {
+   "id": "UUP01982",
+   "lat": 53.4782,
+   "lon": -2.33506,
+   "watercourse": "Manchester Ship Canal",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1773135120000
+  },
+  {
+   "id": "UUP01983",
+   "lat": 53.44199,
+   "lon": -2.4099,
+   "watercourse": "Manchester Ship Canal",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1795890526317
+  },
+  {
+   "id": "UUP01985",
+   "lat": 53.5888,
+   "lon": -2.45241,
+   "watercourse": "A culverted section of Captain's Clough",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796878439283
+  },
+  {
+   "id": "UUP01988",
+   "lat": 53.47013,
+   "lon": -2.19911,
+   "watercourse": "Culverted section of Corn Brook",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1788932700000
+  },
+  {
+   "id": "UUP01989",
+   "lat": 53.47013,
+   "lon": -2.19911,
+   "watercourse": "Corn Brook in Culvert",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1758721098402
+  },
+  {
+   "id": "UUP01990",
+   "lat": 53.48901,
+   "lon": -2.2408,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796653800000
+  },
+  {
+   "id": "UUP01995",
+   "lat": 53.53296,
+   "lon": -2.24225,
+   "watercourse": "River Irk via Surface Water Sewer",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1792865160000
+  },
+  {
+   "id": "UUP01996",
+   "lat": 53.53287,
+   "lon": -2.24225,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796648190206
+  },
+  {
+   "id": "UUP01997",
+   "lat": 53.48469,
+   "lon": -2.24605,
+   "watercourse": "The River Irwell",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1796869440000
+  },
+  {
+   "id": "UUP01999",
+   "lat": 53.49403,
+   "lon": -2.32644,
+   "watercourse": "Gilda Brook via surface water sewer",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1758391800000
+  },
+  {
+   "id": "UUP02006",
+   "lat": 53.52087,
+   "lon": -2.39603,
+   "watercourse": "Worsley Brook",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1796378040000
+  },
+  {
+   "id": "UUP02036",
+   "lat": 53.48044,
+   "lon": -2.25582,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1795865520000
+  },
+  {
+   "id": "UUP02037",
+   "lat": 53.61706,
+   "lon": -2.15173,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1795513038846
+  },
+  {
+   "id": "UUP02039",
+   "lat": 53.47873,
+   "lon": -2.25837,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1788111120000
+  },
+  {
+   "id": "UUP02040",
+   "lat": 53.58136,
+   "lon": -2.42363,
+   "watercourse": "River Croal",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1779186219800
+  },
+  {
+   "id": "UUP02041",
+   "lat": 53.4775,
+   "lon": -2.26029,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1796226120000
+  },
+  {
+   "id": "UUP02042",
+   "lat": 53.69162,
+   "lon": -2.2362,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1792869120000
+  },
+  {
+   "id": "UUP02044",
+   "lat": 53.58673,
+   "lon": -2.27791,
+   "watercourse": "River Roch via surface water sewer",
+   "waterBody": "Roch (Spodden to Irwell)",
+   "status": 0,
+   "statusStart": 1796868120000
+  },
+  {
+   "id": "UUP02045",
+   "lat": 53.64432,
+   "lon": -2.13186,
+   "watercourse": "Ash Brook a tributary of River Beal, in the Roch catchment",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1796867760000
+  },
+  {
+   "id": "UUP02047",
+   "lat": 53.51071,
+   "lon": -2.22207,
+   "watercourse": "River Irk",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796868000000
+  },
+  {
+   "id": "UUP02049",
+   "lat": 53.59501,
+   "lon": -2.42513,
+   "watercourse": "River Tonge",
+   "waterBody": "Tonge",
+   "status": 0,
+   "statusStart": 1796912400000
+  },
+  {
+   "id": "UUP02053",
+   "lat": 53.58179,
+   "lon": -2.31247,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Rossendale STW to Roch)",
+   "status": 0,
+   "statusStart": 1792867800000
+  },
+  {
+   "id": "UUP02061",
+   "lat": 53.56245,
+   "lon": -2.18807,
+   "watercourse": "Trub Brook tributary of River Irk",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1795865280000
+  },
+  {
+   "id": "UUP02069",
+   "lat": 53.70418,
+   "lon": -2.1984,
+   "watercourse": "Culverted tributary of River Irwell",
+   "waterBody": "Irwell (Source to Whitewell Brook)",
+   "status": 0,
+   "statusStart": 1793787427317
+  },
+  {
+   "id": "UUP02073",
+   "lat": 53.49761,
+   "lon": -2.32964,
+   "watercourse": "Folly Brook",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1796867880000
+  },
+  {
+   "id": "UUP02087",
+   "lat": 53.55083,
+   "lon": -2.14289,
+   "watercourse": "Plumpton Clough",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1797008400000
+  },
+  {
+   "id": "UUP02094",
+   "lat": 53.56699,
+   "lon": -2.4179,
+   "watercourse": "Jenny Beck (tributary of River Croal)",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796941920000
+  },
+  {
+   "id": "UUP02113",
+   "lat": 53.57933,
+   "lon": -2.43599,
+   "watercourse": "Croal Minor",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1788827640000
+  },
+  {
+   "id": "UUP02119",
+   "lat": 53.5426,
+   "lon": -2.1815,
+   "watercourse": "Wince Brook",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1796868720000
+  },
+  {
+   "id": "UUP02122",
+   "lat": 53.65001,
+   "lon": -2.1809,
+   "watercourse": "River Spodden a tributary of River Roch",
+   "waterBody": "Spodden",
+   "status": 0,
+   "statusStart": 1796912160000
+  },
+  {
+   "id": "UUP02123",
+   "lat": 53.65729,
+   "lon": -2.17851,
+   "watercourse": "River Spodden",
+   "waterBody": "Spodden",
+   "status": 0,
+   "statusStart": 1792871640000
+  },
+  {
+   "id": "UUP02143",
+   "lat": 53.50786,
+   "lon": -2.20984,
+   "watercourse": "Moston Brook via surface water sewer",
+   "waterBody": "Irk (Wince to Irwell)",
+   "status": 0,
+   "statusStart": 1796648190206
+  },
+  {
+   "id": "UUP02151",
+   "lat": 53.47456,
+   "lon": -2.37255,
+   "watercourse": "Salteye Brook",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1796876400000
+  },
+  {
+   "id": "UUP02161",
+   "lat": 53.55263,
+   "lon": -2.20403,
+   "watercourse": "Wood Brook a culverted tributary of the River Irk",
+   "waterBody": "Irk (Source to Wince Brook)",
+   "status": 0,
+   "statusStart": 1796877000000
+  },
+  {
+   "id": "UUP02164",
+   "lat": 53.54408,
+   "lon": -2.05112,
+   "watercourse": "Highway drain leading to Wood Brook",
+   "waterBody": "Medlock (Source to Lumb Brook)",
+   "status": 0,
+   "statusStart": 1793763240000
+  },
+  {
+   "id": "UUP02165",
+   "lat": 53.59825,
+   "lon": -2.30805,
+   "watercourse": "Woodhill Brook",
+   "waterBody": "Kirklees Brook",
+   "status": 0,
+   "statusStart": 1792865880000
+  },
+  {
+   "id": "UUP02166",
+   "lat": 53.45838,
+   "lon": -2.37286,
+   "watercourse": "Longford Brook/Bent Lanes Brook a tributary of the Manchester Ship Canal",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1796218650693
+  },
+  {
+   "id": "UUP02187",
+   "lat": 53.62273,
+   "lon": -2.14601,
+   "watercourse": "Hey Brook a trib of the River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1796868000000
+  },
+  {
+   "id": "UUP02188",
+   "lat": 53.61688,
+   "lon": -2.15838,
+   "watercourse": "River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1792915200000
+  },
+  {
+   "id": "UUP02189",
+   "lat": 53.57933,
+   "lon": -2.41107,
+   "watercourse": "River Tonge",
+   "waterBody": "Tonge",
+   "status": 0,
+   "statusStart": 1796867458000
+  },
+  {
+   "id": "UUP02197",
+   "lat": 53.56146,
+   "lon": -2.31703,
+   "watercourse": "River Irwell via a surface water sewer",
+   "waterBody": "Irwell (Roch to Croal)",
+   "status": 0,
+   "statusStart": 1794055800000
+  },
+  {
+   "id": "UUP02200",
+   "lat": 53.69546,
+   "lon": -2.24906,
+   "watercourse": "Whitewell Brook via surface water sewer",
+   "waterBody": "Whitewell Brook",
+   "status": 0,
+   "statusStart": 1787745480000
+  },
+  {
+   "id": "UUP02201",
+   "lat": 53.54803,
+   "lon": -2.14558,
+   "watercourse": "Tributary of Wince Brook",
+   "waterBody": "Wince Brook",
+   "status": 0,
+   "statusStart": 1796868360000
+  },
+  {
+   "id": "UUP02203",
+   "lat": 53.62024,
+   "lon": -2.15625,
+   "watercourse": "Culverted section of Lord  Burn, a tributary of the  River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1794497160000
+  },
+  {
+   "id": "UUP02205",
+   "lat": 53.58765,
+   "lon": -2.42177,
+   "watercourse": "River Tonge",
+   "waterBody": "Tonge",
+   "status": 0,
+   "statusStart": 1788112440000
+  },
+  {
+   "id": "UUP02217",
+   "lat": 53.58126,
+   "lon": -2.41457,
+   "watercourse": "River Tonge",
+   "waterBody": "Tonge",
+   "status": 0,
+   "statusStart": 1796914800000
+  },
+  {
+   "id": "UUP02223",
+   "lat": 53.48785,
+   "lon": -2.2174,
+   "watercourse": "Newton Brook",
+   "waterBody": "Medlock (Lumb Brook to Irwell)",
+   "status": 0,
+   "statusStart": null
+  },
+  {
+   "id": "UUP02225",
+   "lat": 53.53237,
+   "lon": -2.35786,
+   "watercourse": "Unity Brook via a surface water sewer",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1796866440000
+  },
+  {
+   "id": "UUP02227",
+   "lat": 53.50727,
+   "lon": -2.34847,
+   "watercourse": "Deans Brook",
+   "waterBody": "Folly Brook and Salteye Brook.",
+   "status": 0,
+   "statusStart": 1796867280000
+  },
+  {
+   "id": "UUP02228",
+   "lat": 53.55673,
+   "lon": -2.37991,
+   "watercourse": "River Croal",
+   "waterBody": "Croal (including Blackshaw Brook)",
+   "status": 0,
+   "statusStart": 1795073520000
+  },
+  {
+   "id": "UUP02230",
+   "lat": 53.58765,
+   "lon": -2.42177,
+   "watercourse": "River Tonge via a surface water sewer",
+   "waterBody": "Tonge",
+   "status": 0,
+   "statusStart": 1762917480000
+  },
+  {
+   "id": "UUP02235",
+   "lat": 53.5466,
+   "lon": -2.37449,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell (Croal to Irk)",
+   "status": 0,
+   "statusStart": 1792866223300
+  },
+  {
+   "id": "UUP02236",
+   "lat": 53.47477,
+   "lon": -2.26333,
+   "watercourse": "River Irwell",
+   "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
+   "status": 0,
+   "statusStart": 1795232400000
+  },
+  {
+   "id": "UUP02244",
+   "lat": 53.61516,
+   "lon": -2.3426,
+   "watercourse": "Unnamed tributary of Kirklees Brook",
+   "waterBody": "Kirklees Brook",
+   "status": 0,
+   "statusStart": 1740059040000
+  },
+  {
+   "id": "UUP02245",
+   "lat": 53.62024,
+   "lon": -2.15625,
+   "watercourse": "Culverted tributary to  River Roch",
+   "waterBody": "Roch (Source to Spodden)",
+   "status": 0,
+   "statusStart": 1796909760000
+  },
+  {
+   "id": "UUP02248",
+   "lat": 53.56794,
+   "lon": -2.41727,
+   "watercourse": "River Croal via a surface water sewer",
+   "waterBody": "Middle Brook",
+   "status": 0,
+   "statusStart": 1796913120000
+  },
+  {
+   "id": "UUP02249",
+   "lat": 53.60804,
+   "lon": -2.34136,
+   "watercourse": "Kirklees Brook",
+   "waterBody": "Kirklees Brook",
+   "status": 0,
+   "statusStart": 1796910480000
+  },
+  {
+   "id": "UUP02252",
+   "lat": 53.56265,
+   "lon": -2.33372,
+   "watercourse": "Manchester, Bolton and Bury Canal",
+   "waterBody": "Croal (including Blackshaw Brook)",
+   "status": 0,
+   "statusStart": 1793070120000
+  }
+ ]
+}

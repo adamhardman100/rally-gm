@@ -1,0 +1,17 @@
+---
+// The "where this came from and when" line that sits under every number.
+import type { SourceState } from '../lib/sources.ts';
+import { formatDateTime } from '../../pipeline/lib/time.ts';
+
+interface Props {
+  state: SourceState;
+  status?: 'Unvalidated' | 'Validated';
+}
+const { state, status } = Astro.props;
+---
+<p class="source">
+  {status && <span class="tag">{status}</span>}{' '}
+  Source: <a href={state.source.url}>{state.source.name}</a>, {state.source.publisher}.{' '}
+  {state.lastSuccess ? `Last updated ${formatDateTime(state.lastSuccess)}.` : 'Not yet fetched.'}{' '}
+  {state.source.caveat}
+</p>

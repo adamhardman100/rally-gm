@@ -1,0 +1,91 @@
+# Rally GM dashboard
+
+A public, mobile-friendly dashboard for Rally GM, the union for passengers, bill payers and residents in
+Greater Manchester. It shows how local services are doing, using open data only, and puts an action next to
+every number.
+
+**Status:** rivers are built (River Irwell). Trains, streets, bills and the weekly email digest are next.
+
+## How it works
+
+```
+open data sources ──> fetchers (pipeline/) ──> data files (data/) ──> static site (src/) ──> host
+                      run by GitHub Actions     committed to git      built by Astro
+```
+
+There is no server and no database. Scheduled jobs fetch open data and commit small JSON files to this
+repository. Every commit triggers a rebuild of the static site. Git history is the audit trail for every
+number we publish.
+
+## Run it on your computer
+
+You need [Node.js 24](https://nodejs.org/) or newer.
+
+```
+npm install
+npm run dev
+```
+
+Then open http://localhost:4321. The repository already contains data, so the site works straight away.
+
+To refresh the data yourself:
+
+| Command | What it does | Normally runs |
+| --- | --- | --- |
+| `npm run fetch:overflows` | Snapshots which storm overflows are spilling and updates the spill history | Hourly |
+| `npm run fetch:rainfall` | Daily rainfall across the catchment's gauges | Daily |
+| `npm run import:annual` | Imports the Environment Agency's validated annual return | By hand, each spring |
+| `npm run fetch:boundary` | Downloads catchment boundaries and river lines | Once per catchment |
+| `npm test` | Runs the tests for the spill history logic | On every change |
+| `npm run build` | Builds the site into `dist/` | On every push |
+
+## Where things are
+
+| Path | What's there |
+| --- | --- |
+| `pilot.config.json` | The areas the site covers. Add a river, line or borough here |
+| `pipeline/` | One fetcher per data source, plus shared helpers in `pipeline/lib/` |
+| `data/` | The fetched data. Written by the fetchers; don't edit by hand |
+| `data/source-meta.json` | When each source last worked. Drives "data unavailable" on the site |
+| `src/lib/sources.ts` | Every dataset with its licence and attribution. Shown on the Sources page |
+| `src/lib/rivers.ts` | Turns the data files into the figures on the page |
+| `src/pages/` | The pages. `data/rivers/[id].json.ts` publishes the summaries as JSON |
+| `.github/workflows/` | The schedules (`data.yml`) and the checks on each change (`ci.yml`) |
+
+## Rules the code follows
+
+1. **Never show a wrong number.** If a fetch fails or returns something implausible, the fetcher keeps the
+   old data, records the failure, and the site shows "data unavailable" once the data is stale.
+2. **Every number names its source and when it was last updated.** Use the `SourceNote` component.
+3. **Label validation.** Live storm overflow data is marked "Unvalidated"; annual returns are "Validated".
+4. **Every page has an action next to its data.**
+5. **No personal data.** Nothing here stores anything about a person.
+
+## Things to know about the spill data
+
+- The live feed only reports each overflow's current status and its most recent spill. Our history therefore
+  starts from our first snapshot, and the site says so until a full week has been recorded.
+- We check hourly. If an overflow starts and stops twice between checks, we only see the second spill, so
+  live counts are a minimum.
+- Live spill counts and the annual return's counts use different methods and should not be compared directly.
+
+## Add another river
+
+1. Find its management catchment number on the
+   [Catchment Data Explorer](https://environment.data.gov.uk/catchment-planning/) (it is in the page address).
+2. Copy the `irwell` entry in `pilot.config.json`, change the `id`, `name` and `eaManagementCatchmentId`, and
+   set the water company's storm overflow feed address and annual return sheet name.
+3. Run `npm run fetch:boundary`, `npm run fetch:overflows`, `npm run fetch:rainfall` and `npm run import:annual`.
+
+No code changes are needed.
+
+## Hosting
+
+Any static host works. On Cloudflare Pages: connect this repository, set the build command to
+`npm run build` and the output directory to `dist`. The data workflow needs no secrets.
+
+## Before public launch
+
+- [ ] Confirm the licence terms for the storm overflow feed on the Stream portal and update `src/lib/sources.ts`
+- [ ] Have a data lead check the figures against United Utilities' own storm overflow map
+- [ ] Choose a licence for this code
