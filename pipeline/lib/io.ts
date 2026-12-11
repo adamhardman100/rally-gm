@@ -11,13 +11,16 @@ export function readJson<T>(file: string, fallback: T): T {
   return JSON.parse(readFileSync(p, 'utf8')) as T;
 }
 
-/** Writes an array as one item per line so git diffs stay readable. */
-export function writeJson(file: string, value: unknown, onePerLine = false) {
+/**
+ * Writes JSON. With onePerLine, an array is written one item per line so git diffs stay
+ * readable; `before` and `after` can wrap that array in an outer object.
+ */
+export function writeJson(file: string, value: unknown, onePerLine = false, before = '', after = '') {
   const p = path(file);
   mkdirSync(dirname(p), { recursive: true });
   const text =
     onePerLine && Array.isArray(value)
-      ? '[\n' + value.map((v) => JSON.stringify(v)).join(',\n') + '\n]\n'
+      ? before + '[\n' + value.map((v) => JSON.stringify(v)).join(',\n') + '\n]' + after + '\n'
       : JSON.stringify(value, null, 1) + '\n';
   writeFileSync(p, text);
 }
@@ -62,11 +65,11 @@ export interface Borough {
 }
 
 export interface PilotConfig {
-  site: { name: string; branch: string; descriptor: string }; // one union, many branches: `branch` is the area this site covers
+  site: { name: string; branch: string; descriptor: string }; // one union, many branches: the site covers England, `branch` is where members organise first
   catchments: Catchment[];
   lines: unknown[];
-  boroughs: Borough[];
-  streets: { flytippingContentApi: string; boundaryService: string; boundaryCodeField: string };
+  boroughs: Borough[]; // the councils in the first branch
+  streets: { flytippingContentApi: string; boundaryService: string; boundaryCodeField: string; boundaryNameField: string; boundaryWhere: string };
   trains: { stationTableCsv: string; operatorTableCsv: string; stationLocationsCsv: string; delayRepayUrl: string };
   bills: { energyRegion: string; energyRegionLabel: string; priceCapUrl: string; waterCompany: string };
 }

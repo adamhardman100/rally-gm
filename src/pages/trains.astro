@@ -9,8 +9,10 @@ const { source, trains } = summariseTrains(Date.now());
 const { delayRepayUrl } = loadConfig().trains;
 const n = (v: number | null) => (v === null ? 'No data' : v.toLocaleString('en-GB'));
 const pct = (v: number | null) => (v === null ? 'No reliable data' : `${v.toFixed(1)}%`);
+const { branch: branchName } = loadConfig().site;
+const WORST = 25;
 const byCancelled = trains
-  ? [...trains.stations].sort((a, b) => (b.latest.cancelled ?? -1) - (a.latest.cancelled ?? -1) || a.name.localeCompare(b.name))
+  ? [...trains.branch.stations].sort((a, b) => (b.latest.cancelled ?? -1) - (a.latest.cancelled ?? -1) || a.name.localeCompare(b.name))
   : [];
 const bars = (pick: 'cancelled' | 'onTime') =>
   (trains?.history ?? []).map((h) => {
@@ -19,13 +21,16 @@ const bars = (pick: 'cancelled' | 'onTime') =>
   });
 ---
 <Layout
-  title="Train cancellations and delays at Greater Manchester stations"
-  description="How many trains were cancelled or late at every Greater Manchester station, from the rail regulator's figures, with how to claim Delay Repay."
+  title="Train cancellations and delays at stations in England"
+  description="How many trains were cancelled or late at every station in England, from the rail regulator's figures, with how to claim Delay Repay."
 >
   <h1>Trains</h1>
   <p>
     The rail regulator counts how many trains were cancelled and how many arrived on time at every station. These are
-    its figures for the stations in Greater Manchester. Trams are not included.
+    its figures for the stations in England. Trams and the London Underground are not included.
+  </p>
+  <p>
+    To see your own station, <a href="/">find it on the map</a> or <a href="/my-area/">set up My area</a>.
   </p>
 
   {trains ? (
@@ -44,7 +49,7 @@ const bars = (pick: 'cancelled' | 'onTime') =>
         </div>
         <div class="card stat">
           <p class="label">Stations counted</p>
-          <p class="value">{trains.stations.length}</p>
+          <p class="value">{n(trains.stations.length)}</p>
           <p class="note">Averaged by how many trains each station had.</p>
         </div>
       </div>
@@ -70,7 +75,40 @@ const bars = (pick: 'cancelled' | 'onTime') =>
         </details>
       </div>
 
-      <h2>Every station, worst for cancellations first</h2>
+      <h2>The {WORST} worst stations for cancellations</h2>
+      <p class="muted small">
+        Stations with under {MIN_TRAINS} scheduled trains are left out, because one bad day can swing their figure.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Station</th>
+              <th>Council area</th>
+              <th class="num">Trains</th>
+              <th class="num">Cancelled</th>
+              <th class="num">On time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {trains.ranked.slice(0, WORST).map((s) => (
+              <tr>
+                <td><a href={`/#station/${s.id}`}>{s.name}</a></td>
+                <td>{s.boroughName}</td>
+                <td class="num">{n(s.latest.scheduled)}</td>
+                <td class="num">{pct(s.latest.cancelled)}</td>
+                <td class="num">{pct(s.latest.onTime)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>{branchName}: every station</h2>
+      <p>
+        {branchName} is Rally's first branch. Across its {byCancelled.length} stations, {pct(trains.branch.cancelled)} of
+        trains were cancelled and {pct(trains.branch.onTime)} arrived on time.
+      </p>
       <p class="muted small">
         "No reliable data" means the regulator had too few trains or too few recorded stops to publish a figure. Small
         stations with under {MIN_TRAINS} trains can swing a lot from one period to the next.
@@ -80,7 +118,7 @@ const bars = (pick: 'cancelled' | 'onTime') =>
           <thead>
             <tr>
               <th>Station</th>
-              <th>Borough</th>
+              <th>Council area</th>
               <th class="num">Trains</th>
               <th class="num">Cancelled</th>
               <th class="num">On time</th>
@@ -89,7 +127,7 @@ const bars = (pick: 'cancelled' | 'onTime') =>
           <tbody>
             {byCancelled.map((s) => (
               <tr>
-                <td>{s.name}</td>
+                <td><a href={`/#station/${s.id}`}>{s.name}</a></td>
                 <td>{s.boroughName}</td>
                 <td class="num">{n(s.latest.scheduled)}</td>
                 <td class="num">{pct(s.latest.cancelled)}</td>

@@ -1,9 +1,13 @@
 // Monthly check (new data once a year): Defra's fly-tipping incidents and enforcement
-// actions for each council. The gov.uk page always links the latest spreadsheet,
+// actions for every council in England. The gov.uk page always links the latest spreadsheet,
 // so a new release is picked up without any change here.
 import { getJson, getBytes } from './lib/http.ts';
-import { loadConfig, writeJson, runJob } from './lib/io.ts';
+import { writeFileSync } from 'node:fs';
+import { loadConfig, path, runJob } from './lib/io.ts';
 import { readOdsSheet } from './lib/ods.ts';
+import { loadCouncils } from './lib/councils.ts';
+
+const KEEP_YEARS = 6; // five to chart, plus one for the change on the first
 
 export interface FlytipYear {
   year: string; // financial year, e.g. "2024-25"
@@ -19,7 +23,7 @@ export interface FlytipYear {
 }
 export interface FlytipData {
   release: string;
-  boroughs: Record<string, FlytipYear[]>; // keyed by borough id, oldest year first
+  boroughs: Record<string, FlytipYear[]>; // keyed by council id, oldest year first
 }
 
 interface Attachment { title?: string; url?: string }
@@ -64,12 +68,21 @@ await runJob('defra-flytipping/all', async () => {
   });
 
   const actionsByKey = new Map(act.body.map((r) => [`${r[0]}|${r[act.col.code]}`, r]));
+  const councils = loadCouncils();
+  if (councils.length === 0) throw new Error('Council list missing. Run npm run fetch:councils first.');
+  const rowsByCode = new Map<string, string[][]>();
+  for (const r of inc.body) {
+    if (!/^\d{4}-\d{2}$/.test(r[0] ?? '')) continue;
+    const code = r[inc.col.code];
+    if (!rowsByCode.has(code)) rowsByCode.set(code, []);
+    rowsByCode.get(code)!.push(r);
+  }
   const boroughs: FlytipData['boroughs'] = {};
-  for (const b of config.boroughs) {
-    const years = inc.body
-      .filter((r) => r[inc.col.code] === b.onsCode && /^\d{4}-\d{2}$/.test(r[0]))
+  const absent: string[] = [];
+  for (const b of councils) {
+    const years = (rowsByCode.get(b.code) ?? [])
       .map((r): FlytipYear => {
-        const a = actionsByKey.get(`${r[0]}|${b.onsCode}`);
+        const a = actionsByKey.get(`${r[0]}|${b.code}`);
         const per1000 = num(r[inc.col.per1000]);
         return {
           year: r[0],
@@ -84,12 +97,17 @@ await runJob('defra-flytipping/all', async () => {
           reportingBasis: r[inc.col.basis] && r[inc.col.basis] !== ':' ? r[inc.col.basis] : null,
         };
       })
-      .sort((x, y) => x.year.localeCompare(y.year));
-    if (years.length === 0) throw new Error(`No rows for ${b.name} (${b.onsCode})`);
-    boroughs[b.id] = years;
+      .sort((x, y) => x.year.localeCompare(y.year))
+      .slice(-KEEP_YEARS);
+    if (years.length === 0) absent.push(b.name);
+    else boroughs[b.id] = years;
   }
+  // A few councils can be missing after a boundary change; most being missing means the sheet changed.
+  if (absent.length > councils.length * 0.1) throw new Error(`No rows for ${absent.length} of ${councils.length} councils, e.g. ${absent.slice(0, 5).join(', ')}`);
+  for (const b of config.boroughs) if (!boroughs[b.id]) throw new Error(`No rows for ${b.name} (${b.onsCode})`);
 
-  writeJson('data/streets/flytipping.json', { release: file.title, boroughs } satisfies FlytipData);
-  const latest = Object.values(boroughs)[0].at(-1)!.year;
-  return `${Object.keys(boroughs).length} boroughs, latest year ${latest}`;
+  const lines = Object.entries(boroughs).map(([id, years]) => `${JSON.stringify(id)}:${JSON.stringify(years)}`);
+  writeFileSync(path('data/streets/flytipping.json'), `{"release":${JSON.stringify(file.title)},"boroughs":{\n${lines.join(',\n')}\n}}\n`);
+  const latest = Object.values(boroughs).map((y) => y.at(-1)!.year).sort().at(-1);
+  return `${lines.length} of ${councils.length} councils, latest year ${latest}${absent.length ? `; no rows for ${absent.join(', ')}` : ''}`;
 });

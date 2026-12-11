@@ -144,6 +144,7 @@ summary { cursor: pointer; color: var(--link); font-size: 0.875rem; }
 /* Bubbles that stand in for a group of nearby overflows */
 .leaflet-marker-icon.cluster { display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--ink); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.7), var(--shadow); font: 700 0.875rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #c9d1cf; }
 .cluster.recent { background: var(--serious); }
+.leaflet-marker-icon.cluster.station-group { border-radius: 7px; background: var(--ink); color: #fff; border-color: #fff; box-shadow: var(--shadow); }
 .cluster.spilling { background: var(--critical); color: #fff; }
 .cluster:hover { transform-origin: center; filter: brightness(1.08); }
 .dot.cluster-key { width: 14px; height: 14px; background: #c9d1cf; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8); }

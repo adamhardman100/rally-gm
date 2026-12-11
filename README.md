@@ -39,7 +39,7 @@ To refresh the data yourself:
 | `npm run import:flytipping` | Defra's fly-tipping figures for each council | Monthly |
 | `npm run import:annual` | Imports the Environment Agency's validated annual return | By hand, each spring |
 | `npm run fetch:boundary` | Downloads catchment boundaries and river lines | Once per catchment |
-| `npm run fetch:boroughs` | Downloads borough outlines for the map | Once, or when boroughs change |
+| `npm run fetch:councils` | Downloads an outline of every council in England for the map | Once, or when council boundaries change |
 | `npm test` | Runs the tests for the spill history logic | On every change |
 | `npm run build` | Builds the site into `dist/` | On every push |
 

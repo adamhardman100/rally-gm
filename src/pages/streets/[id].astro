@@ -2,23 +2,22 @@
 import Layout from '../../layouts/Layout.astro';
 import BarPanel from '../../components/BarPanel.astro';
 import SourceNote from '../../components/SourceNote.astro';
-import { loadConfig } from '../../../pipeline/lib/io.ts';
-import type { Borough } from '../../../pipeline/lib/io.ts';
-import { summariseStreets, yearName, CHART_YEARS } from '../../lib/streets.ts';
+import { streetsOnce, yearName, councils, CHART_YEARS } from '../../lib/streets.ts';
+import type { CouncilInfo } from '../../lib/streets.ts';
 
 export function getStaticPaths() {
-  return loadConfig().boroughs.map((b) => ({ params: { id: b.id }, props: { borough: b } }));
+  return councils().map((b) => ({ params: { id: b.id }, props: { borough: b } }));
 }
 interface Props {
-  borough: Borough;
+  borough: CouncilInfo;
 }
 const { borough } = Astro.props;
-const { source, boroughs } = summariseStreets(Date.now());
+const { source, boroughs } = streetsOnce();
 const s = boroughs?.find((b) => b.borough.id === borough.id) ?? null;
 const n = (v: number | null) => (v === null ? 'No data' : v.toLocaleString('en-GB'));
 const bars = (pick: (y: NonNullable<typeof s>['years'][number]) => number | null) =>
   (s?.years ?? []).map((y) => ({ tick: y.year, name: yearName(y.year), value: pick(y) }));
-const fixMyStreet = `https://www.fixmystreet.com/reports/${borough.fixMyStreetSlug}`;
+const fixMyStreet = borough.fixMyStreet;
 ---
 <Layout
   title={`Fly-tipping in ${borough.name}`}
@@ -155,7 +154,7 @@ const fixMyStreet = `https://www.fixmystreet.com/reports/${borough.fixMyStreetSl
   <h2>Potholes and clean-up times</h2>
   <p>
     We have not found pothole repair times or fly-tipping clean-up times published as open data for
-    Greater Manchester councils. Getting them means Freedom of Information requests and members' own records,
+    councils. Getting them means Freedom of Information requests and members' own records,
     which is what street audits are for.
   </p>
 </Layout>

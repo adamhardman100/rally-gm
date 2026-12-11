@@ -6,29 +6,8 @@
 import 'leaflet/dist/leaflet.css';
 import type { MarkerRow } from '../lib/rivers.ts';
 
-export interface BoroughInfo {
-  id: string;
-  name: string;
-  year: string; // e.g. "2024 to 2025"
-  incidents: number | null;
-  changePct: number | null;
-  fixedPenalties: number | null;
-  incidentsPerPenalty: number | null;
-  fixMyStreet: string;
-}
-export interface StationInfo {
-  id: string;
-  name: string;
-  lat: number;
-  lon: number;
-  borough: string; // borough name
-  scheduled: number | null;
-  cancelled: number | null; // %
-  onTime: number | null; // %
-  operators: { name: string; cancelled: number | null; onTime: number | null }[];
-}
+// What goes inside the page. Stations and councils are loaded separately: see src/lib/area-data.ts.
 export interface HomeData {
-  stations: StationInfo[];
   trains: { periodName: string; note: string; delayRepayUrl: string; cancelled: number | null; onTime: number | null } | null; // cancelled and onTime are the area averages
   overflows: MarkerRow[];
   riverLines: string[]; // URLs of river line files
@@ -37,7 +16,6 @@ export interface HomeData {
   rivers: { name: string; href: string; company: string; companyContact: string }[];
   liveNote: string; // source and freshness of the live spill data
   streetsNote: string;
-  boroughs: Record<string, BoroughInfo>; // keyed by ONS code
   billsLine: string | null;
 }
 interface Props {
@@ -62,7 +40,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
       Streets
     </button>
   </div>
-  <div id="home-map" aria-label="Map of Greater Manchester"></div>
+  <div id="home-map" aria-label="Map of England"></div>
   <ul class="legend map-legend">
     {data.overflows.length > 0 ? (
       <>
@@ -75,7 +53,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
       <li data-theme="rivers">Live spill data unavailable</li>
     )}
     {data.overflows.length > 0 && <li data-theme="rivers"><span class="dot cluster-key"></span> A number is a group: zoom in</li>}
-    {data.stations.length > 0 && <li data-theme="trains"><span class="dot station"></span> Railway station ({data.stations.length})</li>}
+    {data.trains && <li data-theme="trains"><span class="dot station"></span> Railway station<span id="station-count"></span></li>}
   </ul>
 </div>
 <script type="application/json" id="home-data" set:html={JSON.stringify(data)} />
@@ -88,23 +66,46 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     STATE_LABEL, MAP_INK, pinSvg, stationSvg,
   } from '../lib/map-style.ts';
   import { h, kmBetween, cleanPostcode, loadArea } from '../lib/dom.ts';
-  import type { HomeData, BoroughInfo, StationInfo } from './HomeMap.astro';
+  import { loadAreaData, loadOperators } from '../lib/area-data.ts';
+  import type { BoroughInfo, StationInfo } from '../lib/area-data.ts';
+  import type { HomeData } from './HomeMap.astro';
   import type { MarkerRow, MarkerState } from '../lib/rivers.ts';
 
   const data: HomeData = JSON.parse(document.getElementById('home-data')!.textContent!);
   const NEARBY_KM = 2;
   const UNCLUSTER_ZOOM = 13; // from this zoom in, every overflow is shown on its own
+  const STATION_UNCLUSTER_ZOOM = 11;
+  const ENGLAND: L.LatLngBoundsExpression = [[49.9, -5.8], [55.8, 1.8]];
+  // Filled in once the England-wide file has loaded.
+  let stationList: StationInfo[] = [];
+  let councils: Record<string, BoroughInfo> = {};
   const n = (v: number) => v.toLocaleString('en-GB');
   const isPhone = () => matchMedia('(max-width: 800px)').matches;
 
   // ---- Map and layers -------------------------------------------------------
-  const map = L.map('home-map', { zoomControl: false, minZoom: 8 }).setView([53.51, -2.28], 10);
+  const map = L.map('home-map', { zoomControl: false, minZoom: 6 });
+  // Someone who has saved their area starts there; everyone else sees England.
+  const saved = loadArea();
+  if (saved) map.setView([saved.lat, saved.lon], 12);
+  else map.fitBounds(ENGLAND);
   L.control.zoom({ position: 'bottomright' }).addTo(map);
   L.tileLayer(TILES.url, TILES.options).addTo(map);
 
   const riverLines = L.layerGroup().addTo(map);
   const boroughs = L.layerGroup().addTo(map);
-  const stations = L.layerGroup().addTo(map);
+  const stations = new MarkerClusterGroup<L.Marker>({
+    maxClusterRadius: 50,
+    disableClusteringAtZoom: STATION_UNCLUSTER_ZOOM,
+    showCoverageOnHover: false,
+    spiderfyOnMaxZoom: false,
+    chunkedLoading: true,
+    iconCreateFunction(cluster) {
+      const count = cluster.getChildCount();
+      const size = count >= 100 ? 40 : 32;
+      return L.divIcon({ className: 'cluster station-group', html: `<span>${count}</span>`, iconSize: [size, size] });
+    },
+    clusterLabel: (cluster) => `${cluster.getChildCount()} stations. Zoom in to see them.`,
+  }).addTo(map);
   // Nearby overflows merge into one numbered bubble until you zoom in. The bubble takes the
   // colour of the worst overflow inside it.
   const stateOf = (m: L.Layer) => (m.options as { state?: MarkerState }).state ?? 'quiet';
@@ -154,23 +155,34 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
     overflowLayers.set(row, layer);
   }
 
-  for (const s of data.stations) {
-    const marker = L.marker([s.lat, s.lon], {
-      icon: L.divIcon({ className: 'pin station', html: stationSvg(), iconSize: [20, 20], iconAnchor: [10, 10] }),
-      title: `${s.name} station`,
-      zIndexOffset: -200,
+  function addStations() {
+    const markers = stationList.map((s) => {
+      const marker = L.marker([s.lat, s.lon], {
+        icon: L.divIcon({ className: 'pin station', html: stationSvg(), iconSize: [20, 20], iconAnchor: [10, 10] }),
+        title: `${s.name} station`,
+        zIndexOffset: -200,
+      });
+      marker.on('click', () => showStation(s));
+      stationLayers.set(s, marker);
+      return marker;
     });
-    marker.on('click', () => showStation(s)).addTo(stations);
-    stationLayers.set(s, marker);
+    stations.addLayers(markers);
+    const count = document.getElementById('station-count');
+    if (count) count.textContent = ` (${n(stationList.length)})`;
   }
 
   const getJson = (url: string) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   for (const url of data.riverLines) {
     getJson(url).then((geo) => geo && L.geoJSON(geo, { style: RIVER_STYLE, interactive: false }).addTo(riverLines));
   }
-  getJson('/geo/boroughs.json').then((geo) => {
-    if (!geo) return;
-    const layer = L.geoJSON(geo, {
+  Promise.all([loadAreaData(), getJson('/geo/councils.json')]).then(([area, geo]) => {
+    if (area) {
+      stationList = area.stations;
+      councils = area.boroughs;
+      addStations();
+    } else status.textContent = 'Stations and councils could not be loaded. Reload the page to try again.';
+    if (!geo) return openFromLink();
+    L.geoJSON(geo, {
       style: BOROUGH_STYLE,
       onEachFeature(feature, l) {
         const code = feature.properties.code as string;
@@ -182,7 +194,6 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
         path.on('click', () => showArea(code, null));
       },
     }).addTo(boroughs);
-    map.fitBounds(layer.getBounds(), { padding: [12, 12] });
     dotsToFront();
     openFromLink();
   });
@@ -303,7 +314,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
       .filter((x) => x.km <= NEARBY_KM)
       .sort((a, b) => DRAW_ORDER.indexOf(b.row[2]) - DRAW_ORDER.indexOf(a.row[2]) || a.km - b.km);
     if (near.length === 0) {
-      block.append(h('p', {}, `None that we monitor. We cover ${data.rivers.map((r) => r.name).join(', ')}, with their tributaries.`));
+      block.append(h('p', {}, `None that we monitor yet. So far we cover ${data.rivers.map((r) => r.name).join(', ')}, with their tributaries. Rivers in the rest of England are being added.`));
       return block;
     }
     const now = near.filter((x) => x.row[2] === 'spilling').length;
@@ -320,7 +331,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
   }
 
   function showArea(code: string, at: { lat: number; lon: number; postcode: string } | null) {
-    const b = data.boroughs[code];
+    const b = councils[code];
     if (!b) return;
     deselect();
     selectedBorough = code;
@@ -328,7 +339,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
 
     const content: Node[] = [
       h('h2', {}, at ? at.postcode : b.name),
-      h('div', { class: 'chips' }, chip(at ? b.name : 'Borough', true), chip(`${b.name} Council`)),
+      h('div', { class: 'chips' }, chip(at ? b.name : 'Council area', true), chip(`${b.name} Council`)),
       ...streetsBlock(b),
       h('div', { class: 'btn-stack' },
         button('Report a problem', b.fixMyStreet),
@@ -364,7 +375,7 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
 
   function nearestStation(lat: number, lon: number) {
     let best: { s: StationInfo; km: number } | null = null;
-    for (const s of data.stations) {
+    for (const s of stationList) {
       const km = kmBetween(lat, lon, s.lat, s.lon);
       if (!best || km < best.km) best = { s, km };
     }
@@ -374,7 +385,6 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
   function showStation(s: StationInfo) {
     deselect();
     selectedMarker = stationLayers.get(s) ?? null;
-    markSelected();
     const content: Node[] = [h('h2', {}, s.name), h('div', { class: 'chips' }, chip('Railway station', true), chip(s.borough))];
     if (!data.trains) content.push(h('p', { class: 'unavailable' }, 'Train performance figures unavailable.'));
     else {
@@ -383,22 +393,31 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
         h('p', { class: 'meta' }, `In ${data.trains.periodName}${s.scheduled === null ? '' : `, from ${n(s.scheduled)} scheduled trains`}.`),
       );
       if (s.cancelled === null && s.onTime === null) content.push(h('p', {}, 'The regulator had too little data to publish reliable figures for this station.'));
-      if (s.operators.length > 1) {
-        const list = h('ul', {});
-        for (const o of s.operators) list.append(h('li', {}, `${o.name}: ${pctText(o.cancelled)} cancelled, ${pctText(o.onTime)} on time`));
-        content.push(h('h3', {}, 'By train company'), list);
-      } else if (s.operators.length === 1) content.push(h('p', { class: 'meta' }, `Run by ${s.operators[0].name}.`));
+      // The train companies come from a separate file, so they appear a moment after the rest.
+      const companies = h('div', {});
+      content.push(companies);
+      loadOperators(s.id).then((operators) => {
+        if (operators.length > 1) {
+          const list = h('ul', {});
+          for (const o of operators) list.append(h('li', {}, `${o.name}: ${pctText(o.cancelled)} cancelled, ${pctText(o.onTime)} on time`));
+          companies.append(h('h3', {}, 'By train company'), list);
+        } else if (operators.length === 1) companies.append(h('p', { class: 'meta' }, `Run by ${operators[0].name}.`));
+      });
       content.push(
         h('p', { class: 'source' }, data.trains.note),
-        h('div', { class: 'btn-stack' }, button('Claim Delay Repay', data.trains.delayRepayUrl), button('Compare every station', '/trains/', true)),
+        h('div', { class: 'btn-stack' }, button('Claim Delay Repay', data.trains.delayRepayUrl), button('See the worst stations', '/trains/', true)),
       );
     }
     open(`station/${s.id}`, `${s.name} station`, ...content);
     if (!map.hasLayer(stations)) setFilter('all');
+    // If the station is inside a bubble, jump in to where bubbles split apart.
+    const hidden = selectedMarker ? stations.getVisibleParent(selectedMarker) !== selectedMarker : false;
+    if (hidden) map.setView([s.lat, s.lon], Math.max(map.getZoom(), STATION_UNCLUSTER_ZOOM + 1), { animate: false });
+    markSelected();
     if (isPhone()) {
       const p = map.project([s.lat, s.lon]);
       p.y += sheetPad() / 2;
-      map.panTo(map.unproject(p));
+      map.panTo(map.unproject(p), { animate: !hidden });
     } else if (!map.getBounds().pad(-0.1).contains([s.lat, s.lon])) map.panTo([s.lat, s.lon]);
   }
 
@@ -444,17 +463,16 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
       const i = data.overflowIds.indexOf(id);
       if (i >= 0) showOverflow(data.overflows[i]);
     } else if (kind === 'station') {
-      const s = data.stations.find((x) => x.id === id);
+      const s = stationList.find((x) => x.id === id);
       if (s) showStation(s);
     } else if (kind === 'borough') {
-      const code = Object.keys(data.boroughs).find((c) => data.boroughs[c].id === id);
+      const code = Object.keys(councils).find((c) => councils[c].id === id);
       if (code) showArea(code, null);
     }
   }
   addEventListener('hashchange', openFromLink);
 
   // Returning visitors who saved an area get a shortcut to their own dashboard.
-  const saved = loadArea();
   const mine = document.getElementById('my-area-link');
   if (saved && mine) mine.textContent = `My area: ${saved.postcode}`;
 
@@ -479,14 +497,14 @@ const count = (s: string) => data.overflows.filter((r) => r[2] === s).length;
       if (!res.ok) throw new Error(String(res.status));
       const { result: r } = await res.json();
       const code = r?.codes?.admin_district as string | undefined;
-      if (!code || !data.boroughs[code] || typeof r.latitude !== 'number') {
+      if (!code || !councils[code] || typeof r.latitude !== 'number') {
         clearSelection();
-        status.textContent = `${r?.admin_district ?? 'That postcode'} is outside Greater Manchester. Rally is starting here and will grow as local groups form.`;
+        status.textContent = `${r?.admin_district ?? 'That postcode'} is outside England. Rally covers England so far.`;
         return;
       }
       showArea(code, { lat: r.latitude, lon: r.longitude, postcode: r.postcode });
     } catch {
-      status.textContent = 'The postcode lookup is not responding. Try again, or pick your borough on the map.';
+      status.textContent = 'The postcode lookup is not responding. Try again, or pick your council area on the map.';
     }
   });
 </script>

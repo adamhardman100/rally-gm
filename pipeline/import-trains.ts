@@ -1,10 +1,11 @@
 // Weekly check (new data every four weeks): the rail regulator's punctuality and
-// cancellation figures for every station, kept for the stations inside our boroughs.
+// cancellation figures for every station in England.
 // Station locations come from the government's stop database (NaPTAN).
 import { getBytes } from './lib/http.ts';
-import { loadConfig, readJson, writeJson, runJob, recordSource } from './lib/io.ts';
-import { findWaterBody } from './lib/geo.ts';
-import type { CatchmentBoundary } from './lib/geo.ts';
+import { writeFileSync } from 'node:fs';
+import { loadConfig, path, runJob, recordSource } from './lib/io.ts';
+import { fetchOutlines } from './lib/councils.ts';
+import { findWaterBody, bbox } from './lib/geo.ts';
 import { csvRecords } from './lib/csv.ts';
 import { stationKey, parsePeriod, periodOrder, pct, count } from './lib/trains.ts';
 import type { RailPeriod } from './lib/trains.ts';
@@ -16,6 +17,8 @@ export interface StationFigures {
   onTime: number | null; // % arriving within 3 minutes of schedule
   cancelled: number | null; // % of scheduled trains that did not call
 }
+/** One period's figures, kept short because there are thousands: [scheduled, onTime %, cancelled %]. */
+export type PeriodFigures = [number | null, number | null, number | null];
 export interface StationOperator extends StationFigures {
   name: string;
 }
@@ -24,9 +27,9 @@ export interface Station {
   name: string;
   lat: number;
   lon: number;
-  borough: string; // borough id
+  borough: string; // council id
   latest: StationFigures;
-  history: StationFigures[]; // one per entry in TrainData.periods, oldest first
+  history: PeriodFigures[]; // one per entry in TrainData.periods, oldest first
   operators: StationOperator[]; // latest period, busiest first
 }
 export interface TrainData {
@@ -45,22 +48,31 @@ const figures = (r: Record<string, string>): StationFigures => ({
 const FIELDS = ['Time Period', 'Station Name', 'Scheduled Stops', 'Time To 3 Percentage', 'Cancellations Percentage'];
 
 await runJob('orr-stations/all', async () => {
-  const { trains, boroughs } = loadConfig();
-  const outlines = readJson<CatchmentBoundary | null>('data/areas/boroughs.geojson', null);
-  if (!outlines) throw new Error('Borough outlines missing. Run npm run fetch:boroughs first.');
+  const { trains, streets } = loadConfig();
+  // Full-detail council outlines, so a station near a border lands in the right council. Not saved.
+  const outlines = await fetchOutlines(streets.boundaryService, { code: streets.boundaryCodeField, name: streets.boundaryNameField }, streets.boundaryWhere);
+  if (outlines.features.length < 250) throw new Error(`Only ${outlines.features.length} council outlines returned`);
 
-  // 1. Stations inside our boroughs, from NaPTAN.
+  // 1. Stations in England, from NaPTAN.
+  const boxes = outlines.features.map((f) => ({ f, box: bbox({ type: 'FeatureCollection', features: [f] }) }));
+  const councilAt = (lon: number, lat: number) => {
+    for (const { f, box } of boxes) {
+      if (lon < box[0] || lon > box[2] || lat < box[1] || lat > box[3]) continue;
+      if (findWaterBody({ type: 'FeatureCollection', features: [f] }, lon, lat)) return f.properties.id;
+    }
+    return null;
+  };
   const places = new Map<string, { name: string; lat: number; lon: number; borough: string }>();
   for (const r of csvRecords(await text(trains.stationLocationsCsv), ['CommonName', 'Longitude', 'Latitude', 'StopType', 'Status'])) {
     if (r.StopType !== 'RLY' || r.Status !== 'active') continue;
     const [lon, lat] = [Number(r.Longitude), Number(r.Latitude)];
     if (!Number.isFinite(lon) || !Number.isFinite(lat)) continue;
-    const borough = findWaterBody(outlines, lon, lat)?.properties.id;
-    if (!borough || !boroughs.some((b) => b.id === borough)) continue;
+    const borough = councilAt(lon, lat);
+    if (!borough) continue; // Scotland, Wales, or not a real location
     const name = r.CommonName.replace(/\s+Rail(way)? Station$/i, '').trim();
     places.set(stationKey(name), { name, lat: Math.round(lat * 1e5) / 1e5, lon: Math.round(lon * 1e5) / 1e5, borough });
   }
-  if (places.size < 20) throw new Error(`Only ${places.size} stations found inside the boroughs`);
+  if (places.size < 1500) throw new Error(`Only ${places.size} stations found in England`);
 
   // 2. Performance by station, for the last year of periods.
   const rows = csvRecords(await text(trains.stationTableCsv), FIELDS);
@@ -90,13 +102,16 @@ await runJob('orr-stations/all', async () => {
   }
   const keyOf = (name: string) => alias.get(stationKey(name)) ?? stationKey(name);
 
-  const byStation = new Map<string, StationFigures[]>();
+  const byStation = new Map<string, PeriodFigures[]>();
+  const latestOf = new Map<string, StationFigures>();
   for (const r of rows) {
     const i = slot.get(r['Time Period']);
     const key = keyOf(r['Station Name']);
     if (i === undefined || !places.has(key)) continue;
-    if (!byStation.has(key)) byStation.set(key, periods.map(() => ({ scheduled: null, onTime: null, cancelled: null })));
-    byStation.get(key)![i] = figures(r);
+    if (!byStation.has(key)) byStation.set(key, periods.map((): PeriodFigures => [null, null, null]));
+    const f = figures(r);
+    byStation.get(key)![i] = [f.scheduled, f.onTime, f.cancelled];
+    if (i === periods.length - 1) latestOf.set(key, f);
   }
 
   // 3. The same, split by operator, for the latest period only.
@@ -109,13 +124,17 @@ await runJob('orr-stations/all', async () => {
   }
 
   const stations: Station[] = [];
-  for (const [key, place] of places) {
+  const used = new Set<string>();
+  for (const [key, place] of [...places].sort((a, b) => a[1].name.localeCompare(b[1].name))) {
     const history = byStation.get(key);
     if (!history) continue; // in NaPTAN but not in the regulator's table (e.g. heritage lines)
+    let id = slug(place.name);
+    if (used.has(id)) id = `${id}-${place.borough}`;
+    used.add(id);
     stations.push({
-      id: slug(place.name),
+      id,
       ...place,
-      latest: history.at(-1)!,
+      latest: latestOf.get(key) ?? { scheduled: null, onTime: null, cancelled: null },
       history,
       operators: (operators.get(key) ?? []).sort((a, b) => (b.scheduled ?? 0) - (a.scheduled ?? 0)),
     });
@@ -128,7 +147,10 @@ await runJob('orr-stations/all', async () => {
   const withFigures = stations.filter((s) => s.latest.cancelled !== null).length;
   if (withFigures < stations.length * 0.8) throw new Error(`Only ${withFigures} stations have figures for ${period.label}`);
 
-  writeJson('data/trains/stations.json', { period, periods, stations } satisfies TrainData);
+  writeFileSync(
+    path('data/trains/stations.json'),
+    `{"period":${JSON.stringify(period)},"periods":${JSON.stringify(periods)},"stations":[\n${stations.map((s) => JSON.stringify(s)).join(',\n')}\n]}\n`,
+  );
   recordSource('naptan-stations/all', null);
   return `${stations.length} of ${places.size} stations, latest ${period.label}`;
 });

@@ -7,29 +7,37 @@ const { source, boroughs, latestYear, total } = summariseStreets(Date.now());
 const n = (v: number | null) => (v === null ? 'No data' : v.toLocaleString('en-GB'));
 ---
 <Layout
-  title="Fly-tipping across Greater Manchester"
-  description="Fly-tipping incidents and fines for each of the ten Greater Manchester councils, with how to report and follow up."
+  title="Fly-tipping by council in England"
+  description="Fly-tipping incidents and fines for every council in England, with how to report and follow up."
 >
   <h1>Streets</h1>
   <p>
-    Local roads are the worst-rated council service in the Greater Manchester Residents' Survey. Potholes, fly-tipping and litter are the
-    council's job to fix. Pick your borough to see its record and what you can do.
+    Potholes, fly-tipping and litter are the council's job to fix. Find your council to see its record on
+    fly-tipping and what you can do.
   </p>
 
   {boroughs && latestYear ? (
     <>
-      <h2>Fly-tipping by borough, {yearName(latestYear)}</h2>
+      <h2>Fly-tipping by council, {yearName(latestYear)}</h2>
       {total?.incidents != null && (
         <p>
-          The ten councils recorded {n(total.incidents)} incidents between them
+          {n(total.councils)} councils in England recorded {n(total.incidents)} incidents between them
           {total.fixedPenalties != null && ` and issued ${n(total.fixedPenalties)} fixed penalty notices`}.
         </p>
       )}
+      <p class="muted small">
+        Councils count fly-tipping in different ways, so compare a council with its own earlier years, not with its
+        neighbours.
+      </p>
+      <p class="setup">
+        <label for="council-filter">Find your council</label>
+        <input id="council-filter" type="search" placeholder="Start typing a council name" autocomplete="off" />
+      </p>
       <div class="table-scroll">
-        <table>
+        <table id="council-table">
           <thead>
             <tr>
-              <th>Borough</th>
+              <th>Council</th>
               <th class="num">Incidents</th>
               <th class="num">Change on last year</th>
               <th class="num">Fixed penalties</th>
@@ -38,7 +46,7 @@ const n = (v: number | null) => (v === null ? 'No data' : v.toLocaleString('en-G
           </thead>
           <tbody>
             {boroughs.map((b) => (
-              <tr>
+              <tr data-name={b.borough.name.toLowerCase()}>
                 <td><a href={`/streets/${b.borough.id}/`}>{b.borough.name}</a></td>
                 <td class="num">{n(b.latest.incidents)}</td>
                 <td class="num">
@@ -71,3 +79,13 @@ const n = (v: number | null) => (v === null ? 'No data' : v.toLocaleString('en-G
     </ol>
   </aside>
 </Layout>
+
+<script>
+  // Narrows the table to councils whose name contains what was typed.
+  const input = document.getElementById('council-filter') as HTMLInputElement | null;
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('#council-table tbody tr')];
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    for (const r of rows) r.hidden = q !== '' && !r.dataset.name!.includes(q);
+  });
+</script>

@@ -1,9 +1,12 @@
 // Builds the data the Home map and the My area page share. Runs at build time.
+// Small things go inside the page (buildHomeData); the stations and councils for all of
+// England go in separate files the browser fetches (buildMapFile, buildOperatorFile).
 import type { HomeData } from '../components/HomeMap.astro';
 import { loadConfig } from '../../pipeline/lib/io.ts';
 import { formatDay, formatDateTime } from '../../pipeline/lib/time.ts';
 import { summariseRiver, markerRows } from './rivers.ts';
-import { summariseStreets, yearName } from './streets.ts';
+import { summariseStreets, yearName, councils as councilList } from './streets.ts';
+import type { MapFile, OperatorFile } from './area-data.ts';
 import { summariseBills } from './bills.ts';
 import { summariseTrains } from './trains.ts';
 import type { SourceState } from './sources.ts';
@@ -43,17 +46,6 @@ export function buildHomeData(now: number) {
     return rows;
   });
   const data: HomeData = {
-    stations: (trains?.stations ?? []).map((s) => ({
-      id: s.id,
-      name: s.name,
-      lat: s.lat,
-      lon: s.lon,
-      borough: s.boroughName,
-      scheduled: s.latest.scheduled,
-      cancelled: s.latest.cancelled,
-      onTime: s.latest.onTime,
-      operators: s.operators.map((o) => ({ name: o.name, cancelled: o.cancelled, onTime: o.onTime })),
-    })),
     trains: trains
       ? { periodName: trains.periodName, note: note(trainSource), delayRepayUrl: config.trains.delayRepayUrl, cancelled: trains.cancelled, onTime: trains.onTime }
       : null,
@@ -64,25 +56,30 @@ export function buildHomeData(now: number) {
     rivers: config.catchments.map((c) => ({ name: c.name, href: `/rivers/${c.id}/`, company: c.company, companyContact: c.companyContactUrl })),
     liveNote: rivers[0] ? note(rivers[0].sources.live, 'Unvalidated live data. ') : '',
     streetsNote: note(streets.source),
-    boroughs: Object.fromEntries(
-      config.boroughs.map((b) => {
-        const s = streets.boroughs?.find((x) => x.borough.id === b.id);
-        return [
-          b.onsCode,
-          {
-            id: b.id,
-            name: b.name,
-            year: s ? yearName(s.latest.year) : '',
-            incidents: s?.latest.incidents ?? null,
-            changePct: s?.changePct ?? null,
-            fixedPenalties: s?.latest.fixedPenalties ?? null,
-            incidentsPerPenalty: s?.incidentsPerPenalty ?? null,
-            fixMyStreet: `https://www.fixmystreet.com/reports/${b.fixMyStreetSlug}`,
-          },
-        ];
-      }),
-    ),
     billsLine,
   };
   return { config, data, rivers, liveRivers, riverTotals, streets, cap, capSource, trains, trainSource };
+}
+
+/** Every council and station, as plain rows. Read in the browser by src/lib/area-data.ts. */
+export function buildMapFile(now: number): MapFile {
+  const streets = summariseStreets(now);
+  const { trains } = summariseTrains(now);
+  const all = streets.boroughs ? streets.boroughs.map((b) => b.borough) : councilList();
+  const figures = new Map((streets.boroughs ?? []).map((b) => [b.borough.id, b]));
+  const index = new Map(all.map((c, i) => [c.id, i]));
+  return {
+    councils: all.map((c) => {
+      const s = figures.get(c.id);
+      return [c.onsCode, c.id, c.name, s ? yearName(s.latest.year) : '', s?.latest.incidents ?? null, s?.changePct ?? null, s?.latest.fixedPenalties ?? null, s?.incidentsPerPenalty ?? null, c.fixMyStreet];
+    }),
+    stations: (trains?.stations ?? [])
+      .filter((s) => index.has(s.borough))
+      .map((s) => [s.id, s.name, s.lat, s.lon, index.get(s.borough)!, s.latest.scheduled, s.latest.cancelled, s.latest.onTime]),
+  };
+}
+
+export function buildOperatorFile(now: number): OperatorFile {
+  const { trains } = summariseTrains(now);
+  return Object.fromEntries((trains?.stations ?? []).map((s) => [s.id, s.operators.map((o) => [o.name, o.cancelled, o.onTime])]));
 }

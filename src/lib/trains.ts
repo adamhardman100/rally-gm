@@ -1,6 +1,7 @@
 // Build-time summaries of station punctuality and cancellations.
-import { loadConfig, readJson } from '../../pipeline/lib/io.ts';
+import { readJson } from '../../pipeline/lib/io.ts';
 import type { TrainData, Station } from '../../pipeline/import-trains.ts';
+import { councils } from './streets.ts';
 import type { RailPeriod } from '../../pipeline/lib/trains.ts';
 import { DAY } from '../../pipeline/lib/time.ts';
 import { sourceState } from './sources.ts';
@@ -38,11 +39,12 @@ export function summariseTrains(now: number) {
   const data = readJson<TrainData | null>('data/trains/stations.json', null);
   if (!source.ok || !data || data.stations.length === 0) return { source, trains: null };
 
-  const boroughName = new Map(loadConfig().boroughs.map((b) => [b.id, b.name]));
-  const stations = data.stations.map((s) => ({ ...s, boroughName: boroughName.get(s.borough) ?? '' }));
+  const council = new Map(councils().map((c) => [c.id, c]));
+  const stations = data.stations.map((s) => ({ ...s, boroughName: council.get(s.borough)?.name ?? '', branch: council.get(s.borough)?.branch ?? false }));
   const ranked = stations
     .filter((s) => s.latest.cancelled !== null && (s.latest.scheduled ?? 0) >= MIN_TRAINS)
     .sort((a, b) => (b.latest.cancelled as number) - (a.latest.cancelled as number));
+  const branch = stations.filter((s) => s.branch);
 
   return {
     source,
@@ -50,13 +52,19 @@ export function summariseTrains(now: number) {
       period: data.period,
       periodName: periodName(data.period),
       stations,
+      ranked, // worst for cancellations first, leaving out stations with very few trains
       worst: ranked.slice(0, 5),
+      branch: {
+        stations: branch,
+        cancelled: weighted(branch, (s) => ({ scheduled: s.latest.scheduled, value: s.latest.cancelled })),
+        onTime: weighted(branch, (s) => ({ scheduled: s.latest.scheduled, value: s.latest.onTime })),
+      },
       cancelled: weighted(stations, (s) => ({ scheduled: s.latest.scheduled, value: s.latest.cancelled })),
       onTime: weighted(stations, (s) => ({ scheduled: s.latest.scheduled, value: s.latest.onTime })),
       history: data.periods.map((p, i) => ({
         period: p,
-        cancelled: weighted(stations, (s) => ({ scheduled: s.history[i]?.scheduled ?? null, value: s.history[i]?.cancelled ?? null })),
-        onTime: weighted(stations, (s) => ({ scheduled: s.history[i]?.scheduled ?? null, value: s.history[i]?.onTime ?? null })),
+        cancelled: weighted(stations, (s) => ({ scheduled: s.history[i]?.[0] ?? null, value: s.history[i]?.[2] ?? null })),
+        onTime: weighted(stations, (s) => ({ scheduled: s.history[i]?.[0] ?? null, value: s.history[i]?.[1] ?? null })),
       })),
     },
   };

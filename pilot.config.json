@@ -124,7 +124,9 @@
   "streets": {
     "flytippingContentApi": "https://www.gov.uk/api/content/government/statistics/fly-tipping-statistics-for-england",
     "boundaryService": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_May_2024_Boundaries_UK_BGC/FeatureServer/0",
-    "boundaryCodeField": "LAD24CD"
+    "boundaryCodeField": "LAD24CD",
+    "boundaryNameField": "LAD24NM",
+    "boundaryWhere": "LAD24CD LIKE 'E%'"
   },
   "bills": {
     "energyRegion": "North Western England",
