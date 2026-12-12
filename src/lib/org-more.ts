@@ -214,9 +214,129 @@ export function recruitLines(ctx: OrgContext, d: { recruited_by: { id?: string; 
   return out.length ? [h('h4', {}, 'Recruiting'), ...out] : [];
 }
 
+// ---- Growth over time -------------------------------------------------------------
+interface Week { week: string; contacts: number; supporters: number; members: number; actives: number; joiners: number; attendance: number; signatures: number }
+const SVG = 'http://www.w3.org/2000/svg';
+const s = (tag: string, attrs: Record<string, string | number> = {}, ...children: (Node | string)[]) => {
+  const el = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+  el.append(...children);
+  return el;
+};
+/** The two lines drawn. Colours are checked for colour-blind separation; every value is also in the table. */
+const SERIES = [
+  { key: 'members', name: 'Members', colour: '#257de0' },
+  { key: 'supporters', name: 'Supporters', colour: '#f47230' },
+] as const;
+const weekDay = (iso: string, long = false) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: long ? 'long' : 'short', timeZone: 'UTC', ...(long ? { year: 'numeric' } : {}) });
+
+/** Members and supporters week by week, with the rest of each week's figures on hover and in a table. */
+export async function mountGrowth(ctx: OrgContext) {
+  const box = $('org-growth');
+  const weeks = await ctx.call<Week[]>('org_growth', { p_branch: ctx.getFilters().branch || null });
+  if (weeks.length < 2) return void box.replaceChildren(h('p', { class: 'muted' }, 'The growth chart appears once there are two weeks of figures. The timer records them each week.'));
+
+  const W = 680, H = 260, left = 44, right = 128, top = 14, bottom = 30;
+  const max = Math.max(1, ...weeks.flatMap((w) => SERIES.map((x) => w[x.key])));
+  const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000].find((t) => max / t <= 4) ?? 20000;
+  const yTop = Math.ceil(max / step) * step;
+  const x = (i: number) => left + (i * (W - left - right)) / (weeks.length - 1);
+  const y = (v: number) => top + (1 - v / yTop) * (H - top - bottom);
+  const last = weeks.length - 1;
+
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', tabindex: 0, class: 'growth-chart',
+    'aria-label': `Members and supporters at the end of each week, ${weekDay(weeks[0].week, true)} to ${weekDay(weeks[last].week, true)}. Members went from ${n(weeks[0].members)} to ${n(weeks[last].members)}, supporters from ${n(weeks[0].supporters)} to ${n(weeks[last].supporters)}. Use the left and right arrow keys to read each week; the table below has every figure.` });
+  for (let t = 0; t <= yTop; t += step) {
+    svg.append(s('line', { x1: left, x2: W - right, y1: y(t), y2: y(t), class: 'grid' }), s('text', { x: left - 8, y: y(t) + 4, 'text-anchor': 'end', class: 'tick' }, n(t)));
+  }
+  const every = Math.ceil(weeks.length / 6);
+  weeks.forEach((w, i) => {
+    if ((last - i) % every === 0) svg.append(s('text', { x: x(i), y: H - 8, 'text-anchor': 'middle', class: 'tick' }, weekDay(w.week)));
+  });
+  const cross = s('line', { y1: top, y2: H - bottom, class: 'cross', visibility: 'hidden' });
+  svg.append(cross);
+  // End labels name each line, so no separate key is needed. Keep them from sitting on top of each other.
+  const ends = SERIES.map((x) => ({ ...x, at: y(weeks[last][x.key]) })).sort((a, b) => a.at - b.at);
+  if (ends[1].at - ends[0].at < 16) {
+    const mid = (ends[0].at + ends[1].at) / 2;
+    ends[0].at = mid - 8;
+    ends[1].at = mid + 8;
+  }
+  const dots: SVGElement[] = [];
+  for (const line of SERIES) {
+    svg.append(s('polyline', { points: weeks.map((w, i) => `${x(i).toFixed(1)},${y(w[line.key]).toFixed(1)}`).join(' '), fill: 'none', stroke: line.colour, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    const dot = s('circle', { r: 5, cx: x(last), cy: y(weeks[last][line.key]), fill: line.colour, stroke: '#fff', 'stroke-width': 2 });
+    dots.push(dot);
+    svg.append(dot);
+    const end = ends.find((e) => e.key === line.key)!;
+    svg.append(s('text', { x: W - right + 12, y: end.at + 4, class: 'end-label' }, s('tspan', { class: 'end-value' }, n(weeks[last][line.key])), ` ${line.name}`));
+  }
+
+  const tip = h('div', { class: 'growth-tip', hidden: '' });
+  const wrap = h('div', { class: 'growth-wrap' }, svg as unknown as Node, tip);
+  let at = last;
+  const show = (i: number) => {
+    at = Math.max(0, Math.min(last, i));
+    const w = weeks[at];
+    cross.setAttribute('x1', String(x(at)));
+    cross.setAttribute('x2', String(x(at)));
+    cross.setAttribute('visibility', 'visible');
+    SERIES.forEach((line, k) => {
+      dots[k].setAttribute('cx', String(x(at)));
+      dots[k].setAttribute('cy', String(y(w[line.key])));
+    });
+    const row = (value: number, label: string, colour?: string) => h('div', { class: 'tip-row' }, colour ? h('span', { class: 'tip-key', style: `background:${colour}` }) : h('span', { class: 'tip-key none' }), h('b', {}, n(value)), ` ${label}`);
+    tip.replaceChildren(
+      h('div', { class: 'tip-title' }, `Week starting ${weekDay(w.week, true)}`),
+      ...SERIES.map((line) => row(w[line.key], line.name.toLowerCase(), line.colour)),
+      row(w.actives, 'of the members active'), row(w.contacts, 'contacts'), row(w.joiners, 'joined that week'), row(w.attendance, 'came to an event'), row(w.signatures, 'signatures'),
+    );
+    tip.hidden = false;
+    const px = (x(at) / W) * (svg as unknown as SVGSVGElement).getBoundingClientRect().width;
+    tip.style.left = `${px}px`;
+    tip.classList.toggle('flip', at > last / 2);
+  };
+  const hide = () => {
+    tip.hidden = true;
+    cross.setAttribute('visibility', 'hidden');
+    SERIES.forEach((line, k) => {
+      dots[k].setAttribute('cx', String(x(last)));
+      dots[k].setAttribute('cy', String(y(weeks[last][line.key])));
+    });
+  };
+  svg.addEventListener('pointermove', (e) => {
+    const r = (svg as unknown as SVGSVGElement).getBoundingClientRect();
+    const vx = (((e as PointerEvent).clientX - r.left) / r.width) * W;
+    show(Math.round(((vx - left) / (W - left - right)) * last));
+  });
+  svg.addEventListener('pointerleave', hide);
+  svg.addEventListener('focus', () => show(at));
+  svg.addEventListener('blur', hide);
+  svg.addEventListener('keydown', (e) => {
+    const key = (e as KeyboardEvent).key;
+    if (key !== 'ArrowLeft' && key !== 'ArrowRight' && key !== 'Home' && key !== 'End') return;
+    e.preventDefault();
+    show(key === 'Home' ? 0 : key === 'End' ? last : at + (key === 'ArrowLeft' ? -1 : 1));
+  });
+
+  const cols: [keyof Week, string][] = [['contacts', 'Contacts'], ['supporters', 'Supporters'], ['members', 'Members'], ['actives', 'Active members'], ['joiners', 'Joined'], ['attendance', 'Came to an event'], ['signatures', 'Signatures']];
+  box.replaceChildren(
+    h('h3', {}, 'Growth week by week'),
+    h('p', { class: 'muted' }, 'How many members and supporters there were at the end of each week. Point at a week, or use the arrow keys, for the rest of that week\'s figures.'),
+    wrap,
+    h('details', {}, h('summary', {}, 'See the figures as a table'),
+      h('div', { class: 'table-scroll' }, h('table', { class: 'org-table report-table' },
+        h('thead', {}, h('tr', {}, h('th', {}, 'Week starting'), ...cols.map(([, label]) => h('th', {}, label)))),
+        h('tbody', {}, ...[...weeks].reverse().map((w) => h('tr', {}, h('td', {}, weekDay(w.week, true)), ...cols.map(([key]) => h('td', {}, n(w[key] as number)))))))),
+      h('p', { class: 'source' }, 'Members includes active members. Headcounts are as at the end of each week; joined, came and signatures are during it. Worked out from dates, so a stage set by hand is not counted.')),
+  );
+}
+
 export async function mountMore(ctx: OrgContext) {
   $('f-tag').append(h('option', { value: 'recruited' }, 'Has recruited someone'));
   await mountVotes(ctx);
   await mountCallLists(ctx);
+  await mountGrowth(ctx);
+  $('f-branch').addEventListener('change', ctx.guard(() => mountGrowth(ctx)));
   $('call-make').addEventListener('toggle', ctx.guard(() => refreshCallPreview(ctx)));
 }

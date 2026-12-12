@@ -1,7 +1,7 @@
 /**
  * Access test. Run this in the SQL editor of the TEST project after any change to the database
  * rules. It makes three throwaway accounts (a plain supporter, a Greater Manchester organiser
- * and an admin), tries what each should and should not be able to do (96 checks), lists every check with
+ * and an admin), tries what each should and should not be able to do (102 checks), lists every check with
  * PASS or FAIL, and removes the accounts again. Needs the made-up people from
  * supabase/seed/fake_people.sql. Never run it on a project that holds real people.
  */
@@ -121,6 +121,9 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Supporter', 'join through a member''s invite link', 'true', supporter, $q$select public.accept_invite('ac0000000001')::text$q$),
   ('Supporter', 'be claimed by an invite a second time', 'false', supporter, $q$select public.accept_invite('ac0000000001')::text$q$),
   ('Supporter', 'their own data does not name who invited them', 'false', supporter, $q$select (public.my_data() -> 'person' ? 'recruited_by')::text$q$),
+  ('Supporter', 'read the growth figures', 'REFUSED', supporter, 'select count(*)::text from public.growth_snapshots'),
+  ('Supporter', 'see growth over time', '0', supporter, $q$select count(*)::text from public.org_growth('greater-manchester')$q$),
+  ('Supporter', 'rewrite the growth figures', 'REFUSED', supporter, 'select public.take_growth_snapshot(current_date)::text'),
   -- A Greater Manchester organiser
   ('Organiser', 'list people: exactly their branch', gm_people::text, organiser, 'select count(*)::text from public.org_people()'),
   ('Organiser', 'list people outside every branch', '0', organiser, $q$select count(*)::text from public.org_people('none')$q$),
@@ -153,12 +156,15 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Organiser', 'log a call to someone who is not on the list', 'REFUSED', organiser, format($q$select public.org_log_call(%s, %L, 'reached', 'ACCESS TEST')::text$q$, c_list, outside)),
   ('Organiser', 'log a call to the person on the list', '', organiser, format($q$select public.org_log_call(%s, (public.org_call_next(%s) -> 'person' ->> 'id')::uuid, 'no_answer', 'ACCESS TEST')::text$q$, c_list, c_list)),
   ('Organiser', 'see how many joined through their link, as a member', '1', organiser, $q$select public.my_invite() ->> 'recruited'$q$),
+  ('Organiser', 'see their branch''s growth over time', 'true', organiser, $q$select (count(*) > 0)::text from public.org_growth('greater-manchester')$q$),
+  ('Organiser', 'see growth for all of Rally', '0', organiser, 'select count(*)::text from public.org_growth()'),
   -- An admin
   ('Admin', 'list everyone (first 500)', least(all_people, 500)::text, admin, 'select count(*)::text from public.org_people()'),
   ('Admin', 'open someone outside every branch', 'true', admin, format($q$select (public.org_person(%L) ? 'person')::text$q$, outside)),
   ('Admin', 'read people directly: still only their own row', '1', admin, 'select count(*)::text from public.people'),
   ('Admin', 'see how many took an action, not who', '1', admin, $q$select taken ->> 'mp' from public.org_campaign_actions() where campaign_id = 'test-irwell-spills'$q$),
   ('Admin', 'open another organiser''s call list', 'REFUSED', admin, format('select public.org_call_next(%s)::text', c_list)),
+  ('Admin', 'see growth for all of Rally', 'true', admin, 'select (count(*) > 0)::text from public.org_growth()'),
   ('Admin', 'read how people voted', 'REFUSED', admin, 'select count(*)::text from public.votes'),
   ('Admin', 'see how many have voted, not who', '2', admin, format('select voted::text from public.org_proposals() where id = %s', v_open)),
   ('Admin', 'change the wording of a vote that has started', 'REFUSED', admin, format($q$select public.org_save_proposal(%s, 'Changed title', 'Changed wording for the test.', null, now(), now() + interval '1 day', 'published')::text$q$, v_open))

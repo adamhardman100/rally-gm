@@ -157,9 +157,18 @@ Nothing in this section has been tried on screen yet.
 - [ ] Run automations: the member gets "Someone joined through your link" in the outbox, once. *(Checked on a local copy of the database, not on screen.)*
 - [ ] Organise: pick "Has recruited someone" in the tag filter; open a person and see "Invited by" and "Brought in". **Never tested on screen.**
 
+## Added 12 December: growth over time
+
+- [x] The chart draws two lines with their names at the right-hand end, and hovering shows that week's figures. *(Checked in the browser with made-up figures, not with the test database.)*
+- [ ] Organise, Report: the chart shows twelve weeks for your branch. **Never tested on screen.**
+- [ ] Change the branch at the top: the chart changes with it. **Never tested on screen.**
+- [ ] "See the figures as a table" shows the same numbers. **Never tested with the test database.**
+- [ ] A week after the timer is switched on, a new week appears by itself. **Never tested: needs a week to pass.**
+- [ ] Left and right arrow keys move through the weeks when the chart has focus. **Never tested by a person.**
+
 ## The access test
 
-`supabase/tests/access.sql` tries 96 things as a signed-out visitor, a supporter, a branch
+`supabase/tests/access.sql` tries 102 things as a signed-out visitor, a supporter, a branch
 organiser and an admin, and lists each as PASS or FAIL. Run it in the Supabase SQL editor after
 any change to the database rules.
 

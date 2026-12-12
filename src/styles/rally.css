@@ -368,3 +368,20 @@ pre.email { white-space: pre-wrap; overflow-wrap: anywhere; font: 0.9375rem/1.5 
 .call-outcomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.5rem; margin: 0.5rem 0; }
 .call-outcomes .btn { padding: 0.875rem 0.5rem; }
 .report-table caption { text-align: left; font-size: 0.875rem; color: var(--ink-2); padding: 0.75rem 0 0.25rem; }
+
+/* Report: growth over time */
+.growth-wrap { position: relative; max-width: 44rem; }
+.growth-chart { display: block; width: 100%; height: auto; background: var(--surface); border-radius: 8px; touch-action: pan-y; }
+.growth-chart:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.growth-chart .grid { stroke: var(--line); stroke-width: 1; }
+.growth-chart .cross { stroke: var(--axis); stroke-width: 1; }
+.growth-chart .tick { font-size: 11px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.growth-chart .end-label { font-size: 12px; fill: var(--ink-2); }
+.growth-chart .end-value { font-weight: 700; fill: var(--ink); }
+.growth-tip { position: absolute; top: 0.5rem; transform: translateX(0.75rem); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow); padding: 0.5rem 0.625rem; font-size: 0.8125rem; pointer-events: none; white-space: nowrap; z-index: 1; }
+.growth-tip.flip { transform: translateX(calc(-100% - 0.75rem)); }
+.growth-tip .tip-title { color: var(--ink-2); margin-bottom: 0.25rem; }
+.growth-tip .tip-row { color: var(--ink-2); }
+.growth-tip .tip-row b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.growth-tip .tip-key { display: inline-block; width: 0.75rem; height: 2px; vertical-align: middle; margin-right: 0.375rem; }
+.growth-tip .tip-key.none { background: transparent; }

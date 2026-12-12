@@ -120,6 +120,22 @@ about any person goes out. A station's period counts as bad at 6% of trains canc
 overflows from the Rivers card on My area. Following something records consent for alert
 emails; unsubscribing or "Stop all alerts" removes every follow.
 
+## Growth over time
+
+Once a week Rally writes down how big each branch is, so the Report can show a line going up
+or down instead of only today's numbers.
+
+- `growth_snapshots` holds one row per week (weeks start on Monday) for each branch, one for
+  people with no branch and one for everyone. Each row is seven counts: contacts, supporters,
+  members, active members, people who joined that week, people who came to an event and
+  signatures. Counts only, nothing about any one person.
+- The timer writes the rows. The week in progress is refreshed about once a day and the week
+  before is fixed once it is over. The first twelve weeks were worked out from join dates when
+  the feature was added, so stages in those weeks are today's stages, not what they were then.
+- The Report on the Organise page draws members and supporters as two lines, with the week's
+  other figures on hover or with the arrow keys, and the same figures as a table underneath.
+- An organiser sees their own branch. Only admins see the whole union and people with no branch.
+
 ## Recruit a neighbour
 
 Each member has an invite link, `/join/?invite=` followed by twelve random characters. The code
@@ -232,11 +248,12 @@ is logged in the audit log and the automations still run on the last copy of the
 | `supabase/migrations/0008_campaign_actions.sql` | Actions a campaign offers, who took which, counting towards active member |
 | `supabase/migrations/0009_call_lists.sql` | Call lists, the call log, who may be phoned, a person's own phone number |
 | `supabase/migrations/0010_recruit.sql` | Invite codes, who recruited whom, the thank-you email |
+| `supabase/migrations/0011_growth.sql` | The weekly count of each branch and the function behind the growth chart |
 | `supabase/seed/fake_people.sql` | 300 made-up people with test campaigns, votes, actions and calls. Safe to re-run |
-| `supabase/tests/access.sql` | 96 checks of who can and cannot do what. Run after any change to the rules |
+| `supabase/tests/access.sql` | 102 checks of who can and cannot do what. Run after any change to the rules |
 | `src/lib/account.ts` | Database client, shared types, consent wording versions |
 | `src/lib/org-extra.ts` | Most of the Organise page: tags, filters, report, admin, timer, groups, events |
-| `src/lib/org-more.ts` | The newer sections of the Organise page: member votes, campaign actions, call lists, recruiting |
+| `src/lib/org-more.ts` | The newer sections of the Organise page: member votes, campaign actions, call lists, recruiting, the growth chart |
 | `src/lib/letters.ts` | Drafts the letter to an MP or a company in the browser |
 | `src/pages/join.astro`, `account.astro`, `campaigns.astro`, `events.astro`, `decisions.astro`, `organise.astro`, `unsubscribe.astro` | The screens |
 | `src/pages/data/alerts.json.ts` | The open-data file the database reads |
