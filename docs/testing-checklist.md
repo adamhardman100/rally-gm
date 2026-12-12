@@ -105,6 +105,14 @@ in the Supabase SQL editor.
 - [ ] As a member in that council area, join and leave the group from the account page. **Never tested: the test account is a supporter.**
 - [ ] Email a local group by picking it in the tag filter. **Never tested.**
 
+## Added 12 December: where the new features stand
+
+Migrations 0007 to 0013 are on the test project. Signed in as an admin, these pages were opened
+once and loaded without an error: Organise (Call lists, Member votes and Lists in and out show),
+the account page (Bring a neighbour, Votes and Phone calls show), Decisions and Campaigns.
+Nothing on them has been clicked through by a person. Every unticked line in the sections below
+is still to test by hand.
+
 ## Added 12 December: member votes
 
 Only the first line has been tried on screen. The rest need someone signed in.
