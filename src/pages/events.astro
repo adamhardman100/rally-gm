@@ -1,0 +1,75 @@
+---
+// Meetings and actions anyone can see. Saying you are coming needs an account, so organisers
+// know how many chairs to put out. Only a count is ever shown, never who is coming.
+import Layout from '../layouts/Layout.astro';
+import { loadConfig } from '../../pipeline/lib/io.ts';
+const config = loadConfig();
+---
+<Layout title="Events" description={`Meetings and actions run by ${config.site.name} members.`}>
+  <h1>Events</h1>
+  <p>Come and meet the people near you who are fed up with the same things. Bring a neighbour.</p>
+  <p id="event-status" class="search-status" role="status" aria-live="polite">Loading…</p>
+  <div id="events" class="mine-grid campaigns"></div>
+  <noscript><p class="notice">Events need JavaScript.</p></noscript>
+</Layout>
+
+<script>
+  import { h } from '../lib/dom.ts';
+  import { accountsOn, accounts, signedIn } from '../lib/account.ts';
+
+  interface Event { id: number; title: string; details: string; place: string; starts_at: string; capacity: number | null; members_only: boolean; branch_id: string | null; status: string }
+  const status = document.getElementById('event-status')!;
+  const grid = document.getElementById('events')!;
+  const when = (iso: string) => new Date(iso).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+
+  async function render() {
+    const db = accounts();
+    const [{ data: events, error }, { data: counts }, { data: branches }, isIn] = await Promise.all([
+      db.from('events').select('id,title,details,place,starts_at,capacity,members_only,branch_id,status').gte('starts_at', new Date(Date.now() - 3 * 3600 * 1000).toISOString()).order('starts_at'),
+      db.rpc('event_counts'),
+      db.from('branches').select('id,name'),
+      signedIn(),
+    ]);
+    if (error) return void (status.textContent = 'Events could not be loaded. Reload the page to try again.');
+    const mine = new Set<number>(isIn ? ((await db.from('event_rsvps').select('event_id')).data ?? []).map((r) => r.event_id) : []);
+    const coming = new Map<number, number>(((counts ?? []) as { event_id: number; coming: number }[]).map((c) => [c.event_id, Number(c.coming)]));
+    const branchName = new Map<string, string>(((branches ?? []) as { id: string; name: string }[]).map((b) => [b.id, b.name]));
+    status.textContent = (events ?? []).length ? '' : 'Nothing is planned yet. Check back soon.';
+
+    grid.replaceChildren(
+      ...((events ?? []) as Event[]).map((e) => {
+        const n = coming.get(e.id) ?? 0;
+        const full = e.capacity !== null && n >= e.capacity;
+        const card = h('section', { class: 'card', id: `event-${e.id}` },
+          h('p', { class: 'kicker' }, `${e.branch_id ? `${branchName.get(e.branch_id) ?? 'Branch'} branch` : 'All of Rally'}${e.members_only ? ' · members only' : ''}`),
+          h('h3', {}, e.title),
+          h('p', {}, h('strong', {}, when(e.starts_at)), h('br', {}), e.place),
+        );
+        if (e.details) card.append(h('p', {}, e.details));
+        card.append(h('p', { class: 'source' }, `${n} coming${e.capacity ? ` of ${e.capacity} places` : ''}.`));
+        const act = (label: string, name: string, secondary = false) => {
+          const b = h('button', { type: 'button', class: secondary ? 'btn secondary' : 'btn' }, label) as HTMLButtonElement;
+          b.addEventListener('click', async () => {
+            b.disabled = true;
+            const { error: failed } = await db.rpc(name, { p_event: e.id });
+            if (failed) status.textContent = failed.message;
+            else status.textContent = '';
+            await render();
+          });
+          return b;
+        };
+        const buttons = h('div', { class: 'btn-stack' });
+        if (e.status === 'cancelled') buttons.append(h('p', { class: 'unavailable' }, 'This event has been cancelled.'));
+        else if (mine.has(e.id)) buttons.append(h('p', {}, h('strong', {}, 'You are coming.')), act('I can no longer come', 'cancel_rsvp', true));
+        else if (full) buttons.append(h('p', { class: 'unavailable' }, 'This event is full.'));
+        else if (!isIn) buttons.append(h('a', { class: 'btn', href: '/join/' }, 'Join Rally to come'), h('p', { class: 'source' }, 'It is free. Come back to this page once you have joined.'));
+        else buttons.append(act('I am coming', 'rsvp_event'));
+        card.append(buttons);
+        return card;
+      }),
+    );
+  }
+
+  if (!accountsOn) status.textContent = 'Events are not switched on yet.';
+  else render().catch(() => (status.textContent = 'Events could not be loaded. Reload the page to try again.'));
+</script>

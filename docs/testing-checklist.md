@@ -58,6 +58,43 @@ in the Supabase SQL editor.
 - [ ] A branch organiser sending an email reaches only their branch. **Not tested as an organiser, only as admin.**
 - [ ] An organiser's email to more than 200 people waits for an admin. **Cannot be tested with the current made-up people: no list is that large.**
 
+## Added 12 December: more organiser tools
+
+- [ ] Add someone from a paper sheet; they appear as a Contact with the email choice you ticked. *(Checked by Claude.)*
+- [ ] Join with the same email address as a paper contact: the record becomes that person's account. **Never tested.**
+- [ ] Tick tags on a person, then filter the list by a tag. *(Checked by Claude.)*
+- [ ] Save a filter, pick it again later, delete it. *(Save and pick checked by Claude; delete not.)*
+- [ ] The Report changes when you change the branch filter.
+- [ ] Give someone an organiser role from their page, and end it. **Never tested: needs a second real account.**
+- [ ] The audit log lists what you just did.
+
+## Added 12 December: automations (admins)
+
+- [ ] "Run automations now" for today, then for a pretend date a week later. *(Checked by Claude.)*
+- [ ] Welcome and "Your area" emails appear in the outbox, and "Your area" skips people who have not agreed to email.
+- [ ] Switch an automation off, run again: it does nothing.
+- [ ] Change an automation's wording and see it in the next outbox copy. **Never tested.**
+- [ ] Nobody gets more than two consent-based automated emails in seven days. **Never tested.**
+- [ ] "Become a member", "Sorry we missed you" and "Gone quiet" are switched off by default. **Never run.**
+
+## Added 12 December: events
+
+- [ ] Plan an event, set it to Open, see it on the Events page. *(Checked by Claude.)*
+- [ ] Say you are coming, then take your name off. *(Coming checked by Claude; taking off not.)*
+- [ ] A full event and a members-only event refuse the right people. **Never tested.**
+- [ ] Open "Who is coming" on a phone and tick people as came or did not come. *(Checked by Claude.)*
+- [ ] Tick off a walk-in by searching their name. *(Checked by Claude.)*
+- [ ] Reminders go to the outbox 3 days and 1 day before; thank-yous after. *(3-day reminder and thank-you checked by Claude.)*
+- [ ] A first-timer creates a follow-up for the organiser who ticked them off. *(Checked by Claude.)*
+- [ ] Cancel an event: it shows as cancelled on the Events page. **Never tested.**
+- [ ] Someone who came to an event counts as an Active member.
+
+## The access test
+
+`supabase/tests/access.sql` tries 37 things as a signed-out visitor, a supporter, a branch
+organiser and an admin, and lists each as PASS or FAIL. Run it in the Supabase SQL editor after
+any change to the database rules.
+
 ## Needs a second account to test properly
 
 - [ ] A second person joins and cannot see the first person's record.

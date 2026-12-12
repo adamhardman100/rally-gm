@@ -35,6 +35,7 @@ export interface MyData {
   stage: Stage;
   signatures: { campaign: string; title: string; at: string }[];
   roles: { role: 'organiser' | 'admin'; branch_id: string | null }[];
+  events: { event: number; title: string; starts_at: string; place: string; attended: boolean | null }[];
   notes_about_you: { at: string; text: string }[];
   emails_to_you: { subject: string; at: string; status: string }[];
   branch: { id: string; name: string } | null;

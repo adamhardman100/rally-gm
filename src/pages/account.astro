@@ -70,7 +70,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       );
     } else {
       c.append(h('p', {}, `${d.person.name ?? 'You'} joined as a member on ${day(d.person.member_since ?? d.person.joined_at)}.`));
-      if (d.stage === 'member') c.append(h('p', {}, 'Next step: sign a campaign or come to a meeting, and bring one neighbour with you.'), h('div', { class: 'btn-stack' }, h('a', { class: 'btn secondary', href: '/campaigns/' }, 'See campaigns')));
+      if (d.stage === 'member') c.append(h('p', {}, 'Next step: sign a campaign or come to a meeting, and bring one neighbour with you.'), h('div', { class: 'btn-stack' }, h('a', { class: 'btn secondary', href: '/campaigns/' }, 'See campaigns'), h('a', { class: 'btn secondary', href: '/events/' }, 'See events')));
       if (d.stage === 'active') c.append(h('p', {}, 'You have taken action in the last six months. Next step: help run something. Reply to any Rally email to say what you could do.'));
     }
     if (d.roles.length) c.append(h('div', { class: 'btn-stack' }, h('a', { class: 'btn', href: '/organise/' }, 'Open the organiser screens')));
@@ -85,6 +85,20 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       c.append(ul);
     }
     c.append(h('div', { class: 'btn-stack' }, h('a', { class: 'btn secondary', href: '/campaigns/' }, 'See campaigns')));
+    return c;
+  }
+
+  function eventsCard(d: MyData) {
+    const soon = d.events.filter((e) => new Date(e.starts_at).getTime() > Date.now() - 3 * 3600 * 1000);
+    const came = d.events.filter((e) => e.attended).length;
+    const c = card('Events', soon.length ? `You are coming to ${soon.length}` : 'Nothing in your diary');
+    if (soon.length) {
+      const ul = h('ul', { class: 'plain' });
+      for (const e of soon) ul.append(h('li', {}, h('a', { href: `/events/#event-${e.event}` }, e.title), ` ${new Date(e.starts_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`));
+      c.append(ul);
+    }
+    if (came) c.append(h('p', {}, `You have been to ${came} ${came === 1 ? 'event' : 'events'}.`));
+    c.append(h('div', { class: 'btn-stack' }, h('a', { class: 'btn secondary', href: '/events/' }, 'See what is on')));
     return c;
   }
 
@@ -185,7 +199,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       return;
     }
     status.textContent = '';
-    grid.replaceChildren(pathwayCard(d), branchCard(d), campaignsCard(d), areaCard(d), emailCard(d), dataCard(d));
+    grid.replaceChildren(pathwayCard(d), branchCard(d), campaignsCard(d), eventsCard(d), areaCard(d), emailCard(d), dataCard(d));
     grid.hidden = false;
   }
 

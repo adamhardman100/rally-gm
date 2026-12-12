@@ -20,8 +20,14 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       </select>
       <select id="f-council" aria-label="Council"><option value="">Any council</option></select>
       <select id="f-campaign" aria-label="Campaign"><option value="">Signed anything or nothing</option></select>
+      <select id="f-tag" aria-label="Tag"><option value="">Any tag</option></select>
       <input id="f-search" type="search" placeholder="Name or ward" aria-label="Name or ward" />
     </div>
+    <div id="org-segments" class="org-filters"></div>
+    <details>
+      <summary class="btn secondary">Add someone from a paper sheet</summary>
+      <div id="org-contact"></div>
+    </details>
     <div id="org-person"></div>
     <p id="org-count" class="muted"></p>
     <details id="compose">
@@ -50,6 +56,18 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     <ul id="org-messages" class="plain"></ul>
     <div id="org-outbox"></div>
 
+    <h2>Events</h2>
+    <div id="org-events" class="mine-grid"></div>
+    <div id="org-event"></div>
+    <details>
+      <summary class="btn secondary">Plan an event</summary>
+      <div id="org-event-form"></div>
+    </details>
+
+    <h2>Report</h2>
+    <p class="muted">For the branch chosen in the filter above.</p>
+    <div id="org-report" class="mine-grid-free"></div>
+
     <h2>Campaigns</h2>
     <div id="org-campaigns" class="mine-grid"></div>
     <details>
@@ -65,6 +83,19 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
         </div>
       </form>
     </details>
+
+    <div id="org-admin" hidden>
+      <h2>Automations</h2>
+      <p class="muted">Admins only. Things that happen without anyone pressing send. Their emails go to the outbox like any other.</p>
+      <div id="org-run"></div>
+      <div id="org-automations" class="mine-grid"></div>
+      <h2>Who has a role</h2>
+      <p class="muted">Give or end a role from the person's own page.</p>
+      <ul id="org-roles" class="plain"></ul>
+      <h2>Audit log</h2>
+      <p class="muted">The last 60 things organisers and admins looked at or changed.</p>
+      <div class="table-scroll"><table class="org-table"><thead><tr><th>When</th><th>Who</th><th>What</th><th>About</th></tr></thead><tbody id="org-audit"></tbody></table></div>
+    </div>
   </div>
   <script type="application/json" id="council-names" set:html={JSON.stringify(councilNames)} />
   <noscript><p class="notice">The organiser screens need JavaScript.</p></noscript>
@@ -74,6 +105,8 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
   import { h } from '../lib/dom.ts';
   import { accountsOn, accounts, signedIn, STAGE_NAMES } from '../lib/account.ts';
   import type { Stage } from '../lib/account.ts';
+  import { mountExtras, personExtras, refreshReport } from '../lib/org-extra.ts';
+  import type { OrgContext } from '../lib/org-extra.ts';
 
   interface Row { id: string; name: string | null; status: string; stage: Stage; council_code: string | null; ward: string | null; constituency: string | null; branch_id: string | null; joined_at: string; email_news: boolean; signatures: number; open_tasks: number }
   interface Role { role: 'organiser' | 'admin'; branch_id: string | null; branch: string | null }
@@ -81,6 +114,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
   interface Person {
     person: { id: string; name: string | null; email: string; phone: string | null; status: string; postcode: string | null; council_code: string | null; ward: string | null; constituency: string | null; stations: string[]; joined_at: string; stage_override: string | null; stage_override_reason: string | null; source: string };
     has_account: boolean; stage: Stage; branch: string | null; email_news: boolean;
+    tags: string[]; emails: { subject: string; at: string; status: string }[]; history: { stage: Stage; at: string; reason: string }[]; roles: { id: number; role: string; branch_id: string | null }[];
     signatures: { title: string; at: string }[]; notes: { at: string; text: string; author: string }[]; tasks: { id: number; text: string; due: string | null; done_at: string | null }[];
   }
 
@@ -110,11 +144,11 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
   let rows: Row[] = [];
   const isAdmin = () => roles.some((r) => r.role === 'admin');
   const val = (id: string) => ($(id) as HTMLInputElement | HTMLSelectElement).value || null;
-  const filters = () => ({ p_branch: val('f-branch'), p_status: val('f-status'), p_stage: stageFilter || null, p_council: val('f-council'), p_campaign: val('f-campaign'), p_search: val('f-search') });
+  const filters = () => ({ p_branch: val('f-branch'), p_status: val('f-status'), p_stage: stageFilter || null, p_council: val('f-council'), p_campaign: val('f-campaign'), p_search: val('f-search'), p_tag: val('f-tag') });
   /** The current filter in words, kept with each message so the outbox says who it was for. */
   const audience = () => {
     const picked = (id: string) => (val(id) ? ($(id) as HTMLSelectElement).selectedOptions[0].textContent! : '');
-    const parts = [picked('f-branch') || 'Everyone', picked('f-status'), stageFilter ? `stage: ${STAGE_NAMES[stageFilter]}` : '', picked('f-council'), picked('f-campaign'), val('f-search') ? `matching "${val('f-search')}"` : ''];
+    const parts = [picked('f-branch') || 'Everyone', picked('f-status'), stageFilter ? `stage: ${STAGE_NAMES[stageFilter]}` : '', picked('f-council'), picked('f-campaign'), picked('f-tag'), val('f-search') ? `matching "${val('f-search')}"` : ''];
     return parts.filter(Boolean).join(', ');
   };
 
@@ -140,12 +174,12 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
   }
 
   async function showOutbox(id: number) {
-    const m = await call<{ id: number; subject: string; body: string; status: string; audience: string; sends: { person_id: string; name: string | null; status: string; token: string }[] }>('org_outbox', { p_id: id });
+    const m = await call<{ id: number; subject: string; body: string; status: string; audience: string; sends: { person_id: string; name: string | null; status: string; token: string; body: string | null }[] }>('org_outbox', { p_id: id });
     const first = (name: string | null) => (name && !name.startsWith('Test Person') ? name.split(' ')[0] : (name ?? 'there'));
     const email = h('pre', { class: 'email' });
     const show = (s: (typeof m.sends)[number]) => {
       email.replaceChildren(
-        `To: ${s.name ?? 'No name'}\nSubject: ${m.subject}\n\n${m.body.replaceAll('{name}', first(s.name))}\n\n--\nYou are getting this because you agreed to emails from Rally.\nStop these emails: `,
+        `To: ${s.name ?? 'No name'}\nSubject: ${m.subject}\n\n${(s.body ?? m.body).replaceAll('{name}', first(s.name)).replaceAll('{site}', location.origin)}\n\n--\n${m.audience.startsWith('Automation: Weekly') ? 'You get this because you are a Rally organiser.' : m.audience.startsWith('Automation: Event reminder') ? 'You are getting this because you said you are coming.' : 'You are getting this because you agreed to emails from Rally.'}\nStop these emails: `,
         h('a', { href: `/unsubscribe/?t=${s.token}`, target: '_blank', rel: 'noopener' }, `${location.origin}/unsubscribe/?t=${s.token}`),
       );
     };
@@ -180,7 +214,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
   }
 
   async function loadPeople() {
-    rows = await call<Row[]>('org_people', { p_branch: val('f-branch'), p_status: val('f-status'), p_stage: null, p_council: val('f-council'), p_campaign: val('f-campaign'), p_search: val('f-search') });
+    rows = await call<Row[]>('org_people', { ...filters(), p_stage: null });
     const stages: Stage[] = ['contact', 'supporter', 'member', 'active', 'organiser'];
     $('org-counts').replaceChildren(
       ...stages.map((s) => {
@@ -277,6 +311,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
           await call('org_set_stage', { p_person: id, p_stage: stage.value || null, p_reason: reason.value });
           await refresh();
         }))),
+        ...personExtras(ctx, id, d),
         close,
       ),
     );
@@ -288,7 +323,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     $('org-tasks').replaceChildren(
       ...(tasks.length ? tasks : [null]).map((t) => {
         if (!t) return h('li', { class: 'muted' }, 'Nothing to follow up.');
-        const li = h('li', {}, h('strong', {}, t.person ?? 'General'), `: ${t.text} `, h('small', { class: 'muted' }, t.due ? `due ${day(t.due)}` : ''));
+        const li = h('li', {}, h('strong', {}, t.person ?? (t.person_id ? 'No name yet' : 'General')), `: ${t.text.replace(/council area (E0\d{7})/, (_, code) => councilNames[code] ?? code)} `, h('small', { class: 'muted' }, t.due ? `due ${day(t.due)}` : ''));
         if (t.person_id) {
           li.style.cursor = 'pointer';
           li.addEventListener('click', guard(() => showPerson(t.person_id!)));
@@ -322,6 +357,26 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     );
   }
 
+  const FILTER_IDS = { branch: 'f-branch', status: 'f-status', council: 'f-council', campaign: 'f-campaign', tag: 'f-tag', search: 'f-search' } as const;
+  const ctx: OrgContext = {
+    call,
+    guard,
+    isAdmin,
+    councilNames,
+    branches: [],
+    reload: async () => void (await Promise.all([loadPeople(), loadTasks(), loadMessages()])),
+    showPerson: (id) => showPerson(id),
+    showOutbox: (id) => showOutbox(id),
+    getFilters: () => Object.fromEntries([...Object.entries(FILTER_IDS).map(([k, id]) => [k, val(id) ?? '']), ['stage', stageFilter]]),
+    setFilters: async (f) => {
+      for (const [k, id] of Object.entries(FILTER_IDS)) ($(id) as HTMLSelectElement).value = f[k] ?? '';
+      stageFilter = (f.stage ?? '') as Stage | '';
+      await loadPeople();
+      await refreshReport(ctx);
+    },
+    say: (text) => void (status.textContent = text),
+  };
+
   async function start() {
     if (!accountsOn) return void (status.textContent = 'Accounts are not switched on yet.');
     if (!(await signedIn())) return location.replace('/join/');
@@ -335,7 +390,9 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     $('c-branch').replaceChildren(...mine.map((b) => h('option', { value: b.id }, `${b.name} branch`)), ...(isAdmin() ? [h('option', { value: '' }, 'All of Rally')] : []));
     $('f-council').append(...Object.entries(councilNames).sort((a, b) => a[1].localeCompare(b[1])).map(([code, name]) => h('option', { value: code }, name)));
 
-    for (const id of ['f-branch', 'f-status', 'f-council', 'f-campaign']) $(id).addEventListener('change', guard(loadPeople));
+    for (const id of ['f-branch', 'f-status', 'f-council', 'f-campaign', 'f-tag']) $(id).addEventListener('change', guard(loadPeople));
+    $('f-branch').addEventListener('change', guard(() => refreshReport(ctx)));
+    ctx.branches = mine;
     let timer = 0;
     $('f-search').addEventListener('input', () => {
       clearTimeout(timer);
@@ -360,6 +417,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     }));
 
     await Promise.all([loadPeople(), loadTasks(), loadCampaigns(), loadMessages()]);
+    await mountExtras(ctx);
     status.textContent = '';
     $('org').hidden = false;
   }
