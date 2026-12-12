@@ -92,3 +92,8 @@ from public.people where source = 'seed' and status = 'member' and branch_id = '
 -- A few made-up people wrote to their MP.
 insert into public.campaign_actions (campaign_id, person_id, action, at)
 select 'test-northern-cancellations', id, 'mp', now() - ((right(name, 3)::int % 40) || ' days')::interval from public.people where source = 'seed' and status = 'member' and branch_id is not null and right(name, 3)::int % 6 = 2;
+
+-- Made-up phone calls over the last seven weeks, so the report has something to show.
+insert into public.calls (person_id, outcome, note, at)
+select id, (array['reached', 'no_answer', 'will_come', 'no_answer', 'call_back'])[1 + (right(name, 3)::int / 10) % 5], 'Test call.', now() - ((right(name, 3)::int % 50) || ' days')::interval
+from public.people where source = 'seed' and phone is not null and right(name, 3)::int % 2 = 0;

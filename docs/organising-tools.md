@@ -54,13 +54,16 @@ An organiser can override a stage, with a reason. Stage changes are kept as hist
 - Tick what they care about (interests) and join the local group for their council area.
 - As a member, vote yes, no or abstain on anything open to them, and change it until it closes.
 - Follow their stations and nearby storm overflows for alert emails; stop all alerts.
+- Add, change or remove a phone number. Giving one says an organiser may ring.
 - Choose whether to get news emails. Download everything held about them. Delete their account.
 
 **An organiser of a branch** (`/organise/`)
 - See the people in their branch only: filter by status, stage, council, campaign, tag,
   interest, local group or name; save filters.
-- Open a person: notes, follow-ups, tags, stage override, emails sent, stage history, groups.
-  Email addresses show only on a person's own page, and each look is logged.
+- Open a person: notes, follow-ups, tags, stage override, emails sent, calls, stage history,
+  groups. Email addresses show only on a person's own page, and each look is logged. Phone
+  numbers are not shown there at all.
+- Turn the current filter into a call list and ring through it one person at a time.
 - Add a contact from a paper sign-up sheet.
 - Write an email to the current filter. Only people who agreed to email get it. Over 200
   recipients needs an admin's approval.
@@ -114,6 +117,28 @@ about any person goes out. A station's period counts as bad at 6% of trains canc
 (`settings.station_alert_pct`). People follow stations from the account page and the nearest
 overflows from the Rivers card on My area. Following something records consent for alert
 emails; unsubscribing or "Stop all alerts" removes every follow.
+
+## Call lists
+
+An organiser filters the people list, presses "Make a call list from this list" and names it.
+The list is theirs alone. They then work through it on a phone: one person on screen, a button
+that rings the number, and six outcomes: spoke to them, no answer, will come, wants a call back,
+not interested, wrong number, with an optional note.
+
+- **Who is left off.** Anyone with no number; anyone tagged "Prefers not to be phoned"
+  (`no-phone`); anyone whose latest choice about phone calls is no; anyone whose number was
+  logged as wrong, until they give a new one. This is checked when the list is made and again
+  before each person is shown.
+- "Not interested" records a "no" to phone calls in the consents history, so the person stays
+  off every later list unless they add a number again themselves. "Wants a call back" makes a
+  follow-up for the caller, due in two days.
+- **Phone numbers appear in one place only:** the person on screen in a call list
+  (`org_call_next`). Each showing is written to the audit log. A person's own page says only
+  that a number is on file.
+- A person can add or remove their own number on the account page. Calls made to a person, with
+  any note, are in their data download.
+- The Report lists calls and conversations for each of the last eight weeks. A conversation is a
+  call where the person was spoken to.
 
 ## Campaign actions
 
@@ -188,11 +213,12 @@ is logged in the audit log and the automations still run on the last copy of the
 | `supabase/migrations/0006_alerts_groups.sql` | Alerts, the timer, interests, local groups |
 | `supabase/migrations/0007_votes.sql` | Proposals, votes, results, the vote reminder; the runner for later automations |
 | `supabase/migrations/0008_campaign_actions.sql` | Actions a campaign offers, who took which, counting towards active member |
-| `supabase/seed/fake_people.sql` | 300 made-up people, three test campaigns and three test votes. Safe to re-run |
-| `supabase/tests/access.sql` | 79 checks of who can and cannot do what. Run after any change to the rules |
+| `supabase/migrations/0009_call_lists.sql` | Call lists, the call log, who may be phoned, a person's own phone number |
+| `supabase/seed/fake_people.sql` | 300 made-up people with test campaigns, votes, actions and calls. Safe to re-run |
+| `supabase/tests/access.sql` | 89 checks of who can and cannot do what. Run after any change to the rules |
 | `src/lib/account.ts` | Database client, shared types, consent wording versions |
 | `src/lib/org-extra.ts` | Most of the Organise page: tags, filters, report, admin, timer, groups, events |
-| `src/lib/org-more.ts` | The newer sections of the Organise page: member votes, campaign actions |
+| `src/lib/org-more.ts` | The newer sections of the Organise page: member votes, campaign actions, call lists |
 | `src/lib/letters.ts` | Drafts the letter to an MP or a company in the browser |
 | `src/pages/join.astro`, `account.astro`, `campaigns.astro`, `events.astro`, `decisions.astro`, `organise.astro`, `unsubscribe.astro` | The screens |
 | `src/pages/data/alerts.json.ts` | The open-data file the database reads |
@@ -215,6 +241,7 @@ is logged in the audit log and the automations still run on the last copy of the
 - Supporters' postcodes are never saved. Postcodes never go in links.
 - Only people whose latest consent is "in" are emailed news; suppressed addresses never are.
 - Every organiser look at a person, and every change, is written to the audit log.
+- Phone numbers are shown only inside a call list, and each showing is logged.
 - The letters people send to MPs and companies are never received or stored.
 - How a person voted is shown to nobody but that person. Vote totals appear only after closing.
 - Tags and interests come from fixed lists. There are no free-text labels about people

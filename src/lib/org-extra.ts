@@ -17,6 +17,8 @@ export interface OrgContext {
   showPerson(id: string): Promise<void>;
   showOutbox(id: number): Promise<void>;
   getFilters(): Record<string, string>;
+  /** The current filter in words, e.g. "Greater Manchester branch, Member". */
+  audience(): string;
   setFilters(f: Record<string, string>): Promise<void>;
   say(text: string): void;
 }
@@ -124,7 +126,7 @@ async function mountSegments(ctx: OrgContext) {
 
 async function mountReport(ctx: OrgContext) {
   const branch = ctx.getFilters().branch || null;
-  const r = await ctx.call<{ people: number; joined_30: number; joined_prev_30: number; stages: Record<string, number>; can_email: number; signatures_30: number; stage_moves_30: number; open_tasks: number; overdue_tasks: number; councils: { code: string; people: number }[] }>('org_report', { p_branch: branch });
+  const r = await ctx.call<{ calls_weeks: { week: string; calls: number; conversations: number }[] | null; people: number; joined_30: number; joined_prev_30: number; stages: Record<string, number>; can_email: number; signatures_30: number; stage_moves_30: number; open_tasks: number; overdue_tasks: number; councils: { code: string; people: number }[] }>('org_report', { p_branch: branch });
   const fig = (value: string, label: string) => h('div', { class: 'figure' }, h('b', {}, value), h('span', {}, label));
   const top = Math.max(1, ...r.councils.map((c) => c.people));
   $('org-report').replaceChildren(
@@ -140,7 +142,21 @@ async function mountReport(ctx: OrgContext) {
       h('thead', {}, h('tr', {}, h('th', {}, 'Council'), h('th', {}, 'People'), h('th', {}, ''))),
       h('tbody', {}, ...r.councils.map((c) => h('tr', {}, h('td', {}, ctx.councilNames[c.code] ?? c.code), h('td', {}, n(c.people)), h('td', { class: 'bar-cell' }, h('span', { class: 'bar', style: `width:${(c.people / top) * 100}%` }))))),
     ),
+    ...callsTable(r.calls_weeks ?? []),
   );
+}
+
+/** Phone calls made and conversations had, week by week. */
+function callsTable(weeks: { week: string; calls: number; conversations: number }[]): Node[] {
+  if (!weeks.some((w) => w.calls)) return [h('p', { class: 'muted' }, 'No phone calls logged in the last eight weeks.')];
+  const top = Math.max(1, ...weeks.map((w) => w.calls));
+  const short = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  return [h('table', { class: 'org-table report-table' },
+    h('caption', {}, 'Phone calls by week. A conversation is a call where the person was spoken to.'),
+    h('thead', {}, h('tr', {}, h('th', {}, 'Week starting'), h('th', {}, 'Calls'), h('th', {}, 'Conversations'), h('th', {}, ''))),
+    h('tbody', {}, ...weeks.map((w) => h('tr', {}, h('td', {}, short(w.week)), h('td', {}, n(w.calls)), h('td', {}, n(w.conversations)),
+      h('td', { class: 'bar-cell' }, h('span', { class: 'bar', style: `width:${(w.conversations / top) * 100}%` }))))),
+  )];
 }
 
 function mountContactForm(ctx: OrgContext) {

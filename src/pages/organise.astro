@@ -41,6 +41,10 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
         <div class="row"><button class="btn" type="submit">Send to the outbox</button></div>
       </form>
     </details>
+    <details id="call-make">
+      <summary class="btn secondary">Make a call list from this list</summary>
+      <div id="org-call-make"></div>
+    </details>
     <div class="table-scroll">
       <table class="org-table">
         <thead><tr><th>Name</th><th>Stage</th><th>Where</th><th>Joined</th><th>Email</th><th>Signed</th><th>To do</th></tr></thead>
@@ -50,6 +54,11 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
 
     <h2>My follow-ups</h2>
     <ul id="org-tasks" class="plain"></ul>
+
+    <h2>Call lists</h2>
+    <p class="muted">Ring people one at a time and log what happened. Phone numbers are shown only here, and each showing is logged.</p>
+    <ul id="org-call-lists" class="plain"></ul>
+    <div id="org-call"></div>
 
     <h2>Outbox</h2>
     <p class="muted">Every email sent from these screens. In test mode none of them left the system.</p>
@@ -124,15 +133,15 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
   import type { Stage } from '../lib/account.ts';
   import { mountExtras, personExtras, refreshReport } from '../lib/org-extra.ts';
   import type { OrgContext } from '../lib/org-extra.ts';
-  import { mountMore, campaignActionsBox } from '../lib/org-more.ts';
+  import { mountMore, campaignActionsBox, refreshCallPreview, OUTCOME_NAMES } from '../lib/org-more.ts';
   import type { CampaignActions } from '../lib/org-more.ts';
 
   interface Row { id: string; name: string | null; status: string; stage: Stage; council_code: string | null; ward: string | null; constituency: string | null; branch_id: string | null; joined_at: string; email_news: boolean; signatures: number; open_tasks: number }
   interface Role { role: 'organiser' | 'admin'; branch_id: string | null; branch: string | null }
   interface Campaign { id: string; title: string; summary: string; ask: string; target: number | null; branch_id: string | null; status: string; signatures: number }
   interface Person {
-    person: { id: string; name: string | null; email: string; phone: string | null; status: string; postcode: string | null; council_code: string | null; ward: string | null; constituency: string | null; stations: string[]; joined_at: string; stage_override: string | null; stage_override_reason: string | null; source: string };
-    has_account: boolean; stage: Stage; branch: string | null; email_news: boolean;
+    person: { id: string; name: string | null; email: string; status: string; postcode: string | null; council_code: string | null; ward: string | null; constituency: string | null; stations: string[]; joined_at: string; stage_override: string | null; stage_override_reason: string | null; source: string };
+    has_account: boolean; has_phone: boolean; can_phone: boolean; calls: { at: string; outcome: string; note: string | null; by: string }[]; stage: Stage; branch: string | null; email_news: boolean;
     tags: string[]; emails: { subject: string; at: string; status: string }[]; history: { stage: Stage; at: string; reason: string }[]; roles: { id: number; role: string; branch_id: string | null }[];
     signatures: { title: string; at: string }[]; actions: { title: string; action: string; at: string }[]; notes: { at: string; text: string; author: string }[]; tasks: { id: number; text: string; due: string | null; done_at: string | null }[];
   }
@@ -250,6 +259,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
 
   function showPeople() {
     void previewMessage().catch(() => {});
+    void refreshCallPreview(ctx).catch(() => {});
     for (const b of $('org-counts').children) b.setAttribute('aria-pressed', String(b.lastChild!.textContent === (stageFilter && STAGE_NAMES[stageFilter])));
     const shown = rows.filter((r) => !stageFilter || r.stage === stageFilter);
     $('org-count').textContent = `${shown.length.toLocaleString('en-GB')} ${shown.length === 1 ? 'person' : 'people'}${rows.length === 500 ? ' (the first 500; narrow the filters to see the rest)' : ''}. Email addresses are only shown on a person's own page, and each look is logged.`;
@@ -301,7 +311,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
         h('h3', {}, p.name ?? 'No name yet', ' ', pill(d.stage)),
         h('ul', { class: 'plain' },
           line('Email', `${p.email} (${d.email_news ? 'has agreed to emails' : 'has NOT agreed to emails: do not add to mailings'})`),
-          ...(p.phone ? [line('Phone', p.phone)] : []),
+          ...(d.has_phone ? [line('Phone', d.can_phone ? 'On file. Shown only inside a call list.' : 'On file, but they are not to be phoned.')] : []),
           line('Area', [p.ward, p.council_code ? (councilNames[p.council_code] ?? p.council_code) : null, p.constituency].filter(Boolean).join(', ') || 'Not saved'),
           line('Branch', d.branch ?? 'None yet'),
           ...(p.stations.length ? [line('Station', p.stations.map((id) => id.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')).join(', '))] : []),
@@ -310,6 +320,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
         h('h4', {}, 'Campaigns signed'),
         list(d.signatures, 'None.', (s) => h('li', {}, s.title, h('small', {}, day(s.at)))),
         ...(d.actions.length ? [h('h4', {}, 'Actions taken'), list(d.actions, '', (a) => h('li', {}, `${{ mp: 'Emailed their MP', water: 'Complained to the water company', train: 'Complained to the train company' }[a.action] ?? a.action}: ${a.title}`, h('small', {}, day(a.at))))] : []),
+        ...(d.calls.length ? [h('h4', {}, 'Phone calls'), list(d.calls, '', (k) => h('li', {}, `${OUTCOME_NAMES[k.outcome] ?? k.outcome}${k.note ? `: ${k.note}` : ''}`, h('small', {}, `${k.by}, ${day(k.at)}`)))] : []),
         h('h4', {}, 'Notes'),
         list(d.notes, 'None yet.', (x) => h('li', {}, x.text, h('small', {}, `${x.author}, ${day(x.at)}`))),
         h('div', { class: 'org-form' }, note, h('div', { class: 'row' }, button('Add note', async () => {
@@ -389,6 +400,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     reload: async () => void (await Promise.all([loadPeople(), loadTasks(), loadMessages()])),
     showPerson: (id) => showPerson(id),
     showOutbox: (id) => showOutbox(id),
+    audience,
     getFilters: () => Object.fromEntries([...Object.entries(FILTER_IDS).map(([k, id]) => [k, val(id) ?? '']), ['stage', stageFilter]]),
     setFilters: async (f) => {
       for (const [k, id] of Object.entries(FILTER_IDS)) ($(id) as HTMLSelectElement).value = f[k] ?? '';

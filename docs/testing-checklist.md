@@ -131,9 +131,24 @@ Nothing in this section has been tried on screen yet.
 - [ ] "I have sent it" shows "Done" on the campaign, and a member becomes an Active member. **Never tested on screen.** *(The rule was checked by the access test.)*
 - [ ] The organiser's campaign card counts the action; the person's page lists it. **Never tested.**
 
+## Added 12 December: call lists
+
+Nothing in this section has been tried on screen yet.
+
+- [ ] Filter the list, open "Make a call list from this list": it says how many can be phoned. Name it and make it. **Never tested on screen.**
+- [ ] On a phone: the first person shows with a "Ring" button that starts a call. **Never tested. Needs a real phone.**
+- [ ] Press each outcome in turn; the next person appears and the count goes down. **Never tested.**
+- [ ] "Wants a call back" appears under My follow-ups, due in two days. **Never tested on screen.**
+- [ ] Log "Not interested" or "Wrong number", make a new list from the same filter: that person is not on it. *(Checked on a local copy of the database, not on screen.)*
+- [ ] Tag someone "Prefers not to be phoned": they are left off the next list. *(Checked on a local copy of the database.)*
+- [ ] A person's page says "Phone: on file" and never shows the number. *(Checked by the access test.)*
+- [ ] The audit log has a line for each number shown. **Never tested on screen.**
+- [ ] The Report shows calls and conversations by week. **Never tested on screen.**
+- [ ] Account page: add your phone number, change it, remove it. **Never tested.**
+
 ## The access test
 
-`supabase/tests/access.sql` tries 79 things as a signed-out visitor, a supporter, a branch
+`supabase/tests/access.sql` tries 89 things as a signed-out visitor, a supporter, a branch
 organiser and an admin, and lists each as PASS or FAIL. Run it in the Supabase SQL editor after
 any change to the database rules.
 

@@ -18,7 +18,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
 
 <script>
   import { h, loadArea } from '../lib/dom.ts';
-  import { accountsOn, accounts, signedIn, applyJoinChoices, myData, wantsNews, signRemembered, NEWS_WORDING, RULES_VERSION, STAGE_NAMES, ALERTS_WORDING, INTERESTS } from '../lib/account.ts';
+  import { accountsOn, accounts, signedIn, applyJoinChoices, myData, wantsNews, signRemembered, NEWS_WORDING, RULES_VERSION, STAGE_NAMES, ALERTS_WORDING, PHONE_WORDING, INTERESTS } from '../lib/account.ts';
   import { findOverflow } from '../lib/area-data.ts';
   import type { MyData } from '../lib/account.ts';
 
@@ -275,6 +275,25 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     );
   }
 
+  /** A phone number is optional. Giving one says an organiser may ring. */
+  function phoneCard(d: MyData) {
+    const has = Boolean(d.person.phone);
+    const number = h('input', { id: 'my-phone', type: 'tel', autocomplete: 'tel', maxlength: '20', value: d.person.phone ?? '' }) as HTMLInputElement;
+    const save = async (value: string) => {
+      try {
+        await rpc('set_my_phone', { p_phone: value, p_wording_version: PHONE_WORDING });
+        await render();
+      } catch (e) {
+        status.textContent = (e as Error).message;
+      }
+    };
+    return card('Phone calls', has ? 'An organiser may ring you' : 'We do not have your number',
+      h('p', {}, 'Optional. Add a number if you are happy for a Rally organiser near you to ring now and then, for example before a meeting. We never text or pass it on.'),
+      h('div', { class: 'setup' }, h('label', { for: 'my-phone' }, 'Your phone number'), number),
+      h('div', { class: 'btn-stack' }, action(has ? 'Change my number' : 'Save my number', () => save(number.value), has), ...(has ? [action('Remove my number', () => save(''))] : [])),
+    );
+  }
+
   function dataCard(d: MyData) {
     const download = () => {
       const blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
@@ -313,7 +332,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       return;
     }
     status.textContent = '';
-    grid.replaceChildren(pathwayCard(d), branchCard(d), await groupCard(d), campaignsCard(d), eventsCard(d), await votesCard(d), interestsCard(d), areaCard(d), alertsCard(d), emailCard(d), dataCard(d));
+    grid.replaceChildren(pathwayCard(d), branchCard(d), await groupCard(d), campaignsCard(d), eventsCard(d), await votesCard(d), interestsCard(d), areaCard(d), alertsCard(d), emailCard(d), phoneCard(d), dataCard(d));
     grid.hidden = false;
   }
 

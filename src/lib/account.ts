@@ -12,6 +12,7 @@ export const PRIVACY_VERSION = 'draft-2026-12';
 export const NEWS_WORDING = 'news-v1: Email me about Rally in my area.';
 export const RULES_VERSION = 'draft-2026-12';
 export const ALERTS_WORDING = 'alerts-v1: Email me when a place I follow has a spill or a bad month.';
+export const PHONE_WORDING = 'phone-v1: A Rally organiser near me may ring this number.';
 /** What a person can say they care about most. The same list is checked by the database. */
 export const INTERESTS: Record<string, string> = { trains: 'Trains', rivers: 'Rivers and sewage', streets: 'Streets and fly-tipping', housing: 'Housing and rents', health: 'Health', schools: 'Schools', safety: 'Safety', bills: 'Bills' };
 
@@ -34,6 +35,7 @@ export interface MyData {
     joined_at: string;
     name: string | null;
     postcode: string | null; // members only
+    phone: string | null;
     member_since: string | null;
     interests: string[];
   };

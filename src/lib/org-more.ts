@@ -118,6 +118,90 @@ export function campaignActionsBox(ctx: OrgContext, campaignId: string, a: Campa
   ];
 }
 
+// ---- Call lists -----------------------------------------------------------------
+export const OUTCOME_NAMES: Record<string, string> = { reached: 'Spoke to them', no_answer: 'No answer', will_come: 'Will come', call_back: 'Wants a call back', not_interested: 'Not interested', wrong_number: 'Wrong number' };
+const STAGES: Record<string, string> = { contact: 'Contact', supporter: 'Supporter', member: 'Member', active: 'Active member', organiser: 'Organiser' };
+/** The page's filter as the database functions want it. */
+const filterArgs = (ctx: OrgContext) => {
+  const f = ctx.getFilters();
+  return { p_branch: f.branch || null, p_status: f.status || null, p_stage: f.stage || null, p_council: f.council || null, p_campaign: f.campaign || null, p_search: f.search || null, p_tag: f.tag || null };
+};
+
+/** Under "Make a call list": how many of the people in the filter can be phoned. */
+export async function refreshCallPreview(ctx: OrgContext) {
+  const box = $('org-call-make');
+  if (!box || !($('call-make') as HTMLDetailsElement).open) return;
+  const p = await ctx.call<{ can_call: number; cannot: number }>('org_call_preview', filterArgs(ctx));
+  const name = input({ placeholder: 'Name the list, e.g. Stockport members, January', maxlength: '80', 'aria-label': 'Name the call list' });
+  box.replaceChildren(h('div', { class: 'org-form' },
+    h('p', { class: 'muted' }, `${ctx.audience()}: ${n(p.can_call)} can be phoned. ${n(p.cannot)} are left out: no number, asked not to be phoned, or a wrong number.`),
+    name,
+    h('div', { class: 'row' }, button('Make the call list', ctx.guard(async () => {
+      if (name.value.trim().length < 2) return ctx.say('Give the list a name first.');
+      const r = await ctx.call<{ id: number; added: number }>('org_make_call_list', { p_name: name.value, p_audience: ctx.audience(), ...filterArgs(ctx) });
+      ($('call-make') as HTMLDetailsElement).open = false;
+      await mountCallLists(ctx);
+      await showCall(ctx, r.id);
+      ctx.say(`Call list made with ${n(r.added)} people.`);
+    }), 'btn')),
+  ));
+}
+
+export async function mountCallLists(ctx: OrgContext) {
+  const lists = await ctx.call<{ id: number; name: string; audience: string; created_at: string; people: number; called: number }[]>('org_call_lists');
+  $('org-call-lists').replaceChildren(...(lists.length ? lists : [null]).map((l) => {
+    if (!l) return h('li', { class: 'muted' }, 'No call lists yet. Filter the people above, then press "Make a call list from this list".');
+    return h('li', {}, h('strong', {}, l.name), ` ${n(l.called)} of ${n(l.people)} called `, h('small', { class: 'muted' }, l.audience), ' ',
+      button(Number(l.called) ? 'Carry on' : 'Start calling', ctx.guard(() => showCall(ctx, l.id))), ' ',
+      button('Delete', ctx.guard(async () => {
+        await ctx.call('org_delete_call_list', { p_id: l.id });
+        $('org-call').replaceChildren();
+        await mountCallLists(ctx);
+      }), 'linklike'));
+  }));
+}
+
+interface NextCall {
+  list: { id: number; name: string }; left: number; people: number;
+  person: { id: string; name: string | null; phone: string; ward: string | null; council_code: string | null; status: string; stage: string } | null;
+  calls: { at: string; outcome: string; note: string | null; by: string }[]; notes: { at: string; text: string }[];
+}
+
+/** One person at a time: their number, what is known, and a button for each outcome. */
+async function showCall(ctx: OrgContext, listId: number) {
+  const d = await ctx.call<NextCall>('org_call_next', { p_list: listId });
+  const close = button('Stop for now', () => $('org-call').replaceChildren(), 'linklike');
+  const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  if (!d.person) {
+    $('org-call').replaceChildren(h('section', { class: 'card org-person' }, h('p', { class: 'kicker' }, d.list.name), h('h3', {}, 'That is everyone'), h('p', {}, 'Nobody is left to ring in this list.'), close));
+    return void (await mountCallLists(ctx));
+  }
+  const p = d.person;
+  const note = h('textarea', { placeholder: 'Anything worth remembering (optional). The person can ask to see this.', maxlength: '500', 'aria-label': 'Note about the call' }) as HTMLTextAreaElement;
+  const log = (outcome: string) => ctx.guard(async () => {
+    await ctx.call('org_log_call', { p_list: listId, p_person: p.id, p_outcome: outcome, p_note: note.value });
+    await showCall(ctx, listId);
+    await ctx.reload();
+  });
+  const where = [p.ward, p.council_code ? (ctx.councilNames[p.council_code] ?? null) : null].filter(Boolean).join(', ');
+  $('org-call').replaceChildren(h('section', { class: 'card org-person call-card' },
+    h('p', { class: 'kicker' }, `${d.list.name} · ${n(d.left)} left of ${n(d.people)}`),
+    h('h3', {}, p.name ?? 'No name yet'),
+    h('p', {}, `${STAGES[p.stage] ?? p.stage}${where ? ` · ${where}` : ''}`),
+    h('a', { class: 'btn call-number', href: `tel:${p.phone.replace(/[^0-9+]/g, '')}` }, `Ring ${p.phone}`),
+    ...(d.calls.length ? [h('h4', {}, 'Earlier calls'), h('ul', { class: 'plain' }, ...d.calls.slice(0, 4).map((k) => h('li', {}, `${OUTCOME_NAMES[k.outcome] ?? k.outcome}${k.note ? `: ${k.note}` : ''}`, h('small', {}, `${k.by}, ${day(k.at)}`))))] : []),
+    ...(d.notes.length ? [h('h4', {}, 'Latest notes'), h('ul', { class: 'plain' }, ...d.notes.map((x) => h('li', {}, x.text, h('small', {}, day(x.at)))))] : []),
+    h('h4', {}, 'What happened?'),
+    h('div', { class: 'org-form' }, note),
+    h('div', { class: 'call-outcomes' }, ...Object.entries(OUTCOME_NAMES).map(([id, label]) => button(label, log(id), id === 'reached' || id === 'will_come' ? 'btn' : 'btn secondary'))),
+    h('p', { class: 'source' }, '"Not interested" and "Wrong number" take the person off future call lists. "Wants a call back" adds a follow-up for you in two days.'),
+    close,
+  ));
+  $('org-call').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 export async function mountMore(ctx: OrgContext) {
   await mountVotes(ctx);
+  await mountCallLists(ctx);
+  $('call-make').addEventListener('toggle', ctx.guard(() => refreshCallPreview(ctx)));
 }
