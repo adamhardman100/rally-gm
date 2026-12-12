@@ -71,7 +71,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       );
     } else {
       c.append(h('p', {}, `${d.person.name ?? 'You'} joined as a member on ${day(d.person.member_since ?? d.person.joined_at)}.`));
-      if (d.stage === 'member') c.append(h('p', {}, 'Next step: sign a campaign or come to a meeting, and bring one neighbour with you.'), h('div', { class: 'btn-stack' }, h('a', { class: 'btn secondary', href: '/campaigns/' }, 'See campaigns'), h('a', { class: 'btn secondary', href: '/events/' }, 'See events')));
+      if (d.stage === 'member') c.append(h('p', {}, 'Next step: sign a campaign, write to your MP or come to a meeting, and bring one neighbour with you.'), h('div', { class: 'btn-stack' }, h('a', { class: 'btn secondary', href: '/campaigns/' }, 'See campaigns'), h('a', { class: 'btn secondary', href: '/events/' }, 'See events')));
       if (d.stage === 'active') c.append(h('p', {}, 'You have taken action in the last six months. Next step: help run something. Reply to any Rally email to say what you could do.'));
     }
     if (d.roles.length) c.append(h('div', { class: 'btn-stack' }, h('a', { class: 'btn', href: '/organise/' }, 'Open the organiser screens')));
@@ -85,6 +85,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       for (const s of d.signatures) ul.append(h('li', {}, h('a', { href: `/campaigns/#${s.campaign}` }, s.title)));
       c.append(ul);
     }
+    if (d.actions.length) c.append(h('p', {}, `You have also written ${d.actions.length} ${d.actions.length === 1 ? 'letter' : 'letters'} to your MP or a company.`));
     c.append(h('div', { class: 'btn-stack' }, h('a', { class: 'btn secondary', href: '/campaigns/' }, 'See campaigns')));
     return c;
   }

@@ -84,6 +84,40 @@ export async function mountVotes(ctx: OrgContext) {
   }));
 }
 
+// ---- Campaign actions -------------------------------------------------------------
+export interface CampaignActions { campaign_id: string; actions: string[]; letter: string | null; company_email: string | null; taken: Record<string, number> }
+const ACTIONS: Record<string, [label: string, done: string]> = {
+  mp: ['Email your MP', 'emailed their MP'],
+  water: ['Complain to the water company', 'complained to their water company'],
+  train: ['Complain to the train company', 'complained to their train company'],
+};
+
+/** For one campaign card: how many took each action, and the form to choose what the campaign offers. */
+export function campaignActionsBox(ctx: OrgContext, campaignId: string, a: CampaignActions | undefined, reload: () => Promise<void>): Node[] {
+  const on = new Set(a?.actions ?? []);
+  const ticks = Object.entries(ACTIONS).map(([id, [label]]) => {
+    const tick = input({ type: 'checkbox', value: id });
+    tick.checked = on.has(id);
+    return h('label', { class: 'tick-line' }, tick, ` ${label}`);
+  });
+  const letter = h('textarea', { 'aria-label': 'What the letter says', maxlength: '2000', placeholder: 'What the letter should say, in two or three sentences, as one person writing ("I want…"). Leave empty to use the campaign\'s own summary.' }, a?.letter ?? '') as HTMLTextAreaElement;
+  const email = input({ type: 'email', 'aria-label': 'Where company complaints go', placeholder: 'The company\'s complaints email address, if you know it', value: a?.company_email ?? '' });
+  const form = h('div', { class: 'org-form' },
+    h('p', { class: 'source' }, 'Signed-in people get a letter drafted from their own area and the open data, and send it from their own email. Rally never sees the letter. The MP\'s address is found automatically.'),
+    ...ticks, letter, email,
+    h('div', { class: 'row' }, button('Save actions', ctx.guard(async () => {
+      await ctx.call('org_set_campaign_actions', { p_id: campaignId, p_actions: ticks.map((t) => t.querySelector('input')!).filter((t) => t.checked).map((t) => t.value), p_letter: letter.value, p_company_email: email.value });
+      await reload();
+      ctx.say('Saved. The actions show on the campaign while it is open.');
+    }))),
+  );
+  const counts = Object.entries(ACTIONS).filter(([id]) => on.has(id) || a?.taken[id]).map(([id, [, done]]) => `${n(a?.taken[id] ?? 0)} ${done}`);
+  return [
+    ...(counts.length ? [h('p', {}, `${counts.join(', ')}.`)] : []),
+    h('details', {}, h('summary', {}, on.size ? 'Change the actions' : 'Add actions: email your MP, complain to the company'), form),
+  ];
+}
+
 export async function mountMore(ctx: OrgContext) {
   await mountVotes(ctx);
 }

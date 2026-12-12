@@ -215,6 +215,7 @@ export const PHASES: Record<string, string> = { P: 'Primary', S: 'Secondary', X:
 export const placeKey = (name: string) => name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '');
 export type MpFile = Record<string, [name: string, party: string, id: number]>;
 export interface MpInfo {
+  id: number; // Parliament's own id for the MP
   name: string;
   party: string;
   contactUrl: string;
@@ -225,7 +226,7 @@ let mps: Promise<MpFile | null> | undefined;
 export async function findMp(constituency: string): Promise<MpInfo | null> {
   mps ??= getJson<MpFile>('/data/mps.json');
   const found = (await mps)?.[placeKey(constituency)];
-  return found ? { name: found[0], party: found[1], contactUrl: `https://members.parliament.uk/member/${found[2]}/contact` } : null;
+  return found ? { id: found[2], name: found[0], party: found[1], contactUrl: `https://members.parliament.uk/member/${found[2]}/contact` } : null;
 }
 
 let operators: Promise<OperatorFile | null> | undefined;

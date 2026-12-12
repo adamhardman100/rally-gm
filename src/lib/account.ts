@@ -33,6 +33,7 @@ export interface MyData {
     privacy_version: string | null;
     joined_at: string;
     name: string | null;
+    postcode: string | null; // members only
     member_since: string | null;
     interests: string[];
   };
@@ -40,6 +41,7 @@ export interface MyData {
   groups: { id: number; name: string; convener: boolean }[];
   stage: Stage;
   signatures: { campaign: string; title: string; at: string }[];
+  actions: { campaign: string; title: string; action: 'mp' | 'water' | 'train'; at: string }[];
   votes: { proposal: number; title: string; choice: Choice; at: string }[];
   roles: { role: 'organiser' | 'admin'; branch_id: string | null }[];
   events: { event: number; title: string; starts_at: string; place: string; attended: boolean | null }[];

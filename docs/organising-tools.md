@@ -31,7 +31,7 @@ lists, and run events. Admins see everyone and control automations, roles and th
 | Contact | On the list, no account | An organiser adds them from a paper sheet |
 | Supporter | Has an account | Joins with an email address |
 | Member | Supporter who gave a name and postcode and agreed the rules | "Become a member" on the account page |
-| Active member | Member who signed a campaign or came to an event in the last 6 months | Worked out, never set |
+| Active member | Member who signed a campaign, took a campaign action or came to an event in the last 6 months | Worked out, never set |
 | Organiser | Holds a role | An admin gives the role |
 
 An organiser can override a stage, with a reason. Stage changes are kept as history.
@@ -49,6 +49,8 @@ An organiser can override a stage, with a reason. Stage changes are kept as hist
 - Save their council, ward, constituency and up to two stations. The postcode is never saved
   for supporters; it stays in the browser (`localStorage`, key `rally.area`).
 - Sign and unsign campaigns (`/campaigns/`); say they are coming to an event (`/events/`).
+- On a campaign that offers it, email their MP or complain to their water or train company with
+  a letter drafted for them.
 - Tick what they care about (interests) and join the local group for their council area.
 - As a member, vote yes, no or abstain on anything open to them, and change it until it closes.
 - Follow their stations and nearby storm overflows for alert emails; stop all alerts.
@@ -62,7 +64,8 @@ An organiser can override a stage, with a reason. Stage changes are kept as hist
 - Add a contact from a paper sign-up sheet.
 - Write an email to the current filter. Only people who agreed to email get it. Over 200
   recipients needs an admin's approval.
-- Start and close campaigns for their branch. Plan events, open or cancel them, and tick people
+- Start and close campaigns for their branch, choose the actions each offers beyond signing,
+  and see how many people took each. Plan events, open or cancel them, and tick people
   off at the door on a phone, including walk-ins.
 - Start local groups, put people in them and name a convener.
 - Put a proposal to a vote of their branch's members, and see how many have voted (never who or how).
@@ -111,6 +114,25 @@ about any person goes out. A station's period counts as bad at 6% of trains canc
 (`settings.station_alert_pct`). People follow stations from the account page and the nearest
 overflows from the Rivers card on My area. Following something records consent for alert
 emails; unsubscribing or "Stop all alerts" removes every follow.
+
+## Campaign actions
+
+A campaign can offer up to three actions beyond signing: email your MP, complain to the water
+company, complain to the train company. The organiser ticks them on the campaign's card, and
+can write the point the letter should make (otherwise the campaign's summary is used) and the
+company's complaints address if they know it.
+
+- The letter is drafted in the person's browser (`src/lib/letters.ts`) from the area saved to
+  their account and the site's open data: their MP by constituency, their station's
+  cancellations, the storm overflows within 2 km. The overflow count needs My area set up on
+  that device, because the account never holds a location.
+- The MP's email address is looked up from Parliament's own list when the letter is drafted.
+  Only the MP's id is sent. Rally holds no company addresses: without one from the organiser,
+  the person is pointed to the company's contact page.
+- The person can change every word, then opens it in their own email program or copies it.
+  **Rally never receives or stores the letter.** Pressing "I have sent it" records the campaign,
+  the action and the date, nothing else.
+- Organisers see counts per campaign and, on a person's page, which actions that person took.
 
 ## Member votes
 
@@ -165,11 +187,13 @@ is logged in the audit log and the automations still run on the last copy of the
 | `supabase/migrations/0005_events.sql` | Events, replies, check-in, event automations |
 | `supabase/migrations/0006_alerts_groups.sql` | Alerts, the timer, interests, local groups |
 | `supabase/migrations/0007_votes.sql` | Proposals, votes, results, the vote reminder; the runner for later automations |
+| `supabase/migrations/0008_campaign_actions.sql` | Actions a campaign offers, who took which, counting towards active member |
 | `supabase/seed/fake_people.sql` | 300 made-up people, three test campaigns and three test votes. Safe to re-run |
-| `supabase/tests/access.sql` | 70 checks of who can and cannot do what. Run after any change to the rules |
+| `supabase/tests/access.sql` | 79 checks of who can and cannot do what. Run after any change to the rules |
 | `src/lib/account.ts` | Database client, shared types, consent wording versions |
 | `src/lib/org-extra.ts` | Most of the Organise page: tags, filters, report, admin, timer, groups, events |
-| `src/lib/org-more.ts` | The newer sections of the Organise page, starting with member votes |
+| `src/lib/org-more.ts` | The newer sections of the Organise page: member votes, campaign actions |
+| `src/lib/letters.ts` | Drafts the letter to an MP or a company in the browser |
 | `src/pages/join.astro`, `account.astro`, `campaigns.astro`, `events.astro`, `decisions.astro`, `organise.astro`, `unsubscribe.astro` | The screens |
 | `src/pages/data/alerts.json.ts` | The open-data file the database reads |
 | `docs/testing-checklist.md` | What has and has not been tested by hand |
@@ -191,11 +215,17 @@ is logged in the audit log and the automations still run on the last copy of the
 - Supporters' postcodes are never saved. Postcodes never go in links.
 - Only people whose latest consent is "in" are emailed news; suppressed addresses never are.
 - Every organiser look at a person, and every change, is written to the audit log.
+- The letters people send to MPs and companies are never received or stored.
 - How a person voted is shown to nobody but that person. Vote totals appear only after closing.
 - Tags and interests come from fixed lists. There are no free-text labels about people
   other than notes, and a person can see the notes about them in their data download.
 
 ## Not built yet
+
+- A list of each water and train company's complaints address. Until then the organiser types
+  one per campaign, or the person looks it up.
+- "Gone quiet" looks only at signatures and events, so a member whose only recent activity is a
+  campaign action could still get it. It is switched off by default.
 
 - Sending real email (needs a domain and an email service) and six-digit sign-in codes.
 - A second sign-in step for organisers.

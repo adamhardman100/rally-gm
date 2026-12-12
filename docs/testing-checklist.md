@@ -118,9 +118,22 @@ local copy of the database only.
 - [ ] Run automations for a pretend date two days before the test vote closes: reminders appear in the outbox, only for members who have not voted. *(Checked on a local copy of the database, not on screen.)*
 - [ ] Download my data lists how you voted. **Never tested.**
 
+## Added 12 December: campaign actions
+
+Nothing in this section has been tried on screen yet.
+
+- [ ] Organise, Campaigns: tick "Email your MP" on a campaign, write the letter's point, save. **Never tested on screen.**
+- [ ] Campaigns page, signed in: "Email your MP" drafts a letter with your MP's name, your ward and the campaign's point. **Never tested.**
+- [ ] The MP's email address is filled in. **The look-up was checked once by Claude for one MP; the whole letter was not.**
+- [ ] "Complain to your train company" names the company at your saved station and its cancellation figure. **Never tested.**
+- [ ] "Complain to your water company" with My area set up on the device names the company and counts nearby overflows. **Never tested.**
+- [ ] "Open in my email" opens your own email program with the letter in it; "Copy the letter" copies it. **Never tested. Depends on the device's email program.**
+- [ ] "I have sent it" shows "Done" on the campaign, and a member becomes an Active member. **Never tested on screen.** *(The rule was checked by the access test.)*
+- [ ] The organiser's campaign card counts the action; the person's page lists it. **Never tested.**
+
 ## The access test
 
-`supabase/tests/access.sql` tries 70 things as a signed-out visitor, a supporter, a branch
+`supabase/tests/access.sql` tries 79 things as a signed-out visitor, a supporter, a branch
 organiser and an admin, and lists each as PASS or FAIL. Run it in the Supabase SQL editor after
 any change to the database rules.
 

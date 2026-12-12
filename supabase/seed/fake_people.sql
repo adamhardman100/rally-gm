@@ -66,6 +66,10 @@ insert into public.campaigns (id, title, summary, ask, target, branch_id, status
   ('test-irwell-spills', 'TEST: Fix the ten overflows that spill most', 'A made-up campaign for testing. Ten overflows account for a large share of the hours of sewage spilled in our rivers. We want a dated plan to fix each of them.', 'To the water company and its regulator', 1000, null, 'open'),
   ('test-draft-flytipping', 'TEST: One fine for every ten fly-tips', 'A made-up draft for testing. Not visible to the public.', 'To the council', 200, 'greater-manchester', 'draft');
 
+-- What each open campaign lets people do beyond signing.
+update public.campaigns set actions = '{mp,train}', letter = 'I want the cancellation figures for every station published every four weeks, with the reason for each cancelled train.' where id = 'test-northern-cancellations';
+update public.campaigns set actions = '{mp,water}', letter = 'I want a dated plan to fix the ten storm overflows that spill the most sewage into our rivers.' where id = 'test-irwell-spills';
+
 insert into public.signatures (campaign_id, person_id, at)
 select 'test-northern-cancellations', id, now() - ((right(name, 3)::int % 90) || ' days')::interval from public.people where source = 'seed' and status <> 'contact' and branch_id is not null and right(name, 3)::int % 3 <> 1;
 insert into public.signatures (campaign_id, person_id, at)
@@ -84,3 +88,7 @@ insert into public.votes (proposal_id, person_id, choice, at)
 select (select id from public.proposals where title = 'TEST: Hold branch meetings on the first Tuesday of the month'), id,
   case right(name, 3)::int % 5 when 0 then 'no' when 1 then 'abstain' else 'yes' end, now() - interval '20 days'
 from public.people where source = 'seed' and status = 'member' and branch_id = 'greater-manchester' and right(name, 3)::int % 3 <> 0;
+
+-- A few made-up people wrote to their MP.
+insert into public.campaign_actions (campaign_id, person_id, action, at)
+select 'test-northern-cancellations', id, 'mp', now() - ((right(name, 3)::int % 40) || ' days')::interval from public.people where source = 'seed' and status = 'member' and branch_id is not null and right(name, 3)::int % 6 = 2;

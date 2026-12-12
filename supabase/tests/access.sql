@@ -1,7 +1,7 @@
 /**
  * Access test. Run this in the SQL editor of the TEST project after any change to the database
  * rules. It makes three throwaway accounts (a plain supporter, a Greater Manchester organiser
- * and an admin), tries what each should and should not be able to do (70 checks), lists every check with
+ * and an admin), tries what each should and should not be able to do (79 checks), lists every check with
  * PASS or FAIL, and removes the accounts again. Needs the made-up people from
  * supabase/seed/fake_people.sql. Never run it on a project that holds real people.
  */
@@ -72,6 +72,8 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Signed out', 'see the totals of a vote that is still open', '0', null, format('select count(*)::text from public.proposal_results() where proposal_id = %s', v_open)),
   ('Signed out', 'see the totals of a vote that has closed', '1', null, format('select count(*)::text from public.proposal_results() where proposal_id = %s', v_closed)),
   ('Signed out', 'vote', 'REFUSED', null, format($q$select public.cast_vote(%s, 'yes')::text$q$, v_open)),
+  ('Signed out', 'read who took which campaign action', 'REFUSED', null, 'select count(*)::text from public.campaign_actions'),
+  ('Signed out', 'record a campaign action', 'REFUSED', null, $q$select public.record_action('test-irwell-spills', 'mp')::text$q$),
   -- A plain supporter
   ('Supporter', 'read people: only their own row', '1', supporter, 'select count(*)::text from public.people'),
   ('Supporter', 'read roles', 'REFUSED', supporter, 'select count(*)::text from public.roles'),
@@ -99,6 +101,10 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Supporter', 'vote before becoming a member', 'REFUSED', supporter, format($q$select public.cast_vote(%s, 'yes')::text$q$, v_open)),
   ('Supporter', 'read how people voted', 'REFUSED', supporter, 'select count(*)::text from public.votes'),
   ('Supporter', 'put something to a vote', 'REFUSED', supporter, $q$select public.org_save_proposal(null, 'Test vote', 'A made-up test vote.', null, now(), now() + interval '1 day', 'draft')::text$q$),
+  ('Supporter', 'record that they emailed their MP', '', supporter, $q$select public.record_action('test-irwell-spills', 'mp')::text$q$),
+  ('Supporter', 'record an action the campaign does not offer', 'REFUSED', supporter, $q$select public.record_action('test-irwell-spills', 'train')::text$q$),
+  ('Supporter', 'see only their own campaign actions', '1', supporter, 'select count(*)::text from public.campaign_actions'),
+  ('Supporter', 'choose what actions a campaign offers', 'REFUSED', supporter, $q$select public.org_set_campaign_actions('test-irwell-spills', '{mp}', null, null)::text$q$),
   -- A Greater Manchester organiser
   ('Organiser', 'list people: exactly their branch', gm_people::text, organiser, 'select count(*)::text from public.org_people()'),
   ('Organiser', 'list people outside every branch', '0', organiser, $q$select count(*)::text from public.org_people('none')$q$),
@@ -123,10 +129,13 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Organiser', 'vote after voting has closed', 'REFUSED', organiser, format($q$select public.cast_vote(%s, 'yes')::text$q$, v_closed)),
   ('Organiser', 'read how people voted', 'REFUSED', organiser, 'select count(*)::text from public.votes'),
   ('Organiser', 'put a Rally-wide question to a vote', 'REFUSED', organiser, $q$select public.org_save_proposal(null, 'Test vote', 'A made-up test vote.', null, now(), now() + interval '1 day', 'draft')::text$q$),
+  ('Organiser', 'choose the actions of a Rally-wide campaign', 'REFUSED', organiser, $q$select public.org_set_campaign_actions('test-irwell-spills', '{mp}', null, null)::text$q$),
+  ('Organiser', 'see action counts for a Rally-wide campaign', '0', organiser, $q$select count(*)::text from public.org_campaign_actions() where campaign_id = 'test-irwell-spills'$q$),
   -- An admin
   ('Admin', 'list everyone (first 500)', least(all_people, 500)::text, admin, 'select count(*)::text from public.org_people()'),
   ('Admin', 'open someone outside every branch', 'true', admin, format($q$select (public.org_person(%L) ? 'person')::text$q$, outside)),
   ('Admin', 'read people directly: still only their own row', '1', admin, 'select count(*)::text from public.people'),
+  ('Admin', 'see how many took an action, not who', '1', admin, $q$select taken ->> 'mp' from public.org_campaign_actions() where campaign_id = 'test-irwell-spills'$q$),
   ('Admin', 'read how people voted', 'REFUSED', admin, 'select count(*)::text from public.votes'),
   ('Admin', 'see how many have voted, not who', '2', admin, format('select voted::text from public.org_proposals() where id = %s', v_open)),
   ('Admin', 'change the wording of a vote that has started', 'REFUSED', admin, format($q$select public.org_save_proposal(%s, 'Changed title', 'Changed wording for the test.', null, now(), now() + interval '1 day', 'published')::text$q$, v_open))

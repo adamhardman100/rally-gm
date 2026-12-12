@@ -124,7 +124,8 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
   import type { Stage } from '../lib/account.ts';
   import { mountExtras, personExtras, refreshReport } from '../lib/org-extra.ts';
   import type { OrgContext } from '../lib/org-extra.ts';
-  import { mountMore } from '../lib/org-more.ts';
+  import { mountMore, campaignActionsBox } from '../lib/org-more.ts';
+  import type { CampaignActions } from '../lib/org-more.ts';
 
   interface Row { id: string; name: string | null; status: string; stage: Stage; council_code: string | null; ward: string | null; constituency: string | null; branch_id: string | null; joined_at: string; email_news: boolean; signatures: number; open_tasks: number }
   interface Role { role: 'organiser' | 'admin'; branch_id: string | null; branch: string | null }
@@ -133,7 +134,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     person: { id: string; name: string | null; email: string; phone: string | null; status: string; postcode: string | null; council_code: string | null; ward: string | null; constituency: string | null; stations: string[]; joined_at: string; stage_override: string | null; stage_override_reason: string | null; source: string };
     has_account: boolean; stage: Stage; branch: string | null; email_news: boolean;
     tags: string[]; emails: { subject: string; at: string; status: string }[]; history: { stage: Stage; at: string; reason: string }[]; roles: { id: number; role: string; branch_id: string | null }[];
-    signatures: { title: string; at: string }[]; notes: { at: string; text: string; author: string }[]; tasks: { id: number; text: string; due: string | null; done_at: string | null }[];
+    signatures: { title: string; at: string }[]; actions: { title: string; action: string; at: string }[]; notes: { at: string; text: string; author: string }[]; tasks: { id: number; text: string; due: string | null; done_at: string | null }[];
   }
 
   const councilNames: Record<string, string> = JSON.parse(document.getElementById('council-names')!.textContent!);
@@ -308,6 +309,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
         ),
         h('h4', {}, 'Campaigns signed'),
         list(d.signatures, 'None.', (s) => h('li', {}, s.title, h('small', {}, day(s.at)))),
+        ...(d.actions.length ? [h('h4', {}, 'Actions taken'), list(d.actions, '', (a) => h('li', {}, `${{ mp: 'Emailed their MP', water: 'Complained to the water company', train: 'Complained to the train company' }[a.action] ?? a.action}: ${a.title}`, h('small', {}, day(a.at))))] : []),
         h('h4', {}, 'Notes'),
         list(d.notes, 'None yet.', (x) => h('li', {}, x.text, h('small', {}, `${x.author}, ${day(x.at)}`))),
         h('div', { class: 'org-form' }, note, h('div', { class: 'row' }, button('Add note', async () => {
@@ -352,7 +354,8 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
   }
 
   async function loadCampaigns() {
-    const campaigns = await call<Campaign[]>('org_campaigns');
+    const [campaigns, extras] = await Promise.all([call<Campaign[]>('org_campaigns'), call<CampaignActions[]>('org_campaign_actions')]);
+    const extra = new Map(extras.map((x) => [x.campaign_id, x]));
     const pick = $<HTMLSelectElement>('f-campaign');
     const chosen = pick.value;
     pick.replaceChildren(h('option', { value: '' }, 'Signed anything or nothing'), ...campaigns.map((c) => h('option', { value: c.id }, `Signed: ${c.title}`)));
@@ -370,6 +373,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
           h('h3', {}, c.title),
           h('p', {}, `${Number(c.signatures).toLocaleString('en-GB')} signed${c.target ? ` of ${c.target.toLocaleString('en-GB')} wanted` : ''}.`),
           h('div', { class: 'org-form' }, h('div', { class: 'row' }, state, ...(c.status === 'draft' ? [] : [h('a', { href: `/campaigns/#${c.id}` }, 'See it')]))),
+          ...campaignActionsBox(ctx, c.id, extra.get(c.id), loadCampaigns),
         );
       }),
     );

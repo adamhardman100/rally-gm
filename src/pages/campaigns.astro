@@ -2,8 +2,11 @@
 // Campaigns people can put their name to. Signing one is how most people first join in:
 // it makes you a supporter. The list and the counts are read live; no names are ever shown.
 import Layout from '../layouts/Layout.astro';
-import { loadConfig } from '../../pipeline/lib/io.ts';
-const config = loadConfig();
+import { buildHomeData } from '../lib/home-data.ts';
+import { loadCouncils } from '../../pipeline/lib/councils.ts';
+const { config, data } = buildHomeData(Date.now());
+// What the letter drafts need: which overflow map tiles exist, the water companies, and council names.
+const letterContext = { tiles: data.overflows?.tiles ?? null, companies: data.companies, councilNames: Object.fromEntries(loadCouncils().map((c) => [c.code, c.name])) };
 ---
 <Layout title="Campaigns" description={`Campaigns run by ${config.site.name} members. Add your name.`}>
   <h1>Campaigns</h1>
@@ -11,27 +14,78 @@ const config = loadConfig();
   <p id="campaign-status" class="search-status" role="status" aria-live="polite">Loading…</p>
   <div id="campaigns" class="mine-grid campaigns"></div>
   <noscript><p class="notice">Campaigns need JavaScript.</p></noscript>
+  <script type="application/json" id="letter-context" set:html={JSON.stringify(letterContext)} />
 </Layout>
 
 <script>
   import { h } from '../lib/dom.ts';
-  import { accountsOn, accounts, signedIn, rememberCampaign } from '../lib/account.ts';
+  import { accountsOn, accounts, signedIn, rememberCampaign, myData } from '../lib/account.ts';
+  import type { MyData } from '../lib/account.ts';
+  import { draftLetter, mailtoLink, ACTION_NAMES, ACTION_YOU } from '../lib/letters.ts';
+  import type { ActionKind, LetterContext } from '../lib/letters.ts';
 
-  interface Campaign { id: string; title: string; summary: string; ask: string; target: number | null; branch_id: string | null; status: string }
+  interface Campaign { id: string; title: string; summary: string; ask: string; target: number | null; branch_id: string | null; status: string; actions: ActionKind[]; letter: string | null; company_email: string | null }
+  const letterContext: LetterContext = JSON.parse(document.getElementById('letter-context')!.textContent!);
   const status = document.getElementById('campaign-status')!;
   const grid = document.getElementById('campaigns')!;
   const n = (v: number) => v.toLocaleString('en-GB');
 
+  /** The letter for one action: drafted here, sent from the person's own email, never seen by Rally. */
+  function letterPanel(c: Campaign, kind: ActionKind, me: MyData, done: () => Promise<void>) {
+    const box = h('div', { class: 'letter-box' }, h('p', { class: 'muted' }, 'Writing your letter…'));
+    draftLetter(kind, c, me, letterContext).then((letter) => {
+      const to = h('input', { type: 'email', id: `to-${c.id}-${kind}`, value: letter.toEmail ?? '', placeholder: 'Their email address', spellcheck: 'false' }) as HTMLInputElement;
+      const text = h('textarea', { id: `letter-${c.id}-${kind}`, rows: '14' }) as HTMLTextAreaElement;
+      text.value = letter.body;
+      const said = h('p', { class: 'search-status', role: 'status', 'aria-live': 'polite' });
+      const open = h('a', { class: 'btn', href: '#' }, 'Open in my email');
+      open.addEventListener('click', () => open.setAttribute('href', mailtoLink(to.value, letter.subject, text.value)));
+      const copy = h('button', { type: 'button', class: 'btn secondary' }, 'Copy the letter');
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(text.value);
+          said.textContent = 'Copied. Paste it into an email or the company\'s complaint form.';
+        } catch {
+          text.select();
+          said.textContent = 'Press Ctrl and C to copy the letter.';
+        }
+      });
+      const sent = h('button', { type: 'button', class: 'btn secondary' }, 'I have sent it') as HTMLButtonElement;
+      sent.addEventListener('click', async () => {
+        sent.disabled = true;
+        const { error } = await accounts().rpc('record_action', { p_campaign: c.id, p_action: kind });
+        if (error) {
+          sent.disabled = false;
+          return void (said.textContent = `That could not be saved: ${error.message}`);
+        }
+        await done();
+        status.textContent = 'Thank you. We have noted that you did this, not what you wrote.';
+      });
+      box.replaceChildren(
+        h('label', { for: to.id }, `Send to ${letter.toName}`), to,
+        ...(letter.find ? [h('p', { class: 'source' }, h('a', { href: letter.find.url, target: '_blank', rel: 'noopener' }, letter.find.label))] : []),
+        h('label', { for: text.id }, 'Your letter. Change anything you like: your own words count for more.'), text,
+        ...(letter.notes.length ? [h('ul', { class: 'source' }, ...letter.notes.map((x) => h('li', {}, x)))] : []),
+        h('div', { class: 'btn-stack' }, open, copy, sent),
+        said,
+        h('p', { class: 'source' }, 'The letter is written on your device and sent from your own email. Rally never sees it. Pressing "I have sent it" tells us only that you took this action.'),
+      );
+    });
+    return box;
+  }
+
   async function render() {
     const db = accounts();
     const [{ data: campaigns, error }, { data: counts }, { data: branches }, isIn] = await Promise.all([
-      db.from('campaigns').select('id,title,summary,ask,target,branch_id,status').order('created_at', { ascending: false }),
+      db.from('campaigns').select('id,title,summary,ask,target,branch_id,status,actions,letter,company_email').order('created_at', { ascending: false }),
       db.rpc('campaign_counts'),
       db.from('branches').select('id,name'),
       signedIn(),
     ]);
     if (error) return void (status.textContent = 'Campaigns could not be loaded. Reload the page to try again.');
     const mine = new Set<string>(isIn ? ((await db.from('signatures').select('campaign_id')).data ?? []).map((s) => s.campaign_id) : []);
+    const me = isIn ? await myData() : null;
+    const acted = new Set<string>((me?.actions ?? []).map((a) => `${a.campaign} ${a.action}`));
     const count = new Map<string, number>(((counts ?? []) as { campaign_id: string; signatures: number }[]).map((c) => [c.campaign_id, Number(c.signatures)]));
     const branchName = new Map<string, string>(((branches ?? []) as { id: string; name: string }[]).map((b) => [b.id, b.name]));
     status.textContent = (campaigns ?? []).length ? '' : 'There are no campaigns yet.';
@@ -65,6 +119,26 @@ const config = loadConfig();
         } else if (mine.has(c.id)) buttons.append(h('p', {}, h('strong', {}, 'You have signed this.')), act('Take my name off', () => db.rpc('unsign_campaign', { p_campaign: c.id }), true));
         else buttons.append(act('Add my name', () => db.rpc('sign_campaign', { p_campaign: c.id })));
         card.append(buttons);
+        // More than a signature: a letter to the MP or the company, drafted here and sent by the person.
+        if (c.status === 'open' && c.actions.length) {
+          const more = h('div', { class: 'do-more' }, h('p', { class: 'kicker' }, 'Do more than sign'));
+          if (!me) more.append(h('p', { class: 'source' }, `Once you have joined you can also: ${c.actions.map((a) => ACTION_NAMES[a].toLowerCase()).join(', ')}. We draft the letter; you send it.`));
+          else {
+            const panel = h('div', {});
+            const row = h('div', { class: 'btn-stack' });
+            for (const kind of c.actions) {
+              const b = h('button', { type: 'button', class: 'btn secondary', 'aria-expanded': 'false' }, ACTION_NAMES[kind]);
+              b.addEventListener('click', () => {
+                for (const x of row.querySelectorAll('button')) x.setAttribute('aria-expanded', String(x === b));
+                panel.replaceChildren(letterPanel(c, kind, me, render));
+              });
+              row.append(b);
+              if (acted.has(`${c.id} ${kind}`)) row.append(h('p', { class: 'source' }, `Done: you have ${ACTION_YOU[kind]}.`));
+            }
+            more.append(row, panel);
+          }
+          card.append(more);
+        }
         return card;
       }),
     );
