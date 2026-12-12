@@ -1,0 +1,178 @@
+# Rally's organising tools
+
+What the accounts and organising side of Rally does, how it is built, and the rules it keeps.
+Written for the next person or agent to work on it. Keep it current: when a feature is added
+or changed, change this file in the same commit.
+
+Last updated 12 December 2026.
+
+## In one paragraph
+
+Rally is a member-led citizens' union. The public site shows open data about where people live.
+On top of that sits a small CRM: people join with an email address, move along a pathway from
+supporter to member to organiser, sign campaigns, come to events, join a local group and follow
+places for alerts. Organisers see the people in their branch, keep notes and follow-ups, email
+lists, and run events. Admins see everyone and control automations, roles and the timer.
+
+## Status
+
+- **Test only.** Everything runs against a test database holding made-up people. No real
+  person's details go in until the "before real people join" list at the end is done.
+- **Switched off on the live site.** The live site has no database settings, so Join,
+  Campaigns, Events and Organise say "not switched on yet" there. Locally they are on when
+  `.env` holds `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_ANON_KEY`.
+- **No email is sent.** Every email is written to an outbox in the database ("capture mode").
+  No email service is connected.
+
+## The pathway
+
+| Stage | Who | How they get there |
+|---|---|---|
+| Contact | On the list, no account | An organiser adds them from a paper sheet |
+| Supporter | Has an account | Joins with an email address |
+| Member | Supporter who gave a name and postcode and agreed the rules | "Become a member" on the account page |
+| Active member | Member who signed a campaign or came to an event in the last 6 months | Worked out, never set |
+| Organiser | Holds a role | An admin gives the role |
+
+An organiser can override a stage, with a reason. Stage changes are kept as history.
+
+## What each person can do
+
+**Anyone, signed out**
+- See open campaigns and how many signed; open events and how many are coming; open local groups.
+- Join (`/join/`) with an email address. Sign-in is by emailed link.
+- Unsubscribe from the link at the foot of any email (`/unsubscribe/`).
+
+**A signed-in person** (`/account/`)
+- See where they are on the pathway and become a member.
+- Save their council, ward, constituency and up to two stations. The postcode is never saved
+  for supporters; it stays in the browser (`localStorage`, key `rally.area`).
+- Sign and unsign campaigns (`/campaigns/`); say they are coming to an event (`/events/`).
+- Tick what they care about (interests) and join the local group for their council area.
+- Follow their stations and nearby storm overflows for alert emails; stop all alerts.
+- Choose whether to get news emails. Download everything held about them. Delete their account.
+
+**An organiser of a branch** (`/organise/`)
+- See the people in their branch only: filter by status, stage, council, campaign, tag,
+  interest, local group or name; save filters.
+- Open a person: notes, follow-ups, tags, stage override, emails sent, stage history, groups.
+  Email addresses show only on a person's own page, and each look is logged.
+- Add a contact from a paper sign-up sheet.
+- Write an email to the current filter. Only people who agreed to email get it. Over 200
+  recipients needs an admin's approval.
+- Start and close campaigns for their branch. Plan events, open or cancel them, and tick people
+  off at the door on a phone, including walk-ins.
+- Start local groups, put people in them and name a convener.
+- See a branch report.
+
+**An admin**
+- Everything above for every branch, plus people in no branch and Rally-wide campaigns and events.
+- Give and end organiser and admin roles (the last admin cannot be removed).
+- Switch automations on and off, change their wording, run them now or for a pretend date.
+- Switch the hourly timer on and off, fetch the open data, test an alert.
+- Read the audit log.
+
+A local group's convener is a named contact only. It gives no access to anyone's details.
+
+## Automations
+
+Each acts on a person once (per event, spill or period where that applies). All are listed on
+the Organise page for admins, with an on/off switch.
+
+| Automation | What it does | On by default |
+|---|---|---|
+| Welcome | Email on joining | Yes |
+| Your area | Email 3 days after joining, to people who agreed to email | Yes |
+| Become a member | Email 10 days after joining, to supporters who agreed to email | No |
+| Say hello | A follow-up for the branch's organisers when someone joins | Yes |
+| Weekly summary for organisers | Email to each role-holder, once a week | Yes |
+| Event reminder, 3 days and 1 day before | Email to everyone who said they are coming | Yes |
+| Thank you for coming | Email after an organiser ticks someone as came | Yes |
+| Sorry we missed you | Email after an organiser ticks someone as did not come | No |
+| Follow up a first-timer | A follow-up for the organiser who ticked them off | Yes |
+| Gone quiet | Email to a member with nothing in 90 days | No |
+| Ten members in one area | A follow-up for admins to start a local group | Yes |
+| Spill alert | Email when a followed overflow starts spilling | Yes |
+| Bad month at a station | Email when a followed station's latest four weeks were bad | Yes |
+
+Limits: no more than two consent-based automated emails per person in seven days; no more than
+three alert emails per person in seven days; the timer does nothing between 9pm and 7am UK time.
+
+## Alerts from the open data
+
+The site publishes `data/alerts.json` at every build: the overflows spilling now, and each
+station's cancellations for the latest four-week period. The database fetches that file (the
+`http` extension) and emails people who follow something in it. Open data comes in; nothing
+about any person goes out. A station's period counts as bad at 6% of trains cancelled
+(`settings.station_alert_pct`). People follow stations from the account page and the nearest
+overflows from the Rivers card on My area. Following something records consent for alert
+emails; unsubscribing or "Stop all alerts" removes every follow.
+
+## The timer
+
+One `pg_cron` job, `rally-timer`, calls `timer_tick()` at five past every hour. It fetches the
+open data, then runs every automation. It is off until an admin switches it on. A failed fetch
+is logged in the audit log and the automations still run on the last copy of the data.
+
+## How it is built
+
+- **Site:** Astro, static. Pages talk to the database from the browser with the Supabase client
+  (`src/lib/account.ts`). There is no server of Rally's own.
+- **Database:** Supabase (Postgres). Row-level security is on for every table and every grant is
+  revoked from the public roles. Almost everything goes through `security definer` functions
+  with `set search_path = ''`. Three helpers decide access: `my_person_id()`, `is_admin()`,
+  `can_organise(branch)`.
+- **Function names say who may call them:** `org_*` checks for an organiser or admin; plain
+  names such as `sign_campaign` are for a signed-in person acting on themselves; `run_*`,
+  `fetch_open_data`, `ingest_open_data` and `timer_tick` are internal and granted to nobody.
+
+### Where things are
+
+| Path | What |
+|---|---|
+| `supabase/migrations/0001_accounts.sql` | Branches, people, consents, follows, joining, own data, delete account |
+| `supabase/migrations/0002_organising.sql` | Roles, campaigns, signatures, notes, follow-ups, audit log, the people list |
+| `supabase/migrations/0003_messages.sql` | Emails to a list, the outbox, unsubscribe, suppressions |
+| `supabase/migrations/0004_organiser_tools.sql` | Tags, saved filters, paper contacts, roles on screen, stage history, automations, report |
+| `supabase/migrations/0005_events.sql` | Events, replies, check-in, event automations |
+| `supabase/migrations/0006_alerts_groups.sql` | Alerts, the timer, interests, local groups |
+| `supabase/seed/fake_people.sql` | 300 made-up people and three test campaigns. Safe to re-run |
+| `supabase/tests/access.sql` | 37 checks of who can and cannot do what. Run after any change to the rules |
+| `src/lib/account.ts` | Database client, shared types, consent wording versions |
+| `src/lib/org-extra.ts` | Most of the Organise page: tags, filters, report, admin, timer, groups, events |
+| `src/pages/join.astro`, `account.astro`, `campaigns.astro`, `events.astro`, `organise.astro`, `unsubscribe.astro` | The screens |
+| `src/pages/data/alerts.json.ts` | The open-data file the database reads |
+| `docs/testing-checklist.md` | What has and has not been tested by hand |
+
+### Setting up a database
+
+1. Create a Supabase project. Put its URL and publishable key in `.env` (never the secret key).
+2. In the SQL editor run the migrations in number order, then the seed, then the access test.
+3. Under Authentication, allow the site's address as a redirect.
+4. Sign in on the site, then give yourself the admin role once in the SQL editor
+   (a row in `roles` with `role = 'admin'`).
+
+## Rules this code keeps
+
+- No member data in the public repository, in `data/`, or in GitHub Actions. `.env` is never
+  committed.
+- No real person goes into a test project. Real people go in a separate, paid project once the
+  list below is done; the test project is never promoted.
+- Supporters' postcodes are never saved. Postcodes never go in links.
+- Only people whose latest consent is "in" are emailed news; suppressed addresses never are.
+- Every organiser look at a person, and every change, is written to the audit log.
+- Tags and interests come from fixed lists. There are no free-text labels about people
+  other than notes, and a person can see the notes about them in their data download.
+
+## Not built yet
+
+- Sending real email (needs a domain and an email service) and six-digit sign-in codes.
+- A second sign-in step for organisers.
+- Texts and WhatsApp. The consents table already allows for them; nothing sends.
+- Events owned by a local group; conveners seeing their own group's members.
+- Votes and decisions by members.
+
+## Before real people join
+
+A domain, an email service, registration with the ICO, legal advice on the union's form, a final
+privacy notice, a separate paid database, and a second sign-in step for organisers.

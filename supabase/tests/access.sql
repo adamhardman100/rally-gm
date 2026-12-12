@@ -1,7 +1,7 @@
 /**
  * Access test. Run this in the SQL editor of the TEST project after any change to the database
  * rules. It makes three throwaway accounts (a plain supporter, a Greater Manchester organiser
- * and an admin), tries what each should and should not be able to do, lists every check with
+ * and an admin), tries what each should and should not be able to do (53 checks), lists every check with
  * PASS or FAIL, and removes the accounts again. Needs the made-up people from
  * supabase/seed/fake_people.sql. Never run it on a project that holds real people.
  */
@@ -51,6 +51,10 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Signed out', 'list people as an organiser', 'REFUSED', null, 'select count(*)::text from public.org_people()'),
   ('Signed out', 'see draft campaigns', '0', null, $q$select count(*)::text from public.campaigns where status = 'draft'$q$),
   ('Signed out', 'see campaign counts', 'true', null, 'select (count(*) > 0)::text from public.campaign_counts()'),
+  ('Signed out', 'follow a place', 'REFUSED', null, $q$select public.set_follow('station', 'moston', true, 'test')::text$q$),
+  ('Signed out', 'run the timer', 'REFUSED', null, 'select public.timer_tick()::text'),
+  ('Signed out', 'see who is in a local group', 'REFUSED', null, 'select count(*)::text from public.group_members'),
+  ('Signed out', 'see who is coming to events', 'REFUSED', null, 'select count(*)::text from public.event_rsvps'),
   -- A plain supporter
   ('Supporter', 'read people: only their own row', '1', supporter, 'select count(*)::text from public.people'),
   ('Supporter', 'read roles', 'REFUSED', supporter, 'select count(*)::text from public.roles'),
@@ -66,6 +70,15 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Supporter', 'run automations', 'REFUSED', supporter, 'select public.org_run_automations()::text'),
   ('Supporter', 'see their own data', 'access.test.supporter@example.com', supporter, $q$select public.my_data() -> 'person' ->> 'email'$q$),
   ('Supporter', 'sign an open campaign', '', supporter, $q$select public.sign_campaign('test-irwell-spills')::text$q$),
+  ('Supporter', 'follow a station', '', supporter, $q$select public.set_follow('station', 'moston', true, 'test')::text$q$),
+  ('Supporter', 'run the timer', 'REFUSED', supporter, 'select public.timer_tick()::text'),
+  ('Supporter', 'run automations by the back door', 'REFUSED', supporter, 'select public.run_all_automations(now())::text'),
+  ('Supporter', 'switch the timer on', 'REFUSED', supporter, 'select public.org_set_timer(true)::text'),
+  ('Supporter', 'change the stored open data', 'REFUSED', supporter, $q$select public.org_pretend_alert('station', 'moston')::text$q$),
+  ('Supporter', 'read the settings', 'REFUSED', supporter, 'select count(*)::text from public.settings'),
+  ('Supporter', 'join a local group before becoming a member', 'REFUSED', supporter, 'select public.join_group((select min(id) from public.groups))::text'),
+  ('Supporter', 'start a local group', 'REFUSED', supporter, $q$select public.org_save_group(null, 'Test group', '', 'E08000003', 'open')::text$q$),
+  ('Supporter', 'check someone in to an event', 'REFUSED', supporter, format('select public.org_check_in((select min(id) from public.events), %L, true)::text', inside)),
   -- A Greater Manchester organiser
   ('Organiser', 'list people: exactly their branch', gm_people::text, organiser, 'select count(*)::text from public.org_people()'),
   ('Organiser', 'list people outside every branch', '0', organiser, $q$select count(*)::text from public.org_people('none')$q$),
@@ -81,6 +94,9 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Organiser', 'run automations', 'REFUSED', organiser, 'select public.org_run_automations()::text'),
   ('Organiser', 'read the audit log', '0', organiser, 'select count(*)::text from public.org_audit()'),
   ('Organiser', 'pretend an email bounced', 'REFUSED', organiser, format($q$select public.org_pretend_reply(1, %L, 'bounced')::text$q$, inside)),
+  ('Organiser', 'see the timer', 'REFUSED', organiser, 'select public.org_timer()::text'),
+  ('Organiser', 'start a group outside their branch', 'REFUSED', organiser, $q$select public.org_save_group(null, 'Test group', '', 'E06000014', 'open')::text$q$),
+  ('Organiser', 'plan a Rally-wide event', 'REFUSED', organiser, $q$select public.org_save_event(null, 'Test event', '', 'Test hall', now() + interval '9 days', null, false, null, 'draft')::text$q$),
   -- An admin
   ('Admin', 'list everyone (first 500)', least(all_people, 500)::text, admin, 'select count(*)::text from public.org_people()'),
   ('Admin', 'open someone outside every branch', 'true', admin, format($q$select (public.org_person(%L) ? 'person')::text$q$, outside)),

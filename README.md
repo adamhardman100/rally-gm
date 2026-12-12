@@ -102,6 +102,14 @@ To refresh the data yourself:
 
 No code changes are needed.
 
+## Accounts and organising tools
+
+People can join, sign campaigns, come to events, join a local group and follow places for
+alerts; organisers and admins have their own screens. This part needs a Supabase database and
+is switched off unless `.env` holds `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_ANON_KEY`.
+Every feature, how it is built and how to set a database up is in
+[docs/organising-tools.md](docs/organising-tools.md).
+
 ## Hosting
 
 Any static host works. On Cloudflare Pages: connect this repository, set the build command to

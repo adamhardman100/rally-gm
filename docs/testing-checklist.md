@@ -89,9 +89,25 @@ in the Supabase SQL editor.
 - [ ] Cancel an event: it shows as cancelled on the Events page. **Never tested.**
 - [ ] Someone who came to an event counts as an Active member.
 
+## Added 12 December: alerts, the timer, local groups, interests
+
+- [ ] Account page: tick "Tell me after a bad four weeks" for your station. *(Checked by Claude.)*
+- [ ] My area, Rivers card: "Email me when one of the nearest 5 spills". *(Checked by Claude.)*
+- [ ] Account page: stop one overflow, then "Stop all alerts". **Never tested.**
+- [ ] Admin: "Fetch the open data now" shows how many overflows are spilling. *(Checked by Claude.)*
+- [ ] Admin: "Test an alert" for an overflow and a station you follow, then run automations: the alert emails appear in the outbox. *(Checked by Claude.)*
+- [ ] Run again: the same spill does not alert twice. *(Checked by Claude.)*
+- [ ] Nobody gets more than three alert emails in seven days. **Never tested.**
+- [ ] Unsubscribe from an alert email: all your follows are removed. **Never tested.**
+- [ ] Timer: switch it on, and the next morning the Timer card shows it ran. **Switched on 12 December at night; first real run not yet seen.**
+- [ ] Tick what matters to you on the account page; an organiser can filter by "Cares about". *(Checked by Claude.)*
+- [ ] Start a local group; put someone in it and make them convener; "See its members". *(Checked by Claude.)*
+- [ ] As a member in that council area, join and leave the group from the account page. **Never tested: the test account is a supporter.**
+- [ ] Email a local group by picking it in the tag filter. **Never tested.**
+
 ## The access test
 
-`supabase/tests/access.sql` tries 37 things as a signed-out visitor, a supporter, a branch
+`supabase/tests/access.sql` tries 53 things as a signed-out visitor, a supporter, a branch
 organiser and an admin, and lists each as PASS or FAIL. Run it in the Supabase SQL editor after
 any change to the database rules.
 
