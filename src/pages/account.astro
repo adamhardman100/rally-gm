@@ -18,7 +18,8 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
 
 <script>
   import { h, loadArea } from '../lib/dom.ts';
-  import { accountsOn, accounts, signedIn, applyJoinChoices, myData, wantsNews, signRemembered, NEWS_WORDING, RULES_VERSION, STAGE_NAMES } from '../lib/account.ts';
+  import { accountsOn, accounts, signedIn, applyJoinChoices, myData, wantsNews, signRemembered, NEWS_WORDING, RULES_VERSION, STAGE_NAMES, ALERTS_WORDING, INTERESTS } from '../lib/account.ts';
+  import { findOverflow } from '../lib/area-data.ts';
   import type { MyData } from '../lib/account.ts';
 
   const councilNames: Record<string, string> = JSON.parse(document.getElementById('council-names')!.textContent!);
@@ -99,6 +100,98 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     }
     if (came) c.append(h('p', {}, `You have been to ${came} ${came === 1 ? 'event' : 'events'}.`));
     c.append(h('div', { class: 'btn-stack' }, h('a', { class: 'btn secondary', href: '/events/' }, 'See what is on')));
+    return c;
+  }
+
+  /** Alerts the person chose: a bad month at their stations, and spills at overflows they follow. */
+  function alertsCard(d: MyData) {
+    const follows = (kind: string) => d.follows.filter((f) => f.kind === kind).map((f) => f.ref);
+    const c = card('Alerts', d.follows.length ? `You follow ${d.follows.length} ${d.follows.length === 1 ? 'place' : 'places'}` : 'No alerts set');
+    c.append(h('p', {}, 'An email when sewage starts spilling at an overflow you follow, or when your station has a bad four weeks. Three a week at most.'));
+    const stations = [...new Set([...d.person.stations, ...follows('station')])];
+    for (const id of stations) {
+      const tick = h('input', { type: 'checkbox' }) as HTMLInputElement;
+      tick.checked = follows('station').includes(id);
+      tick.addEventListener('change', async () => {
+        try {
+          await rpc('set_follow', { p_kind: 'station', p_ref: id, p_on: tick.checked, p_wording_version: ALERTS_WORDING });
+          await render();
+        } catch (e) {
+          status.textContent = (e as Error).message;
+        }
+      });
+      c.append(h('label', { class: 'tick' }, tick, h('span', {}, `Tell me after a bad four weeks at ${stationName(id)}`)));
+    }
+    if (!stations.length) c.append(h('p', { class: 'source' }, 'Save your area with a station to get station alerts.'));
+    const overflows = follows('overflow');
+    if (overflows.length) {
+      const ul = h('ul', { class: 'plain' });
+      for (const id of overflows) {
+        const name = h('span', {}, `Overflow ${id}`);
+        findOverflow(id).then((row) => row && (name.textContent = `${row[4]}${row[5] ? `, into ${row[5]}` : ''}`));
+        const stop = h('button', { type: 'button', class: 'linklike' }, 'Stop') as HTMLButtonElement;
+        stop.addEventListener('click', async () => {
+          await rpc('set_follow', { p_kind: 'overflow', p_ref: id, p_on: false, p_wording_version: ALERTS_WORDING });
+          await render();
+        });
+        ul.append(h('li', {}, name, ' ', stop));
+      }
+      c.append(h('p', {}, h('strong', {}, 'Overflows you follow')), ul);
+    } else c.append(h('p', { class: 'source' }, 'To follow the storm overflows near you, open My area and use the button on the Rivers card.'));
+    const buttons = h('div', { class: 'btn-stack' }, h('a', { class: 'btn secondary', href: '/my-area/' }, 'Open My area'));
+    if (d.follows.length) buttons.append(action('Stop all alerts', async () => {
+      await rpc('stop_alerts');
+      await render();
+    }));
+    c.append(buttons);
+    return c;
+  }
+
+  function interestsCard(d: MyData) {
+    const c = card('What matters to you', d.person.interests.length ? d.person.interests.map((i) => INTERESTS[i] ?? i).join(', ') : 'Tell us what you care about');
+    c.append(h('p', {}, 'Tick what you care about most. Organisers use this to invite you to the right campaigns, and members to decide what Rally takes on.'));
+    const box = h('div', { class: 'tag-box' });
+    for (const [id, name] of Object.entries(INTERESTS)) {
+      const tick = h('input', { type: 'checkbox', value: id }) as HTMLInputElement;
+      tick.checked = d.person.interests.includes(id);
+      tick.addEventListener('change', async () => {
+        try {
+          await rpc('set_my_interests', { p_interests: [...box.querySelectorAll<HTMLInputElement>('input:checked')].map((x) => x.value) });
+          await render();
+        } catch (e) {
+          status.textContent = (e as Error).message;
+        }
+      });
+      box.append(h('label', {}, tick, ` ${name}`));
+    }
+    c.append(box);
+    return c;
+  }
+
+  /** The local group for the person's council area, if there is one. */
+  async function groupCard(d: MyData) {
+    const db = accounts();
+    const [{ data: groups }, { data: counts }] = await Promise.all([db.from('groups').select('id,name,about,council_code'), db.rpc('group_counts')]);
+    const size = new Map<number, number>(((counts ?? []) as { group_id: number; members: number }[]).map((x) => [x.group_id, Number(x.members)]));
+    const mine = new Set(d.groups.map((g) => g.id));
+    const near = ((groups ?? []) as { id: number; name: string; about: string; council_code: string }[]).filter((g) => mine.has(g.id) || g.council_code === d.person.council_code);
+    const council = d.person.council_code ? (councilNames[d.person.council_code] ?? 'your area') : 'your area';
+    const c = card('Local group', d.groups.length ? d.groups.map((g) => g.name).join(', ') : near.length ? `There is a group in ${council}` : 'No local group yet');
+    if (!near.length) c.append(h('p', {}, `There is no local group in ${council} yet. When ten members live in one council area, Rally helps them start one.`));
+    for (const g of near) {
+      const inIt = mine.has(g.id);
+      c.append(h('p', {}, h('strong', {}, g.name), `: ${size.get(g.id) ?? 0} members. ${g.about}`));
+      if (inIt || d.person.status === 'member') {
+        c.append(h('div', { class: 'btn-stack' }, action(inIt ? 'Leave this group' : 'Join this group', async () => {
+          try {
+            await rpc(inIt ? 'leave_group' : 'join_group', { p_group: g.id });
+          } catch (e) {
+            status.textContent = (e as Error).message;
+          }
+          await render();
+        }, inIt)));
+      } else c.append(h('p', { class: 'source' }, 'Local groups are for members. Become a member above to join.'));
+    }
     return c;
   }
 
@@ -199,7 +292,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       return;
     }
     status.textContent = '';
-    grid.replaceChildren(pathwayCard(d), branchCard(d), campaignsCard(d), eventsCard(d), areaCard(d), emailCard(d), dataCard(d));
+    grid.replaceChildren(pathwayCard(d), branchCard(d), await groupCard(d), campaignsCard(d), eventsCard(d), interestsCard(d), areaCard(d), alertsCard(d), emailCard(d), dataCard(d));
     grid.hidden = false;
   }
 

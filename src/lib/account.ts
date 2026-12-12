@@ -11,6 +11,9 @@ export const accountsOn = Boolean(url && key);
 export const PRIVACY_VERSION = 'draft-2026-12';
 export const NEWS_WORDING = 'news-v1: Email me about Rally in my area.';
 export const RULES_VERSION = 'draft-2026-12';
+export const ALERTS_WORDING = 'alerts-v1: Email me when a place I follow has a spill or a bad month.';
+/** What a person can say they care about most. The same list is checked by the database. */
+export const INTERESTS: Record<string, string> = { trains: 'Trains', rivers: 'Rivers and sewage', streets: 'Streets and fly-tipping', housing: 'Housing and rents', health: 'Health', schools: 'Schools', safety: 'Safety', bills: 'Bills' };
 
 let client: SupabaseClient | null = null;
 export function accounts(): SupabaseClient {
@@ -31,7 +34,10 @@ export interface MyData {
     joined_at: string;
     name: string | null;
     member_since: string | null;
+    interests: string[];
   };
+  follows: { kind: 'station' | 'overflow'; ref: string }[];
+  groups: { id: number; name: string; convener: boolean }[];
   stage: Stage;
   signatures: { campaign: string; title: string; at: string }[];
   roles: { role: 'organiser' | 'admin'; branch_id: string | null }[];

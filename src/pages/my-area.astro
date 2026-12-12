@@ -60,7 +60,7 @@ const { config, data } = buildHomeData(Date.now());
   import { loadAreaData, overflowsNear, findMp } from '../lib/area-data.ts';
   import { loadSafety } from '../lib/safety.ts';
   import { hospitalBlock, housingBlock, schoolsBlock } from '../lib/local-blocks.ts';
-  import { accounts, signedIn } from '../lib/account.ts';
+  import { accounts, signedIn, accountsOn, ALERTS_WORDING } from '../lib/account.ts';
 
   // Arriving straight from joining: the area is saved to the account too, unless they untick it.
   const joining = new URLSearchParams(location.search).has('join');
@@ -217,6 +217,26 @@ const { config, data } = buildHomeData(Date.now());
       const buttons = h('div', { class: 'btn-stack' }, button('Report pollution: 0800 80 70 60', 'tel:0800807060'));
       if (company) buttons.append(button(`Complain to ${company.name}`, company.contact, true));
       content.push(h('p', { class: 'source' }, data.liveNote), buttons);
+      // Signed-in people can ask for an email when one of the nearest overflows starts spilling.
+      const follow = h('div', { class: 'btn-stack' });
+      content.push(follow);
+      if (accountsOn) {
+        signedIn().then((isIn) => {
+          if (!isIn) return;
+          const nearest = [...near].sort((a, b) => a.km - b.km).slice(0, 5);
+          const b = h('button', { type: 'button', class: 'btn secondary' }, `Email me when one of the nearest ${nearest.length} spills`) as HTMLButtonElement;
+          b.addEventListener('click', async () => {
+            b.disabled = true;
+            let failed = '';
+            for (const x of nearest) {
+              const { error } = await accounts().rpc('set_follow', { p_kind: 'overflow', p_ref: x.row[0], p_on: true, p_wording_version: ALERTS_WORDING });
+              if (error) failed = error.message;
+            }
+            follow.replaceChildren(h('p', {}, failed || `Done. You follow these ${nearest.length} overflows. `, h('a', { href: '/account/' }, 'Change this on your account page'), '.'));
+          });
+          follow.append(b, h('p', { class: 'source' }, 'Saves which overflows you follow to your account. Your postcode is not saved.'));
+        });
+      }
       loading.replaceWith(...content);
     });
     return c;

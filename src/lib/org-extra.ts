@@ -33,9 +33,10 @@ const button = (label: string, run: (e?: Event) => unknown, cls = 'btn secondary
 const input = (attrs: Record<string, string>) => h('input', attrs) as HTMLInputElement;
 
 let tags: Tag[] = [];
+const INTEREST_NAMES: Record<string, string> = { trains: 'Trains', rivers: 'Rivers and sewage', streets: 'Streets and fly-tipping', housing: 'Housing and rents', health: 'Health', schools: 'Schools', safety: 'Safety', bills: 'Bills' };
 
 /** The extra sections of one person's page: tags, emails, stage history and roles. */
-export function personExtras(ctx: OrgContext, id: string, d: { tags: string[]; has_account: boolean; emails: { subject: string; at: string; status: string }[]; history: { stage: Stage; at: string; reason: string }[]; roles: { id: number; role: string; branch_id: string | null }[] }): Node[] {
+export function personExtras(ctx: OrgContext, id: string, d: { person?: { interests?: string[] }; tags: string[]; has_account: boolean; emails: { subject: string; at: string; status: string }[]; history: { stage: Stage; at: string; reason: string }[]; roles: { id: number; role: string; branch_id: string | null }[] }): Node[] {
   const out: Node[] = [h('h4', {}, 'Tags')];
   const box = h('div', { class: 'tag-box' });
   for (const t of tags) {
@@ -48,6 +49,23 @@ export function personExtras(ctx: OrgContext, id: string, d: { tags: string[]; h
     box.append(h('label', {}, tick, ` ${t.name}`));
   }
   out.push(box);
+  if (d.person?.interests?.length) out.push(h('p', {}, h('strong', {}, 'Says they care about: '), d.person.interests.map((i) => INTEREST_NAMES[i] ?? i).join(', ')));
+
+  // Local groups in this person's branch: put them in, take them out, or name them convener.
+  const groupBox = h('div', {});
+  out.push(groupBox);
+  ctx.call<{ group_id: number; name: string; member: boolean; convener: boolean }[]>('org_person_groups', { p_person: id }).then((groups) => {
+    if (!groups.length) return;
+    const set = (g: { group_id: number }, isIn: boolean, convener: boolean) => ctx.guard(async () => {
+      await ctx.call('org_set_group_member', { p_group: g.group_id, p_person: id, p_in: isIn, p_convener: convener });
+      await ctx.showPerson(id);
+      await mountGroups(ctx);
+    });
+    groupBox.append(h('h4', {}, 'Local groups'), h('ul', { class: 'plain' }, ...groups.map((g) => h('li', {}, `${g.name}: ${g.member ? (g.convener ? 'convener' : 'member') : 'not in it'} `,
+      ...(g.member
+        ? [button(g.convener ? 'No longer convener' : 'Make convener', set(g, true, !g.convener), 'linklike'), ' ', button('Take out', set(g, false, false), 'linklike')]
+        : [button('Put in this group', set(g, true, false), 'linklike')])))));
+  }).catch(() => {});
 
   out.push(h('h4', {}, 'Emails'));
   out.push(d.emails.length
@@ -177,7 +195,7 @@ export async function mountAdmin(ctx: OrgContext) {
       });
       on.addEventListener('change', save);
       const card = h('section', { class: 'card' },
-        h('p', { class: 'kicker' }, a.kind === 'task' ? 'Follow-up' : a.kind === 'summary' ? 'Email to organisers' : 'Email'),
+        h('p', { class: 'kicker' }, a.kind === 'task' ? 'Follow-up' : a.kind === 'summary' ? 'Email to organisers' : a.kind === 'alert' ? 'Alert email' : 'Email'),
         h('h3', {}, a.name),
         h('p', {}, a.what),
         h('label', { class: 'tick-line' }, on, a.is_on ? ' Switched on' : ' Switched off'),
@@ -198,9 +216,11 @@ export async function mountAdmin(ctx: OrgContext) {
         $('org-run').append(result);
       }), 'btn'),
     )),
-    h('p', { class: 'source' }, 'Automations run only when this button is pressed. Leave the date empty for today, or pick a later date to see what would happen then. Each one acts on a person once.'),
+    h('p', { class: 'source' }, 'With the timer on, automations run by themselves every hour of the day. This button runs them straight away. Leave the date empty for today, or pick a later date to see what would happen then. Each one acts on a person once.'),
     result,
   );
+
+  await mountTimer(ctx);
 
   $('org-roles').replaceChildren(...roles.map((r) => {
     const li = h('li', {}, h('strong', {}, r.name), `: ${r.role === 'admin' ? 'Admin' : `Organiser, ${r.branch}`} `, h('small', { class: 'muted' }, `since ${day(r.granted_at)}`));
@@ -210,6 +230,77 @@ export async function mountAdmin(ctx: OrgContext) {
   }));
 
   $('org-audit').replaceChildren(...audit.slice(0, 60).map((a) => h('tr', {}, h('td', {}, new Date(a.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })), h('td', {}, a.actor), h('td', {}, a.action), h('td', {}, a.subject ?? ''))));
+}
+
+// ---- The timer and the open data ------------------------------------------------
+interface Timer { on: boolean; last_run: string | null; last_status: string | null; fetched_at: string | null; spilling: number; pretend: boolean; period: string | null; following: number; feed_url: string }
+const clock = (iso: string | null) => (iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'never');
+
+async function mountTimer(ctx: OrgContext) {
+  const t = await ctx.call<Timer>('org_timer');
+  const again = (run: () => Promise<unknown>, done: string) => ctx.guard(async () => {
+    await run();
+    await mountTimer(ctx);
+    ctx.say(done);
+  });
+  const kind = h('select', { 'aria-label': 'Kind of place' }, h('option', { value: 'overflow' }, 'Overflow'), h('option', { value: 'station' }, 'Station')) as HTMLSelectElement;
+  const ref = input({ placeholder: 'Its id, e.g. manchester-piccadilly', 'aria-label': 'Id of the place', maxlength: '80' });
+  $('org-timer').replaceChildren(h('section', { class: 'card' },
+    h('p', { class: 'kicker' }, 'Timer'),
+    h('h3', {}, t.on ? 'Running every hour, 7am to 9pm' : 'Switched off'),
+    h('p', {}, `Every hour the timer fetches the open data and runs every automation below. Last ran: ${clock(t.last_run)}${t.last_status ? ` (${t.last_status.slice(0, 80)})` : ''}.`),
+    h('p', {}, `Open data last fetched: ${clock(t.fetched_at)}${t.pretend ? ', with pretend changes for testing' : ''}. ${n(t.spilling)} overflows spilling${t.period ? `; station figures for ${t.period}` : ''}. ${n(t.following)} ${Number(t.following) === 1 ? 'person follows' : 'people follow'} a place.`),
+    h('div', { class: 'org-form' },
+      h('div', { class: 'row' },
+        button(t.on ? 'Switch the timer off' : 'Switch the timer on', again(() => ctx.call('org_set_timer', { p_on: !t.on }), t.on ? 'The timer is off.' : 'The timer is on.'), t.on ? 'btn secondary' : 'btn'),
+        button('Fetch the open data now', again(() => ctx.call('org_fetch_open_data'), 'Fetched.')),
+      ),
+      h('details', {}, h('summary', {}, 'Test an alert'),
+        h('p', { class: 'source' }, 'Makes the stored copy of the data say an overflow is spilling, or a station had a bad month, so you can see the alert. Then press Run automations now. Fetching the data again clears it.'),
+        h('div', { class: 'row' }, kind, ref, button('Pretend', again(() => ctx.call('org_pretend_alert', { p_kind: kind.value, p_ref: ref.value.trim() }), 'Done. Now run the automations.')))),
+    ),
+    h('p', { class: 'source' }, `Reads ${t.feed_url}. Nothing about any person is sent.`),
+  ));
+}
+
+// ---- Local groups --------------------------------------------------------------
+interface Group { id: number; name: string; about: string; council_code: string; branch_id: string | null; status: string; members: number; conveners: string | null }
+
+export async function mountGroups(ctx: OrgContext) {
+  const groups = await ctx.call<Group[]>('org_groups');
+  for (const o of [...$('f-tag').querySelectorAll('option[data-group]')]) o.remove();
+  $('f-tag').append(...groups.map((g) => h('option', { value: `group:${g.id}`, 'data-group': '' }, `Group: ${g.name}`)));
+  $('org-groups').replaceChildren(...(groups.length ? groups : [null]).map((g) => {
+    if (!g) return h('p', { class: 'muted' }, 'No local groups yet.');
+    return h('section', { class: 'card' },
+      h('p', { class: 'kicker' }, `${ctx.councilNames[g.council_code] ?? g.council_code}${g.status === 'closed' ? ' · closed' : ''}`),
+      h('h3', {}, g.name),
+      h('p', {}, `${n(g.members)} ${Number(g.members) === 1 ? 'member' : 'members'}. ${g.conveners ? `Convener: ${g.conveners}.` : 'No convener yet.'}`),
+      h('div', { class: 'org-form' }, h('div', { class: 'row' },
+        button('See its members', ctx.guard(async () => {
+          await ctx.setFilters({ tag: `group:${g.id}` });
+          $('f-tag').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        })),
+        button(g.status === 'open' ? 'Close it' : 'Reopen it', ctx.guard(async () => {
+          await ctx.call('org_save_group', { p_id: g.id, p_name: g.name, p_about: g.about, p_council: g.council_code, p_status: g.status === 'open' ? 'closed' : 'open' });
+          await mountGroups(ctx);
+        }), 'linklike'),
+      )),
+    );
+  }));
+
+  const name = input({ placeholder: 'Name, e.g. Rally Stockport', maxlength: '80', 'aria-label': 'Group name', required: '' });
+  const about = h('textarea', { placeholder: 'When and where it meets', maxlength: '600', 'aria-label': 'About the group' }) as HTMLTextAreaElement;
+  const council = h('select', { 'aria-label': 'Council area', required: '' }, h('option', { value: '' }, 'Which council area?'),
+    ...Object.entries(ctx.councilNames).sort((a, b) => a[1].localeCompare(b[1])).map(([code, label]) => h('option', { value: code }, label))) as HTMLSelectElement;
+  const form = h('form', { class: 'org-form' }, name, council, about, h('div', { class: 'row' }, h('button', { class: 'btn', type: 'submit' }, 'Start the group')));
+  form.addEventListener('submit', ctx.guard(async () => {
+    await ctx.call('org_save_group', { p_id: null, p_name: name.value, p_about: about.value, p_council: council.value, p_status: 'open' });
+    (form as HTMLFormElement).reset();
+    await mountGroups(ctx);
+    ctx.say('Group started. Members in that council area can now join it from their account page.');
+  }));
+  $('org-group-form').replaceChildren(form);
 }
 
 // ---- Events ------------------------------------------------------------------
@@ -299,7 +390,8 @@ async function showEvent(ctx: OrgContext, id: number) {
 export async function mountExtras(ctx: OrgContext) {
   tags = await ctx.call<Tag[]>('org_tags');
   await mountEvents(ctx);
-  $('f-tag').append(...tags.map((t) => h('option', { value: t.id }, `Tag: ${t.name}`)));
+  $('f-tag').append(...tags.map((t) => h('option', { value: t.id }, `Tag: ${t.name}`)), ...Object.entries(INTEREST_NAMES).map(([id, name]) => h('option', { value: `interest:${id}` }, `Cares about: ${name}`)));
+  await mountGroups(ctx);
   mountContactForm(ctx);
   await Promise.all([mountSegments(ctx), mountReport(ctx), mountAdmin(ctx)]);
 }

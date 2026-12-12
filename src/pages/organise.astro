@@ -64,6 +64,14 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       <div id="org-event-form"></div>
     </details>
 
+    <h2>Local groups</h2>
+    <p class="muted">Members in one council area. A convener is a named contact, not an organiser: it gives no access to anyone's details. Pick a group in the tag filter above to see or email its members.</p>
+    <div id="org-groups" class="mine-grid"></div>
+    <details>
+      <summary class="btn secondary">Start a local group</summary>
+      <div id="org-group-form"></div>
+    </details>
+
     <h2>Report</h2>
     <p class="muted">For the branch chosen in the filter above.</p>
     <div id="org-report" class="mine-grid-free"></div>
@@ -87,6 +95,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     <div id="org-admin" hidden>
       <h2>Automations</h2>
       <p class="muted">Admins only. Things that happen without anyone pressing send. Their emails go to the outbox like any other.</p>
+      <div id="org-timer"></div>
       <div id="org-run"></div>
       <div id="org-automations" class="mine-grid"></div>
       <h2>Who has a role</h2>
@@ -165,7 +174,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       ...(messages.length ? messages : [null]).map((m) => {
         if (!m) return h('li', { class: 'muted' }, 'No emails yet.');
         const li = h('li', {}, h('strong', {}, m.subject), h('small', { class: 'muted' },
-          ` ${day(m.created_at)} · ${m.sender} · to ${m.audience} · ${Number(m.recipients).toLocaleString('en-GB')} people, ${m.left_out.toLocaleString('en-GB')} left out${Number(m.bounced) ? ` · ${m.bounced} bounced or complained` : ''}${Number(m.unsubscribed) ? ` · ${m.unsubscribed} unsubscribed` : ''}${m.status === 'waiting' ? ' · WAITING FOR AN ADMIN' : ''}`));
+          ` ${day(m.created_at)} · ${m.sender} · to ${m.audience} · ${Number(m.recipients).toLocaleString('en-GB')} ${Number(m.recipients) === 1 ? 'person' : 'people'}, ${m.left_out.toLocaleString('en-GB')} left out${Number(m.bounced) ? ` · ${m.bounced} bounced or complained` : ''}${Number(m.unsubscribed) ? ` · ${m.unsubscribed} unsubscribed` : ''}${m.status === 'waiting' ? ' · WAITING FOR AN ADMIN' : ''}`));
         li.style.cursor = 'pointer';
         li.addEventListener('click', guard(() => showOutbox(m.id)));
         return li;
@@ -179,7 +188,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     const email = h('pre', { class: 'email' });
     const show = (s: (typeof m.sends)[number]) => {
       email.replaceChildren(
-        `To: ${s.name ?? 'No name'}\nSubject: ${m.subject}\n\n${(s.body ?? m.body).replaceAll('{name}', first(s.name)).replaceAll('{site}', location.origin)}\n\n--\n${m.audience.startsWith('Automation: Weekly') ? 'You get this because you are a Rally organiser.' : m.audience.startsWith('Automation: Event reminder') ? 'You are getting this because you said you are coming.' : 'You are getting this because you agreed to emails from Rally.'}\nStop these emails: `,
+        `To: ${s.name ?? 'No name'}\nSubject: ${m.subject}\n\n${(s.body ?? m.body).replaceAll('{name}', first(s.name)).replaceAll('{site}', location.origin)}\n\n--\n${m.audience.startsWith('Automation: Weekly') ? 'You get this because you are a Rally organiser.' : m.audience.startsWith('Automation: Event reminder') ? 'You are getting this because you said you are coming.' : /^Automation: (Spill alert|Bad month)/.test(m.audience) ? 'You are getting this because you chose to follow this place.' : 'You are getting this because you agreed to emails from Rally.'}\nStop these emails: `,
         h('a', { href: `/unsubscribe/?t=${s.token}`, target: '_blank', rel: 'noopener' }, `${location.origin}/unsubscribe/?t=${s.token}`),
       );
     };
