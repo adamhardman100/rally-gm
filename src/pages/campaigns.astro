@@ -122,7 +122,7 @@ const letterContext = { tiles: data.overflows?.tiles ?? null, companies: data.co
         // More than a signature: a letter to the MP or the company, drafted here and sent by the person.
         if (c.status === 'open' && c.actions.length) {
           const more = h('div', { class: 'do-more' }, h('p', { class: 'kicker' }, 'Do more than sign'));
-          if (!me) more.append(h('p', { class: 'source' }, `Once you have joined you can also: ${c.actions.map((a) => ACTION_NAMES[a].toLowerCase()).join(', ')}. We draft the letter; you send it.`));
+          if (!me) more.append(h('p', { class: 'source' }, `Once you have joined you can also: ${c.actions.map((a) => ACTION_NAMES[a].charAt(0).toLowerCase() + ACTION_NAMES[a].slice(1)).join(', ')}. We draft the letter; you send it.`));
           else {
             const panel = h('div', {});
             const row = h('div', { class: 'btn-stack' });

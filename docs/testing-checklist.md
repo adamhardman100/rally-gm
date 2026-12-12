@@ -107,10 +107,9 @@ in the Supabase SQL editor.
 
 ## Added 12 December: member votes
 
-Nothing in this section has been tried on screen yet: the database rules were checked on a
-local copy of the database only.
+Only the first line has been tried on screen. The rest need someone signed in.
 
-- [ ] The Decisions page, signed out: one open vote, one decided with totals and turnout, no draft. **Never tested on screen.**
+- [x] The Decisions page, signed out: one open vote, one decided with totals and turnout, no draft. *(Checked on screen against the test database, 12 December.)*
 - [ ] As a supporter, the open vote says only members vote. **Never tested.**
 - [ ] As a member, vote, change your vote, and see "You voted" on the Decisions and account pages. **Never tested.**
 - [ ] Organise, Member votes: save a draft, change it, publish it, see it on the Decisions page, withdraw it. **Never tested.**
@@ -190,6 +189,8 @@ Nothing in this section has been tried on screen yet. The rules were checked by 
 - [ ] An organiser who is not an admin does not see "Lists in and out". **Never tested: needs a second account.**
 
 ## The access test
+
+Last run on the test project on 12 December after migrations 0007 to 0013: 123 checks, all PASS.
 
 `supabase/tests/access.sql` tries 123 things as a signed-out visitor, a supporter, a group convener, a branch
 organiser and an admin, and lists each as PASS or FAIL. Run it in the Supabase SQL editor after
