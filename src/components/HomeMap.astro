@@ -725,6 +725,14 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
   // Returning visitors who saved an area get a shortcut to their own dashboard.
   const mine = document.getElementById('my-area-link');
   if (saved && mine) mine.textContent = `My area: ${saved.postcode}`;
+  // If the saved area is inside a branch, link to that branch's page.
+  const branchLink = document.getElementById('branch-link');
+  const branch = saved && branchLink ? (JSON.parse(branchLink.dataset.branches ?? '{}') as Record<string, { id: string; name: string }>)[saved.code] : null;
+  if (branch && branchLink) {
+    branchLink.textContent = `Your Rally branch: ${branch.name}`;
+    branchLink.setAttribute('href', `/branches/${branch.id}/`);
+    branchLink.hidden = false;
+  }
 
   // ---- Postcode search ------------------------------------------------------
   // The postcode goes to postcodes.io to be turned into a location. We don't store it.

@@ -55,7 +55,8 @@ const { config, data } = buildHomeData(Date.now());
 </Layout>
 
 <script>
-  import { h, kmBetween, cleanPostcode, loadArea, saveArea } from '../lib/dom.ts';
+  import { h, loadArea, saveArea } from '../lib/dom.ts';
+  import { findArea, stationsNear } from '../lib/find-area.ts';
   import type { SavedArea } from '../lib/dom.ts';
   import { loadAreaData, overflowsNear, findMp } from '../lib/area-data.ts';
   import { loadSafety } from '../lib/safety.ts';
@@ -95,7 +96,7 @@ const { config, data } = buildHomeData(Date.now());
   const otherSel = $('other-station') as HTMLSelectElement;
 
   function fillStations(lat: number, lon: number, chosen: string[]) {
-    const near = stationList.map((s) => ({ s, km: kmBetween(lat, lon, s.lat, s.lon) })).sort((a, b) => a.km - b.km).slice(0, 40);
+    const near = stationsNear(stationList, lat, lon);
     const options = () => near.map(({ s, km }) => h('option', { value: s.id }, `${s.name} (${km.toFixed(1)} km)`));
     homeSel.replaceChildren(...options());
     otherSel.replaceChildren(h('option', { value: '' }, 'None'), ...options());
@@ -105,34 +106,15 @@ const { config, data } = buildHomeData(Date.now());
 
   $('find-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const postcode = cleanPostcode(($('mine-postcode') as HTMLInputElement).value);
     $('save-form').hidden = true;
-    if (!postcode) {
-      status.textContent = 'Enter a full UK postcode, like M1 1AE.';
-      return;
-    }
     status.textContent = 'Looking up…';
-    try {
-      const res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(postcode)}`);
-      if (res.status === 404) {
-        status.textContent = "We couldn't find that postcode. Check it and try again.";
-        return;
-      }
-      if (!res.ok) throw new Error(String(res.status));
-      const { result: r } = await res.json();
-      const code = r?.codes?.admin_district as string | undefined;
-      if (!code || !councils[code] || typeof r.latitude !== 'number') {
-        status.textContent = `${r?.admin_district ?? 'That postcode'} is outside England. Rally covers England so far.`;
-        return;
-      }
-      found = { postcode: r.postcode, lat: r.latitude, lon: r.longitude, code, constituency: r.parliamentary_constituency ?? undefined, ward: r.admin_ward ?? undefined };
-      status.textContent = `${r.postcode} is in ${councils[code].name}.`;
-      if (stationList.length === 0) return finish([]);
-      fillStations(found.lat, found.lon, []);
-      $('save-form').hidden = false;
-    } catch {
-      status.textContent = 'The postcode lookup is not responding. Try again in a minute.';
-    }
+    const res = await findArea(($('mine-postcode') as HTMLInputElement).value, councils);
+    if ('problem' in res) return void (status.textContent = res.problem);
+    found = res.area;
+    status.textContent = `${found.postcode} is in ${councils[found.code].name}.`;
+    if (stationList.length === 0) return finish([]);
+    fillStations(found.lat, found.lon, []);
+    $('save-form').hidden = false;
   });
 
   $('save-form').addEventListener('submit', (e) => {

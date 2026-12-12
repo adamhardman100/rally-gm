@@ -1,0 +1,117 @@
+---
+// A branch's own page: what it is campaigning on, what is coming up, its local groups, what
+// its members have decided and how many people are in it. One page per branch in the site
+// settings. Only counts are shown about people, never names.
+import Layout from '../../layouts/Layout.astro';
+import { loadConfig } from '../../../pipeline/lib/io.ts';
+import { siteBranches } from '../../lib/branches.ts';
+import type { SiteBranch } from '../../lib/branches.ts';
+
+export function getStaticPaths() {
+  return siteBranches().map((branch) => ({ params: { id: branch.id }, props: { branch } }));
+}
+const { branch } = Astro.props as { branch: SiteBranch };
+const { site } = loadConfig();
+---
+<Layout title={`${branch.name} branch`} description={`The ${branch.name} branch of ${site.name}: its campaigns, events, local groups and decisions.`}>
+  <p class="kicker-line">{site.name} branch</p>
+  <h1>{branch.name}</h1>
+  <p class="lead">The {branch.name} branch is the {site.name} members and supporters who live in the {branch.councils.length} council areas below. They choose their own campaigns, hold their own meetings and vote on their own decisions.</p>
+  <div class="btn-stack"><a class="btn" href="/join/">Join {site.name}</a></div>
+
+  <div id="branch-live" data-branch={branch.id} data-name={branch.name}>
+    <p id="branch-status" class="search-status" role="status" aria-live="polite">Loading…</p>
+    <div id="branch-counts" class="branch-counts" hidden></div>
+    <div id="branch-lists"></div>
+  </div>
+  <noscript><p class="notice">The branch's campaigns, events and decisions need JavaScript.</p></noscript>
+
+  <h2>Where it covers</h2>
+  <p>If you live in one of these council areas and save your area to your account, you are in this branch.</p>
+  <ul class="council-list">
+    {branch.councils.map((c) => <li><a href={`/streets/${c.id}/`}>{c.name}</a></li>)}
+  </ul>
+  <p class="muted small">Each name links to that council's fly-tipping record. Live somewhere else in England? You can still join: you get a full account, and {site.name} will know there is interest where you are.</p>
+
+  <div class="btn-stack"><a class="btn secondary" href="/about/">About {site.name}</a></div>
+</Layout>
+
+<script>
+  import { h } from '../../lib/dom.ts';
+  import { accountsOn, accounts } from '../../lib/account.ts';
+
+  const live = document.getElementById('branch-live')!;
+  const id = live.dataset.branch!;
+  const name = live.dataset.name!;
+  const status = document.getElementById('branch-status')!;
+  const lists = document.getElementById('branch-lists')!;
+  const n = (v: number) => Number(v).toLocaleString('en-GB');
+  const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  const here = <T extends { branch_id: string | null }>(rows: T[] | null) => (rows ?? []).filter((r) => !r.branch_id || r.branch_id === id);
+  const wide = (r: { branch_id: string | null }) => (r.branch_id ? '' : ' (all of Rally)');
+
+  async function render() {
+    const db = accounts();
+    const now = new Date().toISOString();
+    const at = (iso: string) => new Date(iso).getTime();
+    const [counts, campaigns, signed, events, groups, sizes, proposals, results] = await Promise.all([
+      db.rpc('branch_counts'),
+      db.from('campaigns').select('id,title,summary,branch_id,status').eq('status', 'open').order('created_at', { ascending: false }),
+      db.rpc('campaign_counts'),
+      db.from('events').select('id,title,place,starts_at,branch_id,status').eq('status', 'open').gte('starts_at', now).order('starts_at').limit(30),
+      db.from('groups').select('id,name,about,branch_id'),
+      db.rpc('group_counts'),
+      db.from('proposals').select('id,title,branch_id,opens_at,closes_at').order('closes_at', { ascending: false }),
+      db.rpc('proposal_results'),
+    ]);
+    if (campaigns.error && events.error) return void (status.textContent = 'The branch could not be loaded just now. Reload the page to try again.');
+    status.textContent = '';
+
+    // Counts only. If the counts are not there yet, the rest of the page still shows.
+    const mine = ((counts.data ?? []) as { branch_id: string; members: number; supporters: number }[]).find((c) => c.branch_id === id);
+    if (mine) {
+      const fig = (value: number, label: string) => h('div', { class: 'figure' }, h('b', {}, n(value)), h('span', {}, label));
+      const box = document.getElementById('branch-counts')!;
+      box.replaceChildren(fig(mine.members, Number(mine.members) === 1 ? 'member' : 'members'), fig(mine.supporters, Number(mine.supporters) === 1 ? 'supporter' : 'supporters'));
+      box.hidden = false;
+    }
+
+    const section = (title: string, items: Node[], none: string, more?: [string, string]) => {
+      const out: Node[] = [h('h2', {}, title)];
+      out.push(items.length ? h('ul', { class: 'branch-list' }, ...items) : h('p', { class: 'muted' }, none));
+      if (more) out.push(h('p', {}, h('a', { href: more[1] }, more[0])));
+      return out;
+    };
+
+    const signatures = new Map<string, number>(((signed.data ?? []) as { campaign_id: string; signatures: number }[]).map((s) => [s.campaign_id, Number(s.signatures)]));
+    const campaignItems = here(campaigns.data as { id: string; title: string; summary: string; branch_id: string | null }[] | null).slice(0, 5)
+      .map((c) => h('li', {}, h('a', { href: `/campaigns/#${c.id}` }, c.title), wide(c), h('span', {}, `${c.summary} ${n(signatures.get(c.id) ?? 0)} signed.`)));
+
+    const eventItems = here(events.data as { id: number; title: string; place: string; starts_at: string; branch_id: string | null }[] | null).slice(0, 5)
+      .map((e) => h('li', {}, h('a', { href: `/events/#event-${e.id}` }, e.title), wide(e), h('span', {}, `${day(e.starts_at)}, ${e.place}`)));
+
+    const size = new Map<number, number>(((sizes.data ?? []) as { group_id: number; members: number }[]).map((x) => [x.group_id, Number(x.members)]));
+    const groupItems = ((groups.data ?? []) as { id: number; name: string; about: string; branch_id: string | null }[]).filter((g) => g.branch_id === id)
+      .map((g) => h('li', {}, h('strong', {}, g.name), h('span', {}, `${n(size.get(g.id) ?? 0)} ${size.get(g.id) === 1 ? 'member' : 'members'}. ${g.about}`)));
+
+    const passed = new Map<number, boolean>(((results.data ?? []) as { proposal_id: number; passed: boolean }[]).map((r) => [r.proposal_id, r.passed]));
+    const all = here(proposals.data as { id: number; title: string; branch_id: string | null; opens_at: string; closes_at: string }[] | null);
+    const open = all.filter((p) => at(p.opens_at) <= Date.now() && at(p.closes_at) > Date.now());
+    const decided = all.filter((p) => at(p.closes_at) <= Date.now()).slice(0, 5);
+    const decisionItems = [
+      ...open.map((p) => h('li', {}, h('a', { href: `/decisions/#vote-${p.id}` }, p.title), wide(p), h('span', {}, `Open for members to vote until ${day(p.closes_at)}.`))),
+      ...decided.map((p) => h('li', {}, h('a', { href: `/decisions/#vote-${p.id}` }, p.title), wide(p), h('span', {}, `${passed.has(p.id) ? (passed.get(p.id) ? 'Passed' : 'Not passed') : 'Closed'}, ${day(p.closes_at)}.`))),
+    ];
+
+    lists.replaceChildren(
+      ...section('Campaigns', campaignItems, 'No campaigns are open just now.', ['See all campaigns', '/campaigns/']),
+      ...section('Coming up', eventItems, 'No events are planned just now.', ['See all events', '/events/']),
+      ...section('Local groups', groupItems, `There are no local groups in ${name} yet. When ten members live in one council area, Rally helps them start one.`),
+      h('p', { class: 'muted small' }, 'Local groups are for members. Members join a group from their account page.'),
+      ...section('Decisions', decisionItems, 'Nothing has been put to a vote yet.', ['See all decisions', '/decisions/']),
+    );
+  }
+
+  if (!accountsOn) status.textContent = 'Campaigns, events, local groups and votes are not switched on yet. They will show here when they are.';
+  else render().catch(() => (status.textContent = 'The branch could not be loaded just now. Reload the page to try again.'));
+</script>

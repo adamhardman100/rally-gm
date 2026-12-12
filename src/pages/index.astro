@@ -6,6 +6,7 @@ import { yearName } from '../lib/streets.ts';
 import { buildHomeData, n, note } from '../lib/home-data.ts';
 import { buildHospitalFile, buildHousingFile } from '../lib/local.ts';
 import { longMonth } from '../lib/area-data.ts';
+import { branchByCouncil, siteBranches } from '../lib/branches.ts';
 
 const now = Date.now();
 const { config, data, overflows, liveNote, streets, trains, trainSource } = buildHomeData(now);
@@ -41,6 +42,7 @@ const housing = buildHousingFile(now);
         </form>
         <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
         <a id="my-area-link" class="btn secondary my-area-link" href="/my-area/">Set up my area</a>
+        <a id="branch-link" class="branch-link" href="/about/" data-branches={JSON.stringify(branchByCouncil())} hidden></a>
         <div class="notice stale-banner" hidden>
           <p>This page has not refreshed for more than three hours, so live figures may be out of date.</p>
         </div>
@@ -53,7 +55,7 @@ const housing = buildHousingFile(now);
           <div id="glance" hidden></div>
           <div id="intro">
           <h1>Welcome to {config.site.name}</h1>
-          <p class="branch-line">First branch: {config.site.branch}</p>
+          <p class="branch-line">First branch: <a href={`/branches/${siteBranches()[0].id}/`}>{config.site.branch}</a></p>
           <p>
             <strong>{config.site.descriptor}.</strong> Each person complains alone and is ignored alone. This map puts
             the evidence in one place, next to what you can do about it.
@@ -172,7 +174,7 @@ const housing = buildHousingFile(now);
             {config.site.name} is independent and run by its members. Not an official service of any council, train
             operator or water company. Postcodes are looked up with postcodes.io and never stored; their rough location is sent to Police.uk to find crime reported nearby.
           </p>
-          <p><a href="/sources/">Sources and licences</a></p>
+          <p><a href="/about/">About {config.site.name}</a> · <a href="/sources/">Sources and licences</a></p>
         </footer>
       </main>
     </div>

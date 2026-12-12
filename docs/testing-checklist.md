@@ -197,11 +197,39 @@ Nothing in this section has been tried on screen yet. The rules were checked by 
 - [ ] The audit log shows the import and the download. *(Checked by Claude.)*
 - [ ] An organiser who is not an admin does not see "Lists in and out". **Never tested: needs a second account.**
 
+## Added 12 December: first steps after joining (`/welcome/`)
+
+**Needs migration 0014 applied to the test project first.** Checked by Claude with a stand-in
+for the database and a made-up account, not signed in to the real test project.
+
+- [ ] Join with a new email: after the code you land on `/welcome/`, step 1 of 5. **Never tested with a real sign-in.**
+- [ ] Step 1: a postcode finds the council and stations; "Save and carry on" saves council, ward, constituency and stations, not the postcode. *(Checked by Claude with a stand-in.)*
+- [ ] Step 2: ticking interests and carrying on saves them. *(Checked by Claude with a stand-in.)*
+- [ ] Step 3: no name or no tick gives a plain message; with both you become a member. "Member rules" opens `/rules/`. *(Checked by Claude with a stand-in.)*
+- [ ] Step 4: nothing is ticked to start; "Turn on these alerts" with nothing ticked asks you to tick one; a ticked station is followed. *(Checked by Claude with a stand-in.)*
+- [ ] Step 4: the "five storm overflows nearest to me" tick appears and follows five overflows. **Never tested: live spill data was not available on the test machine.**
+- [ ] Step 5: a member sees their invite link; "What is on near you" lists the next event, a campaign, the local group and the branch. *(Checked by Claude with a stand-in.)*
+- [ ] "Finish" lands on the account page with a "You are set up" card, which is gone on the next visit. *(Checked by Claude with a stand-in.)*
+- [ ] "Skip this step", "Back" and "Finish later" work on every step; coming back opens at the first step not done.
+- [ ] The account page shows "Finish setting up" with the right steps marked Done; "Hide this" removes it for good. *(Checked by Claude with a stand-in.)*
+- [ ] On a phone: each step fits the screen and the buttons are easy to press. **Never tested.**
+
+## Added 12 December: About, rules and branch pages
+
+- [x] `/about/` and `/rules/` read well; About is in the menu and the footer. *(Checked by Claude, signed out.)*
+- [x] `/branches/greater-manchester/` lists the test campaigns, the coming event, local groups, votes and the ten councils. *(Checked by Claude, signed out, against the test project.)*
+- [ ] The branch page shows how many members and supporters. **Needs migration 0014; until then the two figures are left out.**
+- [x] With accounts switched off, the branch page says its lists are not switched on yet and `/welcome/` says accounts are off. *(Checked by Claude on a copy built with accounts off.)*
+- [x] Home shows "Your Rally branch: Greater Manchester" when the saved area is in the branch. *(Checked by Claude.)*
+- [ ] The account page's "Your branch" card has "See your branch". *(Checked by Claude with a stand-in.)*
+- [ ] The owner has read About and the rules and filled in, or agreed, each "not decided yet" line.
+
 ## The access test
 
 Last run on the test project on 12 December after migrations 0007 to 0013: 123 checks, all PASS.
+It now has 130 checks, which need migration 0014; all 130 pass on a local copy of the database.
 
-`supabase/tests/access.sql` tries 123 things as a signed-out visitor, a supporter, a group convener, a branch
+`supabase/tests/access.sql` tries 130 things as a signed-out visitor, a supporter, a group convener, a branch
 organiser and an admin, and lists each as PASS or FAIL. Run it in the Supabase SQL editor after
 any change to the database rules.
 

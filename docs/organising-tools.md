@@ -120,6 +120,60 @@ about any person goes out. A station's period counts as bad at 6% of trains canc
 overflows from the Rivers card on My area. Following something records consent for alert
 emails; unsubscribing or "Stop all alerts" removes every follow.
 
+## First steps after joining
+
+Straight after their first sign-in a new person lands on `/welcome/`: five short screens, one
+thing on each, with "Step 2 of 5" and a progress bar at the top. Every step can be skipped, and
+"Finish later" goes to the account page, which keeps their place.
+
+1. **Where you live.** The same postcode lookup as My area, with the same tick to save council,
+   ward, constituency and stations to the account. The postcode stays on the device.
+2. **What you care about.** The interests list.
+3. **Become a member.** Name, postcode and the rules tick, which links to `/rules/`. Two
+   sentences say what a supporter and a member each get. This step does save the postcode, and
+   says so.
+4. **Alerts.** A tick for each of their stations and one for the five storm overflows nearest
+   them (worked out on the device). Nothing is ticked for them: the ticks are consent to email.
+   The overflow tick only shows when the live spill data is available.
+5. **Bring a neighbour.** A member's invite link, then what is on near them: the next event, an
+   open campaign, their local group and their branch page.
+
+Finishing lands on the account page with a "You are set up" card, shown once.
+
+- **How progress is kept.** Steps 1 to 4 are worked out from what is already saved (a saved
+  council, any interests, member status, any alerts). The only new fact stored is
+  `people.setup_done_at`: when they finished, or pressed "Hide this". `set_setup_done` sets or
+  clears it for the caller only.
+- **The "Finish setting up" card** sits at the top of the account page, with each step marked
+  Done or To do and a link to it, until all four are done or the card is hidden.
+- **Existing accounts** see the card too, until they finish or hide it.
+- The old "one more step" on My area (`/my-area/?join=1`) is no longer where joining leads.
+
+## The public pages
+
+For someone who has never heard of Rally. All three read sensibly with accounts switched off.
+
+- **`/about/`**: what Rally is, what a citizens' union does, supporter and member, how decisions
+  are made, who runs it, how data is used, and a Join button. It is in the navigation and the
+  footer. **Nothing on it is made up.** Where something is not decided it says "members will
+  decide": the legal form, the officers and how they are elected, how Rally is paid for and any
+  membership fee, how members put forward proposals, and a contact address.
+- **`/rules/`**: the member rules as six short rules, marked as a draft waiting for legal
+  advice, showing `RULES_VERSION`. The "become a member" tick links to it. **Change the words
+  and `RULES_VERSION` together**, so each member's record says which words they agreed to. Its
+  "not decided yet" list: who can be a member and any minimum age, what happens when a rule is
+  broken, how the rules are changed, any fee.
+- **`/branches/<id>/`**: one page per branch. Open campaigns, coming events, local groups, votes
+  open and decided, how many members and supporters (from `branch_counts`, which anyone may
+  call and which returns counts only), and the councils it covers. With accounts off, the live
+  lists are replaced by one line saying they are not switched on yet. Linked from the account
+  page's "Your branch" card, from Home for a device whose saved area is in the branch, and from
+  About.
+- **Adding a branch.** Pages are made from `src/lib/branches.ts`: the first branch is
+  `site.branch` and `boroughs` in `pilot.config.json`; more go in an optional `branches` list
+  there (`id`, `name`, `councilCodes`). The same branch must be added to the `branches` and
+  `branch_councils` tables.
+
 ## Lists in and out
 
 Admins only, at the top of the admin part of the Organise page.
@@ -292,11 +346,16 @@ is logged in the audit log and the automations still run on the last copy of the
 | `supabase/migrations/0011_growth.sql` | The weekly count of each branch and the function behind the growth chart |
 | `supabase/migrations/0012_conveners.sql` | A convener's list of their group and their email to it |
 | `supabase/migrations/0013_import_export.sql` | Importing contacts from a file and exporting a filtered list, admins only |
+| `supabase/migrations/0014_welcome_front_door.sql` | When someone finished their first steps; public member and supporter counts for a branch |
 | `supabase/seed/fake_people.sql` | 300 made-up people with test campaigns, votes, actions and calls. Safe to re-run |
-| `supabase/tests/access.sql` | 123 checks of who can and cannot do what. Run after any change to the rules |
+| `supabase/tests/access.sql` | 130 checks of who can and cannot do what. Run after any change to the rules |
 | `src/lib/account.ts` | Database client, shared types, consent wording versions |
 | `src/lib/org-extra.ts` | Most of the Organise page: tags, filters, report, admin, timer, groups, events |
 | `src/lib/org-more.ts` | The newer sections of the Organise page: member votes, campaign actions, call lists, recruiting, the growth chart |
+| `src/pages/welcome.astro` | The first steps after joining |
+| `src/pages/about.astro`, `rules.astro`, `branches/[id].astro` | The public pages about Rally, its rules and each branch |
+| `src/lib/branches.ts` | The branches and their councils, read from the site settings when the site is built |
+| `src/lib/find-area.ts` | The postcode lookup shared by My area and the first steps |
 | `src/lib/csv.ts` | Reads and writes spreadsheet (CSV) files in the browser for import and export |
 | `src/lib/letters.ts` | Drafts the letter to an MP or a company in the browser |
 | `src/pages/join.astro`, `account.astro`, `campaigns.astro`, `events.astro`, `decisions.astro`, `organise.astro`, `unsubscribe.astro` | The screens |

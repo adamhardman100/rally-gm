@@ -1,0 +1,346 @@
+---
+// The first steps after joining: five short screens, one thing on each, every one of them
+// optional. Which steps are done is worked out from what the person has saved, so they can
+// leave at any point and carry on later from their account page.
+import Layout from '../layouts/Layout.astro';
+import { buildHomeData } from '../lib/home-data.ts';
+import { loadConfig } from '../../pipeline/lib/io.ts';
+const config = loadConfig();
+const tiles = buildHomeData(Date.now()).data.overflows?.tiles ?? null;
+---
+<Layout title="Welcome" description={`A few short steps to set up your ${config.site.name} account.`}>
+  <h1>Welcome to {config.site.name}</h1>
+  <p id="welcome-status" class="search-status" role="status" aria-live="polite">Loading…</p>
+  <div id="welcome" class="welcome" hidden>
+    <p id="welcome-count" class="welcome-count"></p>
+    <div id="welcome-bar" class="welcome-bar" aria-hidden="true"></div>
+    <section id="welcome-step" class="setup" aria-live="polite"></section>
+    <p class="muted small">Every step is optional. <a href="/account/">Finish later</a>: your account page keeps your place.</p>
+  </div>
+  <noscript><p class="notice">Setting up your account needs JavaScript.</p></noscript>
+  <script type="application/json" id="overflow-tiles" set:html={JSON.stringify(tiles)} />
+</Layout>
+
+<script>
+  import { h, loadArea, saveArea } from '../lib/dom.ts';
+  import type { SavedArea } from '../lib/dom.ts';
+  import { accountsOn, accounts, signedIn, myData, setupDone, SETUP_STEPS, SETUP_NAMES, JUST_SET_UP, RULES_VERSION, ALERTS_WORDING, INTERESTS } from '../lib/account.ts';
+  import type { MyData } from '../lib/account.ts';
+  import { loadAreaData, overflowsNear } from '../lib/area-data.ts';
+  import type { AreaData } from '../lib/area-data.ts';
+  import { findArea, stationsNear } from '../lib/find-area.ts';
+  import type { FoundArea } from '../lib/find-area.ts';
+
+  const tiles: string[] | null = JSON.parse(document.getElementById('overflow-tiles')!.textContent!);
+  const status = document.getElementById('welcome-status')!;
+  const box = document.getElementById('welcome-step')!;
+  const TOTAL = SETUP_STEPS.length;
+  let d: MyData;
+  let step = 0;
+  let places: AreaData | null = null;
+
+  const rpc = async (name: string, args?: Record<string, unknown>) => {
+    const { error } = await accounts().rpc(name, args);
+    if (error) throw new Error(error.message);
+  };
+  const said = () => h('p', { class: 'search-status', role: 'status', 'aria-live': 'polite' });
+  /** A button that runs something and shows what went wrong in `note` if it fails. */
+  const button = (label: string, run: () => Promise<void> | void, note: HTMLElement, secondary = false) => {
+    const b = h('button', { type: 'button', class: secondary ? 'btn secondary' : 'btn' }, label) as HTMLButtonElement;
+    b.addEventListener('click', async () => {
+      b.disabled = true;
+      note.textContent = '';
+      try {
+        await run();
+      } catch (e) {
+        note.textContent = (e as Error).message || 'That did not work. Try again in a moment.';
+      }
+      b.disabled = false;
+    });
+    return b;
+  };
+  const stationName = (id: string) => places?.stations.find((s) => s.id === id)?.name ?? id.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  const councilName = (code: string) => places?.boroughs[code]?.name ?? 'your council';
+
+  async function go(to: number) {
+    if (to >= TOTAL) return finish();
+    step = Math.max(0, to);
+    d = (await myData())!;
+    history.replaceState(null, '', `${location.pathname}?step=${step + 1}`);
+    show();
+  }
+
+  async function finish() {
+    try {
+      await rpc('set_setup_done', { p_done: true });
+    } catch {
+      // The account page still shows the card, so nothing is lost.
+    }
+    sessionStorage.setItem(JUST_SET_UP, '1');
+    location.replace('/account/');
+  }
+
+  /** The row of buttons under every step: the step's own button, skip, and back. */
+  function buttons(note: HTMLElement, main: HTMLButtonElement | null, skipLabel: string | null = 'Skip this step') {
+    const row = h('div', { class: 'welcome-buttons' });
+    if (main) row.append(main);
+    if (skipLabel) row.append(button(step === TOTAL - 1 ? 'Finish' : skipLabel, () => go(step + 1), note, step !== TOTAL - 1));
+    const back = step > 0 ? [button('Back', () => go(step - 1), note, true)] : [];
+    return [row, note, ...(back.length ? [h('div', { class: 'welcome-back' }, ...back)] : [])];
+  }
+
+  function show() {
+    const id = SETUP_STEPS[step];
+    document.getElementById('welcome-count')!.textContent = `Step ${step + 1} of ${TOTAL}`;
+    const done = setupDone(d);
+    document.getElementById('welcome-bar')!.replaceChildren(...SETUP_STEPS.map((s, i) => h('span', { class: i === step ? 'now' : done[s] ? 'done' : '' })));
+    const title = h('h2', { tabindex: '-1' }, SETUP_NAMES[id]);
+    box.replaceChildren(title, ...{ area: areaStep, interests: interestsStep, member: memberStep, alerts: alertsStep, neighbours: neighboursStep }[id]());
+    title.focus();
+    scrollTo({ top: 0 });
+  }
+
+  // ---- 1. Where you live ----------------------------------------------------------
+  function areaStep(): Node[] {
+    const note = said();
+    const p = d.person;
+    const out: Node[] = [h('p', {}, 'Tell us where you are, so we can show what is happening near you and put you in the right branch.')];
+    const local = loadArea();
+    const sameAsSaved = (a: SavedArea) => p.council_code === a.code && (p.ward ?? '') === (a.ward ?? '');
+
+    const finder = h('div', {});
+    const postcode = h('input', { id: 'w-postcode', type: 'text', autocomplete: 'postal-code', placeholder: 'Like M1 1AE', spellcheck: 'false', value: local?.postcode ?? '' }) as HTMLInputElement;
+    const chosen = h('div', {});
+    const form = h('form', { novalidate: '' }, h('label', { for: 'w-postcode' }, 'Your postcode'), h('div', { class: 'row' }, postcode, h('button', { class: 'btn secondary', type: 'submit' }, 'Find'))) as HTMLFormElement;
+
+    const offer = (area: FoundArea, stations: string[]) => {
+      const home = h('select', { id: 'w-home' }) as HTMLSelectElement;
+      const other = h('select', { id: 'w-other' }) as HTMLSelectElement;
+      const near = stationsNear(places?.stations ?? [], area.lat, area.lon);
+      const options = () => near.map(({ s, km }) => h('option', { value: s.id }, `${s.name} (${km.toFixed(1)} km)`));
+      home.replaceChildren(...options());
+      other.replaceChildren(h('option', { value: '' }, 'None'), ...options());
+      home.value = stations[0] ?? near[0]?.s.id ?? '';
+      other.value = stations[1] ?? '';
+      const toAccount = h('input', { type: 'checkbox' }) as HTMLInputElement;
+      toAccount.checked = true;
+      const save = button('Save and carry on', async () => {
+        const picked = [home.value, other.value].filter((x, i, all) => x && all.indexOf(x) === i);
+        const whole: SavedArea = { ...area, stations: picked };
+        saveArea(whole);
+        if (toAccount.checked) await rpc('save_my_area', { p_council_code: whole.code, p_ward: whole.ward ?? '', p_constituency: whole.constituency ?? '', p_stations: picked.slice(0, 2) });
+        await go(step + 1);
+      }, note);
+      chosen.replaceChildren(
+        h('p', {}, h('strong', {}, `${area.postcode} is in ${councilName(area.code)}.`)),
+        ...(near.length ? [h('label', { for: 'w-home' }, 'Your home station'), home, h('label', { for: 'w-other' }, 'A second station, such as work (optional)'), other] : []),
+        h('label', { class: 'tick' }, toAccount, h('span', {}, 'Also save my council, ward, constituency and stations to my Rally account. My postcode stays on this device.')),
+        ...buttons(note, save),
+      );
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      note.textContent = 'Looking up…';
+      const res = await findArea(postcode.value, places?.boroughs ?? {});
+      if ('problem' in res) return void (note.textContent = res.problem);
+      note.textContent = '';
+      offer(res.area, []);
+    });
+    finder.append(form, chosen);
+
+    if (p.council_code && (!local || sameAsSaved(local))) {
+      // Already saved to the account: show it, and let them change it.
+      const list = h('ul', { class: 'welcome-list' }, h('li', {}, `Council: ${councilName(p.council_code)}`));
+      if (p.ward) list.append(h('li', {}, `Ward: ${p.ward}`));
+      if (p.stations.length) list.append(h('li', {}, `Stations: ${p.stations.map(stationName).join(', ')}`));
+      finder.hidden = true;
+      const change = h('button', { type: 'button', class: 'linklike' }, 'Change it') as HTMLButtonElement;
+      const kept = h('div', {}, h('p', {}, h('strong', {}, 'Saved to your account:')), list, h('p', {}, change), ...buttons(note, button('Carry on', () => go(step + 1), note), null));
+      change.addEventListener('click', () => {
+        kept.hidden = true;
+        finder.hidden = false;
+        chosen.replaceChildren(...buttons(note, null));
+        postcode.focus();
+      });
+      out.push(kept, finder);
+    } else if (local && places?.boroughs[local.code]) {
+      // This device already knows the area: offer to save it.
+      const { stations, ...area } = local;
+      offer(area, stations);
+      out.push(finder);
+    } else {
+      chosen.replaceChildren(...buttons(note, null));
+      out.push(finder);
+    }
+    out.push(h('p', { class: 'muted small' }, 'Your postcode is looked up with postcodes.io to find where it is. It is kept on this device and is not sent to Rally at this step.'));
+    return out;
+  }
+
+  // ---- 2. What you care about -----------------------------------------------------
+  function interestsStep(): Node[] {
+    const note = said();
+    const ticks = h('div', { class: 'tag-box' });
+    for (const [id, name] of Object.entries(INTERESTS)) {
+      const tick = h('input', { type: 'checkbox', value: id }) as HTMLInputElement;
+      tick.checked = d.person.interests.includes(id);
+      ticks.append(h('label', {}, tick, ` ${name}`));
+    }
+    const save = button('Save and carry on', async () => {
+      await rpc('set_my_interests', { p_interests: [...ticks.querySelectorAll<HTMLInputElement>('input:checked')].map((x) => x.value) });
+      await go(step + 1);
+    }, note);
+    return [
+      h('p', {}, 'Tick what you care about most. Organisers use this to invite you to the right campaigns, and members to decide what Rally takes on.'),
+      ticks,
+      ...buttons(note, save),
+    ];
+  }
+
+  // ---- 3. Become a member ---------------------------------------------------------
+  function memberStep(): Node[] {
+    const note = said();
+    if (d.person.status === 'member') {
+      return [h('p', {}, h('strong', {}, `${d.person.name ?? 'You'} are a member.`), ' You can vote, join a local group and invite neighbours.'), ...buttons(note, button('Carry on', () => go(step + 1), note), null)];
+    }
+    const name = h('input', { id: 'w-name', type: 'text', autocomplete: 'name', maxlength: '80' }) as HTMLInputElement;
+    const postcode = h('input', { id: 'w-member-postcode', type: 'text', autocomplete: 'postal-code', maxlength: '8', value: loadArea()?.postcode ?? '' }) as HTMLInputElement;
+    const rules = h('input', { id: 'w-rules', type: 'checkbox' }) as HTMLInputElement;
+    const join = button('Become a member', async () => {
+      if (name.value.trim().length < 2) return void (note.textContent = 'Give your name to become a member.');
+      if (!rules.checked) return void (note.textContent = 'Tick the box to say you agree to the member rules.');
+      await rpc('become_member', { p_name: name.value, p_postcode: postcode.value, p_rules_version: RULES_VERSION });
+      await go(step + 1);
+    }, note);
+    return [
+      h('p', {}, 'You are a supporter now: you can back campaigns, come to open events and get news. Members are the union: they vote, join local groups and decide what Rally does.'),
+      h('p', {}, 'Membership is free for now. It asks for your name and postcode, so Rally knows who its members are and which ward they live in.'),
+      h('label', { for: 'w-name' }, 'Your name'), name,
+      h('label', { for: 'w-member-postcode' }, 'Your postcode'), postcode,
+      h('label', { class: 'tick' }, rules, h('span', {}, 'I agree to the ', h('a', { href: '/rules/', target: '_blank', rel: 'noopener' }, 'member rules'), ': to act in good faith with other members and to follow decisions members make together.')),
+      h('p', { class: 'muted small' }, 'Unlike the first step, this saves your postcode to your account. You can see it, and delete your account, at any time.'),
+      ...buttons(note, join, 'Stay a supporter for now'),
+    ];
+  }
+
+  // ---- 4. Alerts ------------------------------------------------------------------
+  function alertsStep(): Node[] {
+    const note = said();
+    const following = (kind: string) => d.follows.filter((f) => f.kind === kind).map((f) => f.ref);
+    const local = loadArea();
+    const stations = [...new Set([...d.person.stations, ...(local?.stations ?? []), ...following('station')])].slice(0, 4);
+    const ticks = h('div', {});
+    const stationTicks: [string, HTMLInputElement][] = stations.map((id) => {
+      const tick = h('input', { type: 'checkbox' }) as HTMLInputElement;
+      tick.checked = following('station').includes(id);
+      ticks.append(h('label', { class: 'tick' }, tick, h('span', {}, `Tell me after a bad four weeks at ${stationName(id)}`)));
+      return [id, tick];
+    });
+    // The nearest overflows are worked out on this device from the saved postcode.
+    let nearest: string[] = [];
+    const overflowTick = h('input', { type: 'checkbox' }) as HTMLInputElement;
+    const overflowRow = h('label', { class: 'tick', hidden: '' }, overflowTick, h('span', {}, ''));
+    const names = h('p', { class: 'muted small', hidden: '' });
+    ticks.append(overflowRow, names);
+    if (local && tiles) {
+      overflowsNear(local.lat, local.lon, 2, new Set(tiles)).then((near) => {
+        const five = near.slice(0, 5);
+        if (!five.length) return;
+        nearest = five.map((x) => x.row[0]);
+        overflowTick.checked = nearest.some((id) => following('overflow').includes(id));
+        overflowRow.lastElementChild!.textContent = `Tell me when one of the ${five.length} storm overflows nearest to me starts spilling sewage`;
+        names.textContent = `${five.map((x) => x.row[4]).join('; ')}.`;
+        overflowRow.hidden = names.hidden = false;
+      });
+    }
+    const save = button('Turn on these alerts', async () => {
+      if (!d.follows.length && !overflowTick.checked && !stationTicks.some(([, t]) => t.checked)) return void (note.textContent = 'Tick at least one alert, or choose "No alerts for now".');
+      for (const [id, tick] of stationTicks) {
+        if (tick.checked !== following('station').includes(id)) await rpc('set_follow', { p_kind: 'station', p_ref: id, p_on: tick.checked, p_wording_version: ALERTS_WORDING });
+      }
+      if (overflowTick.checked) for (const id of nearest) if (!following('overflow').includes(id)) await rpc('set_follow', { p_kind: 'overflow', p_ref: id, p_on: true, p_wording_version: ALERTS_WORDING });
+      await go(step + 1);
+    }, note);
+    const out: Node[] = [h('p', {}, 'An email when sewage starts spilling at an overflow you follow, or when your station has a bad four weeks. Three a week at most.')];
+    if (!stations.length && !local) {
+      out.push(h('p', { class: 'notice' }, 'Alerts need to know your station or the overflows near you. Do the first step, "Where you live", and they will be offered here.'), ...buttons(note, button('Go to "Where you live"', () => go(0), note)));
+      return out;
+    }
+    out.push(ticks, h('p', { class: 'muted small' }, 'Saves which stations and overflows you follow to your account. Your postcode is not saved. You can stop any alert from your account page.'), ...buttons(note, save, 'No alerts for now'));
+    return out;
+  }
+
+  // ---- 5. Bring a neighbour, and what is on near you ------------------------------
+  function neighboursStep(): Node[] {
+    const note = said();
+    const invite = h('div', {}, h('p', { class: 'source' }, 'Loading…'));
+    if (d.person.status !== 'member') {
+      invite.replaceChildren(h('p', {}, 'Members get a personal link to invite neighbours, friends and people at their station. You can become a member at any time from your account page.'));
+    } else {
+      accounts().rpc('my_invite').then(({ data, error }) => {
+        if (error || !data) return void invite.replaceChildren(h('p', { class: 'source' }, 'Your invite link could not be loaded just now. It is on your account page.'));
+        const link = `${location.origin}/join/?invite=${(data as { code: string }).code}`;
+        const field = h('input', { type: 'text', readonly: '', value: link, 'aria-label': 'Your invite link' }) as HTMLInputElement;
+        field.addEventListener('focus', () => field.select());
+        const copied = said();
+        const copy = button('Copy my link', async () => {
+          try {
+            await navigator.clipboard.writeText(link);
+            copied.textContent = 'Copied. Paste it into a message to a neighbour.';
+          } catch {
+            field.select();
+            copied.textContent = 'Press Ctrl and C to copy the link.';
+          }
+        }, copied, true);
+        invite.replaceChildren(
+          h('p', {}, 'A union grows one neighbour at a time. Send this link to someone you know. When they join through it, we count it on your account page and thank you.'),
+          field, h('div', { class: 'welcome-buttons' }, copy), copied,
+          h('p', { class: 'muted small' }, 'The link holds a random code, nothing about you. You see how many joined, not who.'),
+        );
+      });
+    }
+
+    const near = h('ul', { class: 'welcome-list' }, h('li', {}, 'Loading…'));
+    const db = accounts();
+    const mine = <T extends { branch_id: string | null }>(rows: T[] | null) => (rows ?? []).filter((r) => !r.branch_id || r.branch_id === d.branch?.id);
+    Promise.all([
+      db.from('events').select('id,title,place,starts_at,branch_id,status').eq('status', 'open').gte('starts_at', new Date().toISOString()).order('starts_at').limit(20),
+      db.from('campaigns').select('id,title,branch_id,status').eq('status', 'open').order('created_at', { ascending: false }).limit(20),
+      db.from('groups').select('id,name,council_code'),
+    ]).then(([events, campaigns, groups]) => {
+      const lines: Node[] = [];
+      const event = mine(events.data as { id: number; title: string; place: string; starts_at: string; branch_id: string | null }[] | null)[0];
+      if (event) lines.push(h('li', {}, 'Next event: ', h('a', { href: `/events/#event-${event.id}` }, event.title), `, ${new Date(event.starts_at).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}, ${event.place}`));
+      const campaign = mine(campaigns.data as { id: string; title: string; branch_id: string | null }[] | null)[0];
+      if (campaign) lines.push(h('li', {}, 'A campaign to back: ', h('a', { href: `/campaigns/#${campaign.id}` }, campaign.title)));
+      const group = ((groups.data ?? []) as { id: number; name: string; council_code: string }[]).find((g) => g.council_code === d.person.council_code);
+      if (group) lines.push(h('li', {}, `Your local group: ${group.name}. `, d.person.status === 'member' ? 'Join it from your account page.' : 'Local groups are for members.'));
+      if (d.branch) lines.push(h('li', {}, 'Your branch: ', h('a', { href: `/branches/${d.branch.id}/` }, d.branch.name)));
+      near.replaceChildren(...(lines.length ? lines : [h('li', {}, 'Nothing is planned near you yet. Events and campaigns appear on your account page when they are.')]));
+    }).catch(() => near.replaceChildren(h('li', {}, 'What is on near you could not be loaded just now.')));
+
+    return [invite, h('h3', {}, 'What is on near you'), near, ...buttons(note, null)];
+  }
+
+  async function start() {
+    if (!accountsOn) return void (status.textContent = 'Accounts are not switched on yet.');
+    if (!(await signedIn())) return location.replace('/join/');
+    try {
+      const [mineNow, area] = await Promise.all([myData(), loadAreaData()]);
+      if (!mineNow) return void (status.textContent = 'Your account could not be found. Sign out and join again.');
+      d = mineNow;
+      places = area;
+      // Open at the step asked for, or at the first one not done yet.
+      const asked = Number(new URLSearchParams(location.search).get('step'));
+      const done = setupDone(d);
+      const firstLeft = SETUP_STEPS.findIndex((s) => !done[s]);
+      step = asked >= 1 && asked <= TOTAL ? asked - 1 : Math.max(0, firstLeft);
+      status.textContent = '';
+      document.getElementById('welcome')!.hidden = false;
+      show();
+    } catch {
+      status.textContent = 'Your account could not be loaded. Reload the page to try again.';
+    }
+  }
+  start();
+</script>

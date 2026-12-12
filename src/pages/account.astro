@@ -18,7 +18,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
 
 <script>
   import { h, loadArea } from '../lib/dom.ts';
-  import { accountsOn, accounts, signedIn, applyJoinChoices, acceptInvite, myData, wantsNews, signRemembered, NEWS_WORDING, RULES_VERSION, STAGE_NAMES, ALERTS_WORDING, PHONE_WORDING, INTERESTS } from '../lib/account.ts';
+  import { accountsOn, accounts, signedIn, applyJoinChoices, acceptInvite, myData, wantsNews, signRemembered, NEWS_WORDING, RULES_VERSION, STAGE_NAMES, ALERTS_WORDING, PHONE_WORDING, INTERESTS, setupDone, SETUP_STEPS, SETUP_NAMES, JUST_SET_UP } from '../lib/account.ts';
   import { findOverflow } from '../lib/area-data.ts';
   import type { MyData } from '../lib/account.ts';
 
@@ -57,7 +57,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       const form = h('div', { class: 'setup', hidden: '' },
         h('label', { for: 'm-name' }, 'Your name'), name,
         h('label', { for: 'm-postcode' }, 'Your postcode'), postcode,
-        h('label', { class: 'tick' }, rules, h('span', {}, 'I agree to act in good faith with other members and to follow decisions members make together.')),
+        h('label', { class: 'tick' }, rules, h('span', {}, 'I agree to the ', h('a', { href: '/rules/', target: '_blank', rel: 'noopener' }, 'member rules'), ': to act in good faith with other members and to follow decisions members make together.')),
         action('Become a member', async () => {
           if (name.value.trim().length < 2 || !rules.checked) return void (status.textContent = 'Give your name and tick the box to become a member.');
           await rpc('become_member', { p_name: name.value, p_postcode: postcode.value, p_rules_version: RULES_VERSION });
@@ -65,7 +65,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
         }, false),
       );
       c.append(
-        h('p', {}, 'Supporters back campaigns and get news. Members are the union: they vote, stand for roles and decide what Rally does. Membership is free for now.'),
+        h('p', {}, 'Supporters back campaigns and get news. Members are the union: they vote, join local groups and decide what Rally does. Membership is free for now. ', h('a', { href: '/about/' }, 'More about Rally'), '.'),
         h('div', { class: 'btn-stack' }, action('Become a member', () => void (form.hidden = false), false)),
         form,
       );
@@ -268,7 +268,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
   }
 
   function branchCard(d: MyData) {
-    if (d.branch) return card('Your branch', d.branch.name, h('p', {}, `You are part of the ${d.branch.name} branch.`));
+    if (d.branch) return card('Your branch', d.branch.name, h('p', {}, `You are part of the ${d.branch.name} branch.`), h('div', { class: 'btn-stack' }, h('a', { class: 'btn secondary', href: `/branches/${d.branch.id}/` }, 'See your branch')));
     if (d.person.council_code) {
       const council = councilNames[d.person.council_code] ?? 'your area';
       return card('Your branch', 'No local branch yet', h('p', {}, `There is no branch covering ${council} yet. Greater Manchester is the first. You still have a full account, and we will know there is interest in ${council}.`));
@@ -328,8 +328,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
 
   /** A member's own invite link, and how many people have joined through it. */
   async function inviteCard(d: MyData) {
-    const count = Number(d.recruited);
-    const c = card('Bring a neighbour', count ? `${count} ${count === 1 ? 'person has' : 'people have'} joined through your link` : 'Your invite link');
+    const c = card('Bring a neighbour', 'Your invite link');
     if (d.person.status !== 'member') {
       c.append(h('p', {}, 'Members get a personal link to invite neighbours, friends and people at their station. Become a member above to get yours.'));
       return c;
@@ -339,6 +338,8 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       c.append(h('p', { class: 'source' }, 'Your invite link could not be loaded just now.'));
       return c;
     }
+    const count = Number((data as { recruited?: number }).recruited ?? 0);
+    if (count) c.querySelector('h3')!.textContent = `${count} ${count === 1 ? 'person has' : 'people have'} joined through your link`;
     const link = `${location.origin}/join/?invite=${(data as { code: string }).code}`;
     const box = h('input', { type: 'text', readonly: '', value: link, 'aria-label': 'Your invite link' }) as HTMLInputElement;
     box.addEventListener('focus', () => box.select());
@@ -411,6 +412,40 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     );
   }
 
+  /** Shown until the first steps are done or put away: what is left, and a way back to them. */
+  function setupCard(d: MyData) {
+    const done = setupDone(d);
+    // The last step is only a look at what is on, so it is the first four that count.
+    const main = SETUP_STEPS.slice(0, 4);
+    if (d.person.setup_done_at || main.every((s) => done[s])) return null;
+    const count = main.filter((s) => done[s]).length;
+    const list = h('ul', { class: 'plain setup-list' });
+    for (const s of SETUP_STEPS) list.append(h('li', { class: done[s] ? 'done' : '' }, h('b', {}, done[s] ? 'Done' : 'To do'), h('a', { href: `/welcome/?step=${SETUP_STEPS.indexOf(s) + 1}` }, SETUP_NAMES[s])));
+    const next = SETUP_STEPS.findIndex((s) => !done[s]);
+    const c = card('Getting started', 'Finish setting up',
+      h('p', {}, `${count} of ${main.length} done. Each step takes a minute and every one is optional.`), list,
+      h('div', { class: 'btn-stack' }, h('a', { class: 'btn', href: `/welcome/?step=${next + 1}` }, count ? 'Carry on' : 'Start'), action('Hide this', async () => {
+        await rpc('set_setup_done', { p_done: true });
+        await render();
+      })));
+    c.classList.add('setup-card');
+    return c;
+  }
+
+  /** Shown once, straight after the first steps: what is now set up. */
+  function allSetCard(d: MyData) {
+    const done = setupDone(d);
+    const list = h('ul', { class: 'plain setup-list' });
+    const row = (ok: boolean, text: string) => list.append(h('li', { class: ok ? 'done' : '' }, h('b', {}, ok ? 'Done' : 'Not yet'), h('span', {}, text)));
+    row(done.area, done.area ? `Your area: ${councilNames[d.person.council_code!] ?? 'saved'}${d.branch ? `, ${d.branch.name} branch` : ''}` : 'Your area is not saved to your account');
+    row(done.interests, done.interests ? `You care about: ${d.person.interests.map((i) => INTERESTS[i] ?? i).join(', ')}` : 'You have not said what you care about');
+    row(done.member, done.member ? 'You are a member, with a vote' : 'You are a supporter. You can become a member below');
+    row(done.alerts, done.alerts ? `Alerts for ${d.follows.length} ${d.follows.length === 1 ? 'place' : 'places'}` : 'No alerts set');
+    const c = card('Welcome', 'You are set up', h('p', {}, 'Everything below can be changed at any time.'), list);
+    c.classList.add('setup-card');
+    return c;
+  }
+
   async function render() {
     const d = await myData();
     if (!d) {
@@ -418,9 +453,14 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       return;
     }
     status.textContent = '';
-    grid.replaceChildren(pathwayCard(d), branchCard(d), await groupCard(d), await inviteCard(d), campaignsCard(d), eventsCard(d), await votesCard(d), interestsCard(d), areaCard(d), alertsCard(d), emailCard(d), phoneCard(d), dataCard(d));
+    const first = justSetUp ? allSetCard(d) : setupCard(d);
+    grid.replaceChildren(...(first ? [first] : []), pathwayCard(d), branchCard(d), await groupCard(d), await inviteCard(d), campaignsCard(d), eventsCard(d), await votesCard(d), interestsCard(d), areaCard(d), alertsCard(d), emailCard(d), phoneCard(d), dataCard(d));
     grid.hidden = false;
   }
+
+  // True for this one visit when the person has just finished the first steps.
+  const justSetUp = sessionStorage.getItem(JUST_SET_UP) === '1';
+  sessionStorage.removeItem(JUST_SET_UP);
 
   async function start() {
     if (!accountsOn) return void (status.textContent = 'Accounts are not switched on yet.');
@@ -434,8 +474,8 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     try {
       const justJoined = await applyJoinChoices();
       await acceptInvite();
-      // Straight after joining, the next step is to say where you are.
-      if (justJoined && !(await myData())?.person.council_code) return location.replace('/my-area/?join=1');
+      // Straight after joining, a few short first steps. They can be left and picked up later.
+      if (justJoined && !(await myData())?.person.setup_done_at) return location.replace('/welcome/');
       const signed = await signRemembered();
       await render();
       if (signed) status.textContent = 'Your signature has been added to the campaign.';

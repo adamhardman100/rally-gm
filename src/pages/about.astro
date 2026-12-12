@@ -1,0 +1,58 @@
+---
+// What Rally is, in plain words, for someone who has never heard of it. Nothing here is
+// made up: where something has not been decided, the page says members will decide it.
+import Layout from '../layouts/Layout.astro';
+import { loadConfig } from '../../pipeline/lib/io.ts';
+import { siteBranches } from '../lib/branches.ts';
+const { site } = loadConfig();
+const branches = siteBranches();
+---
+<Layout title="About" description={`What ${site.name} is, what a citizens' union does, who runs it and how to join.`}>
+  <h1>About {site.name}</h1>
+  <p class="lead"><strong>{site.descriptor}.</strong> Each person complains alone and is ignored alone. {site.name} brings together the people who use the same trains, drink the same water and live on the same streets, so they can act as one.</p>
+  <div class="btn-stack"><a class="btn" href="/join/">Join {site.name}</a></div>
+  <p class="notice"><strong>{site.name} is new and still being set up.</strong> Some things on this page have not been decided yet. Where that is so, it says so, and members will decide them.</p>
+
+  <h2>What a citizens' union does</h2>
+  <p>A trade union is people at one workplace standing together. A citizens' union is the same idea for where you live.</p>
+  <ul>
+    <li><strong>It gathers the evidence.</strong> This site shows sewage spills, train cancellations, fly-tipping, hospital waits and more for every part of England, from open public data. <a href="/">See the map</a>.</li>
+    <li><strong>It picks what to fight for.</strong> Members choose campaigns and vote on the big choices.</li>
+    <li><strong>It acts together.</strong> People sign a campaign, write to their MP, complain to the water or train company, and come to meetings. One letter is easy to ignore. Hundreds from one town are not.</li>
+    <li><strong>It is local.</strong> {site.name} is one union with branches. The first branch is {branches.map((b, i) => <>{i > 0 && ', '}<a href={`/branches/${b.id}/`}>{b.name}</a></>)}. Inside a branch, members form local groups for their own town or area.</li>
+  </ul>
+
+  <h2>Supporters and members</h2>
+  <p><strong>A supporter</strong> has a free account with just an email address. Supporters can back campaigns, come to open events, save their area and get news and alerts if they ask for them.</p>
+  <p><strong>A member</strong> has joined the union. Members give their name and postcode and agree to the <a href="/rules/">member rules</a>. Members vote, join local groups and get a personal link to invite neighbours.</p>
+  <p>Membership is free for now. Whether there will be a membership fee, and how much, has not been decided. Members will decide it.</p>
+
+  <h2>How decisions are made</h2>
+  <p>One member, one vote. A proposal passes when more members vote yes than no. The totals are published once voting has closed. Nobody, including the people who run {site.name}, can see how any one member voted.</p>
+  <p>For now, questions are put to a vote by {site.name}'s organisers. How members put forward their own proposals has not been decided yet. Members will decide it.</p>
+  <div class="btn-stack"><a class="btn secondary" href="/decisions/">See what members have decided</a></div>
+
+  <h2>Who runs it</h2>
+  <p>{site.name} is independent and run by its members. It is not an official service of any council, train operator or water company.</p>
+  <ul>
+    <li><strong>Organisers</strong> are members who help run a branch. They can see the people in their own branch and email them through {site.name}, but only people who have agreed to email.</li>
+    <li><strong>Conveners</strong> look after a local group. They see the names and wards of the people in their group, never email addresses or phone numbers.</li>
+    <li><strong>Admins</strong> look after the whole system.</li>
+  </ul>
+  <p>Every time an organiser or admin looks at or changes someone's details, it is written in a log.</p>
+  <p>These things have not been decided yet. Members will decide them, and this page will say so when they have:</p>
+  <ul>
+    <li>What kind of organisation {site.name} is in law.</li>
+    <li>Who its officers are and how they are elected.</li>
+    <li>How {site.name} is paid for. Today it charges nothing and takes no donations.</li>
+    <li>An address for getting in touch. One will be published here before {site.name} opens to the public.</li>
+  </ul>
+
+  <h2>How the data is used</h2>
+  <p><strong>The figures on the map</strong> all come from open public data. <a href="/sources/">See every source, its licence and when it was last updated</a>.</p>
+  <p><strong>Your own details</strong> are kept to the least {site.name} needs. If you have no account, {site.name} holds nothing about you: your postcode stays on your own device. If you join, you can see everything held about you, download it and delete it from your account page. <a href="/privacy/">Read the privacy notice</a>.</p>
+
+  <h2>Join</h2>
+  <p>It takes a minute and there is no password. You start as a supporter and can become a member whenever you like.</p>
+  <div class="btn-stack"><a class="btn" href="/join/">Join {site.name}</a></div>
+</Layout>

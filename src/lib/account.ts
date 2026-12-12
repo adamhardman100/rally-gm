@@ -38,14 +38,14 @@ export interface MyData {
     phone: string | null;
     member_since: string | null;
     interests: string[];
+    /** When they finished, or put away, the first steps. Empty until then. */
+    setup_done_at?: string | null;
   };
   follows: { kind: 'station' | 'overflow'; ref: string }[];
   groups: { id: number; name: string; convener: boolean }[];
   stage: Stage;
   signatures: { campaign: string; title: string; at: string }[];
   actions: { campaign: string; title: string; action: 'mp' | 'water' | 'train'; at: string }[];
-  /** How many people joined through this person's invite link. */
-  recruited: number;
   votes: { proposal: number; title: string; choice: Choice; at: string }[];
   roles: { role: 'organiser' | 'admin'; branch_id: string | null }[];
   events: { event: number; title: string; starts_at: string; place: string; attended: boolean | null }[];
@@ -114,3 +114,17 @@ export async function myData(): Promise<MyData | null> {
 
 /** The newest email choice wins. */
 export const wantsNews = (d: MyData) => d.consents.filter((c) => c.channel === 'email' && c.purpose === 'news').at(-1)?.state === 'in';
+
+/** The first steps, in order. Which are done is worked out from what the person has already saved. */
+export const SETUP_STEPS = ['area', 'interests', 'member', 'alerts', 'neighbours'] as const;
+export type SetupStep = (typeof SETUP_STEPS)[number];
+export const SETUP_NAMES: Record<SetupStep, string> = { area: 'Where you live', interests: 'What you care about', member: 'Become a member', alerts: 'Alerts for your station and river', neighbours: 'Bring a neighbour' };
+export const setupDone = (d: MyData): Record<SetupStep, boolean> => ({
+  area: Boolean(d.person.council_code),
+  interests: d.person.interests.length > 0,
+  member: d.person.status === 'member',
+  alerts: d.follows.length > 0,
+  neighbours: Boolean(d.person.setup_done_at),
+});
+/** Set when someone finishes the first steps, so the account page can say so once. */
+export const JUST_SET_UP = 'rally.setup-done';

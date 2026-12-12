@@ -1,0 +1,54 @@
+---
+// The member rules: what someone agrees to when they tick the box to become a member.
+// The version shown here is the one stored with each member's agreement. When the words
+// change, change RULES_VERSION in src/lib/account.ts in the same commit.
+import Layout from '../layouts/Layout.astro';
+import { loadConfig } from '../../pipeline/lib/io.ts';
+import { RULES_VERSION } from '../lib/account.ts';
+const { site } = loadConfig();
+---
+<Layout title="Member rules" description={`What you agree to when you become a member of ${site.name}.`}>
+  <h1>Member rules</h1>
+  <p class="notice"><strong>Draft, waiting for legal advice.</strong> These rules are being tested with made-up people only. They will be checked by a lawyer and agreed by members before anyone real is asked to accept them.</p>
+  <p class="muted small">Version: {RULES_VERSION}. {site.name} keeps a note of which version each member agreed to.</p>
+
+  <p>These are the rules you agree to when you become a member of {site.name}. They are short on purpose.</p>
+
+  <ol class="rules">
+    <li>
+      <h2>Act in good faith</h2>
+      <p>Treat other members with respect, in meetings, online and on the doorstep. No bullying, no harassment and no hatred of people for who they are.</p>
+    </li>
+    <li>
+      <h2>One member, one vote</h2>
+      <p>Every member has one vote, and every vote counts the same. Nobody can see how you voted.</p>
+    </li>
+    <li>
+      <h2>Follow decisions members make together</h2>
+      <p>When members have voted, the result stands, whether or not you voted for it. You are free to argue for a change and to ask for another vote.</p>
+    </li>
+    <li>
+      <h2>Speak for yourself</h2>
+      <p>Say what you think as yourself. Only speak in {site.name}'s name when members, or your branch or local group, have agreed what is to be said.</p>
+    </li>
+    <li>
+      <h2>Look after other people's details</h2>
+      <p>If you help run a branch or a local group you will see other members' names, and sometimes more. Use them only for {site.name}'s work. Do not copy them, keep your own lists or pass them on.</p>
+    </li>
+    <li>
+      <h2>You can leave at any time</h2>
+      <p>Delete your account from your account page and everything {site.name} holds about you is removed. See the <a href="/privacy/">privacy notice</a>.</p>
+    </li>
+  </ol>
+
+  <h2>Not decided yet</h2>
+  <p>Members will decide these, and they will be added here when they have:</p>
+  <ul>
+    <li>Who can be a member, including any minimum age. For now the site asks only for a name and a UK postcode.</li>
+    <li>What happens when someone breaks these rules, and who decides.</li>
+    <li>How these rules are changed.</li>
+    <li>Whether there is a membership fee. Membership is free for now.</li>
+  </ul>
+
+  <div class="btn-stack"><a class="btn secondary" href="/about/">About {site.name}</a></div>
+</Layout>

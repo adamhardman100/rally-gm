@@ -1,7 +1,7 @@
 /**
  * Access test. Run this in the SQL editor of the TEST project after any change to the database
  * rules. It makes four throwaway accounts (a plain supporter, a Greater Manchester organiser,
- * an admin and a group convener), tries what each should and should not be able to do (123 checks), lists every check with
+ * an admin and a group convener), tries what each should and should not be able to do (130 checks), lists every check with
  * PASS or FAIL, and removes the accounts again. Needs the made-up people from
  * supabase/seed/fake_people.sql. Never run it on a project that holds real people.
  */
@@ -89,6 +89,9 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Signed out', 'follow a place', 'REFUSED', null, $q$select public.set_follow('station', 'moston', true, 'test')::text$q$),
   ('Signed out', 'run the timer', 'REFUSED', null, 'select public.timer_tick()::text'),
   ('Signed out', 'see who is in a local group', 'REFUSED', null, 'select count(*)::text from public.group_members'),
+  ('Signed out', 'see how many members a branch has', 'true', null, $q$select (members > 0)::text from public.branch_counts() where branch_id = 'greater-manchester'$q$),
+  ('Signed out', 'branch counts hold numbers only, nothing about a person', 'branch_id,members,supporters', null, $q$select string_agg(k, ',' order by k) from jsonb_object_keys((select to_jsonb(x) from public.branch_counts() x limit 1)) k$q$),
+  ('Signed out', 'mark setting up as finished', 'REFUSED', null, 'select public.set_setup_done(true)::text'),
   ('Signed out', 'see who is coming to events', 'REFUSED', null, 'select count(*)::text from public.event_rsvps'),
   ('Signed out', 'read how people voted', 'REFUSED', null, 'select count(*)::text from public.votes'),
   ('Signed out', 'see draft votes', '0', null, $q$select count(*)::text from public.proposals where status = 'draft'$q$),
@@ -101,6 +104,10 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Signed out', 'use an invite code', 'REFUSED', null, $q$select public.accept_invite('ac0000000001')::text$q$),
   -- A plain supporter
   ('Supporter', 'read people: only their own row', '1', supporter, 'select count(*)::text from public.people'),
+  ('Supporter', 'put away their own setting-up card', '', supporter, 'select public.set_setup_done(true)::text'),
+  ('Supporter', 'the card is put away on their own record', 'true', supporter, 'select (setup_done_at is not null)::text from public.people'),
+  ('Supporter', 'bring the setting-up card back', '', supporter, 'select public.set_setup_done(false)::text'),
+  ('Supporter', 'the card is back on their own record', 'true', supporter, 'select (setup_done_at is null)::text from public.people'),
   ('Supporter', 'read roles', 'REFUSED', supporter, 'select count(*)::text from public.roles'),
   ('Supporter', 'read notes', 'REFUSED', supporter, 'select count(*)::text from public.notes'),
   ('Supporter', 'read the audit log', 'REFUSED', supporter, 'select count(*)::text from public.audit_log'),
