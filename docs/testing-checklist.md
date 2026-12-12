@@ -247,5 +247,6 @@ counts, campaigns, the next event, groups and decisions. About and the rules pag
 Not checked: joining with a brand-new email address and landing on `/welcome/` (needs a second
 account), "Finish later", "Hide this", and the five-nearest-overflows tick in step 4.
 
-The access test showed 129 of 130. The one FAIL is a clash with three made-up "Test Import"
-contacts added during screen testing, not a fault in the rules: remove them and it passes.
+The access test first showed 129 of 130: the one FAIL was a clash with three made-up "Test Import"
+contacts added during screen testing, not a fault in the rules. With them removed it passes,
+130 of 130.
