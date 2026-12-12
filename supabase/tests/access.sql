@@ -1,7 +1,7 @@
 /**
  * Access test. Run this in the SQL editor of the TEST project after any change to the database
  * rules. It makes four throwaway accounts (a plain supporter, a Greater Manchester organiser,
- * an admin and a group convener), tries what each should and should not be able to do (114 checks), lists every check with
+ * an admin and a group convener), tries what each should and should not be able to do (123 checks), lists every check with
  * PASS or FAIL, and removes the accounts again. Needs the made-up people from
  * supabase/seed/fake_people.sql. Never run it on a project that holds real people.
  */
@@ -34,6 +34,7 @@ select (select id from public.call_lists where name = 'ACCESS TEST list'), id fr
 -- A local group. The fourth account is its convener and has no role; the supporter and three made-up people are in it.
 delete from public.groups where name like 'ACCESS TEST%';
 delete from public.messages where subject like 'ACCESS TEST%';
+delete from public.people where email like 'access.test.import%@example.com';
 update public.people set status = 'member', member_since = now(), name = 'Access Convener' where email = 'access.test.convener@example.com';
 insert into public.groups (name, council_code, branch_id) values ('ACCESS TEST group', 'E08000003', 'greater-manchester'), ('ACCESS TEST other group', 'E08000003', 'greater-manchester');
 insert into public.group_members (group_id, person_id, convener)
@@ -72,7 +73,9 @@ with ids as (
     (select id from public.call_lists where name = 'ACCESS TEST list') as c_list,
     '00000000-0000-4000-8000-0000000000d4'::uuid as convener,
     (select id from public.groups where name = 'ACCESS TEST group') as g_mine,
-    (select id from public.groups where name = 'ACCESS TEST other group') as g_other
+    (select id from public.groups where name = 'ACCESS TEST other group') as g_other,
+    -- Four rows for the import: one good with consent and where it was given, one saying yes with no source, one already on the list, one with no usable email.
+    '[{"name":"Test Import One","email":"access.test.import1@example.com","council_code":"E08000003","ward":"Test ward","consent":true,"consent_source":"TEST sheet"},{"name":"Test Import Two","email":"access.test.import2@example.com","council_code":"E08000003","consent":true,"consent_source":""},{"name":"Someone Else","email":"access.test.supporter@example.com","council_code":"E08000003","consent":true,"consent_source":"TEST sheet"},{"name":"Bad Row","email":"not-an-email","council_code":"E08000003"}]'::text as imp_rows
 )
 insert into checks (who, what, expected, got)
 select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
@@ -140,6 +143,8 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Supporter', 'rewrite the growth figures', 'REFUSED', supporter, 'select public.take_growth_snapshot(current_date)::text'),
   ('Supporter', 'see who is in a group they belong to but do not convene', 'REFUSED', supporter, format('select public.my_group(%s)::text', g_mine)),
   ('Supporter', 'email a group they belong to but do not convene', 'REFUSED', supporter, format($q$select public.convener_send(%s, 'ACCESS TEST no', 'A made-up email for the access test.')::text$q$, g_mine)),
+  ('Supporter', 'import a list of contacts', 'REFUSED', supporter, format($q$select concat_ws(',', r ->> 'added', r ->> 'with_consent', r ->> 'matched', r ->> 'skipped') from public.org_import_contacts(%L::jsonb, true) r$q$, imp_rows)),
+  ('Supporter', 'export people to a file', 'REFUSED', supporter, $q$select count(*)::text from public.org_export('test')$q$),
   -- A group convener with no role
   ('Convener', 'see who is in their own group', '5', convener, format($q$select jsonb_array_length(public.my_group(%s) -> 'members')::text$q$, g_mine)),
   ('Convener', 'the list holds names and wards, nothing else', 'convener,name,ward', convener, format($q$select string_agg(distinct k, ',' order by k) from jsonb_array_elements(public.my_group(%s) -> 'members') m, jsonb_object_keys(m) k$q$, g_mine)),
@@ -185,8 +190,15 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Organiser', 'see how many joined through their link, as a member', '1', organiser, $q$select public.my_invite() ->> 'recruited'$q$),
   ('Organiser', 'see their branch''s growth over time', 'true', organiser, $q$select (count(*) > 0)::text from public.org_growth('greater-manchester')$q$),
   ('Organiser', 'see growth for all of Rally', '0', organiser, 'select count(*)::text from public.org_growth()'),
+  ('Organiser', 'import a list of contacts', 'REFUSED', organiser, format($q$select concat_ws(',', r ->> 'added', r ->> 'with_consent', r ->> 'matched', r ->> 'skipped') from public.org_import_contacts(%L::jsonb, true) r$q$, imp_rows)),
+  ('Organiser', 'export people to a file', 'REFUSED', organiser, $q$select count(*)::text from public.org_export('test')$q$),
   -- An admin
   ('Admin', 'list everyone (first 500)', least(all_people, 500)::text, admin, 'select count(*)::text from public.org_people()'),
+  ('Admin', 'preview an import: 2 to add (1 with consent), 1 already here, 1 skipped', '2,1,1,1', admin, format($q$select concat_ws(',', r ->> 'added', r ->> 'with_consent', r ->> 'matched', r ->> 'skipped') from public.org_import_contacts(%L::jsonb, true) r$q$, imp_rows)),
+  ('Admin', 'the import itself: the preview added nobody', '2,1,1,1', admin, format($q$select concat_ws(',', r ->> 'added', r ->> 'with_consent', r ->> 'matched', r ->> 'skipped') from public.org_import_contacts(%L::jsonb, false) r$q$, imp_rows)),
+  ('Admin', 'import the same file again: nobody is added twice or changed', '0,0,3,1', admin, format($q$select concat_ws(',', r ->> 'added', r ->> 'with_consent', r ->> 'matched', r ->> 'skipped') from public.org_import_contacts(%L::jsonb, false) r$q$, imp_rows)),
+  ('Admin', 'consent is kept only where the file says where it was given', 'true,false', admin, $q$select string_agg(agreed_to_email::text, ',' order by email) from public.org_export('test', p_search => 'Test Import')$q$),
+  ('Admin', 'an export holds no phone numbers or notes', 'agreed_to_email,branch,constituency,council_code,email,joined_at,name,stage,status,ward', admin, $q$select string_agg(k, ',' order by k) from jsonb_object_keys((select to_jsonb(x) from public.org_export('test') x limit 1)) k$q$),
   ('Admin', 'open someone outside every branch', 'true', admin, format($q$select (public.org_person(%L) ? 'person')::text$q$, outside)),
   ('Admin', 'read people directly: still only their own row', '1', admin, 'select count(*)::text from public.people'),
   ('Admin', 'see how many took an action, not who', '1', admin, $q$select taken ->> 'mp' from public.org_campaign_actions() where campaign_id = 'test-irwell-spills'$q$),
@@ -200,6 +212,7 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
 delete from auth.users where email like 'access.test.%@example.com';
 delete from public.proposals where title like 'ACCESS TEST:%';
 delete from public.calls where note = 'ACCESS TEST';
+delete from public.people where email like 'access.test.import%@example.com';
 delete from public.groups where name like 'ACCESS TEST%';
 delete from public.messages where subject like 'ACCESS TEST%';
 

@@ -178,9 +178,20 @@ Nothing in this section has been tried on screen yet. The rules were checked by 
 - [ ] The audit log shows "convener saw who is in their group" and "convener emailed their group". **Never tested on screen.**
 - [ ] A member of the group who is not a convener sees no convener box. **Never tested: needs a second account.**
 
+## Added 12 December: lists in and out (admins)
+
+- [x] Choosing a file shows "Check before adding" with the three counts and the skipped rows; the postcode is not passed on. *(Checked in the browser with a made-up file and a stand-in for the database.)*
+- [x] "Download this list" makes a file with the right headings and makes formula-like cells safe. *(Checked the same way.)*
+- [ ] As an admin on the real Organise page, import a small made-up file ("Test Person" names only): the people appear as contacts. **Never tested on screen.**
+- [ ] Import the same file again: it says they are all already on the list. **Never tested on screen.**
+- [ ] A row with "yes" and no consent source shows as not agreed to email on the person's page. **Never tested on screen.** *(The rule was checked by the access test.)*
+- [ ] Download the list with a filter set and open it in Excel: accents and commas look right. **Never tested.**
+- [ ] The audit log shows the import and the download. **Never tested on screen.**
+- [ ] An organiser who is not an admin does not see "Lists in and out". **Never tested: needs a second account.**
+
 ## The access test
 
-`supabase/tests/access.sql` tries 114 things as a signed-out visitor, a supporter, a group convener, a branch
+`supabase/tests/access.sql` tries 123 things as a signed-out visitor, a supporter, a group convener, a branch
 organiser and an admin, and lists each as PASS or FAIL. Run it in the Supabase SQL editor after
 any change to the database rules.
 

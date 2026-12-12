@@ -3,6 +3,8 @@
 // what these need, the same way as org-extra.ts.
 import { h } from './dom.ts';
 import type { OrgContext } from './org-extra.ts';
+import { parseCsv, toCsv, readContacts } from './csv.ts';
+import { cleanPostcode } from './dom.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const n = (v: number) => Number(v).toLocaleString('en-GB');
@@ -332,7 +334,92 @@ export async function mountGrowth(ctx: OrgContext) {
   );
 }
 
+// ---- Import and export (admins) ---------------------------------------------------
+interface ImportResult { added: number; with_consent: number; matched: number; skipped: number; problems: { row: number; why: string }[] }
+const people = (v: number) => `${n(v)} ${Number(v) === 1 ? 'person' : 'people'}`;
+
+/** Looks up councils and wards for a list of postcodes, 100 at a time. The postcodes go in the body of the request, never in a link. */
+async function lookupPostcodes(codes: string[]) {
+  const found = new Map<string, { council_code: string; ward: string; constituency: string }>();
+  const unique = [...new Set(codes)];
+  for (let i = 0; i < unique.length; i += 100) {
+    const res = await fetch('https://api.postcodes.io/postcodes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ postcodes: unique.slice(i, i + 100) }) });
+    if (!res.ok) throw new Error('The postcode lookup is not answering. Try again in a moment.');
+    for (const item of ((await res.json()).result ?? []) as { query: string; result: { codes?: { admin_district?: string }; admin_ward?: string; parliamentary_constituency?: string } | null }[]) {
+      if (item.result?.codes?.admin_district) found.set(item.query, { council_code: item.result.codes.admin_district, ward: item.result.admin_ward ?? '', constituency: item.result.parliamentary_constituency ?? '' });
+    }
+  }
+  return found;
+}
+
+function mountFiles(ctx: OrgContext) {
+  if (!ctx.isAdmin()) return;
+  // Bring in a list
+  const file = input({ type: 'file', accept: '.csv,text/csv', 'aria-label': 'Choose a CSV file' });
+  const result = h('div', { role: 'status', 'aria-live': 'polite' });
+  const importCard = h('section', { class: 'card' },
+    h('p', { class: 'kicker' }, 'Bring in a list'), h('h3', {}, 'Add contacts from a spreadsheet'),
+    h('p', {}, 'Save the spreadsheet as a CSV file with these headings in the first row: ', h('strong', {}, 'Name, Email, Postcode, Consent, Consent source'), '.'),
+    h('ul', {},
+      h('li', {}, 'Consent is "yes" only if the person agreed to emails from Rally. Consent source says where they agreed, such as "Stall sheet, Piccadilly, 3 December". A yes with no source is not counted.'),
+      h('li', {}, 'Anyone already on the list is left exactly as they are.'),
+      h('li', {}, 'The postcode is used to find the council and ward, then thrown away.'),
+      h('li', {}, 'Only add people who gave their details to Rally. Up to 2,000 rows at a time.')),
+    file, result);
+  file.addEventListener('change', ctx.guard(async () => {
+    result.replaceChildren();
+    const chosen = file.files?.[0];
+    if (!chosen) return;
+    result.replaceChildren(h('p', { class: 'muted' }, 'Reading the file…'));
+    const { contacts, missing } = readContacts(parseCsv(await chosen.text()));
+    if (missing.length) return void result.replaceChildren(h('p', { class: 'notice' }, `The file needs a column called ${missing.map((m) => m.charAt(0).toUpperCase() + m.slice(1)).join(' and one called ')} in its first row.`));
+    if (!contacts.length) return void result.replaceChildren(h('p', { class: 'notice' }, 'The file has headings but no rows under them.'));
+    if (contacts.length > 2000) return void result.replaceChildren(h('p', { class: 'notice' }, `The file has ${n(contacts.length)} rows. Split it into files of 2,000 rows or fewer.`));
+    const cleaned = contacts.map((c) => cleanPostcode(c.postcode));
+    const areas = await lookupPostcodes(cleaned.filter((c): c is string => !!c));
+    // The postcode stops here: only the council, ward and constituency go on.
+    const rows = contacts.map((c, i) => ({ name: c.name, email: c.email, consent: c.consent, consent_source: c.consent_source, ...(cleaned[i] ? areas.get(cleaned[i]!) : undefined) }));
+    const p = await ctx.call<ImportResult>('org_import_contacts', { p_rows: rows, p_dry_run: true });
+    const summary = h('ul', {},
+      h('li', {}, h('strong', {}, people(p.added)), ` will be added as ${Number(p.added) === 1 ? 'a contact' : 'contacts'}. ${n(p.with_consent)} of them agreed to email; the rest will get no news emails.`),
+      h('li', {}, h('strong', {}, people(p.matched)), ' already on the list: left as they are.'),
+      h('li', {}, h('strong', {}, `${n(p.skipped)} ${Number(p.skipped) === 1 ? 'row' : 'rows'}`), ' skipped.'));
+    const problems = p.problems.length
+      ? h('details', {}, h('summary', {}, 'See the skipped rows'), h('ul', {}, ...p.problems.map((x) => h('li', {}, `Row ${x.row + 1} of the file: ${x.why}.`))))
+      : '';
+    const go = button(`Add ${people(p.added)}`, ctx.guard(async () => {
+      go.setAttribute('disabled', '');
+      const done = await ctx.call<ImportResult>('org_import_contacts', { p_rows: rows, p_dry_run: false });
+      file.value = '';
+      result.replaceChildren(h('p', { class: 'notice' }, `Done. ${people(done.added)} added, ${n(done.with_consent)} of them agreed to email. If any of them joins with the same email address, the record becomes theirs.`));
+      await ctx.reload();
+    }), 'btn');
+    result.replaceChildren(h('h4', {}, 'Check before adding'), summary, problems,
+      Number(p.added) > 0 ? h('div', { class: 'row' }, go) : h('p', { class: 'muted' }, 'There is nobody new to add from this file.'));
+  }));
+
+  // Download the current list
+  const said = h('p', { class: 'muted', role: 'status', 'aria-live': 'polite' });
+  const exportCard = h('section', { class: 'card' },
+    h('p', { class: 'kicker' }, 'Take out a list'), h('h3', {}, 'Download the people in the filter'),
+    h('p', {}, 'Makes a CSV file of everyone in the filter at the top of this page: name, email address, stage, area, branch, the date they joined and whether they agreed to email. Notes and phone numbers are never included.'),
+    h('p', {}, 'The file leaves Rally\'s protection once it is on your computer. Keep it only as long as you need it, do not pass it on, and delete it afterwards. Every download is written to the audit log.'),
+    h('div', { class: 'row' }, button('Download this list', ctx.guard(async () => {
+      type Row = { name: string | null; email: string; status: string; stage: string; council_code: string | null; ward: string | null; constituency: string | null; branch: string | null; joined_at: string; agreed_to_email: boolean };
+      const rows = await ctx.call<Row[]>('org_export', { p_audience: ctx.audience(), ...filterArgs(ctx) });
+      if (!rows.length) return void (said.textContent = 'There is nobody in this filter.');
+      const csv = toCsv(['Name', 'Email', 'Stage', 'Council', 'Ward', 'Constituency', 'Branch', 'Joined', 'Agreed to email'],
+        rows.map((r) => [r.name ?? '', r.email, STAGES[r.stage] ?? r.stage, r.council_code ? (ctx.councilNames[r.council_code] ?? r.council_code) : '', r.ward ?? '', r.constituency ?? '', r.branch ?? '', r.joined_at.slice(0, 10), r.agreed_to_email ? 'yes' : 'no']));
+      const link = h('a', { href: URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' })), download: `rally-people-${new Date().toISOString().slice(0, 10)}.csv` }) as HTMLAnchorElement;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      said.textContent = `Downloaded ${people(rows.length)}: ${ctx.audience()}.`;
+    }), 'btn')), said);
+  $('org-files').replaceChildren(importCard, exportCard);
+}
+
 export async function mountMore(ctx: OrgContext) {
+  mountFiles(ctx);
   $('f-tag').append(h('option', { value: 'recruited' }, 'Has recruited someone'));
   await mountVotes(ctx);
   await mountCallLists(ctx);

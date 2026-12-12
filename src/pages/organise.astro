@@ -111,6 +111,9 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     </details>
 
     <div id="org-admin" hidden>
+      <h2>Lists in and out</h2>
+      <p class="muted">Admins only. Bring in a spreadsheet of contacts, or download the people in the filter above.</p>
+      <div id="org-files" class="mine-grid"></div>
       <h2>Automations</h2>
       <p class="muted">Admins only. Things that happen without anyone pressing send. Their emails go to the outbox like any other.</p>
       <div id="org-timer"></div>

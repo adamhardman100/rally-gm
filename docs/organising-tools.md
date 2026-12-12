@@ -120,6 +120,31 @@ about any person goes out. A station's period counts as bad at 6% of trains canc
 overflows from the Rivers card on My area. Following something records consent for alert
 emails; unsubscribing or "Stop all alerts" removes every follow.
 
+## Lists in and out
+
+Admins only, at the top of the admin part of the Organise page.
+
+**Bring in a list.** A spreadsheet saved as a CSV file with the headings Name, Email, Postcode,
+Consent and Consent source. The file is read in the admin's browser (`src/lib/csv.ts`). Postcodes
+are looked up 100 at a time to find the council and ward, then dropped: they are never sent to
+the database. The admin first sees a preview that changes nothing: how many people would be
+added, how many are already on the list, and which rows are skipped and why. Then one button
+adds them. The rules are in `org_import_contacts`:
+
+- An email address already on the list is left exactly as it is. Nothing about that person
+  changes, including their email choice.
+- A row with no name, no usable email address or a postcode that cannot be found is skipped.
+- Consent to email is recorded only when the row says yes **and** says where the person agreed.
+  The source is kept with the consent. Without both, the person is added with no consent and
+  gets no news emails.
+- People come in as contacts with the source "import". If one later joins with the same email
+  address, the record becomes theirs. At most 2,000 rows at a time.
+
+**Take out a list.** "Download this list" makes a CSV of the people in the current filter: name,
+email, stage, council, ward, constituency, branch, date joined and whether they agreed to email.
+Notes and phone numbers are never included. Each download is written to the audit log with the
+filter and the number of people. Cells that a spreadsheet might run as a formula are made safe.
+
 ## Conveners
 
 A convener is a member who looks after one local group. An organiser names them on a person's
@@ -266,11 +291,13 @@ is logged in the audit log and the automations still run on the last copy of the
 | `supabase/migrations/0010_recruit.sql` | Invite codes, who recruited whom, the thank-you email |
 | `supabase/migrations/0011_growth.sql` | The weekly count of each branch and the function behind the growth chart |
 | `supabase/migrations/0012_conveners.sql` | A convener's list of their group and their email to it |
+| `supabase/migrations/0013_import_export.sql` | Importing contacts from a file and exporting a filtered list, admins only |
 | `supabase/seed/fake_people.sql` | 300 made-up people with test campaigns, votes, actions and calls. Safe to re-run |
-| `supabase/tests/access.sql` | 114 checks of who can and cannot do what. Run after any change to the rules |
+| `supabase/tests/access.sql` | 123 checks of who can and cannot do what. Run after any change to the rules |
 | `src/lib/account.ts` | Database client, shared types, consent wording versions |
 | `src/lib/org-extra.ts` | Most of the Organise page: tags, filters, report, admin, timer, groups, events |
 | `src/lib/org-more.ts` | The newer sections of the Organise page: member votes, campaign actions, call lists, recruiting, the growth chart |
+| `src/lib/csv.ts` | Reads and writes spreadsheet (CSV) files in the browser for import and export |
 | `src/lib/letters.ts` | Drafts the letter to an MP or a company in the browser |
 | `src/pages/join.astro`, `account.astro`, `campaigns.astro`, `events.astro`, `decisions.astro`, `organise.astro`, `unsubscribe.astro` | The screens |
 | `src/pages/data/alerts.json.ts` | The open-data file the database reads |
@@ -294,6 +321,7 @@ is logged in the audit log and the automations still run on the last copy of the
 - Only people whose latest consent is "in" are emailed news; suppressed addresses never are.
 - Every organiser look at a person, and every change, is written to the audit log.
 - Phone numbers are shown only inside a call list, and each showing is logged.
+- Only admins can import or export a list; an export never holds notes or phone numbers.
 - A convener sees names and wards of their own group, never contact details.
 - The letters people send to MPs and companies are never received or stored.
 - How a person voted is shown to nobody but that person. Vote totals appear only after closing.
