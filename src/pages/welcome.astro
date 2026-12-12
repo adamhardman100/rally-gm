@@ -201,7 +201,7 @@ const tiles = buildHomeData(Date.now()).data.overflows?.tiles ?? null;
   function memberStep(): Node[] {
     const note = said();
     if (d.person.status === 'member') {
-      return [h('p', {}, h('strong', {}, `${d.person.name ?? 'You'} are a member.`), ' You can vote, join a local group and invite neighbours.'), ...buttons(note, button('Carry on', () => go(step + 1), note), null)];
+      return [h('p', {}, h('strong', {}, 'You are a member.'), ' You can vote, join a local group and invite neighbours.'), ...buttons(note, button('Carry on', () => go(step + 1), note), null)];
     }
     const name = h('input', { id: 'w-name', type: 'text', autocomplete: 'name', maxlength: '80' }) as HTMLInputElement;
     const postcode = h('input', { id: 'w-member-postcode', type: 'text', autocomplete: 'postal-code', maxlength: '8', value: loadArea()?.postcode ?? '' }) as HTMLInputElement;
@@ -314,7 +314,9 @@ const tiles = buildHomeData(Date.now()).data.overflows?.tiles ?? null;
       const campaign = mine(campaigns.data as { id: string; title: string; branch_id: string | null }[] | null)[0];
       if (campaign) lines.push(h('li', {}, 'A campaign to back: ', h('a', { href: `/campaigns/#${campaign.id}` }, campaign.title)));
       const group = ((groups.data ?? []) as { id: number; name: string; council_code: string }[]).find((g) => g.council_code === d.person.council_code);
-      if (group) lines.push(h('li', {}, `Your local group: ${group.name}. `, d.person.status === 'member' ? 'Join it from your account page.' : 'Local groups are for members.'));
+      const joined = d.groups[0];
+      if (joined) lines.push(h('li', {}, `Your local group: ${joined.name}.`));
+      else if (group) lines.push(h('li', {}, `Your local group: ${group.name}. `, d.person.status === 'member' ? 'Join it from your account page.' : 'Local groups are for members.'));
       if (d.branch) lines.push(h('li', {}, 'Your branch: ', h('a', { href: `/branches/${d.branch.id}/` }, d.branch.name)));
       near.replaceChildren(...(lines.length ? lines : [h('li', {}, 'Nothing is planned near you yet. Events and campaigns appear on your account page when they are.')]));
     }).catch(() => near.replaceChildren(h('li', {}, 'What is on near you could not be loaded just now.')));

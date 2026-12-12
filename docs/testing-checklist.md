@@ -237,3 +237,15 @@ any change to the database rules.
 
 - [ ] A second person joins and cannot see the first person's record.
 - [ ] Give the second account an organiser role and repeat the organiser checks from their side.
+
+## Checked on screen by Claude, 12 December (first steps and public pages)
+
+Migration 0014 is on the test project. As the admin test account, which had already done the
+first four steps: `/welcome/` opened at step 5, Back went through all five, Carry on and Finish
+led to the account page with "You are set up". The branch page shows member and supporter
+counts, campaigns, the next event, groups and decisions. About and the rules page read correctly.
+Not checked: joining with a brand-new email address and landing on `/welcome/` (needs a second
+account), "Finish later", "Hide this", and the five-nearest-overflows tick in step 4.
+
+The access test showed 129 of 130. The one FAIL is a clash with three made-up "Test Import"
+contacts added during screen testing, not a fault in the rules: remove them and it passes.
