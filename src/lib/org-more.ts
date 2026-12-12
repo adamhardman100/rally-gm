@@ -183,6 +183,7 @@ async function showCall(ctx: OrgContext, listId: number) {
   const log = (outcome: string) => ctx.guard(async () => {
     await ctx.call('org_log_call', { p_list: listId, p_person: p.id, p_outcome: outcome, p_note: note.value });
     await showCall(ctx, listId);
+    await mountCallLists(ctx);
     await ctx.reload();
   });
   const where = [p.ward, p.council_code ? (ctx.councilNames[p.council_code] ?? null) : null].filter(Boolean).join(', ');

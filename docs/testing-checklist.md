@@ -29,7 +29,7 @@ in the Supabase SQL editor.
 
 - [ ] Signed out, press "Add my name": you are sent to Join, and after joining your name is on the campaign. **Never tested.**
 - [ ] Signed in, add your name and take it off again. *(Adding checked by Claude.)*
-- [ ] "Become a member" with your name and postcode: the account page changes from Supporter to Member. **Never tested.**
+- [ ] "Become a member" with your name and postcode: the account page changes from Supporter to Member. *(Checked by Claude.)*
 - [ ] As a member who has signed a campaign, your stage shows as Active member.
 - [ ] A closed campaign shows its count but cannot be signed. **Never tested.**
 - [ ] A draft campaign is not on the public Campaigns page. *(Checked by Claude.)*
@@ -99,10 +99,10 @@ in the Supabase SQL editor.
 - [ ] Run again: the same spill does not alert twice. *(Checked by Claude.)*
 - [ ] Nobody gets more than three alert emails in seven days. **Never tested.**
 - [ ] Unsubscribe from an alert email: all your follows are removed. **Never tested.**
-- [ ] Timer: switch it on, and the next morning the Timer card shows it ran. **Switched on 12 December at night; first real run not yet seen.**
+- [ ] Timer: switch it on, and the next morning the Timer card shows it ran. *(Checked by Claude: it ran by itself at 11:05 on 12 December.)*
 - [ ] Tick what matters to you on the account page; an organiser can filter by "Cares about". *(Checked by Claude.)*
 - [ ] Start a local group; put someone in it and make them convener; "See its members". *(Checked by Claude.)*
-- [ ] As a member in that council area, join and leave the group from the account page. **Never tested: the test account is a supporter.**
+- [ ] As a member in that council area, join and leave the group from the account page. *(Joining checked by Claude; leaving not.)*
 - [ ] Email a local group by picking it in the tag filter. **Never tested.**
 
 ## Added 12 December: where the new features stand
@@ -110,17 +110,18 @@ in the Supabase SQL editor.
 Migrations 0007 to 0013 are on the test project. Signed in as an admin, these pages were opened
 once and loaded without an error: Organise (Call lists, Member votes and Lists in and out show),
 the account page (Bring a neighbour, Votes and Phone calls show), Decisions and Campaigns.
-Nothing on them has been clicked through by a person. Every unticked line in the sections below
-is still to test by hand.
+Later the same day Claude clicked through each feature as an admin who is also a member and a
+convener; the lines it checked say so. Every line still marked "Never tested" is still to do,
+most of them because they need a second account or a real phone.
 
 ## Added 12 December: member votes
 
 Only the first line has been tried on screen. The rest need someone signed in.
 
 - [x] The Decisions page, signed out: one open vote, one decided with totals and turnout, no draft. *(Checked on screen against the test database, 12 December.)*
-- [ ] As a supporter, the open vote says only members vote. **Never tested.**
-- [ ] As a member, vote, change your vote, and see "You voted" on the Decisions and account pages. **Never tested.**
-- [ ] Organise, Member votes: save a draft, change it, publish it, see it on the Decisions page, withdraw it. **Never tested.**
+- [ ] As a supporter, the open vote says only members vote. *(Checked by Claude on the account page only.)*
+- [ ] As a member, vote, change your vote, and see "You voted" on the Decisions and account pages. *(Checked by Claude on the Decisions page.)*
+- [ ] Organise, Member votes: save a draft, change it, publish it, see it on the Decisions page, withdraw it. *(Draft and publish checked by Claude; change and withdraw not.)*
 - [ ] A vote that has started cannot have its wording changed. *(Checked by the access test.)*
 - [ ] Run automations for a pretend date two days before the test vote closes: reminders appear in the outbox, only for members who have not voted. *(Checked on a local copy of the database, not on screen.)*
 - [ ] Download my data lists how you voted. **Never tested.**
@@ -130,44 +131,44 @@ Only the first line has been tried on screen. The rest need someone signed in.
 Nothing in this section has been tried on screen yet.
 
 - [ ] Organise, Campaigns: tick "Email your MP" on a campaign, write the letter's point, save. **Never tested on screen.**
-- [ ] Campaigns page, signed in: "Email your MP" drafts a letter with your MP's name, your ward and the campaign's point. **Never tested.**
+- [ ] Campaigns page, signed in: "Email your MP" drafts a letter with your MP's name, your ward and the campaign's point. *(Checked by Claude.)*
 - [ ] The MP's email address is filled in. **The look-up was checked once by Claude for one MP; the whole letter was not.**
-- [ ] "Complain to your train company" names the company at your saved station and its cancellation figure. **Never tested.**
+- [ ] "Complain to your train company" names the company at your saved station and its cancellation figure. *(Checked by Claude.)*
 - [ ] "Complain to your water company" with My area set up on the device names the company and counts nearby overflows. **Never tested.**
 - [ ] "Open in my email" opens your own email program with the letter in it; "Copy the letter" copies it. **Never tested. Depends on the device's email program.**
-- [ ] "I have sent it" shows "Done" on the campaign, and a member becomes an Active member. **Never tested on screen.** *(The rule was checked by the access test.)*
-- [ ] The organiser's campaign card counts the action; the person's page lists it. **Never tested.**
+- [ ] "I have sent it" shows "Done" on the campaign, and a member becomes an Active member. *("Done" checked by Claude; the change to Active member not looked at.)*
+- [ ] The organiser's campaign card counts the action; the person's page lists it. *(The campaign card count checked by Claude; the person's page not read.)*
 
 ## Added 12 December: call lists
 
 Nothing in this section has been tried on screen yet.
 
-- [ ] Filter the list, open "Make a call list from this list": it says how many can be phoned. Name it and make it. **Never tested on screen.**
+- [ ] Filter the list, open "Make a call list from this list": it says how many can be phoned. Name it and make it. *(Checked by Claude.)*
 - [ ] On a phone: the first person shows with a "Ring" button that starts a call. **Never tested. Needs a real phone.**
-- [ ] Press each outcome in turn; the next person appears and the count goes down. **Never tested.**
-- [ ] "Wants a call back" appears under My follow-ups, due in two days. **Never tested on screen.**
+- [ ] Press each outcome in turn; the next person appears and the count goes down. *(Three outcomes checked by Claude: wants a call back, not interested, no answer.)*
+- [ ] "Wants a call back" appears under My follow-ups, due in two days. *(Checked by Claude.)*
 - [ ] Log "Not interested" or "Wrong number", make a new list from the same filter: that person is not on it. *(Checked on a local copy of the database, not on screen.)*
 - [ ] Tag someone "Prefers not to be phoned": they are left off the next list. *(Checked on a local copy of the database.)*
 - [ ] A person's page says "Phone: on file" and never shows the number. *(Checked by the access test.)*
 - [ ] The audit log has a line for each number shown. **Never tested on screen.**
-- [ ] The Report shows calls and conversations by week. **Never tested on screen.**
+- [ ] The Report shows calls and conversations by week. *(Checked by Claude.)*
 - [ ] Account page: add your phone number, change it, remove it. **Never tested.**
 
 ## Added 12 December: recruit a neighbour
 
 Nothing in this section has been tried on screen yet.
 
-- [ ] As a member, the account page shows "Bring a neighbour" with a link; "Copy my link" copies it. **Never tested on screen.**
-- [ ] As a supporter, the card says invite links are for members. **Never tested.**
+- [ ] As a member, the account page shows "Bring a neighbour" with a link; "Copy my link" copies it. *(The link is shown, checked by Claude; "Copy my link" not pressed.)*
+- [ ] As a supporter, the card says invite links are for members. *(Checked by Claude.)*
 - [ ] Open the link in a private window: Join says a member invited you, and the code disappears from the address bar. **Never tested.**
 - [ ] Join through the link with a second email address: the first account's count goes up by one. **Never tested: needs a second account.** *(The rule was checked by the access test.)*
 - [ ] Run automations: the member gets "Someone joined through your link" in the outbox, once. *(Checked on a local copy of the database, not on screen.)*
-- [ ] Organise: pick "Has recruited someone" in the tag filter; open a person and see "Invited by" and "Brought in". **Never tested on screen.**
+- [ ] Organise: pick "Has recruited someone" in the tag filter; open a person and see "Invited by" and "Brought in". *(The filter is there, checked by Claude; not opened on a person who recruited.)*
 
 ## Added 12 December: growth over time
 
 - [x] The chart draws two lines with their names at the right-hand end, and hovering shows that week's figures. *(Checked in the browser with made-up figures, not with the test database.)*
-- [ ] Organise, Report: the chart shows twelve weeks for your branch. **Never tested on screen.**
+- [ ] Organise, Report: the chart shows twelve weeks for your branch. *(Checked by Claude.)*
 - [ ] Change the branch at the top: the chart changes with it. **Never tested on screen.**
 - [ ] "See the figures as a table" shows the same numbers. **Never tested with the test database.**
 - [ ] A week after the timer is switched on, a new week appears by itself. **Never tested: needs a week to pass.**
@@ -177,23 +178,23 @@ Nothing in this section has been tried on screen yet.
 
 Nothing in this section has been tried on screen yet. The rules were checked by the access test.
 
-- [ ] Organise: open a member, put them in a local group and tick convener. **Never tested on screen.**
-- [ ] As that member, the account page shows "You are a convener of this group" under the group. **Never tested: needs a second account, or make your own account a convener.**
-- [ ] Open it: a list of names and wards, with no email addresses or phone numbers. **Never tested on screen.**
-- [ ] Write a subject and message and press "Email the group": it says how many will get it, and the message appears in Organise under messages, in the outbox. **Never tested on screen.**
+- [ ] Organise: open a member, put them in a local group and tick convener. *(Checked by Claude.)*
+- [ ] As that member, the account page shows "You are a convener of this group" under the group. *(Checked by Claude.)*
+- [ ] Open it: a list of names and wards, with no email addresses or phone numbers. *(Checked by Claude.)*
+- [ ] Write a subject and message and press "Email the group": it says how many will get it, and the message appears in Organise under messages, in the outbox. *(Checked by Claude.)*
 - [ ] Send a second, then try a third: the third is refused with a plain message. **Never tested on screen.**
-- [ ] The audit log shows "convener saw who is in their group" and "convener emailed their group". **Never tested on screen.**
+- [ ] The audit log shows "convener saw who is in their group" and "convener emailed their group". *(Checked by Claude.)*
 - [ ] A member of the group who is not a convener sees no convener box. **Never tested: needs a second account.**
 
 ## Added 12 December: lists in and out (admins)
 
 - [x] Choosing a file shows "Check before adding" with the three counts and the skipped rows; the postcode is not passed on. *(Checked in the browser with a made-up file and a stand-in for the database.)*
 - [x] "Download this list" makes a file with the right headings and makes formula-like cells safe. *(Checked the same way.)*
-- [ ] As an admin on the real Organise page, import a small made-up file ("Test Person" names only): the people appear as contacts. **Never tested on screen.**
+- [ ] As an admin on the real Organise page, import a small made-up file ("Test Person" names only): the people appear as contacts. *(Checked by Claude.)*
 - [ ] Import the same file again: it says they are all already on the list. **Never tested on screen.**
-- [ ] A row with "yes" and no consent source shows as not agreed to email on the person's page. **Never tested on screen.** *(The rule was checked by the access test.)*
+- [ ] A row with "yes" and no consent source shows as not agreed to email on the person's page. *(Checked by Claude.)*
 - [ ] Download the list with a filter set and open it in Excel: accents and commas look right. **Never tested.**
-- [ ] The audit log shows the import and the download. **Never tested on screen.**
+- [ ] The audit log shows the import and the download. *(Checked by Claude.)*
 - [ ] An organiser who is not an admin does not see "Lists in and out". **Never tested: needs a second account.**
 
 ## The access test
