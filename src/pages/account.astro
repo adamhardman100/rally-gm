@@ -18,7 +18,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
 
 <script>
   import { h, loadArea } from '../lib/dom.ts';
-  import { accountsOn, accounts, signedIn, applyJoinChoices, myData, wantsNews, signRemembered, NEWS_WORDING, RULES_VERSION, STAGE_NAMES, ALERTS_WORDING, PHONE_WORDING, INTERESTS } from '../lib/account.ts';
+  import { accountsOn, accounts, signedIn, applyJoinChoices, acceptInvite, myData, wantsNews, signRemembered, NEWS_WORDING, RULES_VERSION, STAGE_NAMES, ALERTS_WORDING, PHONE_WORDING, INTERESTS } from '../lib/account.ts';
   import { findOverflow } from '../lib/area-data.ts';
   import type { MyData } from '../lib/account.ts';
 
@@ -275,6 +275,41 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     );
   }
 
+  /** A member's own invite link, and how many people have joined through it. */
+  async function inviteCard(d: MyData) {
+    const count = Number(d.recruited);
+    const c = card('Bring a neighbour', count ? `${count} ${count === 1 ? 'person has' : 'people have'} joined through your link` : 'Your invite link');
+    if (d.person.status !== 'member') {
+      c.append(h('p', {}, 'Members get a personal link to invite neighbours, friends and people at their station. Become a member above to get yours.'));
+      return c;
+    }
+    const { data, error } = await accounts().rpc('my_invite');
+    if (error || !data) {
+      c.append(h('p', { class: 'source' }, 'Your invite link could not be loaded just now.'));
+      return c;
+    }
+    const link = `${location.origin}/join/?invite=${(data as { code: string }).code}`;
+    const box = h('input', { type: 'text', readonly: '', value: link, 'aria-label': 'Your invite link' }) as HTMLInputElement;
+    box.addEventListener('focus', () => box.select());
+    const said = h('p', { class: 'source', role: 'status', 'aria-live': 'polite' });
+    const buttons = h('div', { class: 'btn-stack' }, action('Copy my link', async () => {
+      try {
+        await navigator.clipboard.writeText(link);
+        said.textContent = 'Copied. Paste it into a message to a neighbour.';
+      } catch {
+        box.select();
+        said.textContent = 'Press Ctrl and C to copy the link.';
+      }
+    }, false));
+    if (navigator.share) buttons.append(action('Share it', () => navigator.share({ title: 'Join Rally', text: 'I have joined Rally, the union for passengers, bill payers and residents. Join me:', url: link }).catch(() => {})));
+    c.append(
+      h('p', {}, 'A union grows one neighbour at a time. Send this link to someone you know. When they join through it, we count it here and thank you.'),
+      h('div', { class: 'setup' }, box), buttons, said,
+      h('p', { class: 'source' }, 'The link holds a random code, nothing about you. You see how many joined, not who.'),
+    );
+    return c;
+  }
+
   /** A phone number is optional. Giving one says an organiser may ring. */
   function phoneCard(d: MyData) {
     const has = Boolean(d.person.phone);
@@ -332,7 +367,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       return;
     }
     status.textContent = '';
-    grid.replaceChildren(pathwayCard(d), branchCard(d), await groupCard(d), campaignsCard(d), eventsCard(d), await votesCard(d), interestsCard(d), areaCard(d), alertsCard(d), emailCard(d), phoneCard(d), dataCard(d));
+    grid.replaceChildren(pathwayCard(d), branchCard(d), await groupCard(d), await inviteCard(d), campaignsCard(d), eventsCard(d), await votesCard(d), interestsCard(d), areaCard(d), alertsCard(d), emailCard(d), phoneCard(d), dataCard(d));
     grid.hidden = false;
   }
 
@@ -347,6 +382,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     if (location.search) history.replaceState(null, '', location.pathname);
     try {
       const justJoined = await applyJoinChoices();
+      await acceptInvite();
       // Straight after joining, the next step is to say where you are.
       if (justJoined && !(await myData())?.person.council_code) return location.replace('/my-area/?join=1');
       const signed = await signRemembered();

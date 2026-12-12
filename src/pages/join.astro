@@ -12,6 +12,7 @@ const config = loadConfig();
   </section>
 
   <section id="step-email" class="setup" hidden>
+    <p id="invited" class="notice" hidden><strong>A Rally member invited you.</strong> Join below and they will know their invite worked. They are not told who joined.</p>
     <p>Keep your area on all your devices and hear what is happening near you. It is free. You sign in with a code we email you, so there is no password to remember.</p>
     <form id="email-form" novalidate>
       <label for="email">Your email address</label>
@@ -40,7 +41,7 @@ const config = loadConfig();
 </Layout>
 
 <script>
-  import { accountsOn, accounts, rememberJoinChoices, signedIn } from '../lib/account.ts';
+  import { accountsOn, accounts, rememberJoinChoices, rememberInvite, hasInvite, signedIn } from '../lib/account.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const status = $('join-status');
@@ -51,6 +52,11 @@ const config = loadConfig();
 
   async function start() {
     if (!accountsOn) return show('off');
+    // A member's invite link carries a random code and nothing else. Keep it, then tidy the address.
+    const invite = new URLSearchParams(location.search).get('invite');
+    if (invite && /^[a-f0-9]{12}$/.test(invite)) rememberInvite(invite);
+    if (invite) history.replaceState(null, '', location.pathname);
+    $('invited').hidden = !hasInvite();
     // Arriving from the link in the email, or already signed in: go straight to the account.
     if (await signedIn()) return location.replace('/account/');
     show('step-email');

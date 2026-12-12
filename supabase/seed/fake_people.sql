@@ -97,3 +97,8 @@ select 'test-northern-cancellations', id, 'mp', now() - ((right(name, 3)::int % 
 insert into public.calls (person_id, outcome, note, at)
 select id, (array['reached', 'no_answer', 'will_come', 'no_answer', 'call_back'])[1 + (right(name, 3)::int / 10) % 5], 'Test call.', now() - ((right(name, 3)::int % 50) || ' days')::interval
 from public.people where source = 'seed' and phone is not null and right(name, 3)::int % 2 = 0;
+
+-- A few made-up people joined through a member's invite link.
+update public.people p set recruited_by = r.id from public.people r
+where p.source = 'seed' and p.status <> 'contact' and right(p.name, 3)::int % 9 = 4
+  and r.email = 'test.person.' || lpad(((right(p.name, 3)::int % 4) * 20 + 14)::text, 3, '0') || '@example.com' and r.id <> p.id;

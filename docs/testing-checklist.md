@@ -146,9 +146,20 @@ Nothing in this section has been tried on screen yet.
 - [ ] The Report shows calls and conversations by week. **Never tested on screen.**
 - [ ] Account page: add your phone number, change it, remove it. **Never tested.**
 
+## Added 12 December: recruit a neighbour
+
+Nothing in this section has been tried on screen yet.
+
+- [ ] As a member, the account page shows "Bring a neighbour" with a link; "Copy my link" copies it. **Never tested on screen.**
+- [ ] As a supporter, the card says invite links are for members. **Never tested.**
+- [ ] Open the link in a private window: Join says a member invited you, and the code disappears from the address bar. **Never tested.**
+- [ ] Join through the link with a second email address: the first account's count goes up by one. **Never tested: needs a second account.** *(The rule was checked by the access test.)*
+- [ ] Run automations: the member gets "Someone joined through your link" in the outbox, once. *(Checked on a local copy of the database, not on screen.)*
+- [ ] Organise: pick "Has recruited someone" in the tag filter; open a person and see "Invited by" and "Brought in". **Never tested on screen.**
+
 ## The access test
 
-`supabase/tests/access.sql` tries 89 things as a signed-out visitor, a supporter, a branch
+`supabase/tests/access.sql` tries 96 things as a signed-out visitor, a supporter, a branch
 organiser and an admin, and lists each as PASS or FAIL. Run it in the Supabase SQL editor after
 any change to the database rules.
 

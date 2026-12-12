@@ -54,12 +54,13 @@ An organiser can override a stage, with a reason. Stage changes are kept as hist
 - Tick what they care about (interests) and join the local group for their council area.
 - As a member, vote yes, no or abstain on anything open to them, and change it until it closes.
 - Follow their stations and nearby storm overflows for alert emails; stop all alerts.
+- As a member, copy or share a personal invite link and see how many people joined through it.
 - Add, change or remove a phone number. Giving one says an organiser may ring.
 - Choose whether to get news emails. Download everything held about them. Delete their account.
 
 **An organiser of a branch** (`/organise/`)
 - See the people in their branch only: filter by status, stage, council, campaign, tag,
-  interest, local group or name; save filters.
+  interest, local group, "has recruited someone" or name; save filters.
 - Open a person: notes, follow-ups, tags, stage override, emails sent, calls, stage history,
   groups. Email addresses show only on a person's own page, and each look is logged. Phone
   numbers are not shown there at all.
@@ -103,6 +104,7 @@ the Organise page for admins, with an on/off switch.
 | Ten members in one area | A follow-up for admins to start a local group | Yes |
 | Spill alert | Email when a followed overflow starts spilling | Yes |
 | Bad month at a station | Email when a followed station's latest four weeks were bad | Yes |
+| Thank you for bringing someone in | Email to a member when someone joins through their invite link. Never says who | Yes |
 | Vote reminder | Email two days before a vote closes, to members who can vote, agreed to email and have not voted | Yes |
 
 Limits: no more than two consent-based automated emails per person in seven days; no more than
@@ -117,6 +119,21 @@ about any person goes out. A station's period counts as bad at 6% of trains canc
 (`settings.station_alert_pct`). People follow stations from the account page and the nearest
 overflows from the Rivers card on My area. Following something records consent for alert
 emails; unsubscribing or "Stop all alerts" removes every follow.
+
+## Recruit a neighbour
+
+Each member has an invite link, `/join/?invite=` followed by twelve random characters. The code
+is made the first time the member opens their account page and holds nothing about them.
+
+- Someone who opens the link sees "A Rally member invited you". The code waits on their device
+  until they have joined and signed in, then `accept_invite` links them to that member
+  (`people.recruited_by`). It works once, only in the first week after joining, and never for a
+  member's own code.
+- The member sees a count on their account page, never names, and gets one thank-you email per
+  run of the automations, however many joined.
+- Organisers can filter by "Has recruited someone", and a person's page shows who invited them
+  and who they brought in, limited to people that organiser may see.
+- A person's data download says whether they were invited by a member, not by whom.
 
 ## Call lists
 
@@ -214,11 +231,12 @@ is logged in the audit log and the automations still run on the last copy of the
 | `supabase/migrations/0007_votes.sql` | Proposals, votes, results, the vote reminder; the runner for later automations |
 | `supabase/migrations/0008_campaign_actions.sql` | Actions a campaign offers, who took which, counting towards active member |
 | `supabase/migrations/0009_call_lists.sql` | Call lists, the call log, who may be phoned, a person's own phone number |
+| `supabase/migrations/0010_recruit.sql` | Invite codes, who recruited whom, the thank-you email |
 | `supabase/seed/fake_people.sql` | 300 made-up people with test campaigns, votes, actions and calls. Safe to re-run |
-| `supabase/tests/access.sql` | 89 checks of who can and cannot do what. Run after any change to the rules |
+| `supabase/tests/access.sql` | 96 checks of who can and cannot do what. Run after any change to the rules |
 | `src/lib/account.ts` | Database client, shared types, consent wording versions |
 | `src/lib/org-extra.ts` | Most of the Organise page: tags, filters, report, admin, timer, groups, events |
-| `src/lib/org-more.ts` | The newer sections of the Organise page: member votes, campaign actions, call lists |
+| `src/lib/org-more.ts` | The newer sections of the Organise page: member votes, campaign actions, call lists, recruiting |
 | `src/lib/letters.ts` | Drafts the letter to an MP or a company in the browser |
 | `src/pages/join.astro`, `account.astro`, `campaigns.astro`, `events.astro`, `decisions.astro`, `organise.astro`, `unsubscribe.astro` | The screens |
 | `src/pages/data/alerts.json.ts` | The open-data file the database reads |

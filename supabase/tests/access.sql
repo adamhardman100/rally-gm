@@ -1,7 +1,7 @@
 /**
  * Access test. Run this in the SQL editor of the TEST project after any change to the database
  * rules. It makes three throwaway accounts (a plain supporter, a Greater Manchester organiser
- * and an admin), tries what each should and should not be able to do (89 checks), lists every check with
+ * and an admin), tries what each should and should not be able to do (96 checks), lists every check with
  * PASS or FAIL, and removes the accounts again. Needs the made-up people from
  * supabase/seed/fake_people.sql. Never run it on a project that holds real people.
  */
@@ -16,7 +16,7 @@ select id, case when email like '%organiser%' then 'organiser' else 'admin' end,
 from public.people where email in ('access.test.organiser@example.com', 'access.test.admin@example.com');
 
 -- The organiser is also a member, so there is someone who may vote. Three made-up votes: open, closed and a draft.
-update public.people set status = 'member', member_since = now() where email = 'access.test.organiser@example.com';
+update public.people set status = 'member', member_since = now(), invite_code = 'ac0000000001' where email = 'access.test.organiser@example.com';
 delete from public.proposals where title like 'ACCESS TEST:%';
 insert into public.proposals (title, body, branch_id, opens_at, closes_at, status) values
   ('ACCESS TEST: open', 'A made-up vote for the access test.', null, now() - interval '1 day', now() + interval '1 day', 'published'),
@@ -81,6 +81,7 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Signed out', 'read who took which campaign action', 'REFUSED', null, 'select count(*)::text from public.campaign_actions'),
   ('Signed out', 'record a campaign action', 'REFUSED', null, $q$select public.record_action('test-irwell-spills', 'mp')::text$q$),
   ('Signed out', 'read the log of phone calls', 'REFUSED', null, 'select count(*)::text from public.calls'),
+  ('Signed out', 'use an invite code', 'REFUSED', null, $q$select public.accept_invite('ac0000000001')::text$q$),
   -- A plain supporter
   ('Supporter', 'read people: only their own row', '1', supporter, 'select count(*)::text from public.people'),
   ('Supporter', 'read roles', 'REFUSED', supporter, 'select count(*)::text from public.roles'),
@@ -115,6 +116,11 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Supporter', 'make a call list', 'REFUSED', supporter, $q$select public.org_make_call_list('Test list', 'x')::text$q$),
   ('Supporter', 'open an organiser''s call list', 'REFUSED', supporter, format('select public.org_call_next(%s)::text', c_list)),
   ('Supporter', 'save their own phone number', '', supporter, $q$select public.set_my_phone('07700 900999', 'test')::text$q$),
+  ('Supporter', 'get an invite link before becoming a member', 'REFUSED', supporter, 'select public.my_invite()::text'),
+  ('Supporter', 'use an invite code that does not exist', 'false', supporter, $q$select public.accept_invite('nosuchcode00')::text$q$),
+  ('Supporter', 'join through a member''s invite link', 'true', supporter, $q$select public.accept_invite('ac0000000001')::text$q$),
+  ('Supporter', 'be claimed by an invite a second time', 'false', supporter, $q$select public.accept_invite('ac0000000001')::text$q$),
+  ('Supporter', 'their own data does not name who invited them', 'false', supporter, $q$select (public.my_data() -> 'person' ? 'recruited_by')::text$q$),
   -- A Greater Manchester organiser
   ('Organiser', 'list people: exactly their branch', gm_people::text, organiser, 'select count(*)::text from public.org_people()'),
   ('Organiser', 'list people outside every branch', '0', organiser, $q$select count(*)::text from public.org_people('none')$q$),
@@ -146,6 +152,7 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Organiser', 'see a phone number inside their own call list', 'true', organiser, format($q$select (public.org_call_next(%s) -> 'person' ? 'phone')::text$q$, c_list)),
   ('Organiser', 'log a call to someone who is not on the list', 'REFUSED', organiser, format($q$select public.org_log_call(%s, %L, 'reached', 'ACCESS TEST')::text$q$, c_list, outside)),
   ('Organiser', 'log a call to the person on the list', '', organiser, format($q$select public.org_log_call(%s, (public.org_call_next(%s) -> 'person' ->> 'id')::uuid, 'no_answer', 'ACCESS TEST')::text$q$, c_list, c_list)),
+  ('Organiser', 'see how many joined through their link, as a member', '1', organiser, $q$select public.my_invite() ->> 'recruited'$q$),
   -- An admin
   ('Admin', 'list everyone (first 500)', least(all_people, 500)::text, admin, 'select count(*)::text from public.org_people()'),
   ('Admin', 'open someone outside every branch', 'true', admin, format($q$select (public.org_person(%L) ? 'person')::text$q$, outside)),

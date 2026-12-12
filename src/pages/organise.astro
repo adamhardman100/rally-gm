@@ -133,7 +133,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
   import type { Stage } from '../lib/account.ts';
   import { mountExtras, personExtras, refreshReport } from '../lib/org-extra.ts';
   import type { OrgContext } from '../lib/org-extra.ts';
-  import { mountMore, campaignActionsBox, refreshCallPreview, OUTCOME_NAMES } from '../lib/org-more.ts';
+  import { mountMore, campaignActionsBox, refreshCallPreview, recruitLines, OUTCOME_NAMES } from '../lib/org-more.ts';
   import type { CampaignActions } from '../lib/org-more.ts';
 
   interface Row { id: string; name: string | null; status: string; stage: Stage; council_code: string | null; ward: string | null; constituency: string | null; branch_id: string | null; joined_at: string; email_news: boolean; signatures: number; open_tasks: number }
@@ -141,6 +141,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
   interface Campaign { id: string; title: string; summary: string; ask: string; target: number | null; branch_id: string | null; status: string; signatures: number }
   interface Person {
     person: { id: string; name: string | null; email: string; status: string; postcode: string | null; council_code: string | null; ward: string | null; constituency: string | null; stations: string[]; joined_at: string; stage_override: string | null; stage_override_reason: string | null; source: string };
+    recruited_by: { id?: string; name: string } | null; recruits: { id: string; name: string; joined_at: string }[]; recruits_count: number;
     has_account: boolean; has_phone: boolean; can_phone: boolean; calls: { at: string; outcome: string; note: string | null; by: string }[]; stage: Stage; branch: string | null; email_news: boolean;
     tags: string[]; emails: { subject: string; at: string; status: string }[]; history: { stage: Stage; at: string; reason: string }[]; roles: { id: number; role: string; branch_id: string | null }[];
     signatures: { title: string; at: string }[]; actions: { title: string; action: string; at: string }[]; notes: { at: string; text: string; author: string }[]; tasks: { id: number; text: string; due: string | null; done_at: string | null }[];
@@ -342,6 +343,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
           await call('org_set_stage', { p_person: id, p_stage: stage.value || null, p_reason: reason.value });
           await refresh();
         }))),
+        ...recruitLines(ctx, d),
         ...personExtras(ctx, id, d),
         close,
       ),

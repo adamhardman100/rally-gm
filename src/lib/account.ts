@@ -44,6 +44,8 @@ export interface MyData {
   stage: Stage;
   signatures: { campaign: string; title: string; at: string }[];
   actions: { campaign: string; title: string; action: 'mp' | 'water' | 'train'; at: string }[];
+  /** How many people joined through this person's invite link. */
+  recruited: number;
   votes: { proposal: number; title: string; choice: Choice; at: string }[];
   roles: { role: 'organiser' | 'admin'; branch_id: string | null }[];
   events: { event: number; title: string; starts_at: string; place: string; attended: boolean | null }[];
@@ -90,6 +92,18 @@ export async function applyJoinChoices(): Promise<boolean> {
   const { error } = await accounts().rpc('complete_join', { p_privacy_version: privacy, p_news: news, p_wording_version: NEWS_WORDING });
   if (!error) localStorage.removeItem(PENDING);
   return !error;
+}
+
+/** The code from a member's invite link, kept on the device until the new person has signed in. */
+const INVITE = 'rally.invite';
+export const rememberInvite = (code: string) => localStorage.setItem(INVITE, code);
+export const hasInvite = () => Boolean(localStorage.getItem(INVITE));
+/** Links a new person to the member who invited them. Safe to call every time: it only works once, just after joining. */
+export async function acceptInvite(): Promise<void> {
+  const code = localStorage.getItem(INVITE);
+  if (!code) return;
+  const { error } = await accounts().rpc('accept_invite', { p_code: code });
+  if (!error) localStorage.removeItem(INVITE);
 }
 
 export async function myData(): Promise<MyData | null> {

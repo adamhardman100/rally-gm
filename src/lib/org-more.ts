@@ -200,7 +200,22 @@ async function showCall(ctx: OrgContext, listId: number) {
   $('org-call').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// ---- Recruit a neighbour ----------------------------------------------------------
+/** On a person's page: who invited them and who they brought in. */
+export function recruitLines(ctx: OrgContext, d: { recruited_by: { id?: string; name: string } | null; recruits: { id: string; name: string; joined_at: string }[]; recruits_count: number }): Node[] {
+  const person = (x: { id?: string; name: string }) => (x.id ? button(x.name, ctx.guard(() => ctx.showPerson(x.id!)), 'linklike') : x.name);
+  const out: Node[] = [];
+  if (d.recruited_by) out.push(h('p', {}, h('strong', {}, 'Invited by: '), person(d.recruited_by)));
+  if (Number(d.recruits_count)) {
+    const hidden = Number(d.recruits_count) - d.recruits.length;
+    const names = d.recruits.flatMap((r, i) => [i ? ', ' : '', person(r)]);
+    out.push(h('p', {}, h('strong', {}, `Brought in ${n(d.recruits_count)}: `), ...names, hidden > 0 ? `${d.recruits.length ? ', and ' : ''}${n(hidden)} you cannot see (another branch)` : ''));
+  }
+  return out.length ? [h('h4', {}, 'Recruiting'), ...out] : [];
+}
+
 export async function mountMore(ctx: OrgContext) {
+  $('f-tag').append(h('option', { value: 'recruited' }, 'Has recruited someone'));
   await mountVotes(ctx);
   await mountCallLists(ctx);
   $('call-make').addEventListener('toggle', ctx.guard(() => refreshCallPreview(ctx)));
