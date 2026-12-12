@@ -166,9 +166,21 @@ Nothing in this section has been tried on screen yet.
 - [ ] A week after the timer is switched on, a new week appears by itself. **Never tested: needs a week to pass.**
 - [ ] Left and right arrow keys move through the weeks when the chart has focus. **Never tested by a person.**
 
+## Added 12 December: conveners
+
+Nothing in this section has been tried on screen yet. The rules were checked by the access test.
+
+- [ ] Organise: open a member, put them in a local group and tick convener. **Never tested on screen.**
+- [ ] As that member, the account page shows "You are a convener of this group" under the group. **Never tested: needs a second account, or make your own account a convener.**
+- [ ] Open it: a list of names and wards, with no email addresses or phone numbers. **Never tested on screen.**
+- [ ] Write a subject and message and press "Email the group": it says how many will get it, and the message appears in Organise under messages, in the outbox. **Never tested on screen.**
+- [ ] Send a second, then try a third: the third is refused with a plain message. **Never tested on screen.**
+- [ ] The audit log shows "convener saw who is in their group" and "convener emailed their group". **Never tested on screen.**
+- [ ] A member of the group who is not a convener sees no convener box. **Never tested: needs a second account.**
+
 ## The access test
 
-`supabase/tests/access.sql` tries 102 things as a signed-out visitor, a supporter, a branch
+`supabase/tests/access.sql` tries 114 things as a signed-out visitor, a supporter, a group convener, a branch
 organiser and an admin, and lists each as PASS or FAIL. Run it in the Supabase SQL editor after
 any change to the database rules.
 

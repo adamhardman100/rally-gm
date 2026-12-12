@@ -212,8 +212,59 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
           await render();
         }, inIt)));
       } else c.append(h('p', { class: 'source' }, 'Local groups are for members. Become a member above to join.'));
+      if (d.groups.some((x) => x.id === g.id && x.convener)) c.append(convenerBox(g.id, g.name));
     }
     return c;
+  }
+
+  /** For a group's convener: who is in the group (names and ward only) and a way to email them. */
+  function convenerBox(groupId: number, groupName: string) {
+    type Group = { members: { name: string; ward: string | null; convener: boolean }[]; can_email: number; left_out: number; sends_left: number;
+      sent: { subject: string; at: string; status: string; recipients: number }[] };
+    const body = h('div', {});
+    const said = h('p', { class: 'source', role: 'status', 'aria-live': 'polite' });
+    const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+    const show = async () => {
+      const { data, error } = await accounts().rpc('my_group', { p_group: groupId });
+      if (error || !data) return void body.replaceChildren(h('p', { class: 'source' }, 'The group could not be loaded just now.'));
+      const g = data as Group;
+      const list = h('ul', { class: 'plain-list' }, ...g.members.map((m) => h('li', {}, h('strong', {}, m.name), m.ward ? `, ${m.ward}` : '', m.convener ? ' (convener)' : '')));
+      const subject = h('input', { id: `cg-subject-${groupId}`, type: 'text', maxlength: '150' }) as HTMLInputElement;
+      const text = h('textarea', { id: `cg-body-${groupId}`, rows: '6', maxlength: '5000' }) as HTMLTextAreaElement;
+      const send = action('Email the group', async () => {
+        if (subject.value.trim().length < 3 || text.value.trim().length < 10) return void (said.textContent = 'Write a subject and a few words first.');
+        const { data: res, error: err } = await accounts().rpc('convener_send', { p_group: groupId, p_subject: subject.value, p_body: text.value });
+        if (err) return void (said.textContent = err.message);
+        const r = res as { would_get: number; waiting: boolean };
+        said.textContent = r.waiting ? `This is going to ${r.would_get} people, so an admin will check it first.` : `Done. ${r.would_get} ${r.would_get === 1 ? 'person' : 'people'} will get it.`;
+        await show();
+      }, false);
+      const form = g.sends_left > 0 && g.can_email > 0
+        ? h('div', { class: 'setup' },
+          h('p', {}, `${g.can_email} ${g.can_email === 1 ? 'person' : 'people'} in the group ${g.can_email === 1 ? 'has' : 'have'} agreed to email${g.left_out ? `; ${g.left_out} ${g.left_out === 1 ? 'has' : 'have'} not and will be left out` : ''}. It goes out in your name, with a link to stop emails.`),
+          h('label', { for: subject.id }, 'Subject'), subject,
+          h('label', { for: text.id }, 'Your message'), text,
+          h('div', { class: 'btn-stack' }, send),
+          h('p', { class: 'source' }, `A group can have two emails a week. You have ${g.sends_left} left this week.`))
+        : h('p', { class: 'source' }, g.can_email === 0 ? 'Nobody else in the group has agreed to email yet.' : 'This group has had two emails in the last seven days. You can send another in a few days.');
+      const sent = g.sent.length
+        ? [h('h4', {}, 'Emails to this group'), h('ul', { class: 'plain-list' }, ...g.sent.map((m) => h('li', {}, `${day(m.at)}: ${m.subject} (${m.recipients} ${m.recipients === 1 ? 'person' : 'people'}${m.status === 'waiting' ? ', waiting for an admin' : ''})`)))]
+        : [];
+      body.replaceChildren(
+        h('h4', {}, `${g.members.length} in ${groupName}`), list,
+        h('p', { class: 'source' }, 'You see names and wards, not email addresses or phone numbers. Each time you open this list it is noted in Rally\'s log.'),
+        h('h4', {}, 'Email the group'), form, ...sent);
+    };
+    const box = h('details', { class: 'convener-box' }, h('summary', {}, 'You are a convener of this group: see who is in it and email them'), body, said) as HTMLDetailsElement;
+    let loaded = false;
+    box.addEventListener('toggle', () => {
+      if (box.open && !loaded) {
+        loaded = true;
+        body.replaceChildren(h('p', { class: 'source' }, 'Loading…'));
+        void show();
+      }
+    });
+    return box;
   }
 
   function branchCard(d: MyData) {

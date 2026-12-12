@@ -82,7 +82,7 @@ An organiser can override a stage, with a reason. Stage changes are kept as hist
 - Switch the hourly timer on and off, fetch the open data, test an alert.
 - Read the audit log.
 
-A local group's convener is a named contact only. It gives no access to anyone's details.
+A local group's convener is not an organiser. They can see who is in their own group and email it, and nothing else (see "Conveners" below).
 
 ## Automations
 
@@ -119,6 +119,22 @@ about any person goes out. A station's period counts as bad at 6% of trains canc
 (`settings.station_alert_pct`). People follow stations from the account page and the nearest
 overflows from the Rivers card on My area. Following something records consent for alert
 emails; unsubscribing or "Stop all alerts" removes every follow.
+
+## Conveners
+
+A convener is a member who looks after one local group. An organiser names them on a person's
+page. On their account page, under the group, they get two things for that group only:
+
+- **Who is in it**: names and ward. Never an email address or a phone number. Each time the
+  list is opened it is written to the audit log.
+- **Email the group**: a subject and a message, which go to the outbox like every other email.
+  Only people whose latest email choice is "in" get it, a suppressed address never does, and
+  each copy has its own unsubscribe link. It is recorded as sent by the convener. Organisers of
+  the branch see it in their list of messages.
+
+Defaults chosen, easy to change: a group can have two convener emails in any seven days, and an
+email to more than 200 people waits for an admin, as it does for organisers. A convener cannot
+open the outbox (it shows unsubscribe links), open a person, or use any organiser screen.
 
 ## Growth over time
 
@@ -249,8 +265,9 @@ is logged in the audit log and the automations still run on the last copy of the
 | `supabase/migrations/0009_call_lists.sql` | Call lists, the call log, who may be phoned, a person's own phone number |
 | `supabase/migrations/0010_recruit.sql` | Invite codes, who recruited whom, the thank-you email |
 | `supabase/migrations/0011_growth.sql` | The weekly count of each branch and the function behind the growth chart |
+| `supabase/migrations/0012_conveners.sql` | A convener's list of their group and their email to it |
 | `supabase/seed/fake_people.sql` | 300 made-up people with test campaigns, votes, actions and calls. Safe to re-run |
-| `supabase/tests/access.sql` | 102 checks of who can and cannot do what. Run after any change to the rules |
+| `supabase/tests/access.sql` | 114 checks of who can and cannot do what. Run after any change to the rules |
 | `src/lib/account.ts` | Database client, shared types, consent wording versions |
 | `src/lib/org-extra.ts` | Most of the Organise page: tags, filters, report, admin, timer, groups, events |
 | `src/lib/org-more.ts` | The newer sections of the Organise page: member votes, campaign actions, call lists, recruiting, the growth chart |
@@ -277,6 +294,7 @@ is logged in the audit log and the automations still run on the last copy of the
 - Only people whose latest consent is "in" are emailed news; suppressed addresses never are.
 - Every organiser look at a person, and every change, is written to the audit log.
 - Phone numbers are shown only inside a call list, and each showing is logged.
+- A convener sees names and wards of their own group, never contact details.
 - The letters people send to MPs and companies are never received or stored.
 - How a person voted is shown to nobody but that person. Vote totals appear only after closing.
 - Tags and interests come from fixed lists. There are no free-text labels about people
@@ -292,7 +310,7 @@ is logged in the audit log and the automations still run on the last copy of the
 - Sending real email (needs a domain and an email service) and six-digit sign-in codes.
 - A second sign-in step for organisers.
 - Texts and WhatsApp. The consents table already allows for them; nothing sends.
-- Events owned by a local group; conveners seeing their own group's members.
+- Events owned by a local group.
 - Votes with a rule other than "more yes than no" (a quorum, a two-thirds majority), ranked
   choices, or elections of people to roles.
 

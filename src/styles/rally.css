@@ -385,3 +385,11 @@ pre.email { white-space: pre-wrap; overflow-wrap: anywhere; font: 0.9375rem/1.5 
 .growth-tip .tip-row b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .growth-tip .tip-key { display: inline-block; width: 0.75rem; height: 2px; vertical-align: middle; margin-right: 0.375rem; }
 .growth-tip .tip-key.none { background: transparent; }
+
+/* A convener's view of their own group, on the account page */
+.convener-box { border-top: 1px solid var(--line, #d9d9d9); padding-top: 0.75rem; }
+.convener-box summary { font-weight: 600; cursor: pointer; }
+.convener-box h4 { margin: 1rem 0 0.25rem; }
+.convener-box .plain-list { list-style: none; padding: 0; margin: 0.25rem 0; max-height: 16rem; overflow: auto; }
+.convener-box .plain-list li { padding: 0.25rem 0; }
+.convener-box textarea { font: inherit; width: 100%; padding: 0.625rem 0.75rem; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); }

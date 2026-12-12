@@ -1,7 +1,7 @@
 /**
  * Access test. Run this in the SQL editor of the TEST project after any change to the database
- * rules. It makes three throwaway accounts (a plain supporter, a Greater Manchester organiser
- * and an admin), tries what each should and should not be able to do (102 checks), lists every check with
+ * rules. It makes four throwaway accounts (a plain supporter, a Greater Manchester organiser,
+ * an admin and a group convener), tries what each should and should not be able to do (114 checks), lists every check with
  * PASS or FAIL, and removes the accounts again. Needs the made-up people from
  * supabase/seed/fake_people.sql. Never run it on a project that holds real people.
  */
@@ -10,7 +10,8 @@ delete from auth.users where email like 'access.test.%@example.com';
 insert into auth.users (id, instance_id, aud, role, email) values
   ('00000000-0000-4000-8000-0000000000a1', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'access.test.supporter@example.com'),
   ('00000000-0000-4000-8000-0000000000b2', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'access.test.organiser@example.com'),
-  ('00000000-0000-4000-8000-0000000000c3', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'access.test.admin@example.com');
+  ('00000000-0000-4000-8000-0000000000c3', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'access.test.admin@example.com'),
+  ('00000000-0000-4000-8000-0000000000d4', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'access.test.convener@example.com');
 insert into public.roles (person_id, role, branch_id)
 select id, case when email like '%organiser%' then 'organiser' else 'admin' end, case when email like '%organiser%' then 'greater-manchester' end
 from public.people where email in ('access.test.organiser@example.com', 'access.test.admin@example.com');
@@ -29,6 +30,16 @@ select (select id from public.proposals where title = 'ACCESS TEST: open'), id, 
 insert into public.call_lists (owner_id, name) select id, 'ACCESS TEST list' from public.people where email = 'access.test.organiser@example.com';
 insert into public.call_list_people (list_id, person_id)
 select (select id from public.call_lists where name = 'ACCESS TEST list'), id from public.people where source = 'seed' and branch_id = 'greater-manchester' and phone is not null order by email limit 1;
+
+-- A local group. The fourth account is its convener and has no role; the supporter and three made-up people are in it.
+delete from public.groups where name like 'ACCESS TEST%';
+delete from public.messages where subject like 'ACCESS TEST%';
+update public.people set status = 'member', member_since = now(), name = 'Access Convener' where email = 'access.test.convener@example.com';
+insert into public.groups (name, council_code, branch_id) values ('ACCESS TEST group', 'E08000003', 'greater-manchester'), ('ACCESS TEST other group', 'E08000003', 'greater-manchester');
+insert into public.group_members (group_id, person_id, convener)
+select (select id from public.groups where name = 'ACCESS TEST group'), id, email = 'access.test.convener@example.com'
+from public.people where email in ('access.test.convener@example.com', 'access.test.supporter@example.com')
+  or id in (select p.id from public.people p where p.source = 'seed' and public.email_ok(p.id) order by p.email limit 3);
 
 /** Runs one query as the given account and returns its answer as text, or REFUSED if the database said no. */
 create or replace function pg_temp.try(p_user uuid, p_query text) returns text
@@ -58,7 +69,10 @@ with ids as (
     (select count(*) from public.people) as all_people,
     (select id from public.proposals where title = 'ACCESS TEST: open') as v_open,
     (select id from public.proposals where title = 'ACCESS TEST: closed') as v_closed,
-    (select id from public.call_lists where name = 'ACCESS TEST list') as c_list
+    (select id from public.call_lists where name = 'ACCESS TEST list') as c_list,
+    '00000000-0000-4000-8000-0000000000d4'::uuid as convener,
+    (select id from public.groups where name = 'ACCESS TEST group') as g_mine,
+    (select id from public.groups where name = 'ACCESS TEST other group') as g_other
 )
 insert into checks (who, what, expected, got)
 select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
@@ -124,6 +138,19 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Supporter', 'read the growth figures', 'REFUSED', supporter, 'select count(*)::text from public.growth_snapshots'),
   ('Supporter', 'see growth over time', '0', supporter, $q$select count(*)::text from public.org_growth('greater-manchester')$q$),
   ('Supporter', 'rewrite the growth figures', 'REFUSED', supporter, 'select public.take_growth_snapshot(current_date)::text'),
+  ('Supporter', 'see who is in a group they belong to but do not convene', 'REFUSED', supporter, format('select public.my_group(%s)::text', g_mine)),
+  ('Supporter', 'email a group they belong to but do not convene', 'REFUSED', supporter, format($q$select public.convener_send(%s, 'ACCESS TEST no', 'A made-up email for the access test.')::text$q$, g_mine)),
+  -- A group convener with no role
+  ('Convener', 'see who is in their own group', '5', convener, format($q$select jsonb_array_length(public.my_group(%s) -> 'members')::text$q$, g_mine)),
+  ('Convener', 'the list holds names and wards, nothing else', 'convener,name,ward', convener, format($q$select string_agg(distinct k, ',' order by k) from jsonb_array_elements(public.my_group(%s) -> 'members') m, jsonb_object_keys(m) k$q$, g_mine)),
+  ('Convener', 'see who is in a group they do not convene', 'REFUSED', convener, format('select public.my_group(%s)::text', g_other)),
+  ('Convener', 'email their group: only people who agreed to email', '3', convener, format($q$select public.convener_send(%s, 'ACCESS TEST one', 'A made-up email for the access test.') ->> 'would_get'$q$, g_mine)),
+  ('Convener', 'email their group a second time in a week', '3', convener, format($q$select public.convener_send(%s, 'ACCESS TEST two', 'A made-up email for the access test.') ->> 'would_get'$q$, g_mine)),
+  ('Convener', 'email their group a third time in a week', 'REFUSED', convener, format($q$select public.convener_send(%s, 'ACCESS TEST three', 'A made-up email for the access test.')::text$q$, g_mine)),
+  ('Convener', 'email a group they do not convene', 'REFUSED', convener, format($q$select public.convener_send(%s, 'ACCESS TEST no', 'A made-up email for the access test.')::text$q$, g_other)),
+  ('Convener', 'open the outbox of the email they sent', 'REFUSED', convener, $q$select public.org_outbox((select max(id) from public.messages where subject = 'ACCESS TEST one'))::text$q$),
+  ('Convener', 'open a person in their group', 'REFUSED', convener, format('select public.org_person(%L)::text', inside)),
+  ('Convener', 'list people as an organiser', '0', convener, 'select count(*)::text from public.org_people()'),
   -- A Greater Manchester organiser
   ('Organiser', 'list people: exactly their branch', gm_people::text, organiser, 'select count(*)::text from public.org_people()'),
   ('Organiser', 'list people outside every branch', '0', organiser, $q$select count(*)::text from public.org_people('none')$q$),
@@ -173,5 +200,7 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
 delete from auth.users where email like 'access.test.%@example.com';
 delete from public.proposals where title like 'ACCESS TEST:%';
 delete from public.calls where note = 'ACCESS TEST';
+delete from public.groups where name like 'ACCESS TEST%';
+delete from public.messages where subject like 'ACCESS TEST%';
 
 select case when got = expected then 'PASS' else 'FAIL' end as result, who, what, expected, got from checks order by (got = expected), n;

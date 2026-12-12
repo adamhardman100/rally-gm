@@ -98,6 +98,13 @@ insert into public.calls (person_id, outcome, note, at)
 select id, (array['reached', 'no_answer', 'will_come', 'no_answer', 'call_back'])[1 + (right(name, 3)::int / 10) % 5], 'Test call.', now() - ((right(name, 3)::int % 50) || ' days')::interval
 from public.people where source = 'seed' and phone is not null and right(name, 3)::int % 2 = 0;
 
+-- A made-up local group in Manchester with a convener, so the convener's screen has something to show.
+delete from public.groups where name = 'TEST: Manchester members';
+insert into public.groups (name, about, council_code, branch_id) values ('TEST: Manchester members', 'A made-up group for testing.', 'E08000003', 'greater-manchester');
+insert into public.group_members (group_id, person_id, convener)
+select (select id from public.groups where name = 'TEST: Manchester members'), id, row_number() over (order by email) = 1
+from public.people where source = 'seed' and status = 'member' and council_code = 'E08000003';
+
 -- A few made-up people joined through a member's invite link.
 update public.people p set recruited_by = r.id from public.people r
 where p.source = 'seed' and p.status <> 'contact' and right(p.name, 3)::int % 9 = 4
