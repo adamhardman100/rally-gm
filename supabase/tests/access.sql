@@ -1,7 +1,7 @@
 /**
  * Access test. Run this in the SQL editor of the TEST project after any change to the database
  * rules. It makes three throwaway accounts (a plain supporter, a Greater Manchester organiser
- * and an admin), tries what each should and should not be able to do (53 checks), lists every check with
+ * and an admin), tries what each should and should not be able to do (70 checks), lists every check with
  * PASS or FAIL, and removes the accounts again. Needs the made-up people from
  * supabase/seed/fake_people.sql. Never run it on a project that holds real people.
  */
@@ -14,6 +14,16 @@ insert into auth.users (id, instance_id, aud, role, email) values
 insert into public.roles (person_id, role, branch_id)
 select id, case when email like '%organiser%' then 'organiser' else 'admin' end, case when email like '%organiser%' then 'greater-manchester' end
 from public.people where email in ('access.test.organiser@example.com', 'access.test.admin@example.com');
+
+-- The organiser is also a member, so there is someone who may vote. Three made-up votes: open, closed and a draft.
+update public.people set status = 'member', member_since = now() where email = 'access.test.organiser@example.com';
+delete from public.proposals where title like 'ACCESS TEST:%';
+insert into public.proposals (title, body, branch_id, opens_at, closes_at, status) values
+  ('ACCESS TEST: open', 'A made-up vote for the access test.', null, now() - interval '1 day', now() + interval '1 day', 'published'),
+  ('ACCESS TEST: closed', 'A made-up vote for the access test.', null, now() - interval '3 days', now() - interval '1 day', 'published'),
+  ('ACCESS TEST: draft', 'A made-up vote for the access test.', null, now() + interval '1 day', now() + interval '2 days', 'draft');
+insert into public.votes (proposal_id, person_id, choice)
+select (select id from public.proposals where title = 'ACCESS TEST: open'), id, 'yes' from public.people where source = 'seed' and branch_id = 'greater-manchester' order by email limit 1;
 
 /** Runs one query as the given account and returns its answer as text, or REFUSED if the database said no. */
 create or replace function pg_temp.try(p_user uuid, p_query text) returns text
@@ -40,7 +50,9 @@ with ids as (
     (select id from public.people where source = 'seed' and branch_id = 'greater-manchester' order by email limit 1) as inside,
     (select id from public.people where source = 'seed' and branch_id is null order by email limit 1) as outside,
     (select count(*) from public.people where branch_id = 'greater-manchester') as gm_people,
-    (select count(*) from public.people) as all_people
+    (select count(*) from public.people) as all_people,
+    (select id from public.proposals where title = 'ACCESS TEST: open') as v_open,
+    (select id from public.proposals where title = 'ACCESS TEST: closed') as v_closed
 )
 insert into checks (who, what, expected, got)
 select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
@@ -55,6 +67,11 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Signed out', 'run the timer', 'REFUSED', null, 'select public.timer_tick()::text'),
   ('Signed out', 'see who is in a local group', 'REFUSED', null, 'select count(*)::text from public.group_members'),
   ('Signed out', 'see who is coming to events', 'REFUSED', null, 'select count(*)::text from public.event_rsvps'),
+  ('Signed out', 'read how people voted', 'REFUSED', null, 'select count(*)::text from public.votes'),
+  ('Signed out', 'see draft votes', '0', null, $q$select count(*)::text from public.proposals where status = 'draft'$q$),
+  ('Signed out', 'see the totals of a vote that is still open', '0', null, format('select count(*)::text from public.proposal_results() where proposal_id = %s', v_open)),
+  ('Signed out', 'see the totals of a vote that has closed', '1', null, format('select count(*)::text from public.proposal_results() where proposal_id = %s', v_closed)),
+  ('Signed out', 'vote', 'REFUSED', null, format($q$select public.cast_vote(%s, 'yes')::text$q$, v_open)),
   -- A plain supporter
   ('Supporter', 'read people: only their own row', '1', supporter, 'select count(*)::text from public.people'),
   ('Supporter', 'read roles', 'REFUSED', supporter, 'select count(*)::text from public.roles'),
@@ -79,6 +96,9 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Supporter', 'join a local group before becoming a member', 'REFUSED', supporter, 'select public.join_group((select min(id) from public.groups))::text'),
   ('Supporter', 'start a local group', 'REFUSED', supporter, $q$select public.org_save_group(null, 'Test group', '', 'E08000003', 'open')::text$q$),
   ('Supporter', 'check someone in to an event', 'REFUSED', supporter, format('select public.org_check_in((select min(id) from public.events), %L, true)::text', inside)),
+  ('Supporter', 'vote before becoming a member', 'REFUSED', supporter, format($q$select public.cast_vote(%s, 'yes')::text$q$, v_open)),
+  ('Supporter', 'read how people voted', 'REFUSED', supporter, 'select count(*)::text from public.votes'),
+  ('Supporter', 'put something to a vote', 'REFUSED', supporter, $q$select public.org_save_proposal(null, 'Test vote', 'A made-up test vote.', null, now(), now() + interval '1 day', 'draft')::text$q$),
   -- A Greater Manchester organiser
   ('Organiser', 'list people: exactly their branch', gm_people::text, organiser, 'select count(*)::text from public.org_people()'),
   ('Organiser', 'list people outside every branch', '0', organiser, $q$select count(*)::text from public.org_people('none')$q$),
@@ -97,12 +117,22 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Organiser', 'see the timer', 'REFUSED', organiser, 'select public.org_timer()::text'),
   ('Organiser', 'start a group outside their branch', 'REFUSED', organiser, $q$select public.org_save_group(null, 'Test group', '', 'E06000014', 'open')::text$q$),
   ('Organiser', 'plan a Rally-wide event', 'REFUSED', organiser, $q$select public.org_save_event(null, 'Test event', '', 'Test hall', now() + interval '9 days', null, false, null, 'draft')::text$q$),
+  ('Organiser', 'vote, as a member', '', organiser, format($q$select public.cast_vote(%s, 'yes')::text$q$, v_open)),
+  ('Organiser', 'change their vote while it is open', '', organiser, format($q$select public.cast_vote(%s, 'no')::text$q$, v_open)),
+  ('Organiser', 'see their own vote and nobody else''s', 'no', organiser, $q$select string_agg(choice, ',') from public.my_votes()$q$),
+  ('Organiser', 'vote after voting has closed', 'REFUSED', organiser, format($q$select public.cast_vote(%s, 'yes')::text$q$, v_closed)),
+  ('Organiser', 'read how people voted', 'REFUSED', organiser, 'select count(*)::text from public.votes'),
+  ('Organiser', 'put a Rally-wide question to a vote', 'REFUSED', organiser, $q$select public.org_save_proposal(null, 'Test vote', 'A made-up test vote.', null, now(), now() + interval '1 day', 'draft')::text$q$),
   -- An admin
   ('Admin', 'list everyone (first 500)', least(all_people, 500)::text, admin, 'select count(*)::text from public.org_people()'),
   ('Admin', 'open someone outside every branch', 'true', admin, format($q$select (public.org_person(%L) ? 'person')::text$q$, outside)),
-  ('Admin', 'read people directly: still only their own row', '1', admin, 'select count(*)::text from public.people')
+  ('Admin', 'read people directly: still only their own row', '1', admin, 'select count(*)::text from public.people'),
+  ('Admin', 'read how people voted', 'REFUSED', admin, 'select count(*)::text from public.votes'),
+  ('Admin', 'see how many have voted, not who', '2', admin, format('select voted::text from public.org_proposals() where id = %s', v_open)),
+  ('Admin', 'change the wording of a vote that has started', 'REFUSED', admin, format($q$select public.org_save_proposal(%s, 'Changed title', 'Changed wording for the test.', null, now(), now() + interval '1 day', 'published')::text$q$, v_open))
 ) as t(who, what, expected, uid, q);
 
 delete from auth.users where email like 'access.test.%@example.com';
+delete from public.proposals where title like 'ACCESS TEST:%';
 
 select case when got = expected then 'PASS' else 'FAIL' end as result, who, what, expected, got from checks order by (got = expected), n;

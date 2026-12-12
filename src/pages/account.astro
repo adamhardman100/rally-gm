@@ -103,6 +103,26 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     return c;
   }
 
+  /** Votes open to this person now, and a way to them. */
+  async function votesCard(d: MyData) {
+    const { data } = await accounts().from('proposals').select('id,title,branch_id,opens_at,closes_at');
+    const now = Date.now();
+    const open = ((data ?? []) as { id: number; title: string; branch_id: string | null; opens_at: string; closes_at: string }[])
+      .filter((p) => new Date(p.opens_at).getTime() <= now && new Date(p.closes_at).getTime() > now && (!p.branch_id || p.branch_id === d.branch?.id));
+    const voted = new Set(d.votes.map((v) => v.proposal));
+    const waiting = open.filter((p) => !voted.has(p.id));
+    const member = d.person.status === 'member';
+    const c = card('Votes', !open.length ? 'Nothing to vote on just now' : member ? (waiting.length ? `${waiting.length} waiting for your vote` : 'You have voted on everything open') : `${open.length} open for members`);
+    if (open.length) {
+      const ul = h('ul', { class: 'plain' });
+      for (const p of open) ul.append(h('li', {}, h('a', { href: `/decisions/#vote-${p.id}` }, p.title), member ? (voted.has(p.id) ? ' (voted)' : ' (not voted yet)') : ''));
+      c.append(ul);
+    }
+    c.append(h('p', {}, member ? 'Members decide what Rally does: one member, one vote. Organisers cannot see how you voted.' : 'Members decide what Rally does: one member, one vote. Become a member above to vote.'));
+    c.append(h('div', { class: 'btn-stack' }, h('a', { class: waiting.length && member ? 'btn' : 'btn secondary', href: '/decisions/' }, 'See decisions')));
+    return c;
+  }
+
   /** Alerts the person chose: a bad month at their stations, and spills at overflows they follow. */
   function alertsCard(d: MyData) {
     const follows = (kind: string) => d.follows.filter((f) => f.kind === kind).map((f) => f.ref);
@@ -292,7 +312,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       return;
     }
     status.textContent = '';
-    grid.replaceChildren(pathwayCard(d), branchCard(d), await groupCard(d), campaignsCard(d), eventsCard(d), interestsCard(d), areaCard(d), alertsCard(d), emailCard(d), dataCard(d));
+    grid.replaceChildren(pathwayCard(d), branchCard(d), await groupCard(d), campaignsCard(d), eventsCard(d), await votesCard(d), interestsCard(d), areaCard(d), alertsCard(d), emailCard(d), dataCard(d));
     grid.hidden = false;
   }
 

@@ -40,6 +40,7 @@ export interface MyData {
   groups: { id: number; name: string; convener: boolean }[];
   stage: Stage;
   signatures: { campaign: string; title: string; at: string }[];
+  votes: { proposal: number; title: string; choice: Choice; at: string }[];
   roles: { role: 'organiser' | 'admin'; branch_id: string | null }[];
   events: { event: number; title: string; starts_at: string; place: string; attended: boolean | null }[];
   notes_about_you: { at: string; text: string }[];
@@ -48,6 +49,10 @@ export interface MyData {
   consents: { channel: string; purpose: string; state: 'in' | 'out'; at: string; wording_version: string }[];
   follows: { kind: string; ref: string }[];
 }
+
+export type Choice = 'yes' | 'no' | 'abstain';
+/** A vote, in the words we show. */
+export const CHOICE_NAMES: Record<Choice, string> = { yes: 'Yes', no: 'No', abstain: 'Abstain' };
 
 export type Stage = 'contact' | 'supporter' | 'member' | 'active' | 'organiser';
 /** The pathway, in the words we use with people. */

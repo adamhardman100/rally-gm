@@ -72,6 +72,14 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       <div id="org-group-form"></div>
     </details>
 
+    <h2>Member votes</h2>
+    <p class="muted">Put a choice to the members. You see how many have voted, never who or how. Totals are published when voting closes.</p>
+    <div id="org-proposals" class="mine-grid"></div>
+    <details>
+      <summary class="btn secondary">Put something to a vote</summary>
+      <div id="org-proposal-form"></div>
+    </details>
+
     <h2>Report</h2>
     <p class="muted">For the branch chosen in the filter above.</p>
     <div id="org-report" class="mine-grid-free"></div>
@@ -116,6 +124,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
   import type { Stage } from '../lib/account.ts';
   import { mountExtras, personExtras, refreshReport } from '../lib/org-extra.ts';
   import type { OrgContext } from '../lib/org-extra.ts';
+  import { mountMore } from '../lib/org-more.ts';
 
   interface Row { id: string; name: string | null; status: string; stage: Stage; council_code: string | null; ward: string | null; constituency: string | null; branch_id: string | null; joined_at: string; email_news: boolean; signatures: number; open_tasks: number }
   interface Role { role: 'organiser' | 'admin'; branch_id: string | null; branch: string | null }
@@ -427,6 +436,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
 
     await Promise.all([loadPeople(), loadTasks(), loadCampaigns(), loadMessages()]);
     await mountExtras(ctx);
+    await mountMore(ctx);
     status.textContent = '';
     $('org').hidden = false;
   }

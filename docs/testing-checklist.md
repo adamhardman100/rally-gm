@@ -105,9 +105,22 @@ in the Supabase SQL editor.
 - [ ] As a member in that council area, join and leave the group from the account page. **Never tested: the test account is a supporter.**
 - [ ] Email a local group by picking it in the tag filter. **Never tested.**
 
+## Added 12 December: member votes
+
+Nothing in this section has been tried on screen yet: the database rules were checked on a
+local copy of the database only.
+
+- [ ] The Decisions page, signed out: one open vote, one decided with totals and turnout, no draft. **Never tested on screen.**
+- [ ] As a supporter, the open vote says only members vote. **Never tested.**
+- [ ] As a member, vote, change your vote, and see "You voted" on the Decisions and account pages. **Never tested.**
+- [ ] Organise, Member votes: save a draft, change it, publish it, see it on the Decisions page, withdraw it. **Never tested.**
+- [ ] A vote that has started cannot have its wording changed. *(Checked by the access test.)*
+- [ ] Run automations for a pretend date two days before the test vote closes: reminders appear in the outbox, only for members who have not voted. *(Checked on a local copy of the database, not on screen.)*
+- [ ] Download my data lists how you voted. **Never tested.**
+
 ## The access test
 
-`supabase/tests/access.sql` tries 53 things as a signed-out visitor, a supporter, a branch
+`supabase/tests/access.sql` tries 70 things as a signed-out visitor, a supporter, a branch
 organiser and an admin, and lists each as PASS or FAIL. Run it in the Supabase SQL editor after
 any change to the database rules.
 

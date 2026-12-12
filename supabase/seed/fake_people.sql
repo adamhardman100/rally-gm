@@ -1,5 +1,5 @@
 /**
- * Made-up people for testing the organiser screens. Safe to run again: it clears the last lot first.
+ * Made-up people, campaigns and votes for testing the organiser screens. Safe to run again: it clears the last lot first.
  * Nobody here is real. Names are 'Test Person 041', emails end @example.com (reserved, can never
  * reach an inbox) and phone numbers are from Ofcom's reserved drama range. The postcodes are real
  * so that councils, wards and stations look right; a postcode with a made-up name is nobody's data.
@@ -73,3 +73,14 @@ select 'test-irwell-spills', id, now() - ((right(name, 3)::int % 200 + 150) || '
 
 insert into public.notes (person_id, text, at)
 select id, 'Test note: met at the station stall, keen to help with leafleting.', now() - interval '12 days' from public.people where source = 'seed' and right(name, 3)::int % 17 = 0;
+
+-- Three made-up votes: one open now, one decided, one draft.
+delete from public.proposals where title like 'TEST:%';
+insert into public.proposals (title, body, branch_id, opens_at, closes_at, status) values
+  ('TEST: Make sewage spills our first campaign of 2027', E'A made-up proposal for testing.\n\nWe can only run one big campaign at a time. This proposes that the first one of 2027 is about sewage spills into our rivers, ahead of trains and fly-tipping.\n\nA yes means organisers plan the spills campaign first. A no means the choice comes back to members with other options.', null, now() - interval '3 days', now() + interval '10 days', 'published'),
+  ('TEST: Hold branch meetings on the first Tuesday of the month', E'A made-up proposal for testing.\n\nA fixed evening makes meetings easier to plan around. A yes means the Greater Manchester branch meets on the first Tuesday of every month at 7pm.', 'greater-manchester', now() - interval '30 days', now() - interval '16 days', 'published'),
+  ('TEST: A draft that members cannot see', E'A made-up draft for testing. Not visible to the public.', 'greater-manchester', now() + interval '7 days', now() + interval '14 days', 'draft');
+insert into public.votes (proposal_id, person_id, choice, at)
+select (select id from public.proposals where title = 'TEST: Hold branch meetings on the first Tuesday of the month'), id,
+  case right(name, 3)::int % 5 when 0 then 'no' when 1 then 'abstain' else 'yes' end, now() - interval '20 days'
+from public.people where source = 'seed' and status = 'member' and branch_id = 'greater-manchester' and right(name, 3)::int % 3 <> 0;

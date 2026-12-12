@@ -1,0 +1,108 @@
+---
+// What members are deciding and what they have decided. Anyone can read a proposal; only
+// members vote. Totals appear once voting has closed. How a person voted is never shown to
+// anyone but that person.
+import Layout from '../layouts/Layout.astro';
+import { loadConfig } from '../../pipeline/lib/io.ts';
+const config = loadConfig();
+---
+<Layout title="Decisions" description={`What ${config.site.name} members are voting on, and what they have decided.`}>
+  <h1>Decisions</h1>
+  <p>{config.site.name} is run by its members. Big choices are put to a vote: one member, one vote. A proposal passes when more members vote yes than no.</p>
+  <p id="decision-status" class="search-status" role="status" aria-live="polite">Loading…</p>
+  <div id="decisions"></div>
+  <noscript><p class="notice">Decisions need JavaScript.</p></noscript>
+</Layout>
+
+<script>
+  import { h } from '../lib/dom.ts';
+  import { accountsOn, accounts, signedIn, myData, CHOICE_NAMES } from '../lib/account.ts';
+  import type { Choice } from '../lib/account.ts';
+
+  interface Proposal { id: number; title: string; body: string; branch_id: string | null; opens_at: string; closes_at: string }
+  interface Result { proposal_id: number; votes_yes: number; votes_no: number; votes_abstain: number; voted: number; eligible: number; passed: boolean }
+  const status = document.getElementById('decision-status')!;
+  const box = document.getElementById('decisions')!;
+  const n = (v: number) => Number(v).toLocaleString('en-GB');
+  const when = (iso: string) => new Date(iso).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  async function render() {
+    const db = accounts();
+    const isIn = await signedIn();
+    const [{ data: proposals, error }, { data: results }, { data: branches }, me, { data: votes }] = await Promise.all([
+      db.from('proposals').select('id,title,body,branch_id,opens_at,closes_at').order('closes_at', { ascending: false }),
+      db.rpc('proposal_results'),
+      db.from('branches').select('id,name'),
+      isIn ? myData() : null,
+      isIn ? db.rpc('my_votes') : { data: [] },
+    ]);
+    if (error) return void (status.textContent = 'Decisions could not be loaded. Reload the page to try again.');
+    const result = new Map<number, Result>(((results ?? []) as Result[]).map((r) => [r.proposal_id, r]));
+    const mine = new Map<number, Choice>(((votes ?? []) as { proposal_id: number; choice: Choice }[]).map((v) => [v.proposal_id, v.choice]));
+    const branchName = new Map<string, string>(((branches ?? []) as { id: string; name: string }[]).map((b) => [b.id, b.name]));
+    const all = (proposals ?? []) as Proposal[];
+    const now = Date.now();
+    const open = all.filter((p) => new Date(p.opens_at).getTime() <= now && new Date(p.closes_at).getTime() > now).reverse();
+    const soon = all.filter((p) => new Date(p.opens_at).getTime() > now).reverse();
+    const decided = all.filter((p) => new Date(p.closes_at).getTime() <= now);
+    status.textContent = all.length ? '' : 'Nothing has been put to a vote yet.';
+
+    const who = (p: Proposal) => (p.branch_id ? `${branchName.get(p.branch_id) ?? 'Branch'} branch members` : 'All members');
+    const words = (p: Proposal) => p.body.split(/\n\s*\n/).map((para) => h('p', {}, para));
+
+    const openCard = (p: Proposal) => {
+      const card = h('section', { class: 'card', id: `vote-${p.id}` }, h('p', { class: 'kicker' }, `${who(p)} · closes ${when(p.closes_at)}`), h('h3', {}, p.title), ...words(p));
+      const voted = mine.get(p.id);
+      const canVote = me?.person.status === 'member' && (!p.branch_id || me.branch?.id === p.branch_id);
+      if (!isIn) card.append(h('p', {}, 'Only members vote. Join, become a member, and this vote is yours too.'), h('div', { class: 'btn-stack' }, h('a', { class: 'btn', href: '/join/' }, 'Join Rally')));
+      else if (me?.person.status !== 'member') card.append(h('p', {}, 'Only members vote. Becoming a member is free and takes a minute.'), h('div', { class: 'btn-stack' }, h('a', { class: 'btn', href: '/account/' }, 'Become a member')));
+      else if (!canVote) card.append(h('p', { class: 'unavailable' }, 'This vote is for members of another branch.'));
+      else {
+        const buttons = h('div', { class: 'vote-buttons', role: 'group', 'aria-label': `Your vote on: ${p.title}` });
+        for (const choice of ['yes', 'no', 'abstain'] as Choice[]) {
+          const b = h('button', { type: 'button', class: voted === choice ? 'btn' : 'btn secondary', 'aria-pressed': String(voted === choice) }, CHOICE_NAMES[choice]) as HTMLButtonElement;
+          b.addEventListener('click', async () => {
+            for (const x of buttons.querySelectorAll('button')) x.disabled = true;
+            const { error: failed } = await db.rpc('cast_vote', { p_proposal: p.id, p_choice: choice });
+            await render();
+            status.textContent = failed ? `Your vote was not saved: ${failed.message}` : `Your vote is saved: ${CHOICE_NAMES[choice]}.`;
+          });
+          buttons.append(b);
+        }
+        card.append(
+          h('p', {}, h('strong', {}, voted ? `You voted ${CHOICE_NAMES[voted]}.` : 'You have not voted yet.'), voted ? ' You can change it until voting closes.' : ''),
+          buttons,
+          h('p', { class: 'source' }, 'Organisers cannot see how you voted. Only the totals are published, after voting closes.'),
+        );
+      }
+      return card;
+    };
+
+    const soonCard = (p: Proposal) => h('section', { class: 'card', id: `vote-${p.id}` }, h('p', { class: 'kicker' }, `${who(p)} · voting opens ${when(p.opens_at)}`), h('h3', {}, p.title), ...words(p));
+
+    const decidedCard = (p: Proposal) => {
+      const r = result.get(p.id);
+      const card = h('section', { class: 'card', id: `vote-${p.id}` }, h('p', { class: 'kicker' }, `${who(p)} · closed ${day(p.closes_at)}`), h('h3', {}, p.title));
+      if (r) {
+        const turnout = Number(r.eligible) ? Math.round((Number(r.voted) / Number(r.eligible)) * 100) : 0;
+        const fig = (value: number, label: string) => h('div', { class: 'figure' }, h('b', {}, n(value)), h('span', {}, label));
+        card.append(
+          h('p', {}, h('strong', { class: r.passed ? 'passed' : 'not-passed' }, r.passed ? 'Passed.' : 'Not passed.'), ` ${n(r.voted)} of ${n(r.eligible)} members voted (${turnout}%).`),
+          h('div', { class: 'figures three' }, fig(r.votes_yes, 'yes'), fig(r.votes_no, 'no'), fig(r.votes_abstain, 'abstained')),
+        );
+      }
+      const voted = mine.get(p.id);
+      if (voted) card.append(h('p', { class: 'source' }, `You voted ${CHOICE_NAMES[voted]}. Only you can see that.`));
+      card.append(h('details', {}, h('summary', {}, 'Read the proposal'), ...words(p)));
+      return card;
+    };
+
+    const section = (title: string, list: Proposal[], make: (p: Proposal) => HTMLElement) => (list.length ? [h('h2', {}, title), h('div', { class: 'mine-grid campaigns' }, ...list.map(make))] : []);
+    box.replaceChildren(...section('Open for voting', open, openCard), ...section('Coming up', soon, soonCard), ...section('Decided', decided, decidedCard));
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+
+  if (!accountsOn) status.textContent = 'Decisions are not switched on yet.';
+  else render().catch(() => (status.textContent = 'Decisions could not be loaded. Reload the page to try again.'));
+</script>

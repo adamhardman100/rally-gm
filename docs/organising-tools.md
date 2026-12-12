@@ -40,6 +40,7 @@ An organiser can override a stage, with a reason. Stage changes are kept as hist
 
 **Anyone, signed out**
 - See open campaigns and how many signed; open events and how many are coming; open local groups.
+- Read what members are voting on and, once a vote has closed, its totals and turnout (`/decisions/`).
 - Join (`/join/`) with an email address. Sign-in is by emailed link.
 - Unsubscribe from the link at the foot of any email (`/unsubscribe/`).
 
@@ -49,6 +50,7 @@ An organiser can override a stage, with a reason. Stage changes are kept as hist
   for supporters; it stays in the browser (`localStorage`, key `rally.area`).
 - Sign and unsign campaigns (`/campaigns/`); say they are coming to an event (`/events/`).
 - Tick what they care about (interests) and join the local group for their council area.
+- As a member, vote yes, no or abstain on anything open to them, and change it until it closes.
 - Follow their stations and nearby storm overflows for alert emails; stop all alerts.
 - Choose whether to get news emails. Download everything held about them. Delete their account.
 
@@ -63,10 +65,11 @@ An organiser can override a stage, with a reason. Stage changes are kept as hist
 - Start and close campaigns for their branch. Plan events, open or cancel them, and tick people
   off at the door on a phone, including walk-ins.
 - Start local groups, put people in them and name a convener.
+- Put a proposal to a vote of their branch's members, and see how many have voted (never who or how).
 - See a branch report.
 
 **An admin**
-- Everything above for every branch, plus people in no branch and Rally-wide campaigns and events.
+- Everything above for every branch, plus people in no branch and Rally-wide campaigns, events and votes.
 - Give and end organiser and admin roles (the last admin cannot be removed).
 - Switch automations on and off, change their wording, run them now or for a pretend date.
 - Switch the hourly timer on and off, fetch the open data, test an alert.
@@ -94,6 +97,7 @@ the Organise page for admins, with an on/off switch.
 | Ten members in one area | A follow-up for admins to start a local group | Yes |
 | Spill alert | Email when a followed overflow starts spilling | Yes |
 | Bad month at a station | Email when a followed station's latest four weeks were bad | Yes |
+| Vote reminder | Email two days before a vote closes, to members who can vote, agreed to email and have not voted | Yes |
 
 Limits: no more than two consent-based automated emails per person in seven days; no more than
 three alert emails per person in seven days; the timer does nothing between 9pm and 7am UK time.
@@ -107,6 +111,26 @@ about any person goes out. A station's period counts as bad at 6% of trains canc
 (`settings.station_alert_pct`). People follow stations from the account page and the nearest
 overflows from the Rivers card on My area. Following something records consent for alert
 emails; unsubscribing or "Stop all alerts" removes every follow.
+
+## Member votes
+
+An organiser (for their branch) or an admin (for a branch or all of Rally) writes a proposal: a
+title, plain words, and when voting opens and closes. It starts as a draft, is published, and
+can be withdrawn. Once voting has started the wording and dates are fixed; the only change
+allowed is to withdraw it.
+
+- Only members vote, and only on votes for all of Rally or their own branch. One vote each,
+  changeable until voting closes.
+- **The result rule (a default the founding group may want to change):** a proposal passes when
+  more members vote yes than no. Abstentions count towards turnout only. A tie does not pass.
+  There is no minimum turnout.
+- Nothing is published while a vote is open. When it closes, `/decisions/` shows yes, no,
+  abstained, and how many of the members who could vote did. The timer fixes those totals at
+  closing, so they do not change if someone later leaves.
+- **Secrecy.** The `votes` table cannot be read from the site by anyone, and no function returns
+  how a person voted except `my_votes()` and `my_data()`, to that person alone. Organisers and
+  admins see how many have voted, never who or how. Someone with the database password could
+  still read the table; that is the same handful of people who can read everything else.
 
 ## The timer
 
@@ -124,7 +148,11 @@ is logged in the audit log and the automations still run on the last copy of the
   `can_organise(branch)`.
 - **Function names say who may call them:** `org_*` checks for an organiser or admin; plain
   names such as `sign_campaign` are for a signed-in person acting on themselves; `run_*`,
-  `fetch_open_data`, `ingest_open_data` and `timer_tick` are internal and granted to nobody.
+  `auto_send`, `fetch_open_data`, `ingest_open_data` and `timer_tick` are internal and granted
+  to nobody.
+- **Adding an automation:** give it the kind `special` (the welcome-email runner then leaves it
+  alone) and add its rules to `run_extra_automations`, using `auto_send` for each email so the
+  consent check and the two-a-week limit are applied in one place.
 
 ### Where things are
 
@@ -136,11 +164,13 @@ is logged in the audit log and the automations still run on the last copy of the
 | `supabase/migrations/0004_organiser_tools.sql` | Tags, saved filters, paper contacts, roles on screen, stage history, automations, report |
 | `supabase/migrations/0005_events.sql` | Events, replies, check-in, event automations |
 | `supabase/migrations/0006_alerts_groups.sql` | Alerts, the timer, interests, local groups |
-| `supabase/seed/fake_people.sql` | 300 made-up people and three test campaigns. Safe to re-run |
-| `supabase/tests/access.sql` | 37 checks of who can and cannot do what. Run after any change to the rules |
+| `supabase/migrations/0007_votes.sql` | Proposals, votes, results, the vote reminder; the runner for later automations |
+| `supabase/seed/fake_people.sql` | 300 made-up people, three test campaigns and three test votes. Safe to re-run |
+| `supabase/tests/access.sql` | 70 checks of who can and cannot do what. Run after any change to the rules |
 | `src/lib/account.ts` | Database client, shared types, consent wording versions |
 | `src/lib/org-extra.ts` | Most of the Organise page: tags, filters, report, admin, timer, groups, events |
-| `src/pages/join.astro`, `account.astro`, `campaigns.astro`, `events.astro`, `organise.astro`, `unsubscribe.astro` | The screens |
+| `src/lib/org-more.ts` | The newer sections of the Organise page, starting with member votes |
+| `src/pages/join.astro`, `account.astro`, `campaigns.astro`, `events.astro`, `decisions.astro`, `organise.astro`, `unsubscribe.astro` | The screens |
 | `src/pages/data/alerts.json.ts` | The open-data file the database reads |
 | `docs/testing-checklist.md` | What has and has not been tested by hand |
 
@@ -161,6 +191,7 @@ is logged in the audit log and the automations still run on the last copy of the
 - Supporters' postcodes are never saved. Postcodes never go in links.
 - Only people whose latest consent is "in" are emailed news; suppressed addresses never are.
 - Every organiser look at a person, and every change, is written to the audit log.
+- How a person voted is shown to nobody but that person. Vote totals appear only after closing.
 - Tags and interests come from fixed lists. There are no free-text labels about people
   other than notes, and a person can see the notes about them in their data download.
 
@@ -170,7 +201,8 @@ is logged in the audit log and the automations still run on the last copy of the
 - A second sign-in step for organisers.
 - Texts and WhatsApp. The consents table already allows for them; nothing sends.
 - Events owned by a local group; conveners seeing their own group's members.
-- Votes and decisions by members.
+- Votes with a rule other than "more yes than no" (a quorum, a two-thirds majority), ranked
+  choices, or elections of people to roles.
 
 ## Before real people join
 
