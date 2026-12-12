@@ -1,0 +1,39 @@
+---
+// The link at the foot of every Rally email lands here. It works without signing in.
+// It asks for one click, so that a mail scanner opening the link does not unsubscribe anyone.
+import Layout from '../layouts/Layout.astro';
+import { loadConfig } from '../../pipeline/lib/io.ts';
+const config = loadConfig();
+---
+<Layout title="Stop emails" description={`Stop emails from ${config.site.name}.`}>
+  <h1>Stop emails from {config.site.name}</h1>
+  <div class="setup">
+    <p id="u-text">You will stop getting emails about {config.site.name} in your area. Your account, if you have one, is not affected, and we will still email a sign-in code when you ask for one.</p>
+    <button id="u-go" class="btn" type="button">Stop these emails</button>
+    <p id="u-status" class="search-status" role="status" aria-live="polite"></p>
+  </div>
+  <noscript><p class="notice">This page needs JavaScript. You can also reply to any Rally email and ask us to stop.</p></noscript>
+</Layout>
+
+<script>
+  import { accountsOn, accounts } from '../lib/account.ts';
+  const token = new URLSearchParams(location.search).get('t') ?? '';
+  const go = document.getElementById('u-go') as HTMLButtonElement;
+  const status = document.getElementById('u-status')!;
+  const valid = accountsOn && /^[0-9a-f-]{36}$/.test(token);
+  if (!valid) {
+    go.hidden = true;
+    status.textContent = 'This link is not complete. Open it again from the email, or reply to the email and ask us to stop.';
+  }
+  go.addEventListener('click', async () => {
+    go.disabled = true;
+    const { data, error } = await accounts().rpc('unsubscribe', { p_token: token });
+    if (error || !data) {
+      status.textContent = 'That did not work. Reply to the email and ask us to stop, and we will.';
+      go.disabled = false;
+      return;
+    }
+    go.hidden = true;
+    document.getElementById('u-text')!.textContent = 'Done. You will not get these emails again. You can turn them back on from your account at any time.';
+  });
+</script>

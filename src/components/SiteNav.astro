@@ -10,7 +10,7 @@ const nav = [
   { href: '/sources/', label: 'Sources' },
 ];
 // The Join link only appears when member accounts are switched on for this build.
-if (import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_ANON_KEY) nav.push({ href: '/join/', label: 'Join' });
+if (import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_ANON_KEY) nav.push({ href: '/campaigns/', label: 'Campaigns' }, { href: '/join/', label: 'Join' });
 const current = (href: string) => (href === '/' ? here === '/' : here.startsWith(href));
 ---
 <nav aria-label="Main">

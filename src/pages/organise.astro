@@ -1,0 +1,367 @@
+---
+// The organiser screens: the people in your branch, where each is on the pathway, notes,
+// follow-ups and campaigns. Only people with a role get anything back from the database;
+// the page itself holds no data. Not linked from the public menu.
+import Layout from '../layouts/Layout.astro';
+import { loadCouncils } from '../../pipeline/lib/councils.ts';
+const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.name]));
+---
+<Layout title="Organise" description="Organiser screens.">
+  <p class="test-banner">Test data. Nobody listed here is a real person.</p>
+  <h1>Organise</h1>
+  <p id="org-status" class="search-status" role="status" aria-live="polite">Loading…</p>
+  <div id="org" hidden>
+    <p id="org-who" class="muted"></p>
+    <div id="org-counts" class="org-counts"></div>
+    <div class="org-filters">
+      <select id="f-branch" aria-label="Branch"></select>
+      <select id="f-status" aria-label="Status">
+        <option value="">Any status</option><option value="contact">Contact</option><option value="supporter">Supporter</option><option value="member">Member</option><option value="lapsed">Lapsed</option>
+      </select>
+      <select id="f-council" aria-label="Council"><option value="">Any council</option></select>
+      <select id="f-campaign" aria-label="Campaign"><option value="">Signed anything or nothing</option></select>
+      <input id="f-search" type="search" placeholder="Name or ward" aria-label="Name or ward" />
+    </div>
+    <div id="org-person"></div>
+    <p id="org-count" class="muted"></p>
+    <details id="compose">
+      <summary class="btn secondary">Email the people in this list</summary>
+      <form id="m-form" class="org-form">
+        <p class="notice"><strong>Test mode: nothing is sent.</strong> The email is written to the outbox below so you can read what each person would have received.</p>
+        <p id="m-preview" class="muted"></p>
+        <input id="m-subject" placeholder="Subject" maxlength="150" required />
+        <textarea id="m-body" placeholder="Write the email in plain words. Put {name} where their first name should go." maxlength="5000" required></textarea>
+        <p class="source">An unsubscribe link is added to the foot of every email automatically. People who have not agreed to email are always left out.</p>
+        <div class="row"><button class="btn" type="submit">Send to the outbox</button></div>
+      </form>
+    </details>
+    <div class="table-scroll">
+      <table class="org-table">
+        <thead><tr><th>Name</th><th>Stage</th><th>Where</th><th>Joined</th><th>Email</th><th>Signed</th><th>To do</th></tr></thead>
+        <tbody id="org-rows"></tbody>
+      </table>
+    </div>
+
+    <h2>My follow-ups</h2>
+    <ul id="org-tasks" class="plain"></ul>
+
+    <h2>Outbox</h2>
+    <p class="muted">Every email sent from these screens. In test mode none of them left the system.</p>
+    <ul id="org-messages" class="plain"></ul>
+    <div id="org-outbox"></div>
+
+    <h2>Campaigns</h2>
+    <div id="org-campaigns" class="mine-grid"></div>
+    <details>
+      <summary class="btn secondary">Start a campaign</summary>
+      <form id="c-form" class="org-form">
+        <input id="c-title" placeholder="Title: what we want, in one line" maxlength="120" required />
+        <input id="c-ask" placeholder="Who it goes to" maxlength="300" required />
+        <textarea id="c-summary" placeholder="Why it matters, in a few sentences" maxlength="2000" required></textarea>
+        <div class="row">
+          <input id="c-target" type="number" min="1" placeholder="Signatures wanted" />
+          <select id="c-branch" aria-label="Who it is for"></select>
+          <button class="btn" type="submit">Save as a draft</button>
+        </div>
+      </form>
+    </details>
+  </div>
+  <script type="application/json" id="council-names" set:html={JSON.stringify(councilNames)} />
+  <noscript><p class="notice">The organiser screens need JavaScript.</p></noscript>
+</Layout>
+
+<script>
+  import { h } from '../lib/dom.ts';
+  import { accountsOn, accounts, signedIn, STAGE_NAMES } from '../lib/account.ts';
+  import type { Stage } from '../lib/account.ts';
+
+  interface Row { id: string; name: string | null; status: string; stage: Stage; council_code: string | null; ward: string | null; constituency: string | null; branch_id: string | null; joined_at: string; email_news: boolean; signatures: number; open_tasks: number }
+  interface Role { role: 'organiser' | 'admin'; branch_id: string | null; branch: string | null }
+  interface Campaign { id: string; title: string; summary: string; ask: string; target: number | null; branch_id: string | null; status: string; signatures: number }
+  interface Person {
+    person: { id: string; name: string | null; email: string; phone: string | null; status: string; postcode: string | null; council_code: string | null; ward: string | null; constituency: string | null; stations: string[]; joined_at: string; stage_override: string | null; stage_override_reason: string | null; source: string };
+    has_account: boolean; stage: Stage; branch: string | null; email_news: boolean;
+    signatures: { title: string; at: string }[]; notes: { at: string; text: string; author: string }[]; tasks: { id: number; text: string; due: string | null; done_at: string | null }[];
+  }
+
+  const councilNames: Record<string, string> = JSON.parse(document.getElementById('council-names')!.textContent!);
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const status = $('org-status');
+  const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const pill = (stage: Stage) => h('span', { class: `pill ${stage}` }, STAGE_NAMES[stage]);
+  const db = () => accounts();
+  async function call<T>(name: string, args?: Record<string, unknown>): Promise<T> {
+    const { data, error } = await db().rpc(name, args);
+    if (error) throw new Error(error.message);
+    return data as T;
+  }
+  const guard = (run: () => Promise<void>) => async (e?: Event) => {
+    e?.preventDefault();
+    try {
+      status.textContent = '';
+      await run();
+    } catch (err) {
+      status.textContent = `That did not work: ${(err as Error).message}`;
+    }
+  };
+
+  let roles: Role[] = [];
+  let stageFilter: Stage | '' = '';
+  let rows: Row[] = [];
+  const isAdmin = () => roles.some((r) => r.role === 'admin');
+  const val = (id: string) => ($(id) as HTMLInputElement | HTMLSelectElement).value || null;
+  const filters = () => ({ p_branch: val('f-branch'), p_status: val('f-status'), p_stage: stageFilter || null, p_council: val('f-council'), p_campaign: val('f-campaign'), p_search: val('f-search') });
+  /** The current filter in words, kept with each message so the outbox says who it was for. */
+  const audience = () => {
+    const picked = (id: string) => (val(id) ? ($(id) as HTMLSelectElement).selectedOptions[0].textContent! : '');
+    const parts = [picked('f-branch') || 'Everyone', picked('f-status'), stageFilter ? `stage: ${STAGE_NAMES[stageFilter]}` : '', picked('f-council'), picked('f-campaign'), val('f-search') ? `matching "${val('f-search')}"` : ''];
+    return parts.filter(Boolean).join(', ');
+  };
+
+  async function previewMessage() {
+    if (!($('compose') as HTMLDetailsElement).open) return;
+    const p = await call<{ would_get: number; left_out: number; needs_approval: boolean }>('org_message_preview', filters());
+    $('m-preview').textContent = `To: ${audience()}. ${p.would_get.toLocaleString('en-GB')} would get it. ${p.left_out.toLocaleString('en-GB')} are left out because they have not agreed to email.${p.needs_approval ? ' More than 200 people: an admin must approve it first.' : ''}`;
+  }
+
+  interface Message { id: number; subject: string; audience: string; sender: string; status: string; created_at: string; recipients: number; left_out: number; bounced: number; unsubscribed: number }
+  async function loadMessages() {
+    const messages = await call<Message[]>('org_messages');
+    $('org-messages').replaceChildren(
+      ...(messages.length ? messages : [null]).map((m) => {
+        if (!m) return h('li', { class: 'muted' }, 'No emails yet.');
+        const li = h('li', {}, h('strong', {}, m.subject), h('small', { class: 'muted' },
+          ` ${day(m.created_at)} · ${m.sender} · to ${m.audience} · ${Number(m.recipients).toLocaleString('en-GB')} people, ${m.left_out.toLocaleString('en-GB')} left out${Number(m.bounced) ? ` · ${m.bounced} bounced or complained` : ''}${Number(m.unsubscribed) ? ` · ${m.unsubscribed} unsubscribed` : ''}${m.status === 'waiting' ? ' · WAITING FOR AN ADMIN' : ''}`));
+        li.style.cursor = 'pointer';
+        li.addEventListener('click', guard(() => showOutbox(m.id)));
+        return li;
+      }),
+    );
+  }
+
+  async function showOutbox(id: number) {
+    const m = await call<{ id: number; subject: string; body: string; status: string; audience: string; sends: { person_id: string; name: string | null; status: string; token: string }[] }>('org_outbox', { p_id: id });
+    const first = (name: string | null) => (name && !name.startsWith('Test Person') ? name.split(' ')[0] : (name ?? 'there'));
+    const email = h('pre', { class: 'email' });
+    const show = (s: (typeof m.sends)[number]) => {
+      email.replaceChildren(
+        `To: ${s.name ?? 'No name'}\nSubject: ${m.subject}\n\n${m.body.replaceAll('{name}', first(s.name))}\n\n--\nYou are getting this because you agreed to emails from Rally.\nStop these emails: `,
+        h('a', { href: `/unsubscribe/?t=${s.token}`, target: '_blank', rel: 'noopener' }, `${location.origin}/unsubscribe/?t=${s.token}`),
+      );
+    };
+    const people = h('ul', { class: 'plain' }, ...m.sends.map((s) => {
+      const li = h('li', {}, s.name ?? 'No name', s.status === 'captured' ? '' : h('small', {}, s.status));
+      li.style.cursor = 'pointer';
+      li.addEventListener('click', () => show(s));
+      if (isAdmin() && s.status === 'captured') {
+        for (const kind of ['bounced', 'complained']) {
+          const b = h('button', { type: 'button', class: 'linklike' }, `Pretend it ${kind === 'bounced' ? 'bounced' : 'was marked as spam'}`);
+          b.addEventListener('click', guard(async () => {
+            await call('org_pretend_reply', { p_message: m.id, p_person: s.person_id, p_kind: kind });
+            await Promise.all([showOutbox(id), loadMessages(), loadPeople()]);
+          }));
+          li.append(' ', b);
+        }
+      }
+      return li;
+    }));
+    const box = h('section', { class: 'card org-person' }, h('p', { class: 'kicker' }, m.status === 'waiting' ? 'Waiting for an admin to approve' : 'Captured, not sent'), h('h3', {}, m.subject), h('p', { class: 'muted' }, `To ${m.audience}. Pick a person to read their copy.`), email, people);
+    if (m.status === 'waiting' && isAdmin()) {
+      const ok = h('button', { type: 'button', class: 'btn' }, 'Approve this email');
+      ok.addEventListener('click', guard(async () => {
+        await call('org_approve_message', { p_id: id });
+        await Promise.all([showOutbox(id), loadMessages()]);
+      }));
+      box.append(ok);
+    }
+    if (m.sends[0]) show(m.sends[0]);
+    $('org-outbox').replaceChildren(box);
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  async function loadPeople() {
+    rows = await call<Row[]>('org_people', { p_branch: val('f-branch'), p_status: val('f-status'), p_stage: null, p_council: val('f-council'), p_campaign: val('f-campaign'), p_search: val('f-search') });
+    const stages: Stage[] = ['contact', 'supporter', 'member', 'active', 'organiser'];
+    $('org-counts').replaceChildren(
+      ...stages.map((s) => {
+        const b = h('button', { type: 'button', 'aria-pressed': String(stageFilter === s) }, h('b', {}, String(rows.filter((r) => r.stage === s).length)), STAGE_NAMES[s]);
+        b.addEventListener('click', () => {
+          stageFilter = stageFilter === s ? '' : s;
+          showPeople();
+        });
+        return b;
+      }),
+    );
+    showPeople();
+  }
+
+  function showPeople() {
+    void previewMessage().catch(() => {});
+    for (const b of $('org-counts').children) b.setAttribute('aria-pressed', String(b.lastChild!.textContent === (stageFilter && STAGE_NAMES[stageFilter])));
+    const shown = rows.filter((r) => !stageFilter || r.stage === stageFilter);
+    $('org-count').textContent = `${shown.length.toLocaleString('en-GB')} ${shown.length === 1 ? 'person' : 'people'}${rows.length === 500 ? ' (the first 500; narrow the filters to see the rest)' : ''}. Email addresses are only shown on a person's own page, and each look is logged.`;
+    $('org-rows').replaceChildren(
+      ...shown.map((r) => {
+        const tr = h('tr', { tabindex: '0' },
+          h('td', {}, r.name ?? 'No name yet'),
+          h('td', {}, pill(r.stage)),
+          h('td', {}, r.ward ?? '', h('div', { class: 'small' }, r.council_code ? (councilNames[r.council_code] ?? r.council_code) : 'No area saved')),
+          h('td', {}, day(r.joined_at)),
+          h('td', {}, r.email_news ? 'Yes' : 'No'),
+          h('td', {}, String(r.signatures)),
+          h('td', {}, r.open_tasks ? String(r.open_tasks) : ''),
+        );
+        const open = guard(() => showPerson(r.id));
+        tr.addEventListener('click', open);
+        tr.addEventListener('keydown', (e) => (e as KeyboardEvent).key === 'Enter' && open());
+        return tr;
+      }),
+    );
+  }
+
+  async function showPerson(id: string) {
+    const d = await call<Person>('org_person', { p_id: id });
+    const p = d.person;
+    const line = (label: string, value: string) => h('li', {}, h('b', {}, `${label}: `), value);
+    const note = h('textarea', { placeholder: 'What happened, in plain words. The person can ask to see this.', maxlength: '2000', 'aria-label': 'Note' }) as HTMLTextAreaElement;
+    const task = h('input', { placeholder: 'Follow-up, e.g. Ring about the next meeting', maxlength: '500', 'aria-label': 'Follow-up' }) as HTMLInputElement;
+    const due = h('input', { type: 'date', 'aria-label': 'Due' }) as HTMLInputElement;
+    const stage = h('select', { 'aria-label': 'Stage' }, h('option', { value: '' }, 'Worked out automatically'), ...Object.entries(STAGE_NAMES).map(([v, name]) => h('option', { value: v }, name))) as HTMLSelectElement;
+    stage.value = p.stage_override ?? '';
+    const reason = h('input', { placeholder: 'Reason', maxlength: '200', 'aria-label': 'Reason', value: p.stage_override_reason ?? '' }) as HTMLInputElement;
+    const button = (label: string, run: () => Promise<void>, secondary = true) => {
+      const b = h('button', { type: 'button', class: secondary ? 'btn secondary' : 'btn' }, label);
+      b.addEventListener('click', guard(run));
+      return b;
+    };
+    const refresh = async () => {
+      await showPerson(id);
+      await Promise.all([loadPeople(), loadTasks()]);
+    };
+    const list = <T,>(items: T[], empty: string, render: (x: T) => Node) => (items.length ? h('ul', { class: 'plain' }, ...items.map(render)) : h('p', { class: 'muted' }, empty));
+    const close = h('button', { type: 'button', class: 'linklike' }, 'Close');
+    close.addEventListener('click', () => $('org-person').replaceChildren());
+
+    $('org-person').replaceChildren(
+      h('section', { class: 'card org-person' },
+        h('p', { class: 'kicker' }, `${p.status}${d.has_account ? '' : ' · no account yet'}${p.source === 'seed' ? ' · test person' : ''}`),
+        h('h3', {}, p.name ?? 'No name yet', ' ', pill(d.stage)),
+        h('ul', { class: 'plain' },
+          line('Email', `${p.email} (${d.email_news ? 'has agreed to emails' : 'has NOT agreed to emails: do not add to mailings'})`),
+          ...(p.phone ? [line('Phone', p.phone)] : []),
+          line('Area', [p.ward, p.council_code ? (councilNames[p.council_code] ?? p.council_code) : null, p.constituency].filter(Boolean).join(', ') || 'Not saved'),
+          line('Branch', d.branch ?? 'None yet'),
+          ...(p.stations.length ? [line('Station', p.stations.map((id) => id.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')).join(', '))] : []),
+          line('Joined', day(p.joined_at)),
+        ),
+        h('h4', {}, 'Campaigns signed'),
+        list(d.signatures, 'None.', (s) => h('li', {}, s.title, h('small', {}, day(s.at)))),
+        h('h4', {}, 'Notes'),
+        list(d.notes, 'None yet.', (x) => h('li', {}, x.text, h('small', {}, `${x.author}, ${day(x.at)}`))),
+        h('div', { class: 'org-form' }, note, h('div', { class: 'row' }, button('Add note', async () => {
+          await call('org_add_note', { p_person: id, p_text: note.value });
+          await refresh();
+        }))),
+        h('h4', {}, 'Follow-ups'),
+        list(d.tasks, 'None.', (t) => h('li', {}, t.done_at ? h('s', {}, t.text) : t.text, h('small', {}, t.done_at ? `Done ${day(t.done_at)}` : t.due ? `Due ${day(t.due)}` : 'No date'),
+          ...(t.done_at ? [] : [button('Mark done', async () => {
+            await call('org_done_task', { p_id: t.id });
+            await refresh();
+          })]))),
+        h('div', { class: 'org-form' }, h('div', { class: 'row' }, task, due, button('Add follow-up', async () => {
+          await call('org_add_task', { p_person: id, p_text: task.value, p_due: due.value || null });
+          await refresh();
+        }))),
+        h('h4', {}, 'Pathway stage'),
+        h('div', { class: 'org-form' }, h('div', { class: 'row' }, stage, reason, button('Save stage', async () => {
+          await call('org_set_stage', { p_person: id, p_stage: stage.value || null, p_reason: reason.value });
+          await refresh();
+        }))),
+        close,
+      ),
+    );
+    $('org-person').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  async function loadTasks() {
+    const tasks = await call<{ id: number; person_id: string | null; person: string | null; text: string; due: string | null }[]>('org_my_tasks');
+    $('org-tasks').replaceChildren(
+      ...(tasks.length ? tasks : [null]).map((t) => {
+        if (!t) return h('li', { class: 'muted' }, 'Nothing to follow up.');
+        const li = h('li', {}, h('strong', {}, t.person ?? 'General'), `: ${t.text} `, h('small', { class: 'muted' }, t.due ? `due ${day(t.due)}` : ''));
+        if (t.person_id) {
+          li.style.cursor = 'pointer';
+          li.addEventListener('click', guard(() => showPerson(t.person_id!)));
+        }
+        return li;
+      }),
+    );
+  }
+
+  async function loadCampaigns() {
+    const campaigns = await call<Campaign[]>('org_campaigns');
+    const pick = $<HTMLSelectElement>('f-campaign');
+    const chosen = pick.value;
+    pick.replaceChildren(h('option', { value: '' }, 'Signed anything or nothing'), ...campaigns.map((c) => h('option', { value: c.id }, `Signed: ${c.title}`)));
+    pick.value = chosen;
+    $('org-campaigns').replaceChildren(
+      ...campaigns.map((c) => {
+        const state = h('select', { 'aria-label': 'Status' }, ...['draft', 'open', 'closed'].map((s) => h('option', { value: s }, s.charAt(0).toUpperCase() + s.slice(1)))) as HTMLSelectElement;
+        state.value = c.status;
+        state.addEventListener('change', guard(async () => {
+          await call('org_save_campaign', { p_id: c.id, p_title: c.title, p_summary: c.summary, p_ask: c.ask, p_target: c.target, p_branch: c.branch_id, p_status: state.value });
+          await loadCampaigns();
+        }));
+        return h('section', { class: 'card' },
+          h('p', { class: 'kicker' }, c.branch_id ? 'Branch campaign' : 'All of Rally'),
+          h('h3', {}, c.title),
+          h('p', {}, `${Number(c.signatures).toLocaleString('en-GB')} signed${c.target ? ` of ${c.target.toLocaleString('en-GB')} wanted` : ''}.`),
+          h('div', { class: 'org-form' }, h('div', { class: 'row' }, state, ...(c.status === 'draft' ? [] : [h('a', { href: `/campaigns/#${c.id}` }, 'See it')]))),
+        );
+      }),
+    );
+  }
+
+  async function start() {
+    if (!accountsOn) return void (status.textContent = 'Accounts are not switched on yet.');
+    if (!(await signedIn())) return location.replace('/join/');
+    roles = await call<Role[]>('my_roles');
+    if (roles.length === 0) return void (status.textContent = 'These screens are for branch organisers. Your account does not have an organiser role.');
+    $('org-who').textContent = isAdmin() ? 'You are an admin: you can see everyone.' : `You are an organiser for ${roles.map((r) => r.branch).join(', ')}. You can only see people in that branch.`;
+
+    const { data: branches } = await db().from('branches').select('id,name');
+    const mine = ((branches ?? []) as { id: string; name: string }[]).filter((b) => isAdmin() || roles.some((r) => r.branch_id === b.id));
+    $('f-branch').replaceChildren(...(isAdmin() ? [h('option', { value: '' }, 'Everyone'), h('option', { value: 'none' }, 'Outside every branch')] : []), ...mine.map((b) => h('option', { value: b.id }, `${b.name} branch`)));
+    $('c-branch').replaceChildren(...mine.map((b) => h('option', { value: b.id }, `${b.name} branch`)), ...(isAdmin() ? [h('option', { value: '' }, 'All of Rally')] : []));
+    $('f-council').append(...Object.entries(councilNames).sort((a, b) => a[1].localeCompare(b[1])).map(([code, name]) => h('option', { value: code }, name)));
+
+    for (const id of ['f-branch', 'f-status', 'f-council', 'f-campaign']) $(id).addEventListener('change', guard(loadPeople));
+    let timer = 0;
+    $('f-search').addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(guard(loadPeople), 300);
+    });
+    $('c-form').addEventListener('submit', guard(async () => {
+      const title = ($('c-title') as HTMLInputElement).value.trim();
+      const id = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+      await call('org_save_campaign', { p_id: id, p_title: title, p_summary: ($('c-summary') as HTMLTextAreaElement).value, p_ask: ($('c-ask') as HTMLInputElement).value, p_target: Number(($('c-target') as HTMLInputElement).value) || null, p_branch: val('c-branch'), p_status: 'draft' });
+      ($('c-form') as HTMLFormElement).reset();
+      await loadCampaigns();
+    }));
+
+    $('compose').addEventListener('toggle', guard(previewMessage));
+    $('m-form').addEventListener('submit', guard(async () => {
+      const r = await call<{ id: number; would_get: number; left_out: number; waiting: boolean }>('org_send_message', { p_subject: ($('m-subject') as HTMLInputElement).value, p_body: ($('m-body') as HTMLTextAreaElement).value, p_audience: audience(), ...filters() });
+      ($('m-form') as HTMLFormElement).reset();
+      ($('compose') as HTMLDetailsElement).open = false;
+      await loadMessages();
+      await showOutbox(r.id);
+      status.textContent = r.waiting ? `Saved. It goes to ${r.would_get} people, so an admin must approve it.` : `Written to the outbox for ${r.would_get} people. ${r.left_out} were left out. Nothing was sent.`;
+    }));
+
+    await Promise.all([loadPeople(), loadTasks(), loadCampaigns(), loadMessages()]);
+    status.textContent = '';
+    $('org').hidden = false;
+  }
+  start().catch((err) => (status.textContent = `The organiser screens could not be loaded: ${(err as Error).message}`));
+</script>

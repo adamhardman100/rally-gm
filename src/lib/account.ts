@@ -10,6 +10,7 @@ export const accountsOn = Boolean(url && key);
 /** Version labels stored with each choice, so we can always show the exact words someone agreed to. */
 export const PRIVACY_VERSION = 'draft-2026-12';
 export const NEWS_WORDING = 'news-v1: Email me about Rally in my area.';
+export const RULES_VERSION = 'draft-2026-12';
 
 let client: SupabaseClient | null = null;
 export function accounts(): SupabaseClient {
@@ -28,10 +29,32 @@ export interface MyData {
     stations: string[];
     privacy_version: string | null;
     joined_at: string;
+    name: string | null;
+    member_since: string | null;
   };
+  stage: Stage;
+  signatures: { campaign: string; title: string; at: string }[];
+  roles: { role: 'organiser' | 'admin'; branch_id: string | null }[];
+  notes_about_you: { at: string; text: string }[];
+  emails_to_you: { subject: string; at: string; status: string }[];
   branch: { id: string; name: string } | null;
   consents: { channel: string; purpose: string; state: 'in' | 'out'; at: string; wording_version: string }[];
   follows: { kind: string; ref: string }[];
+}
+
+export type Stage = 'contact' | 'supporter' | 'member' | 'active' | 'organiser';
+/** The pathway, in the words we use with people. */
+export const STAGE_NAMES: Record<Stage, string> = { contact: 'Contact', supporter: 'Supporter', member: 'Member', active: 'Active member', organiser: 'Organiser' };
+
+/** A campaign someone chose to sign before they had an account. Signed for them once they are in. */
+const TO_SIGN = 'rally.sign';
+export const rememberCampaign = (id: string) => localStorage.setItem(TO_SIGN, id);
+export async function signRemembered(): Promise<boolean> {
+  const id = localStorage.getItem(TO_SIGN);
+  if (!id) return false;
+  localStorage.removeItem(TO_SIGN);
+  const { error } = await accounts().rpc('sign_campaign', { p_campaign: id });
+  return !error;
 }
 
 export async function signedIn(): Promise<boolean> {

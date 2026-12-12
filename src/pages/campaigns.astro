@@ -1,0 +1,76 @@
+---
+// Campaigns people can put their name to. Signing one is how most people first join in:
+// it makes you a supporter. The list and the counts are read live; no names are ever shown.
+import Layout from '../layouts/Layout.astro';
+import { loadConfig } from '../../pipeline/lib/io.ts';
+const config = loadConfig();
+---
+<Layout title="Campaigns" description={`Campaigns run by ${config.site.name} members. Add your name.`}>
+  <h1>Campaigns</h1>
+  <p>Each person complains alone and is ignored alone. Add your name and we speak together. Signing makes you a {config.site.name} supporter; it is free.</p>
+  <p id="campaign-status" class="search-status" role="status" aria-live="polite">Loading…</p>
+  <div id="campaigns" class="mine-grid campaigns"></div>
+  <noscript><p class="notice">Campaigns need JavaScript.</p></noscript>
+</Layout>
+
+<script>
+  import { h } from '../lib/dom.ts';
+  import { accountsOn, accounts, signedIn, rememberCampaign } from '../lib/account.ts';
+
+  interface Campaign { id: string; title: string; summary: string; ask: string; target: number | null; branch_id: string | null; status: string }
+  const status = document.getElementById('campaign-status')!;
+  const grid = document.getElementById('campaigns')!;
+  const n = (v: number) => v.toLocaleString('en-GB');
+
+  async function render() {
+    const db = accounts();
+    const [{ data: campaigns, error }, { data: counts }, { data: branches }, isIn] = await Promise.all([
+      db.from('campaigns').select('id,title,summary,ask,target,branch_id,status').order('created_at', { ascending: false }),
+      db.rpc('campaign_counts'),
+      db.from('branches').select('id,name'),
+      signedIn(),
+    ]);
+    if (error) return void (status.textContent = 'Campaigns could not be loaded. Reload the page to try again.');
+    const mine = new Set<string>(isIn ? ((await db.from('signatures').select('campaign_id')).data ?? []).map((s) => s.campaign_id) : []);
+    const count = new Map<string, number>(((counts ?? []) as { campaign_id: string; signatures: number }[]).map((c) => [c.campaign_id, Number(c.signatures)]));
+    const branchName = new Map<string, string>(((branches ?? []) as { id: string; name: string }[]).map((b) => [b.id, b.name]));
+    status.textContent = (campaigns ?? []).length ? '' : 'There are no campaigns yet.';
+
+    grid.replaceChildren(
+      ...((campaigns ?? []) as Campaign[]).map((c) => {
+        const signed = count.get(c.id) ?? 0;
+        const card = h('section', { class: 'card', id: c.id },
+          h('p', { class: 'kicker' }, c.branch_id ? `${branchName.get(c.branch_id) ?? 'Branch'} branch` : 'All of Rally'),
+          h('h3', {}, c.title),
+          h('p', {}, h('strong', {}, c.ask)),
+          h('p', {}, c.summary),
+          h('div', { class: 'figures' }, h('div', { class: 'figure' }, h('b', {}, n(signed)), h('span', {}, c.target ? `signed, of ${n(c.target)} wanted` : 'signed'))),
+        );
+        if (c.target) card.append(h('div', { class: 'progress', role: 'img', 'aria-label': `${Math.min(100, Math.round((signed / c.target) * 100))}% of the target` }, h('span', { style: `width:${Math.min(100, (signed / c.target) * 100)}%` })));
+        const act = (label: string, run: () => Promise<unknown>, secondary = false) => {
+          const b = h('button', { type: 'button', class: secondary ? 'btn secondary' : 'btn' }, label) as HTMLButtonElement;
+          b.addEventListener('click', async () => {
+            b.disabled = true;
+            await run();
+            await render();
+          });
+          return b;
+        };
+        const buttons = h('div', { class: 'btn-stack' });
+        if (c.status !== 'open') buttons.append(h('p', { class: 'unavailable' }, 'This campaign has closed.'));
+        else if (!isIn) {
+          const b = h('a', { class: 'btn', href: '/join/' }, 'Add my name');
+          b.addEventListener('click', () => rememberCampaign(c.id));
+          buttons.append(b, h('p', { class: 'source' }, 'You will be asked for your email address, so each signature is one real person.'));
+        } else if (mine.has(c.id)) buttons.append(h('p', {}, h('strong', {}, 'You have signed this.')), act('Take my name off', () => db.rpc('unsign_campaign', { p_campaign: c.id }), true));
+        else buttons.append(act('Add my name', () => db.rpc('sign_campaign', { p_campaign: c.id })));
+        card.append(buttons);
+        return card;
+      }),
+    );
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+
+  if (!accountsOn) status.textContent = 'Campaigns are not switched on yet.';
+  else render().catch(() => (status.textContent = 'Campaigns could not be loaded. Reload the page to try again.'));
+</script>

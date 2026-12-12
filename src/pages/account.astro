@@ -18,7 +18,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
 
 <script>
   import { h, loadArea } from '../lib/dom.ts';
-  import { accountsOn, accounts, signedIn, applyJoinChoices, myData, wantsNews, NEWS_WORDING } from '../lib/account.ts';
+  import { accountsOn, accounts, signedIn, applyJoinChoices, myData, wantsNews, signRemembered, NEWS_WORDING, RULES_VERSION, STAGE_NAMES } from '../lib/account.ts';
   import type { MyData } from '../lib/account.ts';
 
   const councilNames: Record<string, string> = JSON.parse(document.getElementById('council-names')!.textContent!);
@@ -44,6 +44,49 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     const { error } = await accounts().rpc(name, args);
     if (error) throw new Error(error.message);
   };
+
+  /** Where you are on the pathway, and the one next step. */
+  function pathwayCard(d: MyData) {
+    const c = card('Where you are', STAGE_NAMES[d.stage]);
+    const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    if (d.person.status !== 'member') {
+      const name = h('input', { id: 'm-name', type: 'text', autocomplete: 'name', maxlength: '80' }) as HTMLInputElement;
+      const postcode = h('input', { id: 'm-postcode', type: 'text', autocomplete: 'postal-code', maxlength: '8', value: loadArea()?.postcode ?? '' }) as HTMLInputElement;
+      const rules = h('input', { id: 'm-rules', type: 'checkbox' }) as HTMLInputElement;
+      const form = h('div', { class: 'setup', hidden: '' },
+        h('label', { for: 'm-name' }, 'Your name'), name,
+        h('label', { for: 'm-postcode' }, 'Your postcode'), postcode,
+        h('label', { class: 'tick' }, rules, h('span', {}, 'I agree to act in good faith with other members and to follow decisions members make together.')),
+        action('Become a member', async () => {
+          if (name.value.trim().length < 2 || !rules.checked) return void (status.textContent = 'Give your name and tick the box to become a member.');
+          await rpc('become_member', { p_name: name.value, p_postcode: postcode.value, p_rules_version: RULES_VERSION });
+          await render();
+        }, false),
+      );
+      c.append(
+        h('p', {}, 'Supporters back campaigns and get news. Members are the union: they vote, stand for roles and decide what Rally does. Membership is free for now.'),
+        h('div', { class: 'btn-stack' }, action('Become a member', () => void (form.hidden = false), false)),
+        form,
+      );
+    } else {
+      c.append(h('p', {}, `${d.person.name ?? 'You'} joined as a member on ${day(d.person.member_since ?? d.person.joined_at)}.`));
+      if (d.stage === 'member') c.append(h('p', {}, 'Next step: sign a campaign or come to a meeting, and bring one neighbour with you.'), h('div', { class: 'btn-stack' }, h('a', { class: 'btn secondary', href: '/campaigns/' }, 'See campaigns')));
+      if (d.stage === 'active') c.append(h('p', {}, 'You have taken action in the last six months. Next step: help run something. Reply to any Rally email to say what you could do.'));
+    }
+    if (d.roles.length) c.append(h('div', { class: 'btn-stack' }, h('a', { class: 'btn', href: '/organise/' }, 'Open the organiser screens')));
+    return c;
+  }
+
+  function campaignsCard(d: MyData) {
+    const c = card('Campaigns', d.signatures.length ? `You have signed ${d.signatures.length}` : 'You have not signed any yet');
+    if (d.signatures.length) {
+      const ul = h('ul', { class: 'plain' });
+      for (const s of d.signatures) ul.append(h('li', {}, h('a', { href: `/campaigns/#${s.campaign}` }, s.title)));
+      c.append(ul);
+    }
+    c.append(h('div', { class: 'btn-stack' }, h('a', { class: 'btn secondary', href: '/campaigns/' }, 'See campaigns')));
+    return c;
+  }
 
   function branchCard(d: MyData) {
     if (d.branch) return card('Your branch', d.branch.name, h('p', {}, `You are part of the ${d.branch.name} branch.`));
@@ -142,7 +185,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       return;
     }
     status.textContent = '';
-    grid.replaceChildren(branchCard(d), areaCard(d), emailCard(d), dataCard(d));
+    grid.replaceChildren(pathwayCard(d), branchCard(d), campaignsCard(d), areaCard(d), emailCard(d), dataCard(d));
     grid.hidden = false;
   }
 
@@ -159,7 +202,9 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       const justJoined = await applyJoinChoices();
       // Straight after joining, the next step is to say where you are.
       if (justJoined && !(await myData())?.person.council_code) return location.replace('/my-area/?join=1');
+      const signed = await signRemembered();
       await render();
+      if (signed) status.textContent = 'Your signature has been added to the campaign.';
     } catch {
       status.textContent = 'Your account could not be loaded. Reload the page to try again.';
     }
