@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575858,
- "snapshotAt": 1797026642930,
- "feedUpdatedAt": 1797026473425,
+ "snapshotAt": 1797069916558,
+ "feedUpdatedAt": 1797069631368,
  "overflows": [
   {
    "id": "UUP00012",
@@ -351,8 +351,8 @@
    "lon": -2.74511,
    "watercourse": "River Yarrow",
    "waterBody": "Yarrow Culbeck Brook to tidal",
-   "status": 1,
-   "statusStart": 1796841083790
+   "status": 0,
+   "statusStart": 1797043674900
   },
   {
    "id": "UUP00718",
@@ -559,7 +559,7 @@
    "watercourse": "River Yarrow",
    "waterBody": "Yarrow US Big Lodge Water",
    "status": 0,
-   "statusStart": 1793072944000
+   "statusStart": 1797036209000
   },
   {
    "id": "UUP01164",
@@ -585,8 +585,8 @@
    "lon": -2.80662,
    "watercourse": "Tarra Carr Gutter",
    "waterBody": "Tarra Carr Gutter",
-   "status": 1,
-   "statusStart": 1796840183700
+   "status": 0,
+   "statusStart": 1797035439700
   },
   {
    "id": "UUP01212",
@@ -757,7 +757,7 @@
    "watercourse": "Smithy Brook",
    "waterBody": "Smithy Brook",
    "status": 0,
-   "statusStart": 1797025440000
+   "statusStart": 1797049080000
   },
   {
    "id": "UUP01620",
