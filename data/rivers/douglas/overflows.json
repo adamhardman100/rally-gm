@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575858,
- "snapshotAt": 1797127101788,
- "feedUpdatedAt": 1797126935517,
+ "snapshotAt": 1797177176220,
+ "feedUpdatedAt": 1797177074156,
  "overflows": [
   {
    "id": "UUP00012",
@@ -63,8 +63,8 @@
    "lon": -2.62426,
    "watercourse": "River Yarrow",
    "waterBody": "Yarrow US Big Lodge Water",
-   "status": 1,
-   "statusStart": 1797099360000
+   "status": 0,
+   "statusStart": 1797115680000
   },
   {
    "id": "UUP00127",
@@ -757,7 +757,7 @@
    "watercourse": "Smithy Brook",
    "waterBody": "Smithy Brook",
    "status": 0,
-   "statusStart": 1797049080000
+   "statusStart": 1797166800000
   },
   {
    "id": "UUP01620",
@@ -963,8 +963,8 @@
    "lon": -2.58775,
    "watercourse": "Kyln Clough",
    "waterBody": "Lostock US Farington Weir",
-   "status": 1,
-   "statusStart": 1797099480000
+   "status": 0,
+   "statusStart": 1797129840000
   },
   {
    "id": "UUP02163",
@@ -999,8 +999,8 @@
    "lon": -2.70759,
    "watercourse": "Syd Brook",
    "waterBody": "Syd Brook",
-   "status": 1,
-   "statusStart": 1797098727860
+   "status": 0,
+   "statusStart": 1797137156998
   },
   {
    "id": "UUP02289",
