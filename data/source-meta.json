@@ -25,8 +25,8 @@
   "error": null
  },
  "ofgem-price-cap/all": {
-  "lastAttempt": "2026-12-11T17:36:32.084Z",
-  "lastSuccess": "2026-12-11T17:36:32.084Z",
+  "lastAttempt": "2026-12-15T02:34:19.824Z",
+  "lastSuccess": "2026-12-15T02:34:19.824Z",
   "error": null
  },
  "ons-boundaries/all": {
@@ -35,13 +35,13 @@
   "error": null
  },
  "orr-stations/all": {
-  "lastAttempt": "2026-12-11T21:43:10.934Z",
-  "lastSuccess": "2026-12-11T21:43:10.934Z",
+  "lastAttempt": "2026-12-15T02:34:47.242Z",
+  "lastSuccess": "2026-12-15T02:34:47.242Z",
   "error": null
  },
  "naptan-stations/all": {
-  "lastAttempt": "2026-12-11T21:43:10.931Z",
-  "lastSuccess": "2026-12-11T21:43:10.931Z",
+  "lastAttempt": "2026-12-15T02:34:47.241Z",
+  "lastSuccess": "2026-12-15T02:34:47.241Z",
   "error": null
  },
  "ea-catchments/upper-mersey": {
@@ -155,33 +155,33 @@
   "error": null
  },
  "parliament-mps/all": {
-  "lastAttempt": "2026-12-11T22:09:55.239Z",
-  "lastSuccess": "2026-12-11T22:09:55.239Z",
+  "lastAttempt": "2026-12-15T02:34:53.893Z",
+  "lastSuccess": "2026-12-15T02:34:53.893Z",
   "error": null
  },
  "nhs-ae/all": {
-  "lastAttempt": "2026-12-11T22:34:30.751Z",
+  "lastAttempt": "2026-12-15T02:34:54.382Z",
   "lastSuccess": "2026-12-11T22:34:30.751Z",
-  "error": null
+  "error": "Could not find the latest A&E year page"
  },
  "nhs-rtt/all": {
-  "lastAttempt": "2026-12-11T22:34:33.916Z",
+  "lastAttempt": "2026-12-15T02:34:54.422Z",
   "lastSuccess": "2026-12-11T22:34:33.916Z",
-  "error": null
+  "error": "Could not find the latest waiting-times year page"
  },
  "ons-rents/all": {
-  "lastAttempt": "2026-12-11T22:35:34.975Z",
-  "lastSuccess": "2026-12-11T22:35:34.975Z",
+  "lastAttempt": "2026-12-15T02:34:56.340Z",
+  "lastSuccess": "2026-12-15T02:34:56.340Z",
   "error": null
  },
  "land-registry-hpi/all": {
-  "lastAttempt": "2026-12-11T22:35:37.021Z",
-  "lastSuccess": "2026-12-11T22:35:37.021Z",
+  "lastAttempt": "2026-12-15T02:34:58.771Z",
+  "lastSuccess": "2026-12-15T02:34:58.771Z",
   "error": null
  },
  "ofsted-schools/all": {
-  "lastAttempt": "2026-12-11T22:37:38.293Z",
-  "lastSuccess": "2026-12-11T22:37:38.293Z",
+  "lastAttempt": "2026-12-15T02:34:55.600Z",
+  "lastSuccess": "2026-12-15T02:34:55.600Z",
   "error": null
  }
 }
