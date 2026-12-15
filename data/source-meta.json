@@ -25,8 +25,8 @@
   "error": null
  },
  "ofgem-price-cap/all": {
-  "lastAttempt": "2026-12-15T02:34:19.824Z",
-  "lastSuccess": "2026-12-15T02:34:19.824Z",
+  "lastAttempt": "2026-12-15T20:27:25.924Z",
+  "lastSuccess": "2026-12-15T20:27:25.924Z",
   "error": null
  },
  "ons-boundaries/all": {
@@ -35,13 +35,13 @@
   "error": null
  },
  "orr-stations/all": {
-  "lastAttempt": "2026-12-15T02:34:47.242Z",
-  "lastSuccess": "2026-12-15T02:34:47.242Z",
+  "lastAttempt": "2026-12-15T20:27:46.392Z",
+  "lastSuccess": "2026-12-15T20:27:46.392Z",
   "error": null
  },
  "naptan-stations/all": {
-  "lastAttempt": "2026-12-15T02:34:47.241Z",
-  "lastSuccess": "2026-12-15T02:34:47.241Z",
+  "lastAttempt": "2026-12-15T20:27:46.391Z",
+  "lastSuccess": "2026-12-15T20:27:46.391Z",
   "error": null
  },
  "ea-catchments/upper-mersey": {
@@ -155,33 +155,33 @@
   "error": null
  },
  "parliament-mps/all": {
-  "lastAttempt": "2026-12-15T02:34:53.893Z",
-  "lastSuccess": "2026-12-15T02:34:53.893Z",
+  "lastAttempt": "2026-12-15T20:27:53.122Z",
+  "lastSuccess": "2026-12-15T20:27:53.122Z",
   "error": null
  },
  "nhs-ae/all": {
-  "lastAttempt": "2026-12-15T02:34:54.382Z",
+  "lastAttempt": "2026-12-15T20:28:05.679Z",
   "lastSuccess": "2026-12-11T22:34:30.751Z",
-  "error": "Could not find the latest A&E year page"
+  "error": "www.england.nhs.uk sent a bot check instead of the page (HTTP 202)"
  },
  "nhs-rtt/all": {
-  "lastAttempt": "2026-12-15T02:34:54.422Z",
+  "lastAttempt": "2026-12-15T20:28:17.768Z",
   "lastSuccess": "2026-12-11T22:34:33.916Z",
-  "error": "Could not find the latest waiting-times year page"
+  "error": "www.england.nhs.uk sent a bot check instead of the page (HTTP 202)"
  },
  "ons-rents/all": {
-  "lastAttempt": "2026-12-15T02:34:56.340Z",
-  "lastSuccess": "2026-12-15T02:34:56.340Z",
+  "lastAttempt": "2026-12-15T20:28:19.769Z",
+  "lastSuccess": "2026-12-15T20:28:19.769Z",
   "error": null
  },
  "land-registry-hpi/all": {
-  "lastAttempt": "2026-12-15T02:34:58.771Z",
-  "lastSuccess": "2026-12-15T02:34:58.771Z",
+  "lastAttempt": "2026-12-15T20:28:22.252Z",
+  "lastSuccess": "2026-12-15T20:28:22.252Z",
   "error": null
  },
  "ofsted-schools/all": {
-  "lastAttempt": "2026-12-15T02:34:55.600Z",
-  "lastSuccess": "2026-12-15T02:34:55.600Z",
+  "lastAttempt": "2026-12-15T20:28:18.906Z",
+  "lastSuccess": "2026-12-15T20:28:18.906Z",
   "error": null
  }
 }
