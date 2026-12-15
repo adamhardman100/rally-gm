@@ -87,6 +87,10 @@ To refresh the data yourself:
 - **Price cap:** Ofgem publishes regional rates as embedded widgets, not a data file. The importer reads the
   widgets and checks every value. If Ofgem redesigns the page the job will fail, and the Bills page will
   show "unavailable" once the current price period ends. Fix `pipeline/import-pricecap.ts` when that happens.
+- **Hospital waits:** NHS England keeps one page per financial year. If its statistics page lists none,
+  the importer tries this year's and last year's usual addresses. An error saying a "bot check" was sent
+  means NHS England's firewall turned away GitHub's servers; run `npm run import:hospitals` on your own
+  computer and commit the data instead.
 - **Water bills:** there is no data feed. The figure is entered by hand in `src/lib/bills.ts`; update it
   each spring.
 - **Fly-tipping:** councils count incidents differently, so the site compares each council with its own

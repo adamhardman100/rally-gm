@@ -5,7 +5,8 @@ import { unzipSync } from 'fflate';
 import { getBytes, getJson } from './lib/http.ts';
 import { parseCsv } from './lib/csv.ts';
 import { readJson, writeJson, runJob } from './lib/io.ts';
-import { firstLink, findLinks, geocode, getText, titleCase, monthOf } from './lib/web.ts';
+import { geocode, getText, titleCase, monthOf } from './lib/web.ts';
+import { newestFile } from './lib/nhs.ts';
 
 export interface TrustPlace {
   code: string;
@@ -34,14 +35,8 @@ const AE_HOME = 'https://www.england.nhs.uk/statistics/statistical-work-areas/ae
 const RTT_HOME = 'https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/';
 const num = (v: string | undefined) => Number((v ?? '').replace(/,/g, '')) || 0;
 const pct = (part: number, whole: number) => +((part / whole) * 100).toFixed(1);
-/** The newest financial-year page: the address ends "...-2026-27/". */
-const yearOf = (link: string) => /(20\d\d-\d\d)\/?$/.exec(link)?.[1] ?? '';
-const newestYear = (links: string[]) => links.sort((a, b) => yearOf(a).localeCompare(yearOf(b))).at(-1);
-
 const aeOk = await runJob('nhs-ae/all', async () => {
-  const year = newestYear(await findLinks(AE_HOME, /ae-attendances-and-emergency-admissions-20\d\d-\d\d\/?$/));
-  if (!year) throw new Error('Could not find the latest A&E year page');
-  const url = await firstLink(year, /\/[A-Za-z]+-20\d\d-CSV[^/]*\.csv$/i, 'the monthly A&E CSV');
+  const { url, note } = await newestFile(AE_HOME, 'ae-attendances-and-emergency-admissions-', /\/[A-Za-z]+-20\d\d-CSV[^/]*\.csv$/i, 'the monthly A&E CSV');
   const previous = readJson<AeFile | null>('data/health/ae.json', null);
 
   const rows = parseCsv(await getText(url));
@@ -99,15 +94,13 @@ const aeOk = await runJob('nhs-ae/all', async () => {
   places.sort((a, b) => a.code.localeCompare(b.code));
   writeJson('data/health/trusts.json', places, true);
   writeJson('data/health/ae.json', { month, url, england, trusts } satisfies AeFile);
-  return `${names.size} trusts for ${month}${previous?.month === month ? ' (no newer month)' : ''}, England ${england[1]}% within 4 hours`;
+  return `${names.size} trusts for ${month}${previous?.month === month ? ' (no newer month)' : ''}, England ${england[1]}% within 4 hours${note}`;
 });
 
 await runJob('nhs-rtt/all', async () => {
-  const year = newestYear(await findLinks(RTT_HOME, /rtt-data-20\d\d-\d\d\/?$/));
-  if (!year) throw new Error('Could not find the latest waiting-times year page');
-  const url = await firstLink(year, /Full-CSV-data-file-[^/]*\.zip$/i, 'the monthly waiting-times file');
+  const { url, note } = await newestFile(RTT_HOME, 'rtt-data-', /Full-CSV-data-file-[^/]*\.zip$/i, 'the monthly waiting-times file');
   const previous = readJson<WaitFile | null>('data/health/rtt.json', null);
-  if (previous?.url === url) return `No newer month than ${previous.month}`;
+  if (previous?.url === url) return `No newer month than ${previous.month}${note}`;
 
   const files = unzipSync(await getBytes(url, 300_000));
   const csvName = Object.keys(files).find((n) => /\.csv$/i.test(n));
@@ -165,6 +158,6 @@ await runJob('nhs-rtt/all', async () => {
   if (england[0] < 3_000_000 || england[1] < 30 || england[1] > 100) throw new Error(`Implausible England waiting list: ${england[0]}, ${england[1]}%`);
   const month = monthOf(rows[1][col('Period')]);
   writeJson('data/health/rtt.json', { month, url, england, trusts } satisfies WaitFile);
-  return `${Object.keys(trusts).length} providers for ${month}, England ${england[0].toLocaleString('en-GB')} waiting, ${england[1]}% within 18 weeks`;
+  return `${Object.keys(trusts).length} providers for ${month}, England ${england[0].toLocaleString('en-GB')} waiting, ${england[1]}% within 18 weeks${note}`;
 });
 void aeOk;

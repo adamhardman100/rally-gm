@@ -4,15 +4,29 @@ import { getBytes } from './http.ts';
 
 export const getText = async (url: string) => new TextDecoder('utf-8').decode(await getBytes(url));
 
-/** Every link on a page whose address matches, in page order, made absolute. */
-export async function findLinks(pageUrl: string, pattern: RegExp): Promise<string[]> {
-  const html = await getText(pageUrl);
+/** Every link in a page's HTML whose address matches, in page order, made absolute. */
+export function linksIn(html: string, pageUrl: string, pattern: RegExp): string[] {
   const links: string[] = [];
   for (const m of html.matchAll(/href="([^"]+)"/g)) {
     const href = m[1].replace(/&amp;/g, '&');
     if (pattern.test(href)) links.push(new URL(href, pageUrl).href);
   }
   return [...new Set(links)];
+}
+
+/** Every link on a page whose address matches, in page order, made absolute. */
+export const findLinks = async (pageUrl: string, pattern: RegExp) => linksIn(await getText(pageUrl), pageUrl, pattern);
+
+/** What a page turned out to be, for error messages: its title and size. */
+export function describePage(html: string): string {
+  const title = /<title[^>]*>([^<]*)/i.exec(html)?.[1].replace(/&amp;/g, '&').replace(/&raquo;/g, '»').replace(/\s+/g, ' ').trim();
+  return `${title ? `"${title.slice(0, 80)}"` : 'no title'}, ${html.length.toLocaleString('en-GB')} characters`;
+}
+
+/** The UK financial year (April to March) a date falls in, `back` years earlier: "2026-27". */
+export function financialYear(date: Date, back = 0): string {
+  const start = date.getUTCFullYear() - (date.getUTCMonth() < 3 ? 1 : 0) - back;
+  return `${start}-${String((start + 1) % 100).padStart(2, '0')}`;
 }
 
 export async function firstLink(pageUrl: string, pattern: RegExp, what: string): Promise<string> {
