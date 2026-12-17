@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575631,
- "snapshotAt": 1797457161643,
- "feedUpdatedAt": 1797456941495,
+ "snapshotAt": 1797473677925,
+ "feedUpdatedAt": 1797473437971,
  "overflows": [
   {
    "id": "UUP00002",
@@ -225,8 +225,8 @@
    "lon": -2.71911,
    "watercourse": "A tributary of Black Brook",
    "waterBody": "Black Brook (Mersey Estuary)",
-   "status": 1,
-   "statusStart": 1797400680500
+   "status": 0,
+   "statusStart": 1797460608500
   },
   {
    "id": "UUP00238",
@@ -702,8 +702,8 @@
    "lon": -2.83259,
    "watercourse": "Netherley Brook",
    "waterBody": "Netherley Brook",
-   "status": 1,
-   "statusStart": 1797422113574
+   "status": 0,
+   "statusStart": 1797461400013
   },
   {
    "id": "UUP01025",
@@ -739,7 +739,7 @@
    "watercourse": "Longford Brook via surface water sewer",
    "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
    "status": 0,
-   "statusStart": 1797267480000
+   "statusStart": 1797471840000
   },
   {
    "id": "UUP01064",
@@ -828,8 +828,8 @@
    "lon": -2.51673,
    "watercourse": "Pennington Brook",
    "waterBody": "Pennington Brook (Glaze)",
-   "status": 1,
-   "statusStart": 1797436200000
+   "status": 0,
+   "statusStart": 1797464280000
   },
   {
    "id": "UUP01150",
@@ -1315,7 +1315,7 @@
    "watercourse": "Shakerley Brook In Culvert",
    "waterBody": "Bedford Brook",
    "status": 0,
-   "statusStart": 1797322200000
+   "statusStart": 1797471000000
   },
   {
    "id": "UUP01817",
@@ -1341,8 +1341,8 @@
    "lon": -2.70057,
    "watercourse": "Sankey Brook",
    "waterBody": "Sankey Brook (Rainford Brook to Mersey)",
-   "status": 1,
-   "statusStart": 1797394526036
+   "status": 0,
+   "statusStart": 1797469475525
   },
   {
    "id": "UUP01820",
@@ -1476,8 +1476,8 @@
    "lon": -2.45976,
    "watercourse": "Moss Brook",
    "waterBody": "Astley Brook (Mersey)",
-   "status": 1,
-   "statusStart": 1797397417900
+   "status": 0,
+   "statusStart": 1797467366900
   },
   {
    "id": "UUP01976",
@@ -1855,7 +1855,7 @@
    "watercourse": "Culverted section of Windle Brook.(eventually discharges to Hardshaw Brook)",
    "waterBody": "Hardshaw (Windle) Brook",
    "status": 0,
-   "statusStart": 1797402120000
+   "statusStart": 1797471840000
   },
   {
    "id": "UUP02234",

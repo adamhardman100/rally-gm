@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575198,
- "snapshotAt": 1797457161406,
- "feedUpdatedAt": 1797456941495,
+ "snapshotAt": 1797473677647,
+ "feedUpdatedAt": 1797473437971,
  "overflows": [
   {
    "id": "UUP00004",
@@ -207,8 +207,8 @@
    "lon": -2.10692,
    "watercourse": "River Tame",
    "waterBody": "Tame (Swineshaw Brook to Mersey)",
-   "status": 1,
-   "statusStart": 1797402155602
+   "status": 0,
+   "statusStart": 1797458445424
   },
   {
    "id": "UUP00147",
@@ -648,8 +648,8 @@
    "lon": -1.92923,
    "watercourse": "Black Brook",
    "waterBody": "Black Brook (Upper Mersey)",
-   "status": 1,
-   "statusStart": 1797404847900
+   "status": 0,
+   "statusStart": 1797462389000
   },
   {
    "id": "UUP00453",
@@ -891,8 +891,8 @@
    "lon": -2.11782,
    "watercourse": "River Tame",
    "waterBody": "Tame (Swineshaw Brook to Mersey)",
-   "status": 1,
-   "statusStart": 1797418800000
+   "status": -1,
+   "statusStart": 1797470160000
   },
   {
    "id": "UUP00632",
@@ -1053,8 +1053,8 @@
    "lon": -1.99273,
    "watercourse": "River Etherow",
    "waterBody": "Etherow (Glossop Brook to Goyt)",
-   "status": -1,
-   "statusStart": 1797373542641
+   "status": 1,
+   "statusStart": 1797472238055
   },
   {
    "id": "UUP00814",
@@ -1234,7 +1234,7 @@
    "watercourse": "Glossop Brook",
    "waterBody": "Glossop Brook (Long Clough Brook to Etherow)",
    "status": 0,
-   "statusStart": 1797381360000
+   "statusStart": 1797471840000
   },
   {
    "id": "UUP00960",
@@ -2493,8 +2493,8 @@
    "lon": -1.99981,
    "watercourse": "River Goyt via SW Sewer",
    "waterBody": "Sett",
-   "status": 0,
-   "statusStart": 1797424440000
+   "status": 1,
+   "statusStart": 1797471600000
   },
   {
    "id": "UUP01956",
@@ -2511,8 +2511,8 @@
    "lon": -2.31802,
    "watercourse": "Mobberley Brook, a trib of the River Bollin",
    "waterBody": "Mobberley Brook",
-   "status": 1,
-   "statusStart": 1797455640000
+   "status": 0,
+   "statusStart": 1797461040000
   },
   {
    "id": "UUP01959",
@@ -2620,7 +2620,7 @@
    "watercourse": "River Bollin",
    "waterBody": "Bollin (Source to Dean)",
    "status": 0,
-   "statusStart": 1797455640000
+   "statusStart": 1797471840000
   },
   {
    "id": "UUP02050",
@@ -2701,7 +2701,7 @@
    "watercourse": "River Goyt",
    "waterBody": "Goyt (Randall Carr Brook to Sett)",
    "status": 0,
-   "statusStart": 1797455760000
+   "statusStart": 1797472800000
   },
   {
    "id": "UUP02107",
@@ -2754,8 +2754,8 @@
    "lon": -2.23979,
    "watercourse": "River Dean",
    "waterBody": "Dean (Bollington to Bollin)",
-   "status": 1,
-   "statusStart": 1797384766700
+   "status": 0,
+   "statusStart": 1797472666200
   },
   {
    "id": "UUP02138",
