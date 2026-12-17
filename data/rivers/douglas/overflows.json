@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575858,
- "snapshotAt": 1797500229413,
- "feedUpdatedAt": 1797500145389,
+ "snapshotAt": 1797524873849,
+ "feedUpdatedAt": 1797524742612,
  "overflows": [
   {
    "id": "UUP00012",
@@ -901,7 +901,7 @@
    "watercourse": "Castle Brook",
    "waterBody": "Eller Brook",
    "status": 0,
-   "statusStart": 1797498120000
+   "statusStart": 1797514200000
   },
   {
    "id": "UUP02091",
@@ -963,8 +963,8 @@
    "lon": -2.58775,
    "watercourse": "Kyln Clough",
    "waterBody": "Lostock US Farington Weir",
-   "status": 1,
-   "statusStart": 1797490080000
+   "status": 0,
+   "statusStart": 1797508080000
   },
   {
    "id": "UUP02163",
@@ -999,8 +999,8 @@
    "lon": -2.70759,
    "watercourse": "Syd Brook",
    "waterBody": "Syd Brook",
-   "status": 1,
-   "statusStart": 1797482453070
+   "status": 0,
+   "statusStart": 1797501141521
   },
   {
    "id": "UUP02289",
