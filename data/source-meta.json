@@ -25,8 +25,8 @@
   "error": null
  },
  "ofgem-price-cap/all": {
-  "lastAttempt": "2026-12-15T20:27:25.924Z",
-  "lastSuccess": "2026-12-15T20:27:25.924Z",
+  "lastAttempt": "2026-12-18T23:07:42.534Z",
+  "lastSuccess": "2026-12-18T23:07:42.534Z",
   "error": null
  },
  "ons-boundaries/all": {
@@ -35,13 +35,13 @@
   "error": null
  },
  "orr-stations/all": {
-  "lastAttempt": "2026-12-15T20:27:46.392Z",
-  "lastSuccess": "2026-12-15T20:27:46.392Z",
+  "lastAttempt": "2026-12-18T23:08:16.249Z",
+  "lastSuccess": "2026-12-18T23:08:16.249Z",
   "error": null
  },
  "naptan-stations/all": {
-  "lastAttempt": "2026-12-15T20:27:46.391Z",
-  "lastSuccess": "2026-12-15T20:27:46.391Z",
+  "lastAttempt": "2026-12-18T23:08:16.247Z",
+  "lastSuccess": "2026-12-18T23:08:16.247Z",
   "error": null
  },
  "ea-catchments/upper-mersey": {
@@ -155,8 +155,8 @@
   "error": null
  },
  "parliament-mps/all": {
-  "lastAttempt": "2026-12-15T20:27:53.122Z",
-  "lastSuccess": "2026-12-15T20:27:53.122Z",
+  "lastAttempt": "2026-12-18T23:08:21.073Z",
+  "lastSuccess": "2026-12-18T23:08:21.073Z",
   "error": null
  },
  "nhs-ae/all": {
@@ -170,18 +170,18 @@
   "error": null
  },
  "ons-rents/all": {
-  "lastAttempt": "2026-12-15T20:28:19.769Z",
-  "lastSuccess": "2026-12-15T20:28:19.769Z",
+  "lastAttempt": "2026-12-18T23:08:26.819Z",
+  "lastSuccess": "2026-12-18T23:08:26.819Z",
   "error": null
  },
  "land-registry-hpi/all": {
-  "lastAttempt": "2026-12-15T20:28:22.252Z",
-  "lastSuccess": "2026-12-15T20:28:22.252Z",
+  "lastAttempt": "2026-12-18T23:08:27.557Z",
+  "lastSuccess": "2026-12-18T23:08:27.557Z",
   "error": null
  },
  "ofsted-schools/all": {
-  "lastAttempt": "2026-12-15T20:28:18.906Z",
-  "lastSuccess": "2026-12-15T20:28:18.906Z",
+  "lastAttempt": "2026-12-18T23:08:22.534Z",
+  "lastSuccess": "2026-12-18T23:08:22.534Z",
   "error": null
  },
  "mhclg-deprivation/all": {
@@ -190,8 +190,8 @@
   "error": null
  },
  "moj-possessions/all": {
-  "lastAttempt": "2026-12-18T22:03:51.522Z",
-  "lastSuccess": "2026-12-18T22:03:51.522Z",
+  "lastAttempt": "2026-12-18T23:08:28.813Z",
+  "lastSuccess": "2026-12-18T23:08:28.813Z",
   "error": null
  },
  "mhclg-council-tax/all": {
@@ -225,8 +225,8 @@
   "error": null
  },
  "cqc-ratings/all": {
-  "lastAttempt": "2026-12-18T22:06:55.734Z",
-  "lastSuccess": "2026-12-18T22:06:55.734Z",
+  "lastAttempt": "2026-12-18T23:08:28.082Z",
+  "lastSuccess": "2026-12-18T23:08:28.082Z",
   "error": null
  }
 }
