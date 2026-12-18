@@ -88,6 +88,7 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
   import type { HomeData } from './HomeMap.astro';
   import { loadSafety } from '../lib/safety.ts';
   import { hospitalBlock, housingBlock, schoolsBlock } from '../lib/local-blocks.ts';
+  import { councilTaxBlock, possessionsBlock, recyclingBlock, roadsBlock, neighbourhoodBlock, careBlock, floodBlock } from '../lib/local-more.ts';
 
   const data: HomeData = JSON.parse(document.getElementById('home-data')!.textContent!);
   const NEARBY_KM = 2;
@@ -531,7 +532,7 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
     return block;
   }
 
-  function showArea(code: string, at: { lat: number; lon: number; postcode: string } | null) {
+  function showArea(code: string, at: { lat: number; lon: number; postcode: string; lsoa?: string; wardCode?: string; ward?: string } | null) {
     const b = councils[code];
     if (!b) return;
     deselect();
@@ -542,6 +543,7 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
       h('h2', {}, at ? at.postcode : b.name),
       h('div', { class: 'chips' }, chip(at ? b.name : 'Council area', true), chip(`${b.name} Council`)),
       ...streetsBlock(b),
+      recyclingBlock(code, b.name),
       h('div', { class: 'btn-stack' },
         button('Report a problem', b.fixMyStreet),
         button(`${b.name}'s five-year record`, `/streets/${b.id}/`, true),
@@ -555,11 +557,19 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
         content.push(h('h3', {}, 'Nearest station'), h('ul', { class: 'nearby' }, h('li', {}, item)));
       }
       content.push(nearbyBlock(at.lat, at.lon));
+      content.push(h('h3', {}, 'Flood warnings'), floodBlock(at.lat, at.lon, 'nearby tally'));
       content.push(safetyBlock(at.lat, at.lon));
+    }
+    content.push(h('h3', {}, at ? 'Roads near here' : `Roads in ${b.name}`), roadsBlock(code, b.name, at, b.fixMyStreet));
+    if (at) {
       content.push(h('h3', {}, 'Nearest hospital trust'), hospitalBlock(at.lat, at.lon));
+      content.push(h('h3', {}, 'GPs, dentists and care near here'), careBlock(at.lat, at.lon, 'nearby tally'));
       content.push(h('h3', {}, 'Schools near here'), schoolsBlock(at.lat, at.lon, 'nearby tally', 4));
+      content.push(h('h3', {}, 'This neighbourhood'), neighbourhoodBlock({ code, name: b.name, lsoa: at.lsoa, wardCode: at.wardCode, ward: at.ward }));
     }
     content.push(h('h3', {}, `Renting and buying in ${b.name}`), housingBlock(code, b.name));
+    content.push(h('h3', {}, `Evictions in ${b.name}`), possessionsBlock(code, b.name));
+    content.push(h('h3', {}, `Council tax in ${b.name}`), councilTaxBlock(code, b.name));
     if (data.billsLine) {
       content.push(h('h3', {}, 'Bills'), h('p', {}, data.billsLine), h('div', { class: 'btn-stack' }, button('What you can do', '/bills/', true)));
     }
@@ -760,7 +770,7 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
         status.textContent = `${r?.admin_district ?? 'That postcode'} is outside England. Rally covers England so far.`;
         return;
       }
-      showArea(code, { lat: r.latitude, lon: r.longitude, postcode: r.postcode });
+      showArea(code, { lat: r.latitude, lon: r.longitude, postcode: r.postcode, lsoa: r.codes?.lsoa21 ?? r.codes?.lsoa, wardCode: r.codes?.admin_ward, ward: r.admin_ward ?? undefined });
     } catch {
       status.textContent = 'The postcode lookup is not responding. Try again, or pick your council area on the map.';
     }

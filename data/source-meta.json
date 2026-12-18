@@ -20,8 +20,8 @@
   "error": null
  },
  "defra-flytipping/all": {
-  "lastAttempt": "2026-12-11T21:42:44.626Z",
-  "lastSuccess": "2026-12-11T21:42:44.626Z",
+  "lastAttempt": "2026-12-18T22:06:13.230Z",
+  "lastSuccess": "2026-12-18T22:06:13.230Z",
   "error": null
  },
  "ofgem-price-cap/all": {
@@ -182,6 +182,51 @@
  "ofsted-schools/all": {
   "lastAttempt": "2026-12-15T20:28:18.906Z",
   "lastSuccess": "2026-12-15T20:28:18.906Z",
+  "error": null
+ },
+ "mhclg-deprivation/all": {
+  "lastAttempt": "2026-12-18T22:03:58.091Z",
+  "lastSuccess": "2026-12-18T22:03:58.091Z",
+  "error": null
+ },
+ "moj-possessions/all": {
+  "lastAttempt": "2026-12-18T22:03:51.522Z",
+  "lastSuccess": "2026-12-18T22:03:51.522Z",
+  "error": null
+ },
+ "mhclg-council-tax/all": {
+  "lastAttempt": "2026-12-18T22:06:09.570Z",
+  "lastSuccess": "2026-12-18T22:06:09.570Z",
+  "error": null
+ },
+ "dft-collisions/all": {
+  "lastAttempt": "2026-12-18T22:03:59.079Z",
+  "lastSuccess": "2026-12-18T22:03:59.079Z",
+  "error": null
+ },
+ "dwp-child-poverty/all": {
+  "lastAttempt": "2026-12-18T22:06:11.585Z",
+  "lastSuccess": "2026-12-18T22:06:11.585Z",
+  "error": null
+ },
+ "defra-recycling/all": {
+  "lastAttempt": "2026-12-18T22:06:10.515Z",
+  "lastSuccess": "2026-12-18T22:06:10.515Z",
+  "error": null
+ },
+ "parliament-petitions/all": {
+  "lastAttempt": "2026-12-18T22:05:46.389Z",
+  "lastSuccess": "2026-12-18T22:05:46.389Z",
+  "error": null
+ },
+ "dft-road-ratings/all": {
+  "lastAttempt": "2026-12-18T22:03:56.232Z",
+  "lastSuccess": "2026-12-18T22:03:56.232Z",
+  "error": null
+ },
+ "cqc-ratings/all": {
+  "lastAttempt": "2026-12-18T22:06:55.734Z",
+  "lastSuccess": "2026-12-18T22:06:55.734Z",
   "error": null
  }
 }

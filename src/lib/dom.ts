@@ -31,6 +31,8 @@ export interface SavedArea {
   stations: string[]; // station ids, home first
   constituency?: string; // parliamentary constituency; missing on areas saved before this was added
   ward?: string;
+  wardCode?: string; // ONS ward code; missing on areas saved before December 2026
+  lsoa?: string; // the small neighbourhood (LSOA 2021) the postcode is in, for deprivation figures
 }
 const KEY = 'rally.area';
 export function loadArea(): SavedArea | null {

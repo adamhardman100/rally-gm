@@ -15,8 +15,9 @@ const { config, data } = buildHomeData(Date.now());
 
   <section id="setup" class="setup" hidden>
     <p>
-      Enter your postcode once to get your own page: your station, the sewage overflows and crime reported near you,
-      your hospital, schools and housing costs, your council's record and who represents you. It is saved on this device only. {config.site.name} never receives it.
+      Enter your postcode once to get your own page: your station, the sewage overflows, flood warnings, crime and road
+      collisions near you, your hospital, GPs, schools and housing costs, your neighbourhood, your council's record and who
+      represents you. It is saved on this device only. {config.site.name} never receives it.
     </p>
     <form id="find-form" novalidate>
       <label for="mine-postcode">Your postcode</label>
@@ -36,7 +37,7 @@ const { config, data } = buildHomeData(Date.now());
     </form>
     <p class="muted small">
       Your postcode is looked up with postcodes.io to find where it is. Its rough location, to about 100 metres, is
-      sent to Police.uk to find crime reported nearby.
+      sent to Police.uk to find crime reported nearby and to the Environment Agency to find flood warnings.
     </p>
   </section>
 
@@ -56,11 +57,12 @@ const { config, data } = buildHomeData(Date.now());
 
 <script>
   import { h, loadArea, saveArea } from '../lib/dom.ts';
-  import { findArea, stationsNear } from '../lib/find-area.ts';
+  import { findArea, stationsNear, completeArea } from '../lib/find-area.ts';
   import type { SavedArea } from '../lib/dom.ts';
   import { loadAreaData, overflowsNear, findMp } from '../lib/area-data.ts';
   import { loadSafety } from '../lib/safety.ts';
   import { hospitalBlock, housingBlock, schoolsBlock } from '../lib/local-blocks.ts';
+  import { councilTaxBlock, possessionsBlock, recyclingBlock, roadsBlock, neighbourhoodBlock, careBlock, floodBlock, petitionsBlock, votesBlock } from '../lib/local-more.ts';
   import { accounts, signedIn, accountsOn, ALERTS_WORDING } from '../lib/account.ts';
 
   // Arriving straight from joining: the area is saved to the account too, unless they untick it.
@@ -224,23 +226,6 @@ const { config, data } = buildHomeData(Date.now());
     return c;
   }
 
-  /** Areas saved before constituencies were added look theirs up once and keep it. */
-  async function constituencyOf(area: SavedArea): Promise<string | null> {
-    if (area.constituency) return area.constituency;
-    try {
-      const res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(area.postcode.replace(/\s+/g, ''))}`);
-      if (!res.ok) return null;
-      const { result: r } = await res.json();
-      if (!r?.parliamentary_constituency) return null;
-      area.constituency = r.parliamentary_constituency;
-      area.ward = r.admin_ward ?? undefined;
-      if (loadArea()?.postcode === area.postcode) saveArea(area);
-      return area.constituency ?? null;
-    } catch {
-      return null;
-    }
-  }
-
   function peopleCard(area: SavedArea) {
     const council = councils[area.code];
     const c = card('Having a say', 'Who represents you');
@@ -248,14 +233,17 @@ const { config, data } = buildHomeData(Date.now());
     const mpRow = row('Your MP', 'Loading…');
     const wardRow = row('Your ward', area.ward ?? 'Loading…');
     const buttons = h('div', { class: 'btn-stack' });
+    const more = h('div', {}); // how the MP voted and the petitions signed here, once the constituency is known
     c.append(
       h('ul', { class: 'plain people' }, mpRow, row('Your council', `${council.name} Council`), wardRow),
       h('p', {}, 'Your ward elects the councillors who sit on your council. There is no single open list of councillors, so we link to one that is kept up to date.'),
       buttons,
       h('p', { class: 'source' }, 'MPs from UK Parliament. Constituency, council and ward from postcodes.io.'),
+      more,
     );
-    constituencyOf(area).then(async (constituency) => {
-      wardRow.lastElementChild!.textContent = area.ward ?? 'Not found';
+    completeArea(area).then(async (done) => {
+      const constituency = done.constituency ?? null;
+      wardRow.lastElementChild!.textContent = done.ward ?? 'Not found';
       const mp = constituency ? await findMp(constituency) : null;
       const value = mpRow.lastElementChild!;
       if (!constituency) value.textContent = 'Could not be looked up just now.';
@@ -263,7 +251,9 @@ const { config, data } = buildHomeData(Date.now());
       else {
         value.replaceChildren(h('strong', {}, mp.name), ` (${mp.party}), ${constituency}`);
         buttons.prepend(button(`Contact ${mp.name}`, mp.contactUrl));
+        more.append(votesBlock(mp, 'plain'));
       }
+      if (constituency) more.append(petitionsBlock(constituency, 'plain'));
     });
     buttons.append(button('Find your councillors', 'https://www.writetothem.com/', true));
     return c;
@@ -313,7 +303,23 @@ const { config, data } = buildHomeData(Date.now());
       if (b.fixedPenalties !== null) figs.append(figure(n(b.fixedPenalties), b.incidentsPerPenalty ? `fines, one per ${n(b.incidentsPerPenalty)} incidents` : 'fixed penalty fines'));
       c.append(figs, h('p', {}, 'Fly-tipping is only published for whole councils, so this is your council, not your street.'), h('p', { class: 'source' }, `${b.year}. ${data.streetsNote}`));
     }
+    c.append(h('p', { class: 'kicker' }, 'Recycling'), recyclingBlock(area.code, b.name));
     c.append(h('div', { class: 'btn-stack' }, button('Report a problem', b.fixMyStreet), button(`${b.name}'s five-year record`, `/streets/${b.id}/`, true)));
+    return c;
+  }
+
+  /** Deprivation needs the neighbourhood code, which areas saved before December 2026 look up first. */
+  function neighbourhoodCard(area: SavedArea) {
+    const name = councils[area.code].name;
+    const box = h('div', {}, h('p', { class: 'source' }, 'Loading…'));
+    completeArea(area).then((done) => box.replaceChildren(neighbourhoodBlock({ code: done.code, name, lsoa: done.lsoa, wardCode: done.wardCode, ward: done.ward })));
+    return card('Neighbourhood', 'How your area is doing', box);
+  }
+
+  function billsCard(area: SavedArea) {
+    const name = councils[area.code].name;
+    const c = card('Bills', `Council tax in ${name}`, councilTaxBlock(area.code, name));
+    if (data.billsLine) c.append(h('p', { class: 'kicker' }, 'Energy price cap'), h('p', {}, data.billsLine), h('div', { class: 'btn-stack' }, button('What you can do about energy bills', '/bills/', true)));
     return c;
   }
 
@@ -330,16 +336,21 @@ const { config, data } = buildHomeData(Date.now());
         if (s) cards.push(trainCard(s, i === 0 ? 'Your home station' : 'Your second station'));
       });
     } else cards.push(card('Trains', 'Your station', h('p', { class: 'unavailable' }, 'Train performance figures unavailable.')));
+    const name = councils[area.code].name;
     cards.push(
       riverCard(area),
+      card('Flooding', 'Flood warnings near you', floodBlock(area.lat, area.lon, 'plain')),
       safetyCard(area),
+      card('Roads', 'Road safety and repairs', roadsBlock(area.code, name, { lat: area.lat, lon: area.lon }, b.fixMyStreet)),
       card('Health', 'Your nearest hospital trust', hospitalBlock(area.lat, area.lon)),
+      card('Care', 'GPs, dentists and care near you', careBlock(area.lat, area.lon, 'plain')),
       card('Schools', 'Schools near you', schoolsBlock(area.lat, area.lon, 'plain', 6)),
-      card('Housing', `Renting and buying in ${councils[area.code].name}`, housingBlock(area.code, councils[area.code].name)),
+      neighbourhoodCard(area),
+      card('Housing', `Renting and buying in ${name}`, housingBlock(area.code, name), h('p', { class: 'kicker' }, 'Evictions'), possessionsBlock(area.code, name)),
+      billsCard(area),
       streetCard(area),
       peopleCard(area),
     );
-    if (data.billsLine) cards.push(card('Bills', 'Energy price cap', h('p', {}, data.billsLine), h('div', { class: 'btn-stack' }, button('What you can do', '/bills/', true))));
     $('mine-grid').replaceChildren(...cards);
   }
 

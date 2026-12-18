@@ -5,12 +5,12 @@ import { trustsNear, loadHousing, schoolsNear, schoolResult, longMonth, PHASES }
 import type { Cost, TrustRow } from './area-data.ts';
 
 const n = (v: number) => v.toLocaleString('en-GB');
-const figure = (value: string, label: string) => h('div', { class: 'figure' }, h('b', {}, value), h('span', {}, label));
-const source = (text: string) => h('p', { class: 'source' }, text);
-const unavailable = (text: string) => h('p', { class: 'unavailable' }, text);
-const link = (label: string, href: string) => h('a', { class: 'btn secondary', href, target: '_blank', rel: 'noopener' }, label);
+export const figure = (value: string, label: string) => h('div', { class: 'figure' }, h('b', {}, value), h('span', {}, label));
+export const source = (text: string) => h('p', { class: 'source' }, text);
+export const unavailable = (text: string) => h('p', { class: 'unavailable' }, text);
+export const link = (label: string, href: string) => h('a', { class: 'btn secondary', href, target: '_blank', rel: 'noopener' }, label);
 
-function filled(build: () => Promise<Node[]>): HTMLElement {
+export function filled(build: () => Promise<Node[]>): HTMLElement {
   const box = h('div', {}, h('p', { class: 'source' }, 'Loading…'));
   build()
     .then((nodes) => box.replaceChildren(...nodes))

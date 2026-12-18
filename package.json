@@ -10,7 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test \"pipeline/**/*.test.ts\"",
+    "test": "node --test \"pipeline/**/*.test.ts\" \"src/**/*.test.ts\"",
     "fetch:boundary": "node pipeline/fetch-boundary.ts",
     "fetch:councils": "node pipeline/fetch-councils.ts",
     "fetch:overflows": "node pipeline/fetch-overflows.ts",
@@ -24,7 +24,16 @@
     "import:hospitals": "node pipeline/import-hospitals.ts",
     "import:schools": "node pipeline/import-schools.ts",
     "import:housing": "node pipeline/import-housing.ts",
-    "import:pricecap": "node pipeline/import-pricecap.ts"
+    "import:pricecap": "node pipeline/import-pricecap.ts",
+    "import:possessions": "node pipeline/import-possessions.ts",
+    "import:council-tax": "node pipeline/import-council-tax.ts",
+    "import:recycling": "node pipeline/import-recycling.ts",
+    "import:roads": "node pipeline/import-roads.ts",
+    "import:child-poverty": "node pipeline/import-child-poverty.ts",
+    "import:deprivation": "node pipeline/import-deprivation.ts",
+    "import:collisions": "node pipeline/import-collisions.ts",
+    "import:care": "node pipeline/import-care.ts",
+    "import:petitions": "node pipeline/import-petitions.ts"
   },
   "dependencies": {
     "@fontsource/oswald": "^5.3.1",

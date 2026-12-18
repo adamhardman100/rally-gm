@@ -4,6 +4,11 @@ import { h } from './dom.ts';
 import type { SavedArea } from './dom.ts';
 import { loadAreaData, overflowsNear, trustsNear, loadHousing, schoolsNear, schoolResult, findMp } from './area-data.ts';
 import { loadSafety } from './safety.ts';
+import { loadCouncilFigures, collisionsNear, neighbourhood } from './area-more.ts';
+import { completeArea } from './find-area.ts';
+import { floodsNear, FLOOD_KM } from './live.ts';
+import { COLLISION_KM } from './local-more.ts';
+import { decileWords } from './words.ts';
 
 export interface GlanceContext {
   trains: { periodName: string } | null;
@@ -48,6 +53,14 @@ export async function showGlance(box: HTMLElement, area: SavedArea, ctx: GlanceC
       .catch(() => l.none('Unavailable just now.'));
   };
 
+  // Only shown while a flood warning or alert is in force nearby.
+  add('Floods', mine, async (l) => {
+    const warnings = await floodsNear(area.lat, area.lon);
+    if (!warnings?.length) return l.el.remove();
+    const severe = warnings.filter((w) => w.severity <= 2).length;
+    l.set(n(severe || warnings.length), severe ? `flood warning${severe === 1 ? '' : 's'} in force within ${FLOOD_KM} km. Flooding is expected.` : `flood alert${warnings.length === 1 ? '' : 's'} within ${FLOOD_KM} km. Flooding is possible.`);
+  });
+
   const station = all.stations.find((s) => s.id === area.stations[0]);
   if (station) {
     add('Trains', `/#station/${station.id}`, (l) => {
@@ -73,6 +86,16 @@ export async function showGlance(box: HTMLElement, area: SavedArea, ctx: GlanceC
     l.set(n(s.total), `crimes reported within a mile in ${s.month}, ${n(s.antisocial)} of them antisocial behaviour.`);
   });
 
+  add('Roads', mine, async (l) => {
+    const [crashes, figures] = await Promise.all([collisionsNear(area.lat, area.lon, COLLISION_KM), loadCouncilFigures()]);
+    const rating = figures?.roads?.councils[area.code];
+    const repairs = rating ? ` ${rating[1]}'s road repairs are rated ${rating[0]}.` : '';
+    if (!crashes) return rating ? l.set(rating[0].charAt(0).toUpperCase() + rating[0].slice(1), `road repair rating for ${rating[1]}.`) : l.none('Road figures unavailable.');
+    const [first, last] = crashes.index.years;
+    const hurt = crashes.near.reduce((t, x) => t + x.row[4] + x.row[5], 0);
+    l.set(n(Math.round(hurt)), `people killed or seriously injured on roads within ${COLLISION_KM} km, ${first} to ${last}.${repairs}`);
+  });
+
   add('Health', mine, async (l) => {
     const found = await trustsNear(area.lat, area.lon, 1);
     const row = found?.near[0]?.row;
@@ -90,6 +113,15 @@ export async function showGlance(box: HTMLElement, area: SavedArea, ctx: GlanceC
     l.set(n(found.schools.length), `state schools within ${NEARBY_KM} km. ${below === 0 ? 'None has' : below === 1 ? '1 has' : `${n(below)} have`} a latest Ofsted result below "good" or "expected standard".`);
   });
 
+  add('Area', mine, async (l) => {
+    const done = await completeArea(area);
+    const found = done.lsoa ? await neighbourhood(area.code, done.lsoa) : null;
+    if (!found) return l.none('Deprivation figures unavailable for this neighbourhood.');
+    const decile = found.row[1];
+    l.el.querySelector('b')!.classList.add('name');
+    l.set(decile <= 5 ? `Most deprived ${decile * 10}%` : `Least deprived ${(11 - decile) * 10}%`, `Your neighbourhood is ${decileWords(decile)}, across income, jobs, health, education, crime, housing and surroundings.`);
+  });
+
   add('Housing', mine, async (l) => {
     const file = await loadHousing();
     const rent = file?.rents?.councils[area.code];
@@ -98,6 +130,14 @@ export async function showGlance(box: HTMLElement, area: SavedArea, ctx: GlanceC
     if (rent) l.set(`£${n(rent[0])}`, `average private rent a month in ${council.name}${up(rent[1])}.${price ? ` Average house price £${n(price[0])}.` : ''}`);
     else if (price) l.set(`£${n(price[0])}`, `average house price in ${council.name}${up(price[1])}.`);
     else l.none(`No rent or house price figures for ${council.name}.`);
+  });
+
+  add('Council tax', mine, async (l) => {
+    const figures = await loadCouncilFigures();
+    const tax = figures?.tax?.councils[area.code];
+    if (!tax) return l.none(`Council tax figures unavailable for ${council.name}.`);
+    const up = tax[1] ? `, ${tax[1] > 0 ? 'up' : 'down'} ${Math.abs(tax[1]).toFixed(1)}% on last year` : '';
+    l.set(`£${n(Math.round(tax[0]))}`, `a year for a Band D home in ${council.name}${up}.`);
   });
 
   add('Streets', `/streets/${council.id}/`, (l) => {

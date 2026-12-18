@@ -44,6 +44,15 @@ To refresh the data yourself:
 | `npm run import:pricecap` | Ofgem's energy price cap rates for the North West | Weekly |
 | `npm run import:flytipping` | Defra's fly-tipping figures for each council | Monthly |
 | `npm run import:annual` | Imports the Environment Agency's validated annual return | By hand, each spring |
+| `npm run import:petitions` | The open Parliament petitions most signed in each constituency | Daily |
+| `npm run import:care` | CQC ratings and locations for GP practices, dentists, hospitals and care services | Weekly |
+| `npm run import:possessions` | Landlords' claims to evict tenants, for each council (Ministry of Justice) | Weekly check, quarterly data |
+| `npm run import:council-tax` | Band D council tax for each council | Monthly check, yearly data |
+| `npm run import:recycling` | How much household waste each council recycles (Defra) | Monthly check, yearly data |
+| `npm run import:roads` | The Department for Transport's road repair rating for each council | Monthly check, yearly data |
+| `npm run import:child-poverty` | Children in low-income families, for each council and ward (DWP) | Monthly check, yearly data |
+| `npm run import:collisions` | Road collisions in England where someone was killed or seriously injured, last five years | Monthly check, new year each July |
+| `npm run import:deprivation` | The English Indices of Deprivation 2025, for every neighbourhood | By hand; a new edition every four to six years |
 | `npm run fetch:boundary` | Downloads catchment boundaries and river lines | Once per catchment |
 | `npm run fetch:councils` | Downloads an outline of every council in England for the map | Once, or when council boundaries change |
 | `npm test` | Runs the tests for the spill history logic | On every change |
@@ -100,6 +109,13 @@ To refresh the data yourself:
   each spring.
 - **Fly-tipping:** councils count incidents differently, so the site compares each council with its own
   past, not with its neighbours.
+- **Road collisions:** serious injuries use the Department for Transport's adjusted estimates (police forces
+  record injuries in different ways), so a collision can count as a fraction of a serious injury. Totals are
+  rounded on screen. Corrections DfT makes during the year are picked up with the next July release.
+- **Deprivation:** a ranking of neighbourhoods (LSOA 2021), not a measure. My area finds the visitor's
+  neighbourhood from postcodes.io. Ranks cannot be compared with the 2019 edition.
+- **Flood warnings and MP votes** are not imported: the visitor's browser asks the Environment Agency and
+  UK Parliament directly when they open their area, like crime figures from Police.uk.
 
 ## Add another river
 

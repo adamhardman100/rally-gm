@@ -21,7 +21,7 @@ in the Supabase SQL editor.
 
 ## Home
 
-- [ ] With a saved area, Home shows "Your area at a glance" with eight lines. *(Checked by Claude for Manchester and York.)*
+- [ ] With a saved area, Home shows "Your area at a glance" with eleven lines, plus a Floods line only while a flood warning or alert is in force nearby. *(Eleven lines checked by Claude for M1 1AE, 18 December.)*
 - [ ] Each line opens the right detail.
 - [ ] With no saved area, Home shows the welcome text and the England figures.
 
@@ -223,6 +223,24 @@ for the database and a made-up account, not signed in to the real test project.
 - [x] Home shows "Your Rally branch: Greater Manchester" when the saved area is in the branch. *(Checked by Claude.)*
 - [ ] The account page's "Your branch" card has "See your branch". *(Checked by Claude with a stand-in.)*
 - [ ] The owner has read About and the rules and filled in, or agreed, each "not decided yet" line.
+
+## Added 18 December: more local figures
+
+My area, the Home list and the map's postcode panel now show these. Check them with your own postcode and one in another part of England.
+
+- [ ] Flooding card: says there are no warnings, or lists them worst first with a link to each. Only a rough location is sent. *("No warnings" checked by Claude for M1 1AE.)* **A live warning has not been seen yet.**
+- [ ] Roads card: people killed or seriously injured within 1 km, how many were walking or cycling, and the council's green, amber or red road repair rating. In a county area the rating names the county council. *(Checked by Claude for Manchester.)*
+- [ ] Care card: nearest GP practices, dentists, care homes, care at home and NHS hospital, each with its CQC rating and a link to CQC. *(Checked by Claude for M1 1AE.)*
+- [ ] Neighbourhood card: how deprived the neighbourhood is overall and on seven subjects, and child poverty in the ward and council. *(Checked by Claude for M1 1AE.)*
+- [ ] A postcode in a ward that changed in 2025 or 2026 (for example in Coventry or Bradford) shows the council's child poverty figure without a ward figure. **Never tested.**
+- [ ] An area saved before 18 December fills in its neighbourhood and ward by itself the first time My area opens. **Never tested.**
+- [ ] Housing card, Evictions: landlords' claims and bailiff repossessions for the council, with the Shelter link. *(Checked by Claude for Manchester.)*
+- [ ] Bills card: Band D council tax and the average bill per home, with links to check your band and get help paying. *(Checked by Claude for Manchester.)*
+- [ ] Streets card: the council's recycling rate against England's. *(Checked by Claude for Manchester.)*
+- [ ] Having a say: the MP's five most recent votes (for or against, with a link to each) and the three most signed petitions in the constituency. *(Checked by Claude for Manchester Central.)*
+- [ ] The map's postcode search shows the same new sections. *(Checked by Claude for YO1 7HH.)*
+- [ ] The Sources page lists the eleven new sources. *(Checked by Claude.)*
+- [ ] With no internet for the live lookups, Flooding and the votes say "unavailable just now" and the rest of the page still works. **Never tested.**
 
 ## The access test
 

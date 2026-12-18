@@ -5,9 +5,9 @@ name: Refresh data
 on:
   schedule:
     - cron: '7 * * * *' # hourly: live storm overflow status
-    - cron: '25 5 * * *' # daily: rainfall for the day before
-    - cron: '40 6 * * 1' # weekly: energy price cap, train performance, MPs, schools, housing
-    - cron: '50 6 2 * *' # monthly: check for new fly-tipping statistics
+    - cron: '25 5 * * *' # daily: rainfall for the day before, petitions
+    - cron: '40 6 * * 1' # weekly: energy price cap, train performance, MPs, schools, housing, care ratings, evictions
+    - cron: '50 6 2 * *' # monthly: check for new fly-tipping, council tax, recycling, road, child poverty and collision figures
   workflow_dispatch:
     inputs:
       job:
@@ -27,7 +27,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -53,6 +53,12 @@ jobs:
         if: github.event.schedule == '25 5 * * *' || inputs.job == 'daily'
         continue-on-error: true
         run: npm run fetch:rainfall
+
+      - name: Petitions
+        id: petitions
+        if: github.event.schedule == '25 5 * * *' || inputs.job == 'daily'
+        continue-on-error: true
+        run: npm run import:petitions
 
       - name: Energy price cap
         id: pricecap
@@ -87,11 +93,59 @@ jobs:
         continue-on-error: true
         run: npm run import:housing
 
+      - name: Care ratings
+        id: care
+        if: github.event.schedule == '40 6 * * 1' || inputs.job == 'weekly'
+        continue-on-error: true
+        run: npm run import:care
+
       - name: Fly-tipping statistics
         id: flytipping
         if: github.event.schedule == '50 6 2 * *' || inputs.job == 'monthly'
         continue-on-error: true
         run: npm run import:flytipping
+
+      - name: Possession claims
+        id: possessions
+        if: github.event.schedule == '40 6 * * 1' || inputs.job == 'weekly'
+        continue-on-error: true
+        run: npm run import:possessions
+
+      - name: Council tax
+        id: counciltax
+        if: github.event.schedule == '50 6 2 * *' || inputs.job == 'monthly'
+        continue-on-error: true
+        run: npm run import:council-tax
+
+      - name: Recycling rates
+        id: recycling
+        if: github.event.schedule == '50 6 2 * *' || inputs.job == 'monthly'
+        continue-on-error: true
+        run: npm run import:recycling
+
+      - name: Road repair ratings
+        id: roads
+        if: github.event.schedule == '50 6 2 * *' || inputs.job == 'monthly'
+        continue-on-error: true
+        run: npm run import:roads
+
+      - name: Child poverty
+        id: childpoverty
+        if: github.event.schedule == '50 6 2 * *' || inputs.job == 'monthly'
+        continue-on-error: true
+        run: npm run import:child-poverty
+
+      - name: Road collisions
+        id: collisions
+        if: github.event.schedule == '50 6 2 * *' || inputs.job == 'monthly'
+        continue-on-error: true
+        run: npm run import:collisions
+
+      - name: Deprivation
+        id: deprivation
+        if: inputs.job == 'annual'
+        continue-on-error: true
+        run: npm run import:deprivation
 
       - name: Annual return
         id: annual
@@ -117,5 +171,5 @@ jobs:
           git push
 
       - name: Fail the run if any fetch failed
-        if: steps.overflows.outcome == 'failure' || steps.overflowsall.outcome == 'failure' || steps.names.outcome == 'failure' || steps.rainfall.outcome == 'failure' || steps.pricecap.outcome == 'failure' || steps.trains.outcome == 'failure' || steps.mps.outcome == 'failure' || steps.schools.outcome == 'failure' || steps.housing.outcome == 'failure' || steps.flytipping.outcome == 'failure' || steps.annual.outcome == 'failure'
+        if: steps.overflows.outcome == 'failure' || steps.overflowsall.outcome == 'failure' || steps.names.outcome == 'failure' || steps.rainfall.outcome == 'failure' || steps.pricecap.outcome == 'failure' || steps.trains.outcome == 'failure' || steps.mps.outcome == 'failure' || steps.schools.outcome == 'failure' || steps.housing.outcome == 'failure' || steps.flytipping.outcome == 'failure' || steps.annual.outcome == 'failure' || steps.petitions.outcome == 'failure' || steps.care.outcome == 'failure' || steps.possessions.outcome == 'failure' || steps.counciltax.outcome == 'failure' || steps.recycling.outcome == 'failure' || steps.roads.outcome == 'failure' || steps.childpoverty.outcome == 'failure' || steps.collisions.outcome == 'failure' || steps.deprivation.outcome == 'failure'
         run: exit 1

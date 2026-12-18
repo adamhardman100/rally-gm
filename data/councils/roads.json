@@ -1,0 +1,2083 @@
+{
+ "published": "2026-01",
+ "url": "https://assets.publishing.service.gov.uk/media/6960ce69a02fd76bbbc11784/roads-rag-ratings-underlying-metric-scores-carriageway-treatment-data.xlsx",
+ "counts": {
+  "green": 16,
+  "amber": 125,
+  "red": 13
+ },
+ "councils": {
+  "E07000223": [
+   "amber",
+   "West Sussex County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000032": [
+   "red",
+   "Derbyshire County Council",
+   "Red",
+   "Amber",
+   "Amber"
+  ],
+  "E07000224": [
+   "amber",
+   "West Sussex County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000170": [
+   "amber",
+   "Nottinghamshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000105": [
+   "amber",
+   "Kent County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000200": [
+   "red",
+   "Suffolk County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E09000002": [
+   "amber",
+   "London Borough of Barking and Dagenham",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E09000003": [
+   "amber",
+   "London Borough of Barnet",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000016": [
+   "amber",
+   "Barnsley Metropolitan Borough Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000066": [
+   "green",
+   "Essex County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000084": [
+   "amber",
+   "Hampshire County Council",
+   "Green",
+   "Amber",
+   "Amber"
+  ],
+  "E07000171": [
+   "amber",
+   "Nottinghamshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000022": [
+   "amber",
+   "Bath and North East Somerset Council",
+   "Red",
+   "Green",
+   "Amber"
+  ],
+  "E06000055": [
+   "red",
+   "Bedford Borough Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E09000004": [
+   "amber",
+   "London Borough of Bexley",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E08000025": [
+   "amber",
+   "Birmingham City Council",
+   "Amber",
+   "No rating",
+   "Amber"
+  ],
+  "E07000129": [
+   "red",
+   "Leicestershire County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E06000008": [
+   "amber",
+   "Blackburn with Darwen Borough Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E06000009": [
+   "amber",
+   "Blackpool Borough Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E07000033": [
+   "red",
+   "Derbyshire County Council",
+   "Red",
+   "Amber",
+   "Amber"
+  ],
+  "E08000001": [
+   "red",
+   "Bolton Metropolitan Borough Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E07000136": [
+   "amber",
+   "Lincolnshire County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E06000058": [
+   "amber",
+   "Bournemouth, Christchurch and Poole Council",
+   "Green",
+   "Amber",
+   "Amber"
+  ],
+  "E06000036": [
+   "amber",
+   "Bracknell Forest Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000032": [
+   "amber",
+   "City of Bradford Metropolitan District Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E07000067": [
+   "green",
+   "Essex County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000143": [
+   "amber",
+   "Norfolk County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E09000005": [
+   "amber",
+   "London Borough of Brent",
+   "Amber",
+   "Green",
+   "Red"
+  ],
+  "E07000068": [
+   "green",
+   "Essex County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E06000043": [
+   "amber",
+   "Brighton and Hove City Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E06000023": [
+   "amber",
+   "Bristol City Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000144": [
+   "amber",
+   "Norfolk County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E09000006": [
+   "amber",
+   "London Borough of Bromley",
+   "Red",
+   "Green",
+   "Red"
+  ],
+  "E07000234": [
+   "green",
+   "Worcestershire County Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E07000095": [
+   "amber",
+   "Hertfordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000172": [
+   "amber",
+   "Nottinghamshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000060": [
+   "amber",
+   "Buckinghamshire Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E07000117": [
+   "amber",
+   "Lancashire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000002": [
+   "amber",
+   "Bury Metropolitan Borough Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000033": [
+   "amber",
+   "Calderdale Metropolitan Borough Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000008": [
+   "amber",
+   "Cambridgeshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E09000007": [
+   "amber",
+   "London Borough of Camden",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000192": [
+   "amber",
+   "Staffordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000106": [
+   "amber",
+   "Kent County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000069": [
+   "green",
+   "Essex County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E06000056": [
+   "amber",
+   "Central Bedfordshire Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000130": [
+   "red",
+   "Leicestershire County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E07000070": [
+   "green",
+   "Essex County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000078": [
+   "green",
+   "Gloucestershire County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000177": [
+   "amber",
+   "Oxfordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000049": [
+   "amber",
+   "Cheshire East Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000050": [
+   "amber",
+   "Cheshire West and Chester Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000034": [
+   "red",
+   "Derbyshire County Council",
+   "Red",
+   "Amber",
+   "Amber"
+  ],
+  "E07000225": [
+   "amber",
+   "West Sussex County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000118": [
+   "amber",
+   "Lancashire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E09000001": [
+   "amber",
+   "City of London Corporation",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000071": [
+   "green",
+   "Essex County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E06000052": [
+   "amber",
+   "Cornwall Council",
+   "Green",
+   "Amber",
+   "Amber"
+  ],
+  "E07000079": [
+   "green",
+   "Gloucestershire County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E06000047": [
+   "amber",
+   "Durham County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000026": [
+   "green",
+   "Coventry City Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000226": [
+   "amber",
+   "West Sussex County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E09000008": [
+   "amber",
+   "London Borough of Croydon",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000063": [
+   "red",
+   "Cumberland Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E07000096": [
+   "amber",
+   "Hertfordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000005": [
+   "green",
+   "Darlington Borough Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000107": [
+   "amber",
+   "Kent County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000015": [
+   "amber",
+   "Derby City",
+   "Amber",
+   "Amber",
+   "Green"
+  ],
+  "E07000035": [
+   "red",
+   "Derbyshire County Council",
+   "Red",
+   "Amber",
+   "Amber"
+  ],
+  "E08000017": [
+   "amber",
+   "Doncaster Metropolitan Borough Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000059": [
+   "amber",
+   "Dorset Council",
+   "Amber",
+   "Amber",
+   "Green"
+  ],
+  "E07000108": [
+   "amber",
+   "Kent County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000027": [
+   "amber",
+   "Dudley Metropolitan Borough Council",
+   "Amber",
+   "Green",
+   "Red"
+  ],
+  "E09000009": [
+   "amber",
+   "London Borough of Ealing",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000009": [
+   "amber",
+   "Cambridgeshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000040": [
+   "amber",
+   "Devon County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E07000085": [
+   "amber",
+   "Hampshire County Council",
+   "Green",
+   "Amber",
+   "Amber"
+  ],
+  "E07000242": [
+   "amber",
+   "Hertfordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000137": [
+   "amber",
+   "Lincolnshire County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E06000011": [
+   "amber",
+   "East Riding of Yorkshire Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E07000193": [
+   "amber",
+   "Staffordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000244": [
+   "red",
+   "Suffolk County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E07000061": [
+   "amber",
+   "East Sussex County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E07000086": [
+   "amber",
+   "Hampshire County Council",
+   "Green",
+   "Amber",
+   "Amber"
+  ],
+  "E07000207": [
+   "amber",
+   "Surrey County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E09000010": [
+   "amber",
+   "London Borough of Enfield",
+   "Amber",
+   "Green",
+   "Red"
+  ],
+  "E07000072": [
+   "green",
+   "Essex County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000208": [
+   "amber",
+   "Surrey County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000036": [
+   "red",
+   "Derbyshire County Council",
+   "Red",
+   "Amber",
+   "Amber"
+  ],
+  "E07000041": [
+   "amber",
+   "Devon County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E07000087": [
+   "amber",
+   "Hampshire County Council",
+   "Green",
+   "Amber",
+   "Amber"
+  ],
+  "E07000010": [
+   "amber",
+   "Cambridgeshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000112": [
+   "amber",
+   "Kent County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000080": [
+   "green",
+   "Gloucestershire County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000119": [
+   "amber",
+   "Lancashire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000037": [
+   "amber",
+   "Gateshead Metropolitan Borough Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000173": [
+   "amber",
+   "Nottinghamshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000081": [
+   "green",
+   "Gloucestershire County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000088": [
+   "amber",
+   "Hampshire County Council",
+   "Green",
+   "Amber",
+   "Amber"
+  ],
+  "E07000109": [
+   "amber",
+   "Kent County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000145": [
+   "amber",
+   "Norfolk County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E09000011": [
+   "red",
+   "Royal Borough of Greenwich",
+   "Amber",
+   "Red",
+   "Red"
+  ],
+  "E07000209": [
+   "amber",
+   "Surrey County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E09000012": [
+   "amber",
+   "London Borough of Hackney",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000006": [
+   "amber",
+   "Halton Borough Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E09000013": [
+   "amber",
+   "London Borough of Hammersmith & Fulham",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000131": [
+   "red",
+   "Leicestershire County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E09000014": [
+   "amber",
+   "London Borough of Haringey",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000073": [
+   "green",
+   "Essex County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E09000015": [
+   "amber",
+   "London Borough of Harrow",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000089": [
+   "amber",
+   "Hampshire County Council",
+   "Green",
+   "Amber",
+   "Amber"
+  ],
+  "E06000001": [
+   "amber",
+   "Hartlepool Borough Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000062": [
+   "amber",
+   "East Sussex County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E07000090": [
+   "amber",
+   "Hampshire County Council",
+   "Green",
+   "Amber",
+   "Amber"
+  ],
+  "E09000016": [
+   "amber",
+   "London Borough of Havering",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000019": [
+   "amber",
+   "Herefordshire Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000098": [
+   "amber",
+   "Hertfordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000037": [
+   "red",
+   "Derbyshire County Council",
+   "Red",
+   "Amber",
+   "Amber"
+  ],
+  "E09000017": [
+   "green",
+   "London Borough of Hillingdon",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000132": [
+   "red",
+   "Leicestershire County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E07000227": [
+   "amber",
+   "West Sussex County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E09000018": [
+   "amber",
+   "London Borough of Hounslow",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000011": [
+   "amber",
+   "Cambridgeshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000120": [
+   "amber",
+   "Lancashire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000202": [
+   "red",
+   "Suffolk County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E06000046": [
+   "amber",
+   "Isle of Wight Council",
+   "Green",
+   "No rating",
+   "Amber"
+  ],
+  "E06000053": [
+   "amber",
+   "Council of the Isles of Scilly",
+   "Green",
+   "Green",
+   "Red"
+  ],
+  "E09000019": [
+   "amber",
+   "London Borough of Islington",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E09000020": [
+   "red",
+   "Royal Borough of Kensington and Chelsea",
+   "Red",
+   "Amber",
+   "Amber"
+  ],
+  "E07000146": [
+   "amber",
+   "Norfolk County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E06000010": [
+   "amber",
+   "Hull City Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E09000021": [
+   "amber",
+   "Royal Borough of Kingston upon Thames",
+   "Red",
+   "Green",
+   "Red"
+  ],
+  "E08000034": [
+   "amber",
+   "Kirklees Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000011": [
+   "amber",
+   "Knowsley Metropolitan Borough Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E09000022": [
+   "amber",
+   "London Borough of Lambeth",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000121": [
+   "amber",
+   "Lancashire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000035": [
+   "green",
+   "Leeds City Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E06000016": [
+   "amber",
+   "Leicester City Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E07000063": [
+   "amber",
+   "East Sussex County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E09000023": [
+   "green",
+   "London Borough of Lewisham",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000194": [
+   "amber",
+   "Staffordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000138": [
+   "amber",
+   "Lincolnshire County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E08000012": [
+   "amber",
+   "Liverpool City Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000032": [
+   "amber",
+   "Luton Borough Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E07000110": [
+   "amber",
+   "Kent County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000074": [
+   "green",
+   "Essex County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000235": [
+   "green",
+   "Worcestershire County Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E08000003": [
+   "green",
+   "Manchester City Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E07000174": [
+   "amber",
+   "Nottinghamshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000035": [
+   "amber",
+   "Medway Council",
+   "Amber",
+   "Amber",
+   "Red"
+  ],
+  "E07000133": [
+   "red",
+   "Leicestershire County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E09000024": [
+   "amber",
+   "London Borough of Merton",
+   "Red",
+   "Green",
+   "Amber"
+  ],
+  "E07000042": [
+   "amber",
+   "Devon County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E07000203": [
+   "red",
+   "Suffolk County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E07000228": [
+   "amber",
+   "West Sussex County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000002": [
+   "green",
+   "Middlesbrough Borough Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E06000042": [
+   "amber",
+   "Milton Keynes City Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000210": [
+   "amber",
+   "Surrey County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000091": [
+   "amber",
+   "Hampshire County Council",
+   "Green",
+   "Amber",
+   "Amber"
+  ],
+  "E07000175": [
+   "amber",
+   "Nottinghamshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000021": [
+   "amber",
+   "Newcastle City Council",
+   "Amber",
+   "Green",
+   "Red"
+  ],
+  "E07000195": [
+   "amber",
+   "Staffordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E09000025": [
+   "amber",
+   "London Borough of Newham",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000043": [
+   "amber",
+   "Devon County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E07000038": [
+   "red",
+   "Derbyshire County Council",
+   "Red",
+   "Amber",
+   "Amber"
+  ],
+  "E06000012": [
+   "amber",
+   "North East Lincolnshire Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000099": [
+   "amber",
+   "Hertfordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000139": [
+   "amber",
+   "Lincolnshire County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E06000013": [
+   "red",
+   "North Lincolnshire Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E07000147": [
+   "amber",
+   "Norfolk County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E06000061": [
+   "amber",
+   "North Northamptonshire Council",
+   "Amber",
+   "Amber",
+   "Red"
+  ],
+  "E06000024": [
+   "amber",
+   "North Somerset Council",
+   "Green",
+   "Amber",
+   "Green"
+  ],
+  "E08000022": [
+   "amber",
+   "North Tyneside Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000218": [
+   "amber",
+   "Warwickshire County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E07000134": [
+   "red",
+   "Leicestershire County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E06000065": [
+   "amber",
+   "North Yorkshire Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E06000057": [
+   "amber",
+   "Northumberland County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000148": [
+   "amber",
+   "Norfolk County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E06000018": [
+   "amber",
+   "Nottingham City Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000219": [
+   "amber",
+   "Warwickshire County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E07000135": [
+   "red",
+   "Leicestershire County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E08000004": [
+   "amber",
+   "Oldham Metropolitan Borough Council",
+   "Green",
+   "Green",
+   "Red"
+  ],
+  "E07000178": [
+   "amber",
+   "Oxfordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000122": [
+   "amber",
+   "Lancashire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000031": [
+   "amber",
+   "Peterborough City Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E06000026": [
+   "amber",
+   "Plymouth City Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000044": [
+   "green",
+   "Portsmouth City Council",
+   "Green",
+   "Green",
+   "Green"
+  ],
+  "E07000123": [
+   "amber",
+   "Lancashire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000038": [
+   "amber",
+   "Reading Borough Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E09000026": [
+   "amber",
+   "London Borough of Redbridge",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000003": [
+   "amber",
+   "Redcar and Cleveland Borough Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000236": [
+   "green",
+   "Worcestershire County Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E07000211": [
+   "amber",
+   "Surrey County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000124": [
+   "amber",
+   "Lancashire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E09000027": [
+   "amber",
+   "London Borough of Richmond upon Thames",
+   "Red",
+   "Green",
+   "Amber"
+  ],
+  "E08000005": [
+   "amber",
+   "Rochdale Metropolitan Borough Council",
+   "Amber",
+   "Green",
+   "Red"
+  ],
+  "E07000075": [
+   "green",
+   "Essex County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000125": [
+   "amber",
+   "Lancashire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000064": [
+   "amber",
+   "East Sussex County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E08000018": [
+   "green",
+   "Rotherham Metropolitan Borough Council",
+   "Green",
+   "Green",
+   "Green"
+  ],
+  "E07000220": [
+   "amber",
+   "Warwickshire County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E07000212": [
+   "amber",
+   "Surrey County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000176": [
+   "amber",
+   "Nottinghamshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000092": [
+   "amber",
+   "Hampshire County Council",
+   "Green",
+   "Amber",
+   "Amber"
+  ],
+  "E06000017": [
+   "amber",
+   "Rutland County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E08000006": [
+   "amber",
+   "Salford City Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000028": [
+   "green",
+   "Sandwell Metropolitan Borough Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E08000014": [
+   "amber",
+   "Sefton Metropolitan Borough Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000111": [
+   "amber",
+   "Kent County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000019": [
+   "amber",
+   "Sheffield City Council",
+   "Green",
+   "No rating",
+   "Amber"
+  ],
+  "E06000051": [
+   "amber",
+   "Shropshire Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E06000039": [
+   "red",
+   "Slough Borough Council",
+   "Amber",
+   "Red",
+   "Green"
+  ],
+  "E08000029": [
+   "amber",
+   "Solihull Metropolitan Borough Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000066": [
+   "amber",
+   "Somerset Council",
+   "Green",
+   "Red",
+   "Green"
+  ],
+  "E07000012": [
+   "amber",
+   "Cambridgeshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000039": [
+   "red",
+   "Derbyshire County Council",
+   "Red",
+   "Amber",
+   "Amber"
+  ],
+  "E06000025": [
+   "amber",
+   "South Gloucestershire Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000044": [
+   "amber",
+   "Devon County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E07000140": [
+   "amber",
+   "Lincolnshire County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E07000141": [
+   "amber",
+   "Lincolnshire County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E07000149": [
+   "amber",
+   "Norfolk County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E07000179": [
+   "amber",
+   "Oxfordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000126": [
+   "amber",
+   "Lancashire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000196": [
+   "amber",
+   "Staffordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000023": [
+   "amber",
+   "South Tyneside Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000045": [
+   "amber",
+   "Southampton City Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000033": [
+   "amber",
+   "Southend-on-Sea City Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E09000028": [
+   "amber",
+   "London Borough of Southwark",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000213": [
+   "amber",
+   "Surrey County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000240": [
+   "amber",
+   "Hertfordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000013": [
+   "amber",
+   "St Helens Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000197": [
+   "amber",
+   "Staffordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000198": [
+   "amber",
+   "Staffordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000243": [
+   "amber",
+   "Hertfordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000007": [
+   "amber",
+   "Stockport Metropolitan Borough Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000004": [
+   "amber",
+   "Stockton-on-Tees Borough Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000021": [
+   "amber",
+   "Stoke-on-Trent City Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000221": [
+   "amber",
+   "Warwickshire County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E07000082": [
+   "green",
+   "Gloucestershire County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E08000024": [
+   "amber",
+   "Sunderland City Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000214": [
+   "amber",
+   "Surrey County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E09000029": [
+   "amber",
+   "London Borough of Sutton",
+   "Red",
+   "Green",
+   "Red"
+  ],
+  "E07000113": [
+   "amber",
+   "Kent County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000030": [
+   "amber",
+   "Swindon Borough Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E08000008": [
+   "amber",
+   "Tameside Metropolitan Borough Council",
+   "Amber",
+   "Green",
+   "Red"
+  ],
+  "E07000199": [
+   "amber",
+   "Staffordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000215": [
+   "amber",
+   "Surrey County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000045": [
+   "amber",
+   "Devon County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E06000020": [
+   "amber",
+   "Telford & Wrekin Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000076": [
+   "green",
+   "Essex County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000093": [
+   "amber",
+   "Hampshire County Council",
+   "Green",
+   "Amber",
+   "Amber"
+  ],
+  "E07000083": [
+   "green",
+   "Gloucestershire County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000114": [
+   "amber",
+   "Kent County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000102": [
+   "amber",
+   "Hertfordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000034": [
+   "amber",
+   "Thurrock Council",
+   "Amber",
+   "Green",
+   "Red"
+  ],
+  "E07000115": [
+   "amber",
+   "Kent County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000027": [
+   "amber",
+   "Torbay Council",
+   "Green",
+   "Amber",
+   "Amber"
+  ],
+  "E07000046": [
+   "amber",
+   "Devon County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E09000030": [
+   "amber",
+   "London Borough of Tower Hamlets",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000009": [
+   "amber",
+   "Trafford Metropolitan Borough Council",
+   "Amber",
+   "Green",
+   "Red"
+  ],
+  "E07000116": [
+   "amber",
+   "Kent County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000077": [
+   "green",
+   "Essex County Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000180": [
+   "amber",
+   "Oxfordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000036": [
+   "amber",
+   "Wakefield Metropolitan District Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000030": [
+   "amber",
+   "Walsall Metropolitan Borough Council",
+   "Amber",
+   "Green",
+   "Red"
+  ],
+  "E09000031": [
+   "red",
+   "London Borough of Waltham Forest",
+   "Red",
+   "Amber",
+   "Red"
+  ],
+  "E09000032": [
+   "amber",
+   "London Borough of Wandsworth",
+   "Red",
+   "Green",
+   "Amber"
+  ],
+  "E06000007": [
+   "amber",
+   "Warrington Borough Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E07000222": [
+   "amber",
+   "Warwickshire County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E07000103": [
+   "amber",
+   "Hertfordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000216": [
+   "amber",
+   "Surrey County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000065": [
+   "amber",
+   "East Sussex County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E07000241": [
+   "amber",
+   "Hertfordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000037": [
+   "green",
+   "West Berkshire Council",
+   "Green",
+   "Green",
+   "Green"
+  ],
+  "E07000047": [
+   "amber",
+   "Devon County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E07000127": [
+   "amber",
+   "Lancashire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000142": [
+   "amber",
+   "Lincolnshire County Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E06000062": [
+   "red",
+   "West Northamptonshire Council",
+   "Red",
+   "Amber",
+   "Red"
+  ],
+  "E07000181": [
+   "amber",
+   "Oxfordshire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000245": [
+   "red",
+   "Suffolk County Council",
+   "Amber",
+   "Red",
+   "Amber"
+  ],
+  "E09000033": [
+   "amber",
+   "City of Westminster",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000064": [
+   "red",
+   "Westmorland and Furness Council",
+   "Amber",
+   "Amber",
+   "Amber"
+  ],
+  "E08000010": [
+   "green",
+   "Wigan Metropolitan Borough Council",
+   "Green",
+   "Green",
+   "Amber"
+  ],
+  "E06000054": [
+   "green",
+   "Wiltshire Council",
+   "Green",
+   "Amber",
+   "Green"
+  ],
+  "E07000094": [
+   "amber",
+   "Hampshire County Council",
+   "Green",
+   "Amber",
+   "Amber"
+  ],
+  "E06000040": [
+   "amber",
+   "Royal Borough of Windsor and Maidenhead",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E08000015": [
+   "amber",
+   "Wirral Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E07000217": [
+   "amber",
+   "Surrey County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E06000041": [
+   "amber",
+   "Wokingham Borough Council",
+   "Green",
+   "Amber",
+   "Green"
+  ],
+  "E08000031": [
+   "amber",
+   "City of Wolverhampton Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000237": [
+   "green",
+   "Worcestershire County Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E07000229": [
+   "amber",
+   "West Sussex County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000238": [
+   "green",
+   "Worcestershire County Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E07000128": [
+   "amber",
+   "Lancashire County Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ],
+  "E07000239": [
+   "green",
+   "Worcestershire County Council",
+   "Amber",
+   "Green",
+   "Green"
+  ],
+  "E06000014": [
+   "amber",
+   "City of York Council",
+   "Amber",
+   "Green",
+   "Amber"
+  ]
+ }
+}
