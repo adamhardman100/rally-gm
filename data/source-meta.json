@@ -160,14 +160,14 @@
   "error": null
  },
  "nhs-ae/all": {
-  "lastAttempt": "2026-12-15T20:28:05.679Z",
-  "lastSuccess": "2026-12-11T22:34:30.751Z",
-  "error": "www.england.nhs.uk sent a bot check instead of the page (HTTP 202)"
+  "lastAttempt": "2026-12-18T14:58:46.634Z",
+  "lastSuccess": "2026-12-18T14:58:46.634Z",
+  "error": null
  },
  "nhs-rtt/all": {
-  "lastAttempt": "2026-12-15T20:28:17.768Z",
-  "lastSuccess": "2026-12-11T22:34:33.916Z",
-  "error": "www.england.nhs.uk sent a bot check instead of the page (HTTP 202)"
+  "lastAttempt": "2026-12-18T14:58:46.703Z",
+  "lastSuccess": "2026-12-18T14:58:46.703Z",
+  "error": null
  },
  "ons-rents/all": {
   "lastAttempt": "2026-12-15T20:28:19.769Z",
