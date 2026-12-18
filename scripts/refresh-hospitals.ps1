@@ -19,7 +19,10 @@ $Marker = '.git\rally-hospitals-copy' # only a copy made by -Install is ever res
 
 function Invoke-Native([string]$what, [scriptblock]$command) {
   Write-Log "> $what"
-  & $command 2>&1 | ForEach-Object { Write-Log "  $_" }
+  & $command 2>&1 | ForEach-Object {
+    $text = if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.Exception.Message } else { "$_" }
+    if ($text.Trim()) { Write-Log "  $text" }
+  }
   return $LASTEXITCODE
 }
 function Write-Log([string]$line) {
@@ -33,8 +36,17 @@ if ($Install) {
   if (-not (Test-Path $Target)) {
     $url = (git -C $source remote get-url origin)
     if ((Invoke-Native "clone $url" { git clone --quiet $url $Target }) -ne 0) { exit 1 }
+  } elseif (Test-Path (Join-Path $Target $Marker)) {
+    Invoke-Native 'bring the copy up to date' { git -C $Target fetch --quiet origin main; git -C $Target reset --hard --quiet origin/main } | Out-Null
   }
   New-Item -ItemType File -Force -Path (Join-Path $Target $Marker) | Out-Null
+  # Commit under the same name as this working copy. The scheduled task cannot see settings that
+  # only exist inside other programs, so store them in the copy itself.
+  foreach ($key in 'user.name', 'user.email') {
+    $value = git -C $source config $key
+    if (-not $value) { $value = @{ 'user.name' = 'rally-data-bot'; 'user.email' = '41898282+github-actions[bot]@users.noreply.github.com' }[$key] }
+    git -C $Target config $key "$value"
+  }
   Push-Location $Target
   if ((Invoke-Native 'install packages' { npm ci --no-audit --no-fund --loglevel=error }) -ne 0) { Pop-Location; exit 1 }
   (Get-FileHash package-lock.json).Hash | Set-Content -Path '.git\rally-hospitals-lock' -Encoding ascii
@@ -83,7 +95,10 @@ if ($LASTEXITCODE -eq 0) {
   exit $importExit
 }
 $stamp = (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm'Z'")
-Invoke-Native 'commit' { git commit --quiet -m "data: hospitals refresh $stamp (from the owner's computer)" } | Out-Null
+if ((Invoke-Native 'commit' { git commit --quiet -m "data: hospitals refresh $stamp (from the owner's computer)" }) -ne 0) {
+  Write-Log 'Could not commit, so nothing was pushed.'
+  exit 1
+}
 
 # The GitHub schedule pushes too, so pull its commits in and try again if the push is refused.
 for ($try = 1; $try -le 3; $try++) {
