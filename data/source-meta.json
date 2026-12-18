@@ -5,8 +5,8 @@
   "error": null
  },
  "overflows-live/irwell": {
-  "lastAttempt": "2026-12-18T00:29:13.969Z",
-  "lastSuccess": "2026-12-18T00:29:13.969Z",
+  "lastAttempt": "2026-12-18T06:28:08.312Z",
+  "lastSuccess": "2026-12-18T06:28:08.312Z",
   "error": null
  },
  "ea-rainfall/irwell": {
@@ -60,18 +60,18 @@
   "error": null
  },
  "overflows-live/upper-mersey": {
-  "lastAttempt": "2026-12-18T00:29:14.340Z",
-  "lastSuccess": "2026-12-18T00:29:14.340Z",
+  "lastAttempt": "2026-12-18T06:28:08.815Z",
+  "lastSuccess": "2026-12-18T06:28:08.815Z",
   "error": null
  },
  "overflows-live/lower-mersey": {
-  "lastAttempt": "2026-12-18T00:29:14.525Z",
-  "lastSuccess": "2026-12-18T00:29:14.525Z",
+  "lastAttempt": "2026-12-18T06:28:09.097Z",
+  "lastSuccess": "2026-12-18T06:28:09.097Z",
   "error": null
  },
  "overflows-live/douglas": {
-  "lastAttempt": "2026-12-18T00:29:14.625Z",
-  "lastSuccess": "2026-12-18T00:29:14.625Z",
+  "lastAttempt": "2026-12-18T06:28:09.194Z",
+  "lastSuccess": "2026-12-18T06:28:09.194Z",
   "error": null
  },
  "ea-rainfall/upper-mersey": {
@@ -105,48 +105,48 @@
   "error": null
  },
  "overflows-all/anglian": {
-  "lastAttempt": "2026-12-18T00:29:15.810Z",
-  "lastSuccess": "2026-12-18T00:29:15.810Z",
+  "lastAttempt": "2026-12-18T06:28:09.720Z",
+  "lastSuccess": "2026-12-18T06:28:09.720Z",
   "error": null
  },
  "overflows-all/northumbrian": {
-  "lastAttempt": "2026-12-18T00:29:17.137Z",
-  "lastSuccess": "2026-12-18T00:29:17.137Z",
+  "lastAttempt": "2026-12-18T06:28:13.899Z",
+  "lastSuccess": "2026-12-18T06:28:13.899Z",
   "error": null
  },
  "overflows-all/severn-trent": {
-  "lastAttempt": "2026-12-18T00:29:17.914Z",
-  "lastSuccess": "2026-12-18T00:29:17.914Z",
+  "lastAttempt": "2026-12-18T06:28:14.307Z",
+  "lastSuccess": "2026-12-18T06:28:14.307Z",
   "error": null
  },
  "overflows-all/southern": {
-  "lastAttempt": "2026-12-18T00:29:18.996Z",
-  "lastSuccess": "2026-12-18T00:29:18.996Z",
+  "lastAttempt": "2026-12-18T06:28:15.096Z",
+  "lastSuccess": "2026-12-18T06:28:15.096Z",
   "error": null
  },
  "overflows-all/south-west": {
-  "lastAttempt": "2026-12-18T00:29:20.052Z",
-  "lastSuccess": "2026-12-18T00:29:20.052Z",
+  "lastAttempt": "2026-12-18T06:28:15.852Z",
+  "lastSuccess": "2026-12-18T06:28:15.852Z",
   "error": null
  },
  "overflows-all/thames": {
-  "lastAttempt": "2026-12-18T00:29:20.206Z",
-  "lastSuccess": "2026-12-18T00:29:20.206Z",
+  "lastAttempt": "2026-12-18T06:28:16.080Z",
+  "lastSuccess": "2026-12-18T06:28:16.080Z",
   "error": null
  },
  "overflows-all/united-utilities": {
-  "lastAttempt": "2026-12-18T00:29:20.839Z",
-  "lastSuccess": "2026-12-18T00:29:20.839Z",
+  "lastAttempt": "2026-12-18T06:28:16.648Z",
+  "lastSuccess": "2026-12-18T06:28:16.648Z",
   "error": null
  },
  "overflows-all/wessex": {
-  "lastAttempt": "2026-12-18T00:29:21.335Z",
-  "lastSuccess": "2026-12-18T00:29:21.335Z",
+  "lastAttempt": "2026-12-18T06:28:16.988Z",
+  "lastSuccess": "2026-12-18T06:28:16.988Z",
   "error": null
  },
  "overflows-all/yorkshire": {
-  "lastAttempt": "2026-12-18T00:29:22.900Z",
-  "lastSuccess": "2026-12-18T00:29:22.900Z",
+  "lastAttempt": "2026-12-18T06:28:17.839Z",
+  "lastSuccess": "2026-12-18T06:28:17.839Z",
   "error": null
  },
  "ea-edm-names/all": {
