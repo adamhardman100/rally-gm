@@ -6,7 +6,7 @@ on:
   schedule:
     - cron: '7 * * * *' # hourly: live storm overflow status
     - cron: '25 5 * * *' # daily: rainfall for the day before
-    - cron: '40 6 * * 1' # weekly: energy price cap, train performance, MPs, hospitals, schools, housing
+    - cron: '40 6 * * 1' # weekly: energy price cap, train performance, MPs, schools, housing
     - cron: '50 6 2 * *' # monthly: check for new fly-tipping statistics
   workflow_dispatch:
     inputs:
@@ -72,11 +72,8 @@ jobs:
         continue-on-error: true
         run: npm run import:mps
 
-      - name: Hospital waits
-        id: hospitals
-        if: github.event.schedule == '40 6 * * 1' || inputs.job == 'weekly'
-        continue-on-error: true
-        run: npm run import:hospitals
+      # Hospital waits are not fetched here: NHS England's firewall sends GitHub a bot check.
+      # They run from the owner's computer instead; see scripts/refresh-hospitals.ps1.
 
       - name: School inspections
         id: schools
@@ -120,5 +117,5 @@ jobs:
           git push
 
       - name: Fail the run if any fetch failed
-        if: steps.overflows.outcome == 'failure' || steps.overflowsall.outcome == 'failure' || steps.names.outcome == 'failure' || steps.rainfall.outcome == 'failure' || steps.pricecap.outcome == 'failure' || steps.trains.outcome == 'failure' || steps.mps.outcome == 'failure' || steps.hospitals.outcome == 'failure' || steps.schools.outcome == 'failure' || steps.housing.outcome == 'failure' || steps.flytipping.outcome == 'failure' || steps.annual.outcome == 'failure'
+        if: steps.overflows.outcome == 'failure' || steps.overflowsall.outcome == 'failure' || steps.names.outcome == 'failure' || steps.rainfall.outcome == 'failure' || steps.pricecap.outcome == 'failure' || steps.trains.outcome == 'failure' || steps.mps.outcome == 'failure' || steps.schools.outcome == 'failure' || steps.housing.outcome == 'failure' || steps.flytipping.outcome == 'failure' || steps.annual.outcome == 'failure'
         run: exit 1

@@ -35,7 +35,7 @@ To refresh the data yourself:
 | --- | --- | --- |
 | `npm run fetch:overflows` | Snapshots which storm overflows are spilling and updates the spill history | Hourly |
 | `npm run fetch:overflows-all` | Snapshots every English water company's storm overflows for the map | Hourly |
-| `npm run import:hospitals` | A&E and waiting list figures for each hospital trust | Weekly check, monthly data |
+| `npm run import:hospitals` | A&E and waiting list figures for each hospital trust | Fridays, from the owner's computer (see below) |
 | `npm run import:schools` | Latest Ofsted result and location for each state school | Weekly check, monthly data |
 | `npm run import:housing` | Average rent and house price for each council | Weekly check, monthly data |
 | `npm run import:mps` | Lists every MP with their party and constituency | Weekly |
@@ -87,10 +87,15 @@ To refresh the data yourself:
 - **Price cap:** Ofgem publishes regional rates as embedded widgets, not a data file. The importer reads the
   widgets and checks every value. If Ofgem redesigns the page the job will fail, and the Bills page will
   show "unavailable" once the current price period ends. Fix `pipeline/import-pricecap.ts` when that happens.
-- **Hospital waits:** NHS England keeps one page per financial year. If its statistics page lists none,
-  the importer tries this year's and last year's usual addresses. An error saying a "bot check" was sent
-  means NHS England's firewall turned away GitHub's servers; run `npm run import:hospitals` on your own
-  computer and commit the data instead.
+- **Hospital waits:** NHS England's firewall answers GitHub's servers with a bot check (first seen
+  15 December 2026), so this import is not in the GitHub schedule. A Windows scheduled task on the owner's
+  computer, "Rally hospital data", runs `scripts/refresh-hospitals.ps1` every Friday at 10:00 (or when the
+  computer is next on) in its own copy of the repository, `C:\dev\rally-hospitals`, and pushes the data.
+  Its log is `refresh-hospitals.log` in that copy. To set it up on another Windows computer, run
+  `powershell -ExecutionPolicy Bypass -File scripts\refresh-hospitals.ps1 -Install` from a working copy.
+  If nobody runs it for about 75 days, the site shows the hospital figures as unavailable.
+  NHS England keeps one page per financial year; if its statistics page lists none, the importer tries
+  this year's and last year's usual addresses.
 - **Water bills:** there is no data feed. The figure is entered by hand in `src/lib/bills.ts`; update it
   each spring.
 - **Fly-tipping:** councils count incidents differently, so the site compares each council with its own
