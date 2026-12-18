@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575858,
- "snapshotAt": 1797575289183,
- "feedUpdatedAt": 1797575132541,
+ "snapshotAt": 1797601509345,
+ "feedUpdatedAt": 1797601251142,
  "overflows": [
   {
    "id": "UUP00012",
@@ -802,7 +802,7 @@
    "watercourse": "Unnamed tributary of Syd Brook a tributary of the River Yarrow",
    "waterBody": "Syd Brook",
    "status": 0,
-   "statusStart": 1797403299895
+   "statusStart": 1797587612848
   },
   {
    "id": "UUP01726",
@@ -999,8 +999,8 @@
    "lon": -2.70759,
    "watercourse": "Syd Brook",
    "waterBody": "Syd Brook",
-   "status": 1,
-   "statusStart": 1797572777610
+   "status": 0,
+   "statusStart": 1797580316378
   },
   {
    "id": "UUP02289",
