@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575198,
- "snapshotAt": 1797704162947,
- "feedUpdatedAt": 1797703841850,
+ "snapshotAt": 1797717616459,
+ "feedUpdatedAt": 1797717342600,
  "overflows": [
   {
    "id": "UUP00004",
@@ -874,7 +874,7 @@
    "watercourse": "River Dean",
    "waterBody": "Dean (Bollington to Bollin)",
    "status": 0,
-   "statusStart": 1797702240000
+   "statusStart": 1797715800000
   },
   {
    "id": "UUP00628",
@@ -1053,8 +1053,8 @@
    "lon": -1.99273,
    "watercourse": "River Etherow",
    "waterBody": "Etherow (Glossop Brook to Goyt)",
-   "status": 0,
-   "statusStart": 1797703124950
+   "status": -1,
+   "statusStart": 1797713861311
   },
   {
    "id": "UUP00814",
@@ -1333,7 +1333,7 @@
    "watercourse": "River Goyt via surface water sewer",
    "waterBody": "Goyt (Etherow to Mersey)",
    "status": 0,
-   "statusStart": 1797702240000
+   "statusStart": 1797712560000
   },
   {
    "id": "UUP01042",
@@ -2584,7 +2584,7 @@
    "watercourse": "River Tame",
    "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
    "status": 0,
-   "statusStart": 1797702240000
+   "statusStart": 1797715800000
   },
   {
    "id": "UUP02005",
