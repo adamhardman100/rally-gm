@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575198,
- "snapshotAt": 1797688896333,
- "feedUpdatedAt": 1797688839809,
+ "snapshotAt": 1797704162947,
+ "feedUpdatedAt": 1797703841850,
  "overflows": [
   {
    "id": "UUP00004",
@@ -405,8 +405,8 @@
    "lon": -2.37448,
    "watercourse": "River Bollin",
    "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
-   "status": 1,
-   "statusStart": 1797685154700
+   "status": 0,
+   "statusStart": 1797697141700
   },
   {
    "id": "UUP00296",
@@ -874,7 +874,7 @@
    "watercourse": "River Dean",
    "waterBody": "Dean (Bollington to Bollin)",
    "status": 0,
-   "statusStart": 1797687000000
+   "statusStart": 1797702240000
   },
   {
    "id": "UUP00628",
@@ -1053,8 +1053,8 @@
    "lon": -1.99273,
    "watercourse": "River Etherow",
    "waterBody": "Etherow (Glossop Brook to Goyt)",
-   "status": 1,
-   "statusStart": 1797687656369
+   "status": 0,
+   "statusStart": 1797703124950
   },
   {
    "id": "UUP00814",
@@ -1333,7 +1333,7 @@
    "watercourse": "River Goyt via surface water sewer",
    "waterBody": "Goyt (Etherow to Mersey)",
    "status": 0,
-   "statusStart": 1797643320000
+   "statusStart": 1797702240000
   },
   {
    "id": "UUP01042",
@@ -2584,7 +2584,7 @@
    "watercourse": "River Tame",
    "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
    "status": 0,
-   "statusStart": 1797687000000
+   "statusStart": 1797702240000
   },
   {
    "id": "UUP02005",
