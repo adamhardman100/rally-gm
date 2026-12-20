@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575858,
- "snapshotAt": 1797717616892,
- "feedUpdatedAt": 1797717342600,
+ "snapshotAt": 1797727657377,
+ "feedUpdatedAt": 1797727584759,
  "overflows": [
   {
    "id": "UUP00012",
@@ -585,8 +585,8 @@
    "lon": -2.80662,
    "watercourse": "Tarra Carr Gutter",
    "waterBody": "Tarra Carr Gutter",
-   "status": 1,
-   "statusStart": 1797331340600
+   "status": 0,
+   "statusStart": 1797725727800
   },
   {
    "id": "UUP01212",
