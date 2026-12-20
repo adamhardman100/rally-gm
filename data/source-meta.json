@@ -10,8 +10,8 @@
   "error": null
  },
  "ea-rainfall/irwell": {
-  "lastAttempt": "2026-12-19T10:56:01.196Z",
-  "lastSuccess": "2026-12-19T10:56:01.196Z",
+  "lastAttempt": "2026-12-20T11:00:41.832Z",
+  "lastSuccess": "2026-12-20T11:00:41.832Z",
   "error": null
  },
  "ea-edm-annual/irwell": {
@@ -75,18 +75,18 @@
   "error": null
  },
  "ea-rainfall/upper-mersey": {
-  "lastAttempt": "2026-12-19T10:57:02.667Z",
-  "lastSuccess": "2026-12-19T10:57:02.667Z",
+  "lastAttempt": "2026-12-20T11:02:31.436Z",
+  "lastSuccess": "2026-12-20T11:02:31.436Z",
   "error": null
  },
  "ea-rainfall/lower-mersey": {
-  "lastAttempt": "2026-12-19T10:57:46.266Z",
-  "lastSuccess": "2026-12-19T10:57:46.266Z",
+  "lastAttempt": "2026-12-20T11:03:20.372Z",
+  "lastSuccess": "2026-12-20T11:03:20.372Z",
   "error": null
  },
  "ea-rainfall/douglas": {
-  "lastAttempt": "2026-12-19T10:58:55.943Z",
-  "lastSuccess": "2026-12-19T10:58:55.943Z",
+  "lastAttempt": "2026-12-20T11:04:28.922Z",
+  "lastSuccess": "2026-12-20T11:04:28.922Z",
   "error": null
  },
  "ea-edm-annual/upper-mersey": {
@@ -215,8 +215,8 @@
   "error": null
  },
  "parliament-petitions/all": {
-  "lastAttempt": "2026-12-19T11:01:18.596Z",
-  "lastSuccess": "2026-12-19T11:01:18.596Z",
+  "lastAttempt": "2026-12-20T11:07:05.337Z",
+  "lastSuccess": "2026-12-20T11:07:05.337Z",
   "error": null
  },
  "dft-road-ratings/all": {
