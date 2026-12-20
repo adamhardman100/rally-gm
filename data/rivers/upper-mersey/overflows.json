@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575198,
- "snapshotAt": 1797768059847,
- "feedUpdatedAt": 1797767736001,
+ "snapshotAt": 1797786704578,
+ "feedUpdatedAt": 1797786638763,
  "overflows": [
   {
    "id": "UUP00004",
@@ -405,8 +405,8 @@
    "lon": -2.37448,
    "watercourse": "River Bollin",
    "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
-   "status": -1,
-   "statusStart": 1797766511500
+   "status": 0,
+   "statusStart": 1797772008700
   },
   {
    "id": "UUP00296",
@@ -640,7 +640,7 @@
    "watercourse": "Unnamed tributary of the River Bollin",
    "waterBody": "Bollin (River Dean to Ashley Mill)",
    "status": 0,
-   "statusStart": 1797766200000
+   "statusStart": 1797771240000
   },
   {
    "id": "UUP00447",
@@ -1333,7 +1333,7 @@
    "watercourse": "River Goyt via surface water sewer",
    "waterBody": "Goyt (Etherow to Mersey)",
    "status": 0,
-   "statusStart": 1797766200000
+   "statusStart": 1797768360000
   },
   {
    "id": "UUP01042",
