@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575858,
- "snapshotAt": 1797802092540,
- "feedUpdatedAt": 1797801942684,
+ "snapshotAt": 1797815357064,
+ "feedUpdatedAt": 1797815139664,
  "overflows": [
   {
    "id": "UUP00012",
@@ -351,8 +351,8 @@
    "lon": -2.74511,
    "watercourse": "River Yarrow",
    "waterBody": "Yarrow Culbeck Brook to tidal",
-   "status": 1,
-   "statusStart": 1797326075420
+   "status": 0,
+   "statusStart": 1797808985800
   },
   {
    "id": "UUP00718",
