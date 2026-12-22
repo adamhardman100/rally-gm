@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575858,
- "snapshotAt": 1797929055269,
- "feedUpdatedAt": 1797928842690,
+ "snapshotAt": 1797957528749,
+ "feedUpdatedAt": 1797957340255,
  "overflows": [
   {
    "id": "UUP00012",
@@ -801,8 +801,8 @@
    "lon": -2.74837,
    "watercourse": "Unnamed tributary of Syd Brook a tributary of the River Yarrow",
    "waterBody": "Syd Brook",
-   "status": -1,
-   "statusStart": 1797853865000
+   "status": 0,
+   "statusStart": 1797940541889
   },
   {
    "id": "UUP01726",
@@ -901,7 +901,7 @@
    "watercourse": "Castle Brook",
    "waterBody": "Eller Brook",
    "status": 0,
-   "statusStart": 1797927960000
+   "statusStart": 1797934560000
   },
   {
    "id": "UUP02091",
@@ -964,7 +964,7 @@
    "watercourse": "Kyln Clough",
    "waterBody": "Lostock US Farington Weir",
    "status": 0,
-   "statusStart": 1797899280000
+   "statusStart": 1797933120000
   },
   {
    "id": "UUP02163",
@@ -999,8 +999,8 @@
    "lon": -2.70759,
    "watercourse": "Syd Brook",
    "waterBody": "Syd Brook",
-   "status": 1,
-   "statusStart": 1797855593880
+   "status": 0,
+   "statusStart": 1797951360514
   },
   {
    "id": "UUP02289",
