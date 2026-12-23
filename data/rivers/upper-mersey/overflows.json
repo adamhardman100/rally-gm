@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575198,
- "snapshotAt": 1797991702440,
- "feedUpdatedAt": 1797991583712,
+ "snapshotAt": 1798019286969,
+ "feedUpdatedAt": 1798019155791,
  "overflows": [
   {
    "id": "UUP00004",
@@ -640,7 +640,7 @@
    "watercourse": "Unnamed tributary of the River Bollin",
    "waterBody": "Bollin (River Dean to Ashley Mill)",
    "status": 0,
-   "statusStart": 1797924600000
+   "statusStart": 1798016400000
   },
   {
    "id": "UUP00447",
@@ -874,7 +874,7 @@
    "watercourse": "River Dean",
    "waterBody": "Dean (Bollington to Bollin)",
    "status": 0,
-   "statusStart": 1797939720000
+   "statusStart": 1798017240000
   },
   {
    "id": "UUP00628",
@@ -1053,8 +1053,8 @@
    "lon": -1.99273,
    "watercourse": "River Etherow",
    "waterBody": "Etherow (Glossop Brook to Goyt)",
-   "status": 1,
-   "statusStart": 1797987553448
+   "status": -1,
+   "statusStart": 1798017584219
   },
   {
    "id": "UUP00814",
@@ -1333,7 +1333,7 @@
    "watercourse": "River Goyt via surface water sewer",
    "waterBody": "Goyt (Etherow to Mersey)",
    "status": 0,
-   "statusStart": 1797990240000
+   "statusStart": 1798016520000
   },
   {
    "id": "UUP01042",
@@ -1747,7 +1747,7 @@
    "watercourse": "River Goyt",
    "waterBody": "Goyt (Etherow to Mersey)",
    "status": 0,
-   "statusStart": 1791971520000
+   "statusStart": 1798015920000
   },
   {
    "id": "UUP01396",
