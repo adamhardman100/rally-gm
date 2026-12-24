@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575198,
- "snapshotAt": 1798066175904,
- "feedUpdatedAt": 1798065998312,
+ "snapshotAt": 1798081771747,
+ "feedUpdatedAt": 1798081576690,
  "overflows": [
   {
    "id": "UUP00004",
@@ -1053,8 +1053,8 @@
    "lon": -1.99273,
    "watercourse": "River Etherow",
    "waterBody": "Etherow (Glossop Brook to Goyt)",
-   "status": -1,
-   "statusStart": 1798063288867
+   "status": 0,
+   "statusStart": 1798067645518
   },
   {
    "id": "UUP00814",
