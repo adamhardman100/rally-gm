@@ -184,6 +184,13 @@
     "boundaryNameField": "LAD24NM",
     "boundaryWhere": "LAD24CD LIKE 'E%'"
   },
+  "constituencies": {
+    "boundaryService": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Westminster_Parliamentary_Constituencies_July_2024_Boundaries_UK_BGC/FeatureServer/0",
+    "codeField": "PCON24CD",
+    "nameField": "PCON24NM",
+    "lookupService": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/WD24_PCON24_LAD24_UTLA24_UK_LU/FeatureServer/0",
+    "lookupCouncilField": "LAD24CD"
+  },
   "bills": {
     "energyRegion": "North Western England",
     "energyRegionLabel": "North West England",

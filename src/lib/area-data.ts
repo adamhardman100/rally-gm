@@ -229,6 +229,15 @@ export async function findMp(constituency: string): Promise<MpInfo | null> {
   return found ? { id: found[2], name: found[0], party: found[1], contactUrl: `https://members.parliament.uk/member/${found[2]}/contact` } : null;
 }
 
+// ---- Constituencies -------------------------------------------------------------
+/** What is inside one constituency. A part is null when its source is unavailable. Built by src/lib/constituencies.ts. */
+export interface ConstituencyFile {
+  overflows: { total: number; spilling: number; recent: number; offline: number; listed: OverflowRow[] } | null;
+  stations: string[] | null; // station ids
+  schools: { asAt: string; total: number; good: number; mixed: number; poor: number; none: number; listed: SchoolRow[] } | null; // listed: only those with serious concerns
+}
+export const loadConstituency = (id: string) => getJson<ConstituencyFile>(`/data/constituencies/${id}.json`);
+
 let operators: Promise<OperatorFile | null> | undefined;
 /** The train companies at one station, busiest first. Loaded the first time a station is opened. */
 export async function loadOperators(stationId: string): Promise<OperatorInfo[]> {

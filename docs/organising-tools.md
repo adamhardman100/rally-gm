@@ -4,7 +4,7 @@ What the accounts and organising side of Rally does, how it is built, and the ru
 Written for the next person or agent to work on it. Keep it current: when a feature is added
 or changed, change this file in the same commit.
 
-Last updated 12 December 2026.
+Last updated 24 December 2026.
 
 ## In one paragraph
 
@@ -59,8 +59,8 @@ An organiser can override a stage, with a reason. Stage changes are kept as hist
 - Choose whether to get news emails. Download everything held about them. Delete their account.
 
 **An organiser of a branch** (`/organise/`)
-- See the people in their branch only: filter by status, stage, council, campaign, tag,
-  interest, local group, "has recruited someone" or name; save filters.
+- See the people in their branch only: filter by status, stage, council or constituency, campaign,
+  tag, interest, local group, "has recruited someone" or name; save filters.
 - Open a person: notes, follow-ups, tags, stage override, emails sent, calls, stage history,
   groups. Email addresses show only on a person's own page, and each look is logged. Phone
   numbers are not shown there at all.
@@ -329,6 +329,13 @@ is logged in the audit log and the automations still run on the last copy of the
   alone) and add its rules to `run_extra_automations`, using `auto_send` for each email so the
   consent check and the two-a-week limit are applied in one place.
 
+- **The area filter** takes a council or a constituency, one at a time. A constituency is passed to
+  the database as `constituency:<name>` in the council filter (`p_council`), so saved filters,
+  emails, call lists and exports all take it. Only `org_matching` knows about it. Many
+  constituencies cross a council or branch edge: an organiser is offered the ones their branch
+  reaches, and still sees only their own branch's people in them. Branches and local groups stay
+  based on councils.
+
 ### Where things are
 
 | Path | What |
@@ -347,14 +354,16 @@ is logged in the audit log and the automations still run on the last copy of the
 | `supabase/migrations/0012_conveners.sql` | A convener's list of their group and their email to it |
 | `supabase/migrations/0013_import_export.sql` | Importing contacts from a file and exporting a filtered list, admins only |
 | `supabase/migrations/0014_welcome_front_door.sql` | When someone finished their first steps; public member and supporter counts for a branch |
+| `supabase/migrations/0015_constituency_filter.sql` | Filtering people by constituency |
 | `supabase/seed/fake_people.sql` | 300 made-up people with test campaigns, votes, actions and calls. Safe to re-run |
-| `supabase/tests/access.sql` | 130 checks of who can and cannot do what. Run after any change to the rules |
+| `supabase/tests/access.sql` | 135 checks of who can and cannot do what. Run after any change to the rules |
 | `src/lib/account.ts` | Database client, shared types, consent wording versions |
 | `src/lib/org-extra.ts` | Most of the Organise page: tags, filters, report, admin, timer, groups, events |
 | `src/lib/org-more.ts` | The newer sections of the Organise page: member votes, campaign actions, call lists, recruiting, the growth chart |
 | `src/pages/welcome.astro` | The first steps after joining |
 | `src/pages/about.astro`, `rules.astro`, `branches/[id].astro` | The public pages about Rally, its rules and each branch |
 | `src/lib/branches.ts` | The branches and their councils, read from the site settings when the site is built |
+| `pipeline/lib/constituencies.ts` | Every constituency and the councils it covers, for the area filter and the map |
 | `src/lib/find-area.ts` | The postcode lookup shared by My area and the first steps |
 | `src/lib/csv.ts` | Reads and writes spreadsheet (CSV) files in the browser for import and export |
 | `src/lib/letters.ts` | Drafts the letter to an MP or a company in the browser |

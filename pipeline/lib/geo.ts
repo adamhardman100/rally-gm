@@ -31,6 +31,47 @@ export function findWaterBody(b: CatchmentBoundary, lon: number, lat: number): P
   return null;
 }
 
+/** Distance in km from a point to the nearest edge of a ring. Good for the short distances used here. */
+function kmToRing(lon: number, lat: number, ring: Ring): number {
+  const kx = 111.32 * Math.cos((lat * Math.PI) / 180);
+  const ky = 110.57;
+  let best = Infinity;
+  for (let i = 1; i < ring.length; i++) {
+    const [ax, ay] = [(ring[i - 1][0] - lon) * kx, (ring[i - 1][1] - lat) * ky];
+    const [dx, dy] = [(ring[i][0] - lon) * kx - ax, (ring[i][1] - lat) * ky - ay];
+    const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+    best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+  }
+  return best;
+}
+
+/**
+ * Makes a function that says which area a point is in. A point in none of them (an outfall just
+ * off the shore, say) belongs to the nearest area if one is within `reachKm`. Areas are boxed
+ * first, so checking tens of thousands of points is quick.
+ */
+export function areaFinder<F extends Pick<PolygonFeature, 'geometry'>>(features: F[], reachKm = 0): (lon: number, lat: number) => F | null {
+  const areas = features.map((f) => {
+    const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    return { f, polys, box: bbox({ type: 'FeatureCollection', features: [f as unknown as PolygonFeature] }) };
+  });
+  return (lon, lat) => {
+    const near = (padLon: number, padLat: number) =>
+      areas.filter(({ box: [x0, y0, x1, y1] }) => lon >= x0 - padLon && lon <= x1 + padLon && lat >= y0 - padLat && lat <= y1 + padLat);
+    const inside = near(0, 0).find((a) => a.polys.some((p) => inPolygon(lon, lat, p)));
+    if (inside || !reachKm) return inside?.f ?? null;
+    let best: F | null = null;
+    let km = reachKm;
+    for (const a of near(reachKm / (111.32 * Math.cos((lat * Math.PI) / 180)), reachKm / 110.57)) {
+      for (const p of a.polys) {
+        const d = kmToRing(lon, lat, p[0]);
+        if (d <= km) [best, km] = [a.f, d];
+      }
+    }
+    return best;
+  };
+}
+
 export function bbox(b: CatchmentBoundary): [number, number, number, number] {
   let [minX, minY, maxX, maxY] = [Infinity, Infinity, -Infinity, -Infinity];
   for (const f of b.features) {

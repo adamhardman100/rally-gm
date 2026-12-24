@@ -228,5 +228,10 @@
   "lastAttempt": "2026-12-21T16:05:49.181Z",
   "lastSuccess": "2026-12-21T16:05:49.181Z",
   "error": null
+ },
+ "ons-constituencies/all": {
+  "lastAttempt": "2026-12-24T17:15:41.437Z",
+  "lastSuccess": "2026-12-24T17:15:41.437Z",
+  "error": null
  }
 }

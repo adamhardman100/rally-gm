@@ -79,6 +79,7 @@ export interface PilotConfig {
   lines: unknown[];
   boroughs: Borough[]; // the councils in the first branch
   streets: { flytippingContentApi: string; boundaryService: string; boundaryCodeField: string; boundaryNameField: string; boundaryWhere: string };
+  constituencies: { boundaryService: string; codeField: string; nameField: string; lookupService: string; lookupCouncilField: string };
   trains: { stationTableCsv: string; operatorTableCsv: string; stationLocationsCsv: string; delayRepayUrl: string };
   // Police forces that do not send street-level crime to Police.uk: force id -> name.
   safety: { forcesWithoutStreetData: Record<string, string> };

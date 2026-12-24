@@ -26,25 +26,27 @@ interface Feature {
 }
 
 /**
- * Downloads council outlines from the Office for National Statistics.
- * `simplify` is in degrees: leave it out for full detail (large), or pass about
- * 0.0015 for a light outline that is good enough to draw on a national map.
+ * Downloads outlines of councils, or of any other set of areas, from the Office for National
+ * Statistics. `simplify` is in degrees: leave it out for full detail (large), or pass about
+ * 0.0015 for a light outline that is good enough to draw on a national map. `decimals` is how
+ * finely each point is placed: 4 is about 10 metres, 5 about one.
  */
 export async function fetchOutlines(
   service: string,
   fields: { code: string; name: string },
   where: string,
   simplify?: number,
+  decimals = 4,
 ): Promise<CatchmentBoundary & { features: (PolygonFeature & { properties: Council })[] }> {
   const features: (PolygonFeature & { properties: Council })[] = [];
-  const PAGE = 60;
+  const PAGE = simplify ? 60 : 15; // full-detail answers are big, and the service cuts off ones that are too big
   for (let offset = 0; ; offset += PAGE) {
     const q = new URLSearchParams({
       where,
       outFields: `${fields.code},${fields.name}`,
       orderByFields: fields.code,
       outSR: '4326',
-      geometryPrecision: '4',
+      geometryPrecision: String(decimals),
       resultOffset: String(offset),
       resultRecordCount: String(PAGE),
       f: 'geojson',
@@ -60,7 +62,7 @@ export async function fetchOutlines(
     if (got.length < PAGE) break;
   }
   const ids = new Set(features.map((f) => f.properties.id));
-  if (ids.size !== features.length) throw new Error('Two councils ended up with the same id');
+  if (ids.size !== features.length) throw new Error('Two areas ended up with the same id');
   return { type: 'FeatureCollection', features };
 }
 

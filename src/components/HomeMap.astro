@@ -1,6 +1,6 @@
 ---
-// The Home map: council outlines (streets), stations (trains) and storm overflow pins (rivers), with
-// theme filters and a postcode search. Picking anything on the map opens its
+// The Home map: council or constituency outlines, stations (trains) and storm overflow pins (rivers),
+// with theme filters and a postcode search. Picking anything on the map opens its
 // details and actions in the side panel. Everything is also reachable from the
 // panel's links, for anyone who can't use a map.
 import 'leaflet/dist/leaflet.css';
@@ -49,6 +49,10 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
       Schools
     </button>
   </div>
+  <div class="map-areas" role="group" aria-label="Areas on the map">
+    <button type="button" data-areas="councils" aria-pressed="true">Councils</button>
+    <button type="button" data-areas="constituencies" aria-pressed="false">Constituencies</button>
+  </div>
   <div id="home-map" aria-label="Map of England"></div>
   <ul class="legend map-legend">
     {data.overflows ? (
@@ -82,13 +86,13 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
     STATE_LABEL, MAP_INK, pinSvg, stationSvg,
   } from '../lib/map-style.ts';
   import { h, kmBetween, cleanPostcode, loadArea } from '../lib/dom.ts';
-  import { loadAreaData, loadOperators, tilesIn, tileKey, loadOverflowTile, overflowsNear, findOverflow, loadHospitals, aeLevel, loadSchoolIndex, loadSchoolTile, schoolResult, PHASES } from '../lib/area-data.ts';
+  import { loadAreaData, loadOperators, tilesIn, tileKey, loadOverflowTile, overflowsNear, findOverflow, loadHospitals, aeLevel, loadSchoolIndex, loadSchoolTile, schoolResult, PHASES, findMp, loadConstituency, placeKey } from '../lib/area-data.ts';
   import type { BoroughInfo, StationInfo, OverflowRow, TrustRow, SchoolRow } from '../lib/area-data.ts';
   import { hospitalSvg, schoolSvg } from '../lib/map-style.ts';
   import type { HomeData } from './HomeMap.astro';
   import { loadSafety } from '../lib/safety.ts';
   import { hospitalBlock, housingBlock, schoolsBlock } from '../lib/local-blocks.ts';
-  import { councilTaxBlock, possessionsBlock, recyclingBlock, roadsBlock, neighbourhoodBlock, careBlock, floodBlock } from '../lib/local-more.ts';
+  import { councilTaxBlock, possessionsBlock, recyclingBlock, roadsBlock, neighbourhoodBlock, careBlock, floodBlock, petitionsBlock } from '../lib/local-more.ts';
 
   const data: HomeData = JSON.parse(document.getElementById('home-data')!.textContent!);
   const NEARBY_KM = 2;
@@ -113,6 +117,7 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
 
   const riverLines = L.layerGroup().addTo(map);
   const boroughs = L.layerGroup().addTo(map);
+  const seats = L.layerGroup(); // constituency outlines, fetched the first time someone asks for them
   const stations = new MarkerClusterGroup<L.Marker>({
     maxClusterRadius: 50,
     disableClusteringAtZoom: STATION_UNCLUSTER_ZOOM,
@@ -156,6 +161,9 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
   const boroughLayers = new Map<string, L.Path>(); // ONS code -> outline
   const overflowLayers = new Map<string, L.Layer>(); // overflow id -> pin or dot
   let selectedBorough: string | null = null;
+  interface Seat { id: string; name: string; code: string; councils: string[] }
+  const seatLayers = new Map<string, { seat: Seat; path: L.Polygon }>(); // constituency id -> outline
+  let selectedSeat: string | null = null;
   let selectedMarker: L.Marker | null = null;
   const markSelected = () => selectedMarker?.getElement()?.classList.add('is-selected');
   map.on('zoomend moveend', markSelected); // clustering redraws pins, so re-apply the highlight
@@ -332,6 +340,34 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
   for (const url of data.riverLines) {
     getJson(url).then((geo) => geo && L.geoJSON(geo, { style: RIVER_STYLE, interactive: false }).addTo(riverLines));
   }
+  /** Hover and click for one area's outline, whether it is a council or a constituency. */
+  function outline(path: L.Path, name: string, isSelected: () => boolean, pick: () => void) {
+    path.bindTooltip(name, { direction: 'center', className: 'borough-label' });
+    path.on('mouseover', () => !isSelected() && path.setStyle(BOROUGH_HOVER));
+    path.on('mouseout', () => !isSelected() && path.setStyle(BOROUGH_STYLE));
+    path.on('click', pick);
+  }
+  let seatsReady: Promise<boolean> | undefined;
+  /** Fetches the constituency outlines once. Resolves to false if they can't be loaded, so it can be tried again. */
+  function loadSeats(): Promise<boolean> {
+    seatsReady ??= getJson('/geo/constituencies.json').then((geo) => {
+      if (!geo?.features?.length) {
+        seatsReady = undefined;
+        return false;
+      }
+      L.geoJSON(geo, {
+        style: BOROUGH_STYLE,
+        onEachFeature(feature, l) {
+          const seat = feature.properties as Seat;
+          const path = l as L.Polygon;
+          seatLayers.set(seat.id, { seat, path });
+          outline(path, seat.name, () => seat.id === selectedSeat, () => showSeat(seat.id, null));
+        },
+      }).addTo(seats);
+      return true;
+    });
+    return seatsReady;
+  }
   Promise.all([loadAreaData(), getJson('/geo/councils.json')]).then(([area, geo]) => {
     if (area) {
       stationList = area.stations;
@@ -345,10 +381,7 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
         const code = feature.properties.code as string;
         const path = l as L.Path;
         boroughLayers.set(code, path);
-        path.bindTooltip(feature.properties.name, { direction: 'center', className: 'borough-label' });
-        path.on('mouseover', () => code !== selectedBorough && path.setStyle(BOROUGH_HOVER));
-        path.on('mouseout', () => code !== selectedBorough && path.setStyle(BOROUGH_STYLE));
-        path.on('click', () => showArea(code, null));
+        outline(path, feature.properties.name, () => code === selectedBorough, () => showArea(code, null));
       },
     }).addTo(boroughs);
     dotsToFront();
@@ -358,7 +391,12 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
   // ---- Theme filters --------------------------------------------------------
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('.map-filters button')];
   const legend = document.querySelector<HTMLElement>('.map-legend')!;
+  let filterNow = 'all';
+  let areas: 'councils' | 'constituencies' = 'councils';
   function setFilter(filter: string) {
+    filterNow = filter;
+    // Street figures are published by council, so the Streets filter always shows councils.
+    if (filter === 'streets') areas = 'councils';
     const rivers = filter === 'all' || filter === 'rivers';
     const streets = filter === 'all' || filter === 'streets';
     const trains = filter === 'all' || filter === 'trains';
@@ -371,7 +409,8 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
     const themes: Record<string, boolean> = { rivers, trains, health, schools: schoolsOn };
     healthFilter = filter === 'health' ? 'only' : health ? 'all' : 'off';
     syncHospitals();
-    for (const [layer, on] of [[riverLines, rivers], [boroughs, streets], [stations, trains]] as const) {
+    // Council outlines belong to Streets. Constituencies stay on under any other filter, once chosen.
+    for (const [layer, on] of [[riverLines, rivers], [boroughs, streets && areas === 'councils'], [seats, areas === 'constituencies'], [stations, trains]] as const) {
       if (on) layer.addTo(map);
       else layer.remove();
     }
@@ -382,8 +421,43 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
     }
     legend.hidden = shown === 0;
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+    // Under a filter that hides the council outlines, neither button is pressed.
+    const shownAreas = { councils: map.hasLayer(boroughs), constituencies: map.hasLayer(seats) };
+    for (const b of areaButtons) b.setAttribute('aria-pressed', String(shownAreas[b.dataset.areas as typeof areas]));
+    dotsToFront();
   }
-  for (const b of buttons) b.addEventListener('click', () => setFilter(b.dataset.filter!));
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      const before = areas;
+      setFilter(b.dataset.filter!);
+      if (areas !== before && selectedSeat) clearSelection();
+    });
+  }
+
+  // ---- Councils or constituencies --------------------------------------------
+  const areaButtons = [...document.querySelectorAll<HTMLButtonElement>('.map-areas button')];
+  /** Puts one kind of outline on the map. Resolves to false if the constituencies can't be loaded. */
+  async function useAreas(next: typeof areas): Promise<boolean> {
+    if (next === 'constituencies' && !(await loadSeats())) return false;
+    areas = next;
+    const hides = next === 'councils' ? !['all', 'streets'].includes(filterNow) : filterNow === 'streets';
+    setFilter(hides ? 'all' : filterNow);
+    return true;
+  }
+  for (const b of areaButtons) {
+    b.addEventListener('click', async () => {
+      const next = b.dataset.areas as typeof areas;
+      if (next === 'constituencies') status.textContent = 'Loading constituencies…';
+      if (!(await useAreas(next))) {
+        status.textContent = 'Constituencies could not be loaded. Try again in a minute.';
+        return;
+      }
+      status.textContent = '';
+      // A postcode on screen is shown again in the new kind of area; a council or constituency is closed.
+      if (searched) showPostcode(searched);
+      else if (selectedBorough || selectedSeat) clearSelection();
+    });
+  }
 
   // ---- Detail view in the side panel ----------------------------------------
   const result = document.getElementById('area-result')!;
@@ -436,13 +510,16 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
     } else result.closest('.panel')?.scrollTo({ top: 0 });
   }
 
-  /** Height of map the phone sheet covers, so a selection can be kept clear of it. */
+  /** Height of map the phone sheet covers, so a selection can be kept clear of it. The buttons cover about 100 pixels at the top. */
   const sheetPad = () => (isPhone() ? Math.round(map.getSize().y * 0.45) : 0);
-  const fitOptions = () => ({ paddingTopLeft: [12, 12] as [number, number], paddingBottomRight: [12, 12 + sheetPad()] as [number, number] });
+  const fitOptions = () => ({ paddingTopLeft: [12, 104] as [number, number], paddingBottomRight: [12, 12 + sheetPad()] as [number, number] });
 
   function deselect() {
     if (selectedBorough) boroughLayers.get(selectedBorough)?.setStyle(BOROUGH_STYLE);
     selectedBorough = null;
+    if (selectedSeat) seatLayers.get(selectedSeat)?.path.setStyle(BOROUGH_STYLE);
+    selectedSeat = null;
+    searched = null;
     selectedMarker?.getElement()?.classList.remove('is-selected');
     selectedMarker = null;
     pin.clearLayers();
@@ -532,7 +609,9 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
     return block;
   }
 
-  function showArea(code: string, at: { lat: number; lon: number; postcode: string; lsoa?: string; wardCode?: string; ward?: string } | null) {
+  interface Place { lat: number; lon: number; postcode: string; lsoa?: string; wardCode?: string; ward?: string }
+
+  function showArea(code: string, at: Place | null) {
     const b = councils[code];
     if (!b) return;
     deselect();
@@ -574,7 +653,7 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
       content.push(h('h3', {}, 'Bills'), h('p', {}, data.billsLine), h('div', { class: 'btn-stack' }, button('What you can do', '/bills/', true)));
     }
     open(at ? null : `borough/${b.id}`, b.name, ...content);
-    if (!map.hasLayer(boroughs)) setFilter('all');
+    if (!map.hasLayer(boroughs)) void useAreas('councils');
 
     if (at) {
       L.circleMarker([at.lat, at.lon], { radius: 8, color: MAP_INK, weight: 3, fillColor: '#ffffff', fillOpacity: 1, interactive: false }).addTo(pin);
@@ -584,6 +663,127 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
       const layer = boroughLayers.get(code) as (L.Path & { getBounds?: () => L.LatLngBounds }) | undefined;
       if (layer?.getBounds) map.fitBounds(layer.getBounds(), fitOptions());
     }
+  }
+
+  /** A list of things in a constituency, each opening its own details. */
+  const pickList = (items: { dot: string; label: string; pick: () => void }[]) =>
+    h('ul', { class: 'nearby' }, ...items.map(({ dot, label, pick }) => {
+      const item = h('button', { type: 'button' }, h('span', { class: `dot ${dot}` }), label);
+      item.addEventListener('click', pick);
+      return h('li', {}, item);
+    }));
+
+  /** The overflows, stations and schools inside a constituency. They come from its own small file. */
+  function insideBlock(seat: Seat) {
+    const block = h('div', {});
+    const loading = h('p', { class: 'source' }, 'Loading…');
+    block.append(loading);
+    Promise.all([loadConstituency(seat.id), loadAreaData()]).then(([file, area]) => {
+      if (!file) {
+        loading.replaceWith(h('p', { class: 'unavailable' }, 'Figures for this constituency could not be loaded just now.'));
+        return;
+      }
+      const { overflows: o, schools: s } = file;
+      const parts: Node[] = [h('h3', {}, 'Sewage overflows')];
+      if (!o) parts.push(h('p', { class: 'unavailable' }, 'Live spill data unavailable.'));
+      else if (o.total === 0) parts.push(h('p', {}, 'None that the water companies monitor.'), h('p', { class: 'source' }, data.liveNote));
+      else {
+        parts.push(
+          h('div', { class: 'figures' }, figure(n(o.spilling), `spilling now, of ${n(o.total)}`), figure(n(o.recent), 'more spilled in the last 7 days')),
+          ...(o.offline ? [h('p', {}, `${n(o.offline)} ${o.offline === 1 ? 'monitor is' : 'monitors are'} offline.`)] : []),
+          ...(o.listed.length ? [pickList(o.listed.map((row) => ({ dot: row[3], label: row[4], pick: () => showOverflow(row) })))] : []),
+          h('p', { class: 'source' }, data.liveNote),
+        );
+      }
+
+      parts.push(h('h3', {}, 'Trains'));
+      const here = area && file.stations && area.stations.filter((x) => file.stations!.includes(x.id)).sort((a, b) => (b.cancelled ?? -1) - (a.cancelled ?? -1));
+      if (!here || !data.trains) parts.push(h('p', { class: 'unavailable' }, 'Train performance figures unavailable.'));
+      else if (here.length === 0) parts.push(h('p', {}, 'No railway stations in this constituency. Tram stops are not counted.'));
+      else {
+        parts.push(
+          h('p', {}, here.length === 1 ? '1 railway station.' : here.length <= 4 ? `${here.length} railway stations, most cancellations first.` : `${here.length} railway stations. The four with the most cancellations:`),
+          pickList(here.slice(0, 4).map((x) => ({ dot: 'station', label: `${x.name} · ${x.cancelled === null ? 'no figures' : `${pctText(x.cancelled)} cancelled`}`, pick: () => showStation(x) }))),
+          h('p', { class: 'source' }, `In ${data.trains.periodName}. ${data.trains.note}`),
+        );
+      }
+
+      parts.push(h('h3', {}, 'State schools'));
+      if (!s) parts.push(h('p', { class: 'unavailable' }, 'School inspection results unavailable.'));
+      else {
+        const tally = h('ul', { class: 'nearby tally' });
+        for (const [count, label] of [[s.good, 'latest Ofsted result good or better'], [s.mixed, 'some areas need attention'], [s.poor, 'serious concerns'], [s.none, 'no inspection on record']] as const) {
+          if (count) tally.append(h('li', {}, h('b', {}, n(count)), label));
+        }
+        parts.push(h('p', {}, `${n(s.total)} state schools.`), tally);
+        if (s.listed.length) {
+          parts.push(
+            h('p', {}, s.poor > s.listed.length ? `${s.listed.length} of the ${s.poor} with serious concerns:` : 'With serious concerns:'),
+            pickList(s.listed.map((row) => ({ dot: 'school poor', label: row[1], pick: () => showSchool(row) }))),
+          );
+        }
+        parts.push(h('p', { class: 'source' }, `Results from different dates are not like for like. Source: Ofsted, ${s.asAt}.`));
+      }
+      loading.replaceWith(...parts);
+    });
+    return block;
+  }
+
+  /** A constituency: its MP, what is inside it and the petitions people there have signed. `at` is a searched postcode. */
+  async function showSeat(id: string, at: Place | null) {
+    if (!(await useAreas('constituencies'))) {
+      status.textContent = 'Constituencies could not be loaded. Try again in a minute.';
+      return;
+    }
+    const found = seatLayers.get(id);
+    if (!found) return;
+    const councilNames = (await loadAreaData())?.boroughs ?? {};
+    const { seat, path } = found;
+    deselect();
+    selectedSeat = id;
+    path.setStyle(BOROUGH_SELECTED);
+    path.bringToFront();
+    dotsToFront();
+
+    const mpLine = h('p', {}, 'Looking up the MP…');
+    const actions = h('div', { class: 'btn-stack' });
+    findMp(seat.name).then((mp) => {
+      if (!mp) return void (mpLine.textContent = 'No MP found. The seat may be vacant.');
+      mpLine.replaceChildren('The MP is ', h('strong', {}, mp.name), ` (${mp.party}).`);
+      actions.prepend(button(`Contact ${mp.name}`, mp.contactUrl));
+    });
+    const mine = seat.councils.filter((code) => councilNames[code]);
+    const councilLinks = h('div', { class: 'btn-stack' }, ...mine.map((code) => {
+      const b = h('button', { type: 'button', class: 'btn secondary' }, `${councilNames[code].name} Council`);
+      b.addEventListener('click', () => showArea(code, null));
+      return b;
+    }));
+    open(
+      at ? null : `constituency/${id}`,
+      seat.name,
+      h('h2', {}, at ? at.postcode : seat.name),
+      h('div', { class: 'chips' }, chip(at ? seat.name : 'Constituency', true), ...(at ? [chip('Constituency')] : [])),
+      mpLine,
+      actions,
+      insideBlock(seat),
+      h('h3', {}, 'Petitions to Parliament'),
+      petitionsBlock(seat.name, 'nearby tally'),
+      ...(mine.length ? [h('h3', {}, 'Council figures'), h('p', {}, `Fly-tipping, council tax, evictions, recycling and road repairs are only published for whole councils. ${mine.length === 1 ? 'This constituency is in one:' : `This constituency is in ${mine.length}:`}`)] : []),
+      councilLinks,
+      h('p', { class: 'source' }, 'MPs from UK Parliament. Boundaries from the Office for National Statistics.'),
+    );
+    if (at) L.circleMarker([at.lat, at.lon], { radius: 8, color: MAP_INK, weight: 3, fillColor: '#ffffff', fillOpacity: 1, interactive: false }).addTo(pin);
+    map.fitBounds(path.getBounds(), fitOptions());
+  }
+
+  // A postcode opens its council or its constituency, whichever the map is showing.
+  interface Postcode { place: Place; council: string; seatCode?: string; seatName?: string }
+  let searched: Postcode | null = null;
+  async function showPostcode(p: Postcode) {
+    const seat = areas === 'constituencies' ? [...seatLayers.values()].find((s) => s.seat.code === p.seatCode || placeKey(s.seat.name) === placeKey(p.seatName ?? ''))?.seat : undefined;
+    if (seat) await showSeat(seat.id, p.place);
+    else showArea(p.council, p.place);
+    searched = p;
   }
 
   const pctText = (v: number | null) => (v === null ? 'No data' : `${v.toFixed(1)}%`);
@@ -671,7 +871,7 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
   }
 
   // ---- Shareable links ------------------------------------------------------
-  // /#overflow/<id>, /#station/<id> and /#borough/<id> open straight to that selection.
+  // /#overflow/<id>, /#station/<id>, /#borough/<id> and /#constituency/<id> open straight to that selection.
   function showTrust(row: TrustRow) {
     const [code, name, lat, lon, ae] = row;
     deselect();
@@ -728,7 +928,7 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
     } else if (kind === 'borough') {
       const code = Object.keys(councils).find((c) => councils[c].id === id);
       if (code) showArea(code, null);
-    }
+    } else if (kind === 'constituency') void showSeat(id, null);
   }
   addEventListener('hashchange', openFromLink);
 
@@ -770,7 +970,12 @@ const count = (s: OverflowState) => (data.overflows?.totals[s] ?? 0).toLocaleStr
         status.textContent = `${r?.admin_district ?? 'That postcode'} is outside England. Rally covers England so far.`;
         return;
       }
-      showArea(code, { lat: r.latitude, lon: r.longitude, postcode: r.postcode, lsoa: r.codes?.lsoa21 ?? r.codes?.lsoa, wardCode: r.codes?.admin_ward, ward: r.admin_ward ?? undefined });
+      await showPostcode({
+        place: { lat: r.latitude, lon: r.longitude, postcode: r.postcode, lsoa: r.codes?.lsoa21 ?? r.codes?.lsoa, wardCode: r.codes?.admin_ward, ward: r.admin_ward ?? undefined },
+        council: code,
+        seatCode: r.codes?.parliamentary_constituency,
+        seatName: r.parliamentary_constituency ?? undefined,
+      });
     } catch {
       status.textContent = 'The postcode lookup is not responding. Try again, or pick your council area on the map.';
     }

@@ -1,7 +1,7 @@
 /**
  * Access test. Run this in the SQL editor of the TEST project after any change to the database
  * rules. It makes four throwaway accounts (a plain supporter, a Greater Manchester organiser,
- * an admin and a group convener), tries what each should and should not be able to do (130 checks), lists every check with
+ * an admin and a group convener), tries what each should and should not be able to do (135 checks), lists every check with
  * PASS or FAIL, and removes the accounts again. Needs the made-up people from
  * supabase/seed/fake_people.sql. Never run it on a project that holds real people.
  */
@@ -68,6 +68,10 @@ with ids as (
     (select id from public.people where source = 'seed' and branch_id is null order by email limit 1) as outside,
     (select count(*) from public.people where branch_id = 'greater-manchester') as gm_people,
     (select count(*) from public.people) as all_people,
+    -- One constituency inside the branch, and one that is not.
+    (select count(*) from public.people where branch_id = 'greater-manchester' and constituency = 'Bury South') as seat_in,
+    (select count(*) from public.people where constituency = 'York Central') as seat_out,
+    (select count(*) from public.people where constituency = 'Oldham West, Chadderton and Royton') as seat_comma,
     (select id from public.proposals where title = 'ACCESS TEST: open') as v_open,
     (select id from public.proposals where title = 'ACCESS TEST: closed') as v_closed,
     (select id from public.call_lists where name = 'ACCESS TEST list') as c_list,
@@ -166,6 +170,9 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   -- A Greater Manchester organiser
   ('Organiser', 'list people: exactly their branch', gm_people::text, organiser, 'select count(*)::text from public.org_people()'),
   ('Organiser', 'list people outside every branch', '0', organiser, $q$select count(*)::text from public.org_people('none')$q$),
+  ('Organiser', 'filter by a constituency in their branch', seat_in::text, organiser, $q$select count(*)::text from public.org_people(p_council => 'constituency:Bury South')$q$),
+  ('Organiser', 'filter by a constituency outside their branch: nobody', '0', organiser, $q$select count(*)::text from public.org_people(p_council => 'constituency:York Central')$q$),
+  ('Organiser', 'email preview uses the constituency filter', seat_in::text, organiser, $q$select ((r ->> 'would_get')::int + (r ->> 'left_out')::int)::text from public.org_message_preview(p_council => 'constituency:Bury South') r$q$),
   ('Organiser', 'open someone in their branch', 'true', organiser, format($q$select (public.org_person(%L) ? 'person')::text$q$, inside)),
   ('Organiser', 'open someone outside their branch', 'REFUSED', organiser, format('select public.org_person(%L)::text', outside)),
   ('Organiser', 'write a note outside their branch', 'REFUSED', organiser, format($q$select public.org_add_note(%L, 'x')::text$q$, outside)),
@@ -200,6 +207,8 @@ select who, what, expected, pg_temp.try(uid, q) from ids, lateral (values
   ('Organiser', 'import a list of contacts', 'REFUSED', organiser, format($q$select concat_ws(',', r ->> 'added', r ->> 'with_consent', r ->> 'matched', r ->> 'skipped') from public.org_import_contacts(%L::jsonb, true) r$q$, imp_rows)),
   ('Organiser', 'export people to a file', 'REFUSED', organiser, $q$select count(*)::text from public.org_export('test')$q$),
   -- An admin
+  ('Admin', 'filter by any constituency', seat_out::text, admin, $q$select count(*)::text from public.org_people(p_council => 'constituency:York Central')$q$),
+  ('Admin', 'a constituency still matches when its commas or capitals differ', seat_comma::text, admin, $q$select count(*)::text from public.org_people(p_council => 'constituency:OLDHAM WEST CHADDERTON and Royton')$q$),
   ('Admin', 'list everyone (first 500)', least(all_people, 500)::text, admin, 'select count(*)::text from public.org_people()'),
   ('Admin', 'preview an import: 2 to add (1 with consent), 1 already here, 1 skipped', '2,1,1,1', admin, format($q$select concat_ws(',', r ->> 'added', r ->> 'with_consent', r ->> 'matched', r ->> 'skipped') from public.org_import_contacts(%L::jsonb, true) r$q$, imp_rows)),
   ('Admin', 'the import itself: the preview added nobody', '2,1,1,1', admin, format($q$select concat_ws(',', r ->> 'added', r ->> 'with_consent', r ->> 'matched', r ->> 'skipped') from public.org_import_contacts(%L::jsonb, false) r$q$, imp_rows)),

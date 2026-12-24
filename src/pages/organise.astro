@@ -4,7 +4,12 @@
 // the page itself holds no data. Not linked from the public menu.
 import Layout from '../layouts/Layout.astro';
 import { loadCouncils } from '../../pipeline/lib/councils.ts';
+import { loadConstituencies } from '../../pipeline/lib/constituencies.ts';
+import { branchByCouncil } from '../lib/branches.ts';
 const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.name]));
+// Every constituency, with the branches it is partly or wholly in.
+const branchOf = branchByCouncil();
+const constituencies = loadConstituencies().map((c) => [c.name, [...new Set(c.councils.flatMap((code) => branchOf[code]?.id ?? []))]]);
 ---
 <Layout title="Organise" description="Organiser screens.">
   <p class="test-banner">Test data. Nobody listed here is a real person.</p>
@@ -18,7 +23,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
       <select id="f-status" aria-label="Status">
         <option value="">Any status</option><option value="contact">Contact</option><option value="supporter">Supporter</option><option value="member">Member</option><option value="lapsed">Lapsed</option>
       </select>
-      <select id="f-council" aria-label="Council"><option value="">Any council</option></select>
+      <select id="f-council" aria-label="Council or constituency"><option value="">Any area</option></select>
       <select id="f-campaign" aria-label="Campaign"><option value="">Signed anything or nothing</option></select>
       <select id="f-tag" aria-label="Tag"><option value="">Any tag</option></select>
       <input id="f-search" type="search" placeholder="Name or ward" aria-label="Name or ward" />
@@ -128,6 +133,7 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     </div>
   </div>
   <script type="application/json" id="council-names" set:html={JSON.stringify(councilNames)} />
+  <script type="application/json" id="constituencies" set:html={JSON.stringify(constituencies)} />
   <noscript><p class="notice">The organiser screens need JavaScript.</p></noscript>
 </Layout>
 
@@ -428,7 +434,14 @@ const councilNames = Object.fromEntries(loadCouncils().map((c) => [c.code, c.nam
     const mine = ((branches ?? []) as { id: string; name: string }[]).filter((b) => isAdmin() || roles.some((r) => r.branch_id === b.id));
     $('f-branch').replaceChildren(...(isAdmin() ? [h('option', { value: '' }, 'Everyone'), h('option', { value: 'none' }, 'Outside every branch')] : []), ...mine.map((b) => h('option', { value: b.id }, `${b.name} branch`)));
     $('c-branch').replaceChildren(...mine.map((b) => h('option', { value: b.id }, `${b.name} branch`)), ...(isAdmin() ? [h('option', { value: '' }, 'All of Rally')] : []));
-    $('f-council').append(...Object.entries(councilNames).sort((a, b) => a[1].localeCompare(b[1])).map(([code, name]) => h('option', { value: code }, name)));
+    // One area filter: a council, or a constituency. An organiser is offered the constituencies their branch reaches.
+    const constituencies = (JSON.parse(document.getElementById('constituencies')!.textContent!) as [name: string, branches: string[]][])
+      .filter(([, inBranches]) => isAdmin() || mine.some((b) => inBranches.includes(b.id)));
+    $('f-council').append(
+      h('optgroup', { label: 'Councils' }, ...Object.entries(councilNames).sort((a, b) => a[1].localeCompare(b[1])).map(([code, name]) => h('option', { value: code }, name))),
+      // Some councils and constituencies share a name (Wigan, Salford), so the word is always there.
+      h('optgroup', { label: 'Constituencies' }, ...constituencies.map(([name]) => h('option', { value: `constituency:${name}` }, `${name} constituency`))),
+    );
 
     for (const id of ['f-branch', 'f-status', 'f-council', 'f-campaign', 'f-tag']) $(id).addEventListener('change', guard(loadPeople));
     $('f-branch').addEventListener('change', guard(() => refreshReport(ctx)));

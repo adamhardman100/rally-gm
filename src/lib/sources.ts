@@ -111,6 +111,20 @@ export const SOURCES: Source[] = [
       'Source: Office for National Statistics licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2024.',
   },
   {
+    key: 'ons-constituencies',
+    scope: 'all',
+    name: 'Westminster parliamentary constituency boundaries',
+    publisher: 'Office for National Statistics',
+    url: 'https://geoportal.statistics.gov.uk/',
+    gives: 'The outline of each constituency on the map, which councils it covers, and which overflows, stations and schools are inside it.',
+    refresh: 'When boundaries change',
+    staleAfterHours: null,
+    licence: 'Open Government Licence v3.0',
+    attribution:
+      'Source: Office for National Statistics licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2024.',
+    caveat: 'A storm overflow up to 1 km off the shore is counted in the nearest constituency.',
+  },
+  {
     key: 'defra-flytipping',
     scope: 'all',
     name: 'Fly-tipping statistics for England',

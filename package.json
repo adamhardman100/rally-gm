@@ -16,6 +16,7 @@
     "scheduler:token": "npx --yes wrangler@4 secret put GITHUB_TOKEN --config scheduler/wrangler.jsonc",
     "fetch:boundary": "node pipeline/fetch-boundary.ts",
     "fetch:councils": "node pipeline/fetch-councils.ts",
+    "fetch:constituencies": "node pipeline/fetch-constituencies.ts",
     "fetch:overflows": "node pipeline/fetch-overflows.ts",
     "fetch:overflows-all": "node pipeline/fetch-overflows-all.ts",
     "import:overflow-names": "node pipeline/import-overflow-names.ts",

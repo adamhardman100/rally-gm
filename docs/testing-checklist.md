@@ -251,12 +251,31 @@ How it works and how to set it up: "The hourly timer" in `README.md`.
 - [ ] The morning after a daily run, the Rivers pages still show live figures. **Not tested yet.**
 - [ ] A month later, the rebuild count from `npm run check:schedule` is under 500. **Never tested: needs a month to pass.**
 
+## Added 24 December: constituencies
+
+On the map (no account needed):
+
+- [ ] "Constituencies" under the filters swaps the council outlines for constituencies, and "Councils" swaps them back. *(Checked by Claude.)*
+- [ ] Picking one shows its MP, sewage overflows, stations, schools, petitions and a button for each council it is in. *(Checked by Claude for Bury South and Manchester Central.)*
+- [ ] A postcode search opens the constituency while constituencies are showing, and the council otherwise. Switching swaps between them. *(Checked by Claude for M26 1AA.)*
+- [ ] The outlines stay on under Rivers, Trains, Health and Schools. Streets goes back to councils, because street figures are published by council. *(Checked by Claude for Rivers, Schools and Streets.)*
+- [ ] "Share this" gives a link that opens the same constituency. *(Opening such a link checked by Claude; the button not.)*
+- [ ] It is usable on a phone. *(Checked by Claude at phone size in a browser, not on a real phone.)*
+
+On `/organise/`. **Needs migration 0015 applied to the test project first**; until then picking a
+constituency lists nobody. Checked by Claude with a stand-in for the database:
+
+- [ ] The area filter lists councils, then constituencies. An organiser gets the 27 their branch reaches; an admin gets all 543. *(Checked by Claude.)*
+- [ ] Picking one narrows the list, the email count and the call list, and is named in "To:". *(Checked by Claude.)*
+- [ ] Save it as a filter, choose something else, then pick the saved filter: the constituency comes back. *(Checked by Claude.)*
+- [ ] Export a constituency's people to a file. *(Not tested on screen.)*
+
 ## The access test
 
 Last run on the test project on 12 December after migrations 0007 to 0013: 123 checks, all PASS.
-It now has 130 checks, which need migration 0014; all 130 pass on a local copy of the database.
+It now has 135 checks, which need migration 0015; all 135 pass on a local copy of the database.
 
-`supabase/tests/access.sql` tries 130 things as a signed-out visitor, a supporter, a group convener, a branch
+`supabase/tests/access.sql` tries 135 things as a signed-out visitor, a supporter, a group convener, a branch
 organiser and an admin, and lists each as PASS or FAIL. Run it in the Supabase SQL editor after
 any change to the database rules.
 

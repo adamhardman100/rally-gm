@@ -55,6 +55,7 @@ To refresh the data yourself:
 | `npm run import:deprivation` | The English Indices of Deprivation 2025, for every neighbourhood | By hand; a new edition every four to six years |
 | `npm run fetch:boundary` | Downloads catchment boundaries and river lines | Once per catchment |
 | `npm run fetch:councils` | Downloads an outline of every council in England for the map | Once, or when council boundaries change |
+| `npm run fetch:constituencies` | Downloads an outline of every constituency in England, and which councils each one covers | Once, or when constituency or council boundaries change |
 | `npm run check:schedule` | Says whether spill checks are landing about once an hour. Changes nothing | By hand |
 | `npm test` | Runs the tests for the spill history logic | On every change |
 | `npm run build` | Builds the site into `dist/` | On every push |
@@ -69,7 +70,8 @@ To refresh the data yourself:
 | `data/source-meta.json` | When each source last worked. Drives "data unavailable" on the site |
 | `src/lib/sources.ts` | Every dataset with its licence and attribution. Shown on the Sources page |
 | `src/lib/rivers.ts`, `streets.ts`, `bills.ts` | Turn the data files into the figures on each page |
-| `src/components/HomeMap.astro` | The Home map: layers, theme filters and postcode search |
+| `src/components/HomeMap.astro` | The Home map: layers, theme filters, councils or constituencies, and postcode search |
+| `src/lib/constituencies.ts` | Works out which overflows, stations and schools are inside each constituency |
 | `src/lib/map-style.ts` | Marker and outline styles shared by every map |
 | `src/pages/` | The pages. `data/rivers/[id].json.ts` publishes the summaries as JSON |
 | `.github/workflows/` | The schedules (`data.yml`) and the checks on each change (`ci.yml`) |
@@ -113,6 +115,11 @@ To refresh the data yourself:
   each spring.
 - **Fly-tipping:** councils count incidents differently, so the site compares each council with its own
   past, not with its neighbours.
+- **Constituencies:** two sets of outlines are kept. The map draws the light one
+  (`constituencies.geojson`). Counting what is inside uses the detailed one
+  (`constituencies-detail.geojson`), because the light one puts about 2% of places on the wrong
+  side of a boundary. A storm overflow up to 1 km offshore counts in the nearest constituency.
+  Figures that councils publish are never split between constituencies.
 - **Road collisions:** serious injuries use the Department for Transport's adjusted estimates (police forces
   record injuries in different ways), so a collision can count as a fraction of a serious injury. Totals are
   rounded on screen. Corrections DfT makes during the year are picked up with the next July release.
