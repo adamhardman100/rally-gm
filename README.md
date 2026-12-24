@@ -15,8 +15,8 @@ open data sources ──> fetchers (pipeline/) ──> data files (data/) ──
 ```
 
 There is no server and no database. Scheduled jobs fetch open data and commit small JSON files to this
-repository. Every commit triggers a rebuild of the static site. Git history is the audit trail for every
-number we publish.
+repository. Commits trigger a rebuild of the static site, except every other hourly one (see
+[The hourly timer](#the-hourly-timer)). Git history is the audit trail for every number we publish.
 
 ## Run it on your computer
 
@@ -33,8 +33,8 @@ To refresh the data yourself:
 
 | Command | What it does | Normally runs |
 | --- | --- | --- |
-| `npm run fetch:overflows` | Snapshots which storm overflows are spilling and updates the spill history | Hourly |
-| `npm run fetch:overflows-all` | Snapshots every English water company's storm overflows for the map | Hourly |
+| `npm run fetch:overflows` | Snapshots which storm overflows are spilling and updates the spill history | About every hour, and in every other job |
+| `npm run fetch:overflows-all` | Snapshots every English water company's storm overflows for the map | About every hour, and in every other job |
 | `npm run import:hospitals` | A&E and waiting list figures for each hospital trust | Fridays, from the owner's computer (see below) |
 | `npm run import:schools` | Latest Ofsted result and location for each state school | Weekly check, monthly data |
 | `npm run import:housing` | Average rent and house price for each council | Weekly check, monthly data |
@@ -55,6 +55,7 @@ To refresh the data yourself:
 | `npm run import:deprivation` | The English Indices of Deprivation 2025, for every neighbourhood | By hand; a new edition every four to six years |
 | `npm run fetch:boundary` | Downloads catchment boundaries and river lines | Once per catchment |
 | `npm run fetch:councils` | Downloads an outline of every council in England for the map | Once, or when council boundaries change |
+| `npm run check:schedule` | Says whether spill checks are landing about once an hour. Changes nothing | By hand |
 | `npm test` | Runs the tests for the spill history logic | On every change |
 | `npm run build` | Builds the site into `dist/` | On every push |
 
@@ -72,6 +73,7 @@ To refresh the data yourself:
 | `src/lib/map-style.ts` | Marker and outline styles shared by every map |
 | `src/pages/` | The pages. `data/rivers/[id].json.ts` publishes the summaries as JSON |
 | `.github/workflows/` | The schedules (`data.yml`) and the checks on each change (`ci.yml`) |
+| `scheduler/` | The small timer on Cloudflare that starts the hourly job |
 
 ## Rules the code follows
 
@@ -87,8 +89,10 @@ To refresh the data yourself:
 
 - The live feed only reports each overflow's current status and its most recent spill. Our history therefore
   starts from our first snapshot, and the site says so until a full week has been recorded.
-- We check hourly. If an overflow starts and stops twice between checks, we only see the second spill, so
-  live counts are a minimum.
+- We check about once an hour. If an overflow starts and stops twice between checks, we only see the second
+  spill, so live counts are a minimum.
+- Until the hourly timer was added, in late December 2026, GitHub skipped most of the checks: they landed
+  about every five and a half hours. Counts from before then miss more short spills than later ones.
 - Live spill counts and the annual return's counts use different methods and should not be compared directly.
 
 ## Things to know about the other data
@@ -117,6 +121,33 @@ To refresh the data yourself:
 - **Flood warnings and MP votes** are not imported: the visitor's browser asks the Environment Agency and
   UK Parliament directly when they open their area, like crime figures from Police.uk.
 
+## The hourly timer
+
+GitHub's own timer skips most hourly runs when it is busy. So a small program on Cloudflare
+(`scheduler/`, called `rally-scheduler` there) asks GitHub to run the hourly job at quarter to every hour.
+It fetches nothing itself and costs nothing on Cloudflare's free plan.
+
+- **If it stops**, GitHub's timer still runs the hourly job every few hours, and the site shows its "not
+  refreshed for more than three hours" notice in between.
+- **Rebuilds.** Cloudflare Pages' free plan allows 500 rebuilds a month and hourly ones would need 744. So
+  we check every hour, but an hourly check only rebuilds the site if the last rebuild was at least 100
+  minutes ago: about every two hours, or 370 to 410 a month. The checks in between are saved with
+  `[CF-Pages-Skip]` at the start of the commit message, which tells Cloudflare not to rebuild. That leaves
+  room for about 90 changes to the site a month.
+- **To check it is working**, run `npm run check:schedule`, or `npm run check:schedule -- 72` for the last
+  three days. Cloudflare lists each run under Workers & Pages > rally-scheduler > Settings > Trigger Events.
+
+To set it up, or to replace the token when it expires:
+
+1. Sign in to GitHub and open
+   [this form](https://github.com/settings/personal-access-tokens/new?name=Rally+hourly+timer&description=Lets+the+hourly+timer+start+the+data+job&target_name=adamhardman100&expires_in=366&actions=write).
+   Under Repository access choose "Only select repositories", then `rally-gm`. Under Permissions there
+   should be only Actions: Read and write (GitHub adds Metadata: Read-only itself). Press Generate token and
+   copy it. The token can start, stop and rerun jobs in this one repository. It cannot change the code.
+2. The first time only, run `npm run scheduler:deploy`. It may open a browser page to sign in to Cloudflare.
+3. Run `npm run scheduler:token` and paste the token when it asks. Never put it in a file or a message.
+4. Put a reminder in your calendar for a year's time, when the token expires. GitHub usually emails you too.
+
 ## Add another river
 
 1. Find its management catchment number on the
@@ -138,7 +169,8 @@ Every feature, how it is built and how to set a database up is in
 ## Hosting
 
 Any static host works. On Cloudflare Pages: connect this repository, set the build command to
-`npm run build` and the output directory to `dist`. The data workflow needs no secrets.
+`npm run build` and the output directory to `dist`. The data workflow needs no secrets; the hourly timer
+needs one (see [The hourly timer](#the-hourly-timer)).
 
 ## Before public launch
 

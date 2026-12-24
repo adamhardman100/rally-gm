@@ -112,7 +112,7 @@ three alert emails per person in seven days; the timer does nothing between 9pm 
 
 ## Alerts from the open data
 
-The site publishes `data/alerts.json` at every build: the overflows spilling now, and each
+The site publishes `data/alerts.json` at every build (about every two hours): the overflows spilling now, and each
 station's cancellations for the latest four-week period. The database fetches that file (the
 `http` extension) and emails people who follow something in it. Open data comes in; nothing
 about any person goes out. A station's period counts as bad at 6% of trains cancelled

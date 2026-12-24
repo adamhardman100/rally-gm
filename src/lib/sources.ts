@@ -26,12 +26,12 @@ export const SOURCES: Source[] = [
     publisher: 'United Utilities, via the Stream water data portal',
     url: 'https://www.streamwaterdata.co.uk/',
     gives: 'Whether each storm overflow is spilling now, and when it last started and stopped.',
-    refresh: 'Hourly',
+    refresh: 'About every hour',
     staleAfterHours: 3,
     licence: 'Open data published through Stream. Licence terms to be confirmed before public launch.',
     attribution: 'Storm overflow data from United Utilities via Stream.',
     caveat:
-      'Unvalidated. Monitors can misreport, and a reported spill is not always sewage reaching the river. We check hourly, so short spills between checks can be missed.',
+      'Unvalidated. Monitors can misreport, and a reported spill is not always sewage reaching the river. We check about once an hour and update the site about every two hours, so short spills between checks can be missed.',
   },
   {
     key: 'overflows-all',
@@ -40,12 +40,12 @@ export const SOURCES: Source[] = [
     publisher: 'The nine English water and sewerage companies, via the Stream water data portal',
     url: 'https://www.streamwaterdata.co.uk/',
     gives: 'Whether each storm overflow in England is spilling now, and when it last started and stopped. Used for the map.',
-    refresh: 'Hourly',
+    refresh: 'About every hour',
     staleAfterHours: 3,
     licence: 'Open data published through Stream. Licence terms to be confirmed before public launch.',
     attribution: 'Storm overflow data from Anglian Water, Northumbrian Water, Severn Trent, Southern Water, South West Water, Thames Water, United Utilities, Wessex Water and Yorkshire Water via Stream.',
     caveat:
-      'Unvalidated. Monitors can misreport, and a reported spill is not always sewage reaching the river. We check hourly. "Spilled in the last 7 days" uses the latest spill each company reports for an overflow.',
+      'Unvalidated. Monitors can misreport, and a reported spill is not always sewage reaching the river. We check about once an hour and update the site about every two hours. "Spilled in the last 7 days" uses the latest spill each company reports for an overflow.',
   },
   {
     key: 'ea-edm-names',

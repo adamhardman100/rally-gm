@@ -54,7 +54,7 @@ const config = loadConfig();
       </>
     )}
     <script is:inline>
-      // The site is rebuilt hourly. If the copy in front of you is older than that, say so.
+      // The site is rebuilt about every two hours. If the copy in front of you is over three hours old, say so.
       if (Date.now() - Number(document.body.dataset.built) > 3 * 3600 * 1000) {
         const banner = document.querySelector('.stale-banner');
         if (banner) banner.hidden = false;

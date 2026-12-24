@@ -242,6 +242,15 @@ My area, the Home list and the map's postcode panel now show these. Check them w
 - [ ] The Sources page lists the eleven new sources. *(Checked by Claude.)*
 - [ ] With no internet for the live lookups, Flooding and the votes say "unavailable just now" and the rest of the page still works. **Never tested.**
 
+## Added 24 December: the hourly timer
+
+How it works and how to set it up: "The hourly timer" in `README.md`.
+
+- [ ] A day after it is switched on, `npm run check:schedule` says checks are landing about once an hour. **Not tested yet.**
+- [ ] In the Cloudflare Pages list of deployments, about every other hourly commit is marked as skipped. **Not tested yet.**
+- [ ] The morning after a daily run, the Rivers pages still show live figures. **Not tested yet.**
+- [ ] A month later, the rebuild count from `npm run check:schedule` is under 500. **Never tested: needs a month to pass.**
+
 ## The access test
 
 Last run on the test project on 12 December after migrations 0007 to 0013: 123 checks, all PASS.

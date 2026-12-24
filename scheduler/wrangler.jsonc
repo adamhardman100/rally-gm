@@ -1,0 +1,15 @@
+// Settings for the hourly timer. See "The hourly timer" in README.md.
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "rally-scheduler",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  // Nobody needs to visit it: it only wakes up on its timer.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Quarter to every hour, so a rebuild is finished before the alerts timer reads the site at five past.
+  "triggers": { "crons": ["45 * * * *"] },
+  "vars": { "REPO": "adamhardman100/rally-gm" },
+  "observability": { "enabled": true }
+  // GITHUB_TOKEN is a secret. It is typed in with `npm run scheduler:token` and never written here.
+}

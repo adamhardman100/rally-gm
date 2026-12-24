@@ -1,10 +1,14 @@
 # Fetches open data on a schedule and commits it. The host (e.g. Cloudflare Pages)
-# rebuilds the site whenever this pushes, so no server is needed.
+# rebuilds the site when this pushes, so no server is needed.
+#
+# GitHub skips most hourly runs when it is busy, so the hourly job is started by a small timer
+# on Cloudflare instead (scheduler/, see "The hourly timer" in README.md). The hourly schedule
+# below stays as a backup: if that timer stops, checks carry on, but only every few hours.
 name: Refresh data
 
 on:
   schedule:
-    - cron: '7 * * * *' # hourly: live storm overflow status
+    - cron: '7 * * * *' # hourly, as a backup: live storm overflow status
     - cron: '25 5 * * *' # daily: rainfall for the day before, petitions
     - cron: '40 6 * * 1' # weekly: energy price cap, train performance, MPs, schools, housing, care ratings, evictions
     - cron: '50 6 2 * *' # monthly: check for new fly-tipping, council tax, recycling, road, child poverty and collision figures
@@ -20,31 +24,37 @@ permissions:
   contents: write
 
 # Never let two runs commit at once.
+# Runs wait their turn: without `queue: max`, a waiting daily or weekly run is dropped when another arrives.
 concurrency:
   group: data
   cancel-in-progress: false
+  queue: max
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      HOURLY: ${{ github.event.schedule == '7 * * * *' || inputs.job == 'hourly' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+        with:
+          ref: main # the newest copy, even if this run had to wait for another to finish
+          fetch-depth: 20 # enough history to see when the site was last rebuilt
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
 
+      # Every job fetches the overflows, so a rebuild never publishes spill figures that are already old.
       - name: Storm overflow snapshot
         id: overflows
-        if: github.event.schedule == '7 * * * *' || inputs.job == 'hourly'
         continue-on-error: true
         run: npm run fetch:overflows
 
       - name: Storm overflows across England
         id: overflowsall
-        if: github.event.schedule == '7 * * * *' || inputs.job == 'hourly'
         continue-on-error: true
         run: npm run fetch:overflows-all
 
@@ -161,12 +171,20 @@ jobs:
 
       # Commit even when a fetch failed: data/source-meta.json records the failure,
       # which is what makes the site show "data unavailable".
+      #
+      # Cloudflare Pages' free plan allows 500 rebuilds a month and hourly ones would need 744. So an
+      # hourly run rebuilds the site only if the last rebuild was 100 minutes ago or more, which works
+      # out at every second hour. Other runs always rebuild it.
       - name: Commit data
         run: |
           git config user.name "rally-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          git fetch --quiet origin main
+          last=$(git log origin/main -1 --format=%ct --fixed-strings --invert-grep --grep='[CF-Pages-Skip]')
+          skip=''
+          if [ "$HOURLY" = true ] && [ $(( $(date +%s) - ${last:-0} )) -lt 6000 ]; then skip='[CF-Pages-Skip] '; fi
+          git diff --cached --quiet || git commit -m "${skip}data: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase
           git push
 
