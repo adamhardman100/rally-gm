@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797009745034,
- "snapshotAt": 1798263565248,
- "feedUpdatedAt": 1798263347200,
+ "snapshotAt": 1798285745368,
+ "feedUpdatedAt": 1798285596678,
  "overflows": [
   {
    "id": "UUP00008",
@@ -99,8 +99,8 @@
    "lon": -2.42142,
    "watercourse": "Croal Minor",
    "waterBody": "Middle Brook",
-   "status": 0,
-   "statusStart": 1798119000000
+   "status": 1,
+   "statusStart": 1798284480000
   },
   {
    "id": "UUP00063",
@@ -369,8 +369,8 @@
    "lon": -2.41605,
    "watercourse": "Eagley Brook",
    "waterBody": "Eagley Brook",
-   "status": 0,
-   "statusStart": 1798121002565
+   "status": 1,
+   "statusStart": 1798284837370
   },
   {
    "id": "UUP00249",
@@ -396,8 +396,8 @@
    "lon": -2.45149,
    "watercourse": "Middle Brook",
    "waterBody": "Middle Brook",
-   "status": 0,
-   "statusStart": 1797860280000
+   "status": 1,
+   "statusStart": 1798284360000
   },
   {
    "id": "UUP00256",
@@ -559,7 +559,7 @@
    "watercourse": "River Croal",
    "waterBody": "Middle Brook",
    "status": 0,
-   "statusStart": 1798178520000
+   "statusStart": 1798282560000
   },
   {
    "id": "UUP00322",
@@ -793,7 +793,7 @@
    "watercourse": "River Medlock",
    "waterBody": "Medlock (Lumb Brook to Irwell)",
    "status": 0,
-   "statusStart": 1796853480000
+   "statusStart": 1798278240000
   },
   {
    "id": "UUP00398",
@@ -927,8 +927,8 @@
    "lon": -2.45977,
    "watercourse": "Middle Brook",
    "waterBody": "Middle Brook",
-   "status": 0,
-   "statusStart": 1798118520000
+   "status": 1,
+   "statusStart": 1798284240000
   },
   {
    "id": "UUP00473",
@@ -936,8 +936,8 @@
    "lon": -2.48206,
    "watercourse": "Captains Clough Brook (culverted)",
    "waterBody": "Middle Brook",
-   "status": 0,
-   "statusStart": 1797895200000
+   "status": 1,
+   "statusStart": 1798284480000
   },
   {
    "id": "UUP00476",
@@ -1017,8 +1017,8 @@
    "lon": -2.4221,
    "watercourse": "A culverted section of the River Croal Minor",
    "waterBody": "Middle Brook",
-   "status": 0,
-   "statusStart": 1797514845051
+   "status": 1,
+   "statusStart": 1798284360000
   },
   {
    "id": "UUP00490",
@@ -1161,8 +1161,8 @@
    "lon": -2.4271,
    "watercourse": "Croal Minor",
    "waterBody": "Middle Brook",
-   "status": 0,
-   "statusStart": 1797894840000
+   "status": 1,
+   "statusStart": 1798284600000
   },
   {
    "id": "UUP00581",
@@ -1180,7 +1180,7 @@
    "watercourse": "River Medlock",
    "waterBody": "Medlock (Lumb Brook to Irwell)",
    "status": 0,
-   "statusStart": 1798262040000
+   "statusStart": 1798284600000
   },
   {
    "id": "UUP00595",
@@ -1729,7 +1729,7 @@
    "watercourse": "River Medlock",
    "waterBody": "Medlock (Source to Lumb Brook)",
    "status": 0,
-   "statusStart": 1798262040000
+   "statusStart": 1798284600000
   },
   {
    "id": "UUP00933",
@@ -1890,8 +1890,8 @@
    "lon": -2.31849,
    "watercourse": "River Ogden",
    "waterBody": "Ogden",
-   "status": 0,
-   "statusStart": 1797870840000
+   "status": -1,
+   "statusStart": 1798284480000
   },
   {
    "id": "UUP01032",
@@ -1900,7 +1900,7 @@
    "watercourse": "Unnamed tributary of Middle Brook (via a surface water sewer)",
    "waterBody": "Middle Brook",
    "status": 0,
-   "statusStart": 1795183032780
+   "statusStart": 1798283760000
   },
   {
    "id": "UUP01034",
@@ -1936,7 +1936,7 @@
    "watercourse": "Culverted tributary of Corn Brook",
    "waterBody": "Irwell / Manchester Ship Canal (Irk to confluence with Upper Mersey)",
    "status": 0,
-   "statusStart": 1798099200000
+   "statusStart": 1798284600000
   },
   {
    "id": "UUP01044",
@@ -2368,7 +2368,7 @@
    "watercourse": "Swinnel Brook",
    "waterBody": "Ogden",
    "status": 0,
-   "statusStart": 1798261200000
+   "statusStart": 1798284600000
   },
   {
    "id": "UUP01239",
@@ -2727,8 +2727,8 @@
    "lon": -2.46236,
    "watercourse": "Middle Brook",
    "waterBody": "Middle Brook",
-   "status": 0,
-   "statusStart": 1797891240000
+   "status": 1,
+   "statusStart": 1798284600000
   },
   {
    "id": "UUP01404",
@@ -3520,7 +3520,7 @@
    "watercourse": "River Croal",
    "waterBody": "Middle Brook",
    "status": 0,
-   "statusStart": 1798262640000
+   "statusStart": 1798283760000
   },
   {
    "id": "UUP01798",
@@ -3529,7 +3529,7 @@
    "watercourse": "River Croal",
    "waterBody": "Middle Brook",
    "status": 0,
-   "statusStart": 1798262040000
+   "statusStart": 1798284600000
   },
   {
    "id": "UUP01802",
@@ -3555,8 +3555,8 @@
    "lon": -2.4198,
    "watercourse": "Culverted Section of River Croal",
    "waterBody": "Middle Brook",
-   "status": 0,
-   "statusStart": 1797855689294
+   "status": 1,
+   "statusStart": 1798284480000
   },
   {
    "id": "UUP01810",
@@ -4086,8 +4086,8 @@
    "lon": -2.4179,
    "watercourse": "Jenny Beck (tributary of River Croal)",
    "waterBody": "Middle Brook",
-   "status": 0,
-   "statusStart": 1797895200000
+   "status": 1,
+   "statusStart": 1798284960000
   },
   {
    "id": "UUP02113",
@@ -4257,8 +4257,8 @@
    "lon": -2.41457,
    "watercourse": "River Tonge",
    "waterBody": "Tonge",
-   "status": 0,
-   "statusStart": 1798258680000
+   "status": 1,
+   "statusStart": 1798284360000
   },
   {
    "id": "UUP02223",
@@ -4347,8 +4347,8 @@
    "lon": -2.41727,
    "watercourse": "River Croal via a surface water sewer",
    "waterBody": "Middle Brook",
-   "status": 0,
-   "statusStart": 1797894720000
+   "status": 1,
+   "statusStart": 1798284480000
   },
   {
    "id": "UUP02249",
@@ -4356,8 +4356,8 @@
    "lon": -2.34136,
    "watercourse": "Kirklees Brook",
    "waterBody": "Kirklees Brook",
-   "status": 0,
-   "statusStart": 1797872760000
+   "status": -1,
+   "statusStart": 1798284600000
   },
   {
    "id": "UUP02252",
