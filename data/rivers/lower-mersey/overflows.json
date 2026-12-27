@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575631,
- "snapshotAt": 1798360822301,
- "feedUpdatedAt": 1798360540952,
+ "snapshotAt": 1798372558932,
+ "feedUpdatedAt": 1798372542325,
  "overflows": [
   {
    "id": "UUP00002",
@@ -549,8 +549,8 @@
    "lon": -2.48823,
    "watercourse": "River Glaze",
    "waterBody": "Glaze",
-   "status": 1,
-   "statusStart": 1798295545200
+   "status": 0,
+   "statusStart": 1798364960300
   },
   {
    "id": "UUP00810",
@@ -703,7 +703,7 @@
    "watercourse": "Netherley Brook",
    "waterBody": "Netherley Brook",
    "status": 0,
-   "statusStart": 1798290000008
+   "statusStart": 1798371610147
   },
   {
    "id": "UUP01025",
@@ -828,8 +828,8 @@
    "lon": -2.51673,
    "watercourse": "Pennington Brook",
    "waterBody": "Pennington Brook (Glaze)",
-   "status": 1,
-   "statusStart": 1798353600000
+   "status": 0,
+   "statusStart": 1798360200000
   },
   {
    "id": "UUP01150",
@@ -1315,7 +1315,7 @@
    "watercourse": "Shakerley Brook In Culvert",
    "waterBody": "Bedford Brook",
    "status": 0,
-   "statusStart": 1798359240000
+   "statusStart": 1798371000000
   },
   {
    "id": "UUP01817",
