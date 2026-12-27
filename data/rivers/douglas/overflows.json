@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575858,
- "snapshotAt": 1798321233807,
- "feedUpdatedAt": 1798320951312,
+ "snapshotAt": 1798334570204,
+ "feedUpdatedAt": 1798334452304,
  "overflows": [
   {
    "id": "UUP00012",
@@ -117,8 +117,8 @@
    "lon": -2.78404,
    "watercourse": "New Reed Brook",
    "waterBody": "Douglas - Lower",
-   "status": -1,
-   "statusStart": 1798318029100
+   "status": 0,
+   "statusStart": 1798321105700
   },
   {
    "id": "UUP00297",
@@ -549,8 +549,8 @@
    "lon": -2.72593,
    "watercourse": "River Lostock",
    "waterBody": "Lostock DS Farington Weir",
-   "status": -1,
-   "statusStart": 1798293207173
+   "status": 0,
+   "statusStart": 1798322261444
   },
   {
    "id": "UUP01141",
@@ -567,8 +567,8 @@
    "lon": -2.57615,
    "watercourse": "Brinscall Brook a trib of the River Yarrow",
    "waterBody": "Yarrow US Big Lodge Water",
-   "status": 1,
-   "statusStart": 1798289040000
+   "status": 0,
+   "statusStart": 1798323000000
   },
   {
    "id": "UUP01167",
@@ -577,7 +577,7 @@
    "watercourse": "Smithy Brook (tributary of River Douglas)",
    "waterBody": "Smithy Brook",
    "status": 0,
-   "statusStart": 1798313640000
+   "statusStart": 1798326600000
   },
   {
    "id": "UUP01181",
@@ -666,8 +666,8 @@
    "lon": -2.60796,
    "watercourse": "River Douglas",
    "waterBody": "Douglas - Upper",
-   "status": 1,
-   "statusStart": 1798292129290
+   "status": 0,
+   "statusStart": 1798329610700
   },
   {
    "id": "UUP01419",

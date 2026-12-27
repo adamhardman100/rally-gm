@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575198,
- "snapshotAt": 1798321233319,
- "feedUpdatedAt": 1798320951312,
+ "snapshotAt": 1798334569784,
+ "feedUpdatedAt": 1798334452304,
  "overflows": [
   {
    "id": "UUP00004",
@@ -99,8 +99,8 @@
    "lon": -2.23459,
    "watercourse": "River Mersey",
    "waterBody": "Mersey (upstream of Manchester Ship Canal)",
-   "status": 1,
-   "statusStart": 1798289640000
+   "status": 0,
+   "statusStart": 1798324920000
   },
   {
    "id": "UUP00064",
@@ -135,8 +135,8 @@
    "lon": -2.25911,
    "watercourse": "Whitehall Brook",
    "waterBody": "Mobberley Brook",
-   "status": 1,
-   "statusStart": 1798291988881
+   "status": 0,
+   "statusStart": 1798323509283
   },
   {
    "id": "UUP00099",
@@ -406,7 +406,7 @@
    "watercourse": "River Bollin",
    "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
    "status": 1,
-   "statusStart": 1798314529400
+   "statusStart": 1798332832500
   },
   {
    "id": "UUP00296",
@@ -649,7 +649,7 @@
    "watercourse": "Black Brook",
    "waterBody": "Black Brook (Upper Mersey)",
    "status": 1,
-   "statusStart": 1798319297200
+   "statusStart": 1798332762200
   },
   {
    "id": "UUP00453",
@@ -891,8 +891,8 @@
    "lon": -2.11782,
    "watercourse": "River Tame",
    "waterBody": "Tame (Swineshaw Brook to Mersey)",
-   "status": -1,
-   "statusStart": 1798289520000
+   "status": 1,
+   "statusStart": 1798322160000
   },
   {
    "id": "UUP00632",
@@ -972,8 +972,8 @@
    "lon": -2.41205,
    "watercourse": "River Bollin",
    "waterBody": "Bollin (Ashley Mill to Manchester Ship Canal)",
-   "status": 0,
-   "statusStart": 1798320368000
+   "status": -1,
+   "statusStart": 1798321373000
   },
   {
    "id": "UUP00674",
@@ -1179,8 +1179,8 @@
    "lon": -1.96147,
    "watercourse": "River Sett",
    "waterBody": "Sett",
-   "status": 1,
-   "statusStart": 1798293125500
+   "status": 0,
+   "statusStart": 1798328936400
   },
   {
    "id": "UUP00928",
@@ -1188,8 +1188,8 @@
    "lon": -2.10494,
    "watercourse": "River Goyt",
    "waterBody": "Goyt (Etherow to Mersey)",
-   "status": 1,
-   "statusStart": 1798295201037
+   "status": 0,
+   "statusStart": 1798321971838
   },
   {
    "id": "UUP00929",
@@ -1315,7 +1315,7 @@
    "watercourse": "River Tame",
    "waterBody": "Tame (Swineshaw Brook to Mersey)",
    "status": 0,
-   "statusStart": 1798301140200
+   "statusStart": 1798330704800
   },
   {
    "id": "UUP01014",
@@ -1440,8 +1440,8 @@
    "lon": -2.06044,
    "watercourse": "River Etherow",
    "waterBody": "Etherow (Glossop Brook to Goyt)",
-   "status": 1,
-   "statusStart": 1798294680000
+   "status": 0,
+   "statusStart": 1798322760000
   },
   {
    "id": "UUP01207",
@@ -1512,8 +1512,8 @@
    "lon": -2.35592,
    "watercourse": "Stromford Brook via surface water sewer",
    "waterBody": "Mersey (upstream of Manchester Ship Canal)",
-   "status": 0,
-   "statusStart": 1798299120000
+   "status": 1,
+   "statusStart": 1798332360000
   },
   {
    "id": "UUP01243",
@@ -1701,8 +1701,8 @@
    "lon": -2.04187,
    "watercourse": "River Tame",
    "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
-   "status": 1,
-   "statusStart": 1798290720000
+   "status": 0,
+   "statusStart": 1798324440000
   },
   {
    "id": "UUP01357",
@@ -2367,8 +2367,8 @@
    "lon": -2.20422,
    "watercourse": "River Mersey",
    "waterBody": "Mersey (upstream of Manchester Ship Canal)",
-   "status": 1,
-   "statusStart": 1798289218149
+   "status": 0,
+   "statusStart": 1798329885143
   },
   {
    "id": "UUP01868",
@@ -2511,8 +2511,8 @@
    "lon": -2.31802,
    "watercourse": "Mobberley Brook, a trib of the River Bollin",
    "waterBody": "Mobberley Brook",
-   "status": 1,
-   "statusStart": 1798287120000
+   "status": 0,
+   "statusStart": 1798332840000
   },
   {
    "id": "UUP01959",
@@ -2709,8 +2709,8 @@
    "lon": -2.09974,
    "watercourse": "River Tame",
    "waterBody": "Tame (Swineshaw Brook to Mersey)",
-   "status": 1,
-   "statusStart": 1798316160000
+   "status": 0,
+   "statusStart": 1798320600000
   },
   {
    "id": "UUP02111",
@@ -2791,7 +2791,7 @@
    "watercourse": "River Etherow",
    "waterBody": "Etherow (Woodhead Res. to Glossop Bk.)",
    "status": 1,
-   "statusStart": 1798288200000
+   "statusStart": 1798331640000
   },
   {
    "id": "UUP02171",
@@ -2826,8 +2826,8 @@
    "lon": -1.99272,
    "watercourse": "River Etherow",
    "waterBody": "Etherow (Glossop Brook to Goyt)",
-   "status": 1,
-   "statusStart": 1798316760187
+   "status": 0,
+   "statusStart": 1798321226990
   },
   {
    "id": "UUP02212",
