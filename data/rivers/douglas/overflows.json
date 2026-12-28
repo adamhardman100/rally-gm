@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575858,
- "snapshotAt": 1798403640893,
- "feedUpdatedAt": 1798403492685,
+ "snapshotAt": 1798419297240,
+ "feedUpdatedAt": 1798419045085,
  "overflows": [
   {
    "id": "UUP00012",
@@ -999,8 +999,8 @@
    "lon": -2.70759,
    "watercourse": "Syd Brook",
    "waterBody": "Syd Brook",
-   "status": 1,
-   "statusStart": 1798285978840
+   "status": 0,
+   "statusStart": 1798412930083
   },
   {
    "id": "UUP02289",
