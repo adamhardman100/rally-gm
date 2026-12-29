@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575198,
- "snapshotAt": 1798484029090,
- "feedUpdatedAt": 1798483839974,
+ "snapshotAt": 1798510734722,
+ "feedUpdatedAt": 1798510546062,
  "overflows": [
   {
    "id": "UUP00004",
@@ -648,8 +648,8 @@
    "lon": -1.92923,
    "watercourse": "Black Brook",
    "waterBody": "Black Brook (Upper Mersey)",
-   "status": 1,
-   "statusStart": 1798426464800
+   "status": 0,
+   "statusStart": 1798492973400
   },
   {
    "id": "UUP00453",
@@ -729,8 +729,8 @@
    "lon": -2.02895,
    "watercourse": "River Tame",
    "waterBody": "Tame (Source to Chew Brook)",
-   "status": -1,
-   "statusStart": 1798425960000
+   "status": 1,
+   "statusStart": 1798502040000
   },
   {
    "id": "UUP00513",
@@ -874,7 +874,7 @@
    "watercourse": "River Dean",
    "waterBody": "Dean (Bollington to Bollin)",
    "status": 0,
-   "statusStart": 1798482600000
+   "statusStart": 1798508640000
   },
   {
    "id": "UUP00628",
@@ -891,8 +891,8 @@
    "lon": -2.11782,
    "watercourse": "River Tame",
    "waterBody": "Tame (Swineshaw Brook to Mersey)",
-   "status": 1,
-   "statusStart": 1798405560000
+   "status": 0,
+   "statusStart": 1798503840000
   },
   {
    "id": "UUP00632",
@@ -954,8 +954,8 @@
    "lon": -2.103,
    "watercourse": "River Tame",
    "waterBody": "Tame (Swineshaw Brook to Mersey)",
-   "status": 1,
-   "statusStart": 1798469201546
+   "status": 0,
+   "statusStart": 1798503016634
   },
   {
    "id": "UUP00668",
@@ -1234,7 +1234,7 @@
    "watercourse": "Glossop Brook",
    "waterBody": "Glossop Brook (Long Clough Brook to Etherow)",
    "status": 0,
-   "statusStart": 1798411080000
+   "statusStart": 1798490280000
   },
   {
    "id": "UUP00960",
@@ -2620,7 +2620,7 @@
    "watercourse": "River Bollin",
    "waterBody": "Bollin (Source to Dean)",
    "status": 0,
-   "statusStart": 1798482600000
+   "statusStart": 1798508640000
   },
   {
    "id": "UUP02050",
