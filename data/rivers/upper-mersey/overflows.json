@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575198,
- "snapshotAt": 1798590275016,
- "feedUpdatedAt": 1798590047770,
+ "snapshotAt": 1798616976469,
+ "feedUpdatedAt": 1798616738624,
  "overflows": [
   {
    "id": "UUP00004",
@@ -874,7 +874,7 @@
    "watercourse": "River Dean",
    "waterBody": "Dean (Bollington to Bollin)",
    "status": 0,
-   "statusStart": 1798587840000
+   "statusStart": 1798614840000
   },
   {
    "id": "UUP00628",
@@ -1053,8 +1053,8 @@
    "lon": -1.99273,
    "watercourse": "River Etherow",
    "waterBody": "Etherow (Glossop Brook to Goyt)",
-   "status": 1,
-   "statusStart": 1798292057544
+   "status": -1,
+   "statusStart": 1798614293660
   },
   {
    "id": "UUP00814",
@@ -2620,7 +2620,7 @@
    "watercourse": "River Bollin",
    "waterBody": "Bollin (Source to Dean)",
    "status": 0,
-   "statusStart": 1798587840000
+   "statusStart": 1798598040000
   },
   {
    "id": "UUP02050",
