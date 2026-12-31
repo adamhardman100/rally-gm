@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575198,
- "snapshotAt": 1798713280749,
- "feedUpdatedAt": 1798713051691,
+ "snapshotAt": 1798723121132,
+ "feedUpdatedAt": 1798722997875,
  "overflows": [
   {
    "id": "UUP00004",
@@ -99,8 +99,8 @@
    "lon": -2.23459,
    "watercourse": "River Mersey",
    "waterBody": "Mersey (upstream of Manchester Ship Canal)",
-   "status": 1,
-   "statusStart": 1798710360000
+   "status": 0,
+   "statusStart": 1798719600000
   },
   {
    "id": "UUP00064",
@@ -135,8 +135,8 @@
    "lon": -2.25911,
    "watercourse": "Whitehall Brook",
    "waterBody": "Mobberley Brook",
-   "status": 0,
-   "statusStart": 1798711762781
+   "status": 1,
+   "statusStart": 1798718371062
   },
   {
    "id": "UUP00099",
@@ -640,7 +640,7 @@
    "watercourse": "Unnamed tributary of the River Bollin",
    "waterBody": "Bollin (River Dean to Ashley Mill)",
    "status": 0,
-   "statusStart": 1798711200000
+   "statusStart": 1798717680000
   },
   {
    "id": "UUP00447",
@@ -648,8 +648,8 @@
    "lon": -1.92923,
    "watercourse": "Black Brook",
    "waterBody": "Black Brook (Upper Mersey)",
-   "status": -1,
-   "statusStart": 1798705352800
+   "status": 1,
+   "statusStart": 1798714584700
   },
   {
    "id": "UUP00453",
@@ -874,7 +874,7 @@
    "watercourse": "River Dean",
    "waterBody": "Dean (Bollington to Bollin)",
    "status": 0,
-   "statusStart": 1798711200000
+   "statusStart": 1798722000000
   },
   {
    "id": "UUP00628",
@@ -909,8 +909,8 @@
    "lon": -2.02971,
    "watercourse": "River Goyt",
    "waterBody": "Goyt (Sett to Etherow)",
-   "status": 1,
-   "statusStart": 1798708220000
+   "status": 0,
+   "statusStart": 1798714000000
   },
   {
    "id": "UUP00643",
@@ -1666,7 +1666,7 @@
    "watercourse": "Mobberley Brook",
    "waterBody": "Mobberley Brook",
    "status": 0,
-   "statusStart": 1798318746100
+   "statusStart": 1798720650800
   },
   {
    "id": "UUP01338",
@@ -2133,8 +2133,8 @@
    "lon": -2.35111,
    "watercourse": "Stromford Brook",
    "waterBody": "Mersey (upstream of Manchester Ship Canal)",
-   "status": -1,
-   "statusStart": 1798711030384
+   "status": 0,
+   "statusStart": 1798713010838
   },
   {
    "id": "UUP01706",
@@ -2395,7 +2395,7 @@
    "watercourse": "River Goyt",
    "waterBody": "Goyt (Sett to Etherow)",
    "status": 0,
-   "statusStart": 1798412400000
+   "statusStart": 1798715880000
   },
   {
    "id": "UUP01886",
@@ -2512,7 +2512,7 @@
    "watercourse": "Mobberley Brook, a trib of the River Bollin",
    "waterBody": "Mobberley Brook",
    "status": 0,
-   "statusStart": 1798710360000
+   "statusStart": 1798719240000
   },
   {
    "id": "UUP01959",
@@ -2584,7 +2584,7 @@
    "watercourse": "River Tame",
    "waterBody": "Tame (Chew Brook to Swineshaw Brook)",
    "status": 0,
-   "statusStart": 1798711200000
+   "statusStart": 1798722000000
   },
   {
    "id": "UUP02005",
@@ -2700,8 +2700,8 @@
    "lon": -1.98269,
    "watercourse": "River Goyt",
    "waterBody": "Goyt (Randall Carr Brook to Sett)",
-   "status": 0,
-   "statusStart": 1798582680000
+   "status": 1,
+   "statusStart": 1798720080000
   },
   {
    "id": "UUP02107",
@@ -2745,8 +2745,8 @@
    "lon": -2.22214,
    "watercourse": "Leigh Brook a tributary of Chorlton Brook",
    "waterBody": "Fallowfield Brook",
-   "status": 0,
-   "statusStart": 1798256400000
+   "status": 1,
+   "statusStart": 1798714440000
   },
   {
    "id": "UUP02137",
@@ -2754,8 +2754,8 @@
    "lon": -2.23979,
    "watercourse": "River Dean",
    "waterBody": "Dean (Bollington to Bollin)",
-   "status": 0,
-   "statusStart": 1798422776100
+   "status": 1,
+   "statusStart": 1798713320100
   },
   {
    "id": "UUP02138",
