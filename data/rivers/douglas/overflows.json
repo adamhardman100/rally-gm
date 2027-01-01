@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575858,
- "snapshotAt": 1798762658360,
- "feedUpdatedAt": 1798762269758,
+ "snapshotAt": 1798790619191,
+ "feedUpdatedAt": 1798790441471,
  "overflows": [
   {
    "id": "UUP00012",
@@ -666,8 +666,8 @@
    "lon": -2.60796,
    "watercourse": "River Douglas",
    "waterBody": "Douglas - Upper",
-   "status": 1,
-   "statusStart": 1798760489690
+   "status": 0,
+   "statusStart": 1798769582000
   },
   {
    "id": "UUP01419",
@@ -811,7 +811,7 @@
    "watercourse": "Bannister Brook",
    "waterBody": "Lostock DS Farington Weir",
    "status": 0,
-   "statusStart": 1798663200000
+   "statusStart": 1798764240000
   },
   {
    "id": "UUP01761",
@@ -1000,7 +1000,7 @@
    "watercourse": "Syd Brook",
    "waterBody": "Syd Brook",
    "status": 0,
-   "statusStart": 1798743717748
+   "statusStart": 1798773347110
   },
   {
    "id": "UUP02289",
