@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575858,
- "snapshotAt": 1798843169109,
- "feedUpdatedAt": 1798842986724,
+ "snapshotAt": 1798859929648,
+ "feedUpdatedAt": 1798859905410,
  "overflows": [
   {
    "id": "UUP00012",
@@ -504,8 +504,8 @@
    "lon": -2.69535,
    "watercourse": "Ackhurst Brook (trib River Douglas)",
    "waterBody": "Douglas - Lower",
-   "status": 1,
-   "statusStart": 1798841589110
+   "status": 0,
+   "statusStart": 1798842870875
   },
   {
    "id": "UUP01059",
@@ -585,8 +585,8 @@
    "lon": -2.80662,
    "watercourse": "Tarra Carr Gutter",
    "waterBody": "Tarra Carr Gutter",
-   "status": 1,
-   "statusStart": 1798657579200
+   "status": 0,
+   "statusStart": 1798853984800
   },
   {
    "id": "UUP01212",
@@ -630,8 +630,8 @@
    "lon": -2.7208,
    "watercourse": "River Douglas",
    "waterBody": "Douglas - Lower",
-   "status": 1,
-   "statusStart": 1798836600000
+   "status": 0,
+   "statusStart": 1798842840000
   },
   {
    "id": "UUP01335",
@@ -999,8 +999,8 @@
    "lon": -2.70759,
    "watercourse": "Syd Brook",
    "waterBody": "Syd Brook",
-   "status": 1,
-   "statusStart": 1798837807330
+   "status": 0,
+   "statusStart": 1798844978647
   },
   {
    "id": "UUP02289",
