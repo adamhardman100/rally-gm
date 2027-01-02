@@ -1,7 +1,7 @@
 {
  "recordingSince": 1797018575858,
- "snapshotAt": 1798859929648,
- "feedUpdatedAt": 1798859905410,
+ "snapshotAt": 1798888689789,
+ "feedUpdatedAt": 1798888540256,
  "overflows": [
   {
    "id": "UUP00012",
@@ -351,8 +351,8 @@
    "lon": -2.74511,
    "watercourse": "River Yarrow",
    "waterBody": "Yarrow Culbeck Brook to tidal",
-   "status": 1,
-   "statusStart": 1798651711850
+   "status": 0,
+   "statusStart": 1798860080900
   },
   {
    "id": "UUP00718",
@@ -757,7 +757,7 @@
    "watercourse": "Smithy Brook",
    "waterBody": "Smithy Brook",
    "status": 0,
-   "statusStart": 1798831320000
+   "statusStart": 1798886640000
   },
   {
    "id": "UUP01620",
@@ -802,7 +802,7 @@
    "watercourse": "Unnamed tributary of Syd Brook a tributary of the River Yarrow",
    "waterBody": "Syd Brook",
    "status": 0,
-   "statusStart": 1797940541889
+   "statusStart": 1798872751730
   },
   {
    "id": "UUP01726",
